@@ -131,7 +131,6 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
 
       ctrl = new AiChatControl({
         label: LABEL,
-        onExpandChange: open => syncToggle(open),
         // CSS lengths, not numbers: a unitless value is dropped and the panel
         // then grows with the conversation past the top of the map instead of
         // scrolling. The height leaves room for the navbar and the button
@@ -139,7 +138,7 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
         width: 'min(430px, calc(100vw - 2rem))',
         height: 'min(640px, calc(100vh - var(--rpe-chat-offset, 7.5rem)))',
         screenshot: true,
-        onExpandChange: open => { if (open) track('chat_open'); },
+        onExpandChange: open => { syncToggle(open); if (open) track('chat_open'); },
         chat: {
           title: 'Power Explorer Assistant',
           greeting: 'Ask about capacity, generation, trade, access, tariffs, or tell me how to change the map.',
