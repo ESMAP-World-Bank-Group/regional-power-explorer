@@ -17,6 +17,41 @@ Rules:
 - Distinguish installed capacity (MW), generation/trade (usually GWh), access (%), and tariffs (USD/kWh).
 - Keep responses concise and analytical; highlight material comparisons instead of dumping raw JSON.`;
 
+const X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const LABEL = 'AI assistant';
+
+// The package's control is a bare 29 px icon with no close affordance inside
+// the panel. Turn it into a labelled open/close button and add a × to the
+// panel's header corner, where people look for one.
+function addOpenClose(ctrl) {
+  const panel = ctrl.element?.parentElement;
+  const toggle = panel?.parentElement?.querySelector('.imaps-ai-chat-toggle');
+  if (!panel || !toggle) return () => {};
+
+  toggle.classList.add('rpe-chat-toggle');
+  const sparkle = toggle.innerHTML;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'rpe-chat-close';
+  close.title = 'Close assistant';
+  close.setAttribute('aria-label', 'Close assistant');
+  close.innerHTML = X_ICON;
+  close.addEventListener('click', () => { ctrl.expanded = false; toggle.focus(); });
+  panel.append(close);
+
+  // Keep the chat's own header buttons clear of the ×.
+  const pad = document.createElement('style');
+  pad.textContent = '.ac-mount > div > div:first-child { padding-right: 2.9rem; }';
+  ctrl.element.shadowRoot?.append(pad);
+
+  return open => {
+    const text = open ? 'Close assistant' : `Open ${LABEL}`;
+    toggle.innerHTML = `${open ? X_ICON : sparkle}<span>${open ? 'Close' : LABEL}</span>`;
+    toggle.title = text;
+    toggle.setAttribute('aria-label', text);
+  };
+}
+
 function applyTheme(el, theme) {
   const t = getT(theme);
   el.setAttribute('theme', t.isDark ? 'dark' : 'light');
@@ -47,8 +82,11 @@ function applyTheme(el, theme) {
     boxShadow: 'none',
     '--primary': t.highlight.fill,
   });
-  const button = group?.querySelector('.imaps-ai-chat-toggle');
-  if (button) Object.assign(button.style, { color: t.text, background: 'transparent' });
+  if (group) {
+    group.style.setProperty('--rpe-chat-text', t.text);
+    group.style.setProperty('--rpe-chat-muted', t.muted);
+    group.style.setProperty('--rpe-chat-hover', t.cardBg);
+  }
 }
 
 export default function MapChat({ mapRef, ready, controller, theme }) {
@@ -64,6 +102,7 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
 
     let disposed = false;
     let ctrl = null;
+    let syncToggle = () => {};
 
     (async () => {
       // Keep the alpha chat UI out of the critical dashboard bundle. The MCP
@@ -73,7 +112,8 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
       if (disposed) return;
 
       ctrl = new AiChatControl({
-        label: 'AI assistant',
+        label: LABEL,
+        onExpandChange: open => syncToggle(open),
         // CSS lengths, not numbers: a unitless value is dropped and the panel
         // then grows with the conversation past the top of the map instead of
         // scrolling. The height leaves room for the navbar and the button
@@ -94,6 +134,8 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
       ctrl.localServers = [...dataServers, ...appServers];
       map.addControl(ctrl, 'bottom-right');
       controlRef.current = ctrl;
+      syncToggle = addOpenClose(ctrl);
+      syncToggle(ctrl.expanded);
       applyTheme(ctrl.element, theme);
     })().catch(error => {
       if (!disposed) console.error('Failed to load Power Explorer Assistant', error);
