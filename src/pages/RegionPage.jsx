@@ -4,15 +4,17 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { track } from '../analytics';
 import maplibregl from 'maplibre-gl';
+import { Protocol, PMTiles } from 'pmtiles';
 import { useTheme } from '../App';
 import {
-  getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, LINE_ATTR_LABELS, lineAttrText, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON,
-  plantRadiusExpr, lcRadiusExpr, fuelColorExpr, PLANT_STATUSES, zoneColorExpr, adaptiveMinMw,
+  getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON,
+  plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, fuelColorExpr, PLANT_STATUSES, zoneColorExpr, adaptiveMinMw,
   PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX,
 } from '../constants';
 import LayerPanel from '../components/LayerPanel';
 import MapChat from '../chat/LazyMapChat';
 import ExportControl from '../components/ExportControl';
+import WorldButton from '../components/WorldButton';
 import { powerLegend } from '../utils/exportLegend';
 import CapacityChart from '../components/CapacityChart';
 import StatsPanel from '../components/StatsPanel';
@@ -36,15 +38,13 @@ function makeLayerFilter(status, fuelsOff, minMw, visibleIsos = null) {
   return ['all', ...clauses];
 }
 
-function lineKm(coords) {
-  let km = 0;
-  for (let i = 1; i < coords.length; i++) {
-    const [lon1, lat1] = coords[i - 1], [lon2, lat2] = coords[i];
-    const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
-    km += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-  return km;
+/** A line's two ends. A tile holds only its piece of the line, so a tiled
+ *  line's true ends come from its attributes, x0 y0 x1 y1. */
+function lineEnds(p, feat) {
+  if (p.x0 != null) return [[p.x0, p.y0], [p.x1, p.y1]];
+  const g = feat.geometry;
+  const coords = g.type === 'LineString' ? g.coordinates : g.coordinates.flat();
+  return [coords[0], coords[coords.length - 1]];
 }
 
 function downloadBlob(content, filename, type = 'application/octet-stream') {
@@ -79,6 +79,7 @@ const CORRIDOR_LAYERS = {
 // reads the files itself, as before.
 const fetchSummary = regionId => fetchData(dataPath(`cache/region_summary_${regionId}.json`)).catch(() => null);
 const SOURCE_KEY = { '': 'osm', _gppd: 'gppd', _gem: 'gem' };
+const SOURCE_SUFFIX = { osm: '', gppd: '_gppd', gem: '_gem' };
 const absUrl = path => new URL(path, window.location.href).href;
 
 // Download a file the map will fetch for itself, so the browser has it to
@@ -96,6 +97,58 @@ function plantFacts(facts, fc) {
     fuels: new Set((facts ? facts.fuels : fc.features.map(f => f.properties.fuel)).filter(f => FUEL_COLORS[f])),
     count: facts ? facts.count : fc.features.length,
   };
+}
+
+// Vector tiles of a region's lines (tools/prepare_line_tiles.py), one layer
+// "lines", read straight from a static .pmtiles file by range requests.
+const linesTiles = regionId => absUrl(dataPath(`tiles/region_lines_${regionId}.pmtiles`));
+// The rest of each tiled line, row n-1 for feature id n: name, operator,
+// length, ends... -- kept out of the tiles, which they made 4x larger.
+const linesAttrs = regionId => dataPath(`tiles/region_lines_${regionId}_attrs.json`);
+function attrsProps(attrs, feat) {
+  const row = attrs.rows[feat.id - 1] || [];
+  const p = { v: feat.properties.v };
+  attrs.keys.forEach((k, i) => { if (row[i] != null) p[k] = row[i]; });
+  return p;
+}
+let protocol = null;
+function pmtilesProtocol() {
+  if (!protocol) {
+    protocol = new Protocol();
+    maplibregl.addProtocol('pmtiles', protocol.tile);
+  }
+  return protocol;
+}
+// Read a tile file's header and directory now, so that once the map asks for
+// tiles it waits on the tiles alone and not on two round trips before them.
+function warmTiles(url) {
+  const p = pmtilesProtocol();
+  if (!p.get(url)) p.add(new PMTiles(url));
+  p.get(url).getHeader().catch(() => {});
+}
+
+// A big file's first pass: what the map shows at first, cut from it by
+// tools/prepare_region_summary.py. The summary flags the ones that exist.
+const firstPass = file => file.replace('.geojson', '_first.geojson');
+
+// Draw a source's first-pass file, then swap in the full one once that is on
+// screen. Sent together, the full file would hold up the worker drawing the
+// first. A first pass that fails to load still ends in the full file.
+// keep() is asked before the swap; false skips it.
+async function setDataInStages(map, id, first, full, keep) {
+  await map.getSource(id)?.setData(first, true);
+  await new Promise(resolve => {
+    const drawn = () => {
+      if (!map.getSource(id) || !map.isSourceLoaded(id)) return;
+      map.off('sourcedata', drawn);
+      map.off('idle', drawn);
+      resolve();
+    };
+    map.on('sourcedata', drawn);
+    map.on('idle', drawn);
+    drawn();
+  });
+  if (keep()) map.getSource(id)?.setData(full);
 }
 
 // The region's map data files, in the order the map handler reads them.
@@ -143,8 +196,11 @@ export default function RegionPage() {
   const [minKv,            setMinKv]            = useState(0);
   const [kvFloor,          setKvFloor]          = useState(110);
   const [presentKvs,       setPresentKvs]       = useState(null);
-  const [circleScale,     setCircleScale]     = useState(1.0);
+  const [circleScale,     setCircleScale]     = useState(PLANT_CIRCLE_SCALE);
   const [plantSource,     setPlantSource]     = useState('gem');
+  const plantSourceRef = useRef(plantSource); // what a rebuilt map starts on
+  plantSourceRef.current = plantSource;
+  const plantsShownRef = useRef(null);        // the source in the map's 'plants'
   const [mapReady,        setMapReady]        = useState(false);
   const [panelWidth,      setPanelWidth]      = useState(PANEL_WIDTH_DEFAULT);
   const [selFeature,      setSelFeature]      = useState(null);
@@ -172,11 +228,20 @@ export default function RegionPage() {
     prefetchGeo('region', regionId);
     // Start the map data now, alongside the basemap. Plants and lines go to the
     // map by URL when the region has a summary, so they are only warmed in the
-    // browser's cache; the small files go through the data cache.
+    // browser's cache -- the files drawn first, which for a big region is its
+    // first pass; the small files go through the data cache.
     const [plantsFile, linesFile, subsFile, lcFile] = regionDataFiles(regionId);
     fetchSummary(regionId).then(summary => {
-      if (summary) { warm(dataPath(plantsFile)); warm(dataPath(linesFile)); }
-      else for (const p of [plantsFile, linesFile]) fetchData(dataPath(p)).catch(() => {});
+      if (!summary) {
+        for (const p of [plantsFile, linesFile]) fetchData(dataPath(p)).catch(() => {});
+        return;
+      }
+      const source = summary.plants[plantSourceRef.current] ? plantSourceRef.current : 'osm';
+      const plants = `cache/region_plants_${regionId}${SOURCE_SUFFIX[source]}.geojson`;
+      warm(dataPath(summary.plants[source]?.first ? firstPass(plants) : plants));
+      // Tiled lines fetch only the tiles in view; their header comes now.
+      if (summary.lines?.tiles) warmTiles(linesTiles(regionId));
+      else warm(dataPath(summary.lines?.first ? firstPass(linesFile) : linesFile));
     });
     for (const p of [subsFile, lcFile]) fetchData(dataPath(p)).catch(() => {});
   }, [regionId]);
@@ -235,7 +300,7 @@ export default function RegionPage() {
     setFuelsOff(new Set()); setStatusOff(new Set()); setKvsOff(new Set());
     setLinesOn(true); setPlantsOn(true); setSubsOn(false);
     setLoadCentersOn(false); setLcMinPop(300_000); setLcCircleScale(1.0);
-    setMinMw(100); setCircleScale(1.0);
+    setMinMw(100); setCircleScale(PLANT_CIRCLE_SCALE);
     setPlantSource('gem'); setActiveTab('overview');
     track('region_view', { region: regionId });
 
@@ -362,9 +427,10 @@ export default function RegionPage() {
     // each file arrives (see the end of this handler), so the largest file --
     // Europe's lines, 21 MB -- holds up nothing but its own layer.
     map.once('style.load', async () => {
-      const [mode, ndlsa] = await Promise.all([
+      const [mode, ndlsa, summary] = await Promise.all([
         addGeoSource(map, 'region', regionId, () => disposed),
         fetchNdlsa(),
+        fetchSummary(regionId),
       ]);
 
       if (disposed || !mode) return;
@@ -372,7 +438,12 @@ export default function RegionPage() {
       const hl = tv.highlight;
       const empty = () => ({ type: 'FeatureCollection', features: [] });
       map.addSource('plants',       { type: 'geojson', data: empty() });
-      map.addSource('lines',        { type: 'geojson', data: empty() });
+      // Tiled lines load the tiles in view; the rest come as one file below.
+      const tiled = !!summary?.lines?.tiles;
+      if (tiled) {
+        pmtilesProtocol();
+        map.addSource('lines', { type: 'vector', url: `pmtiles://${linesTiles(regionId)}` });
+      } else map.addSource('lines', { type: 'geojson', data: empty() });
       map.addSource('substations',  { type: 'geojson', data: empty() });
       map.addSource('load-centers', { type: 'geojson', data: empty() });
 
@@ -381,6 +452,7 @@ export default function RegionPage() {
       for (const bracket of VOLTAGE_BRACKETS) {
         const { colors, width, key } = bracket;
         map.addLayer({ id: `lines-${key}`, type: 'line', source: 'lines',
+          ...(tiled && { 'source-layer': 'lines' }),
           filter: kvFilterWithFloor(bracket, minKv),
           paint: { 'line-color': colors[theme] ?? colors.fog, 'line-width': width,
             'line-opacity': tv.isDark ? 0.92 : 0.65 } });
@@ -471,7 +543,7 @@ export default function RegionPage() {
       map.addLayer({ id: 'plants-operating', type: 'circle', source: 'plants',
         filter: makeLayerFilter('operating', new Set(), 0),
         paint: {
-          'circle-radius':       plantRadiusExpr(),
+          'circle-radius':       plantRadiusExpr(PLANT_CIRCLE_SCALE),
           'circle-color':        colorExpr,
           'circle-opacity':      0.88,
           'circle-stroke-width': 0.6,
@@ -483,7 +555,7 @@ export default function RegionPage() {
       map.addLayer({ id: 'plants-construction', type: 'circle', source: 'plants',
         filter: makeLayerFilter('construction', new Set(), 0),
         paint: {
-          'circle-radius':         plantRadiusExpr(),
+          'circle-radius':         plantRadiusExpr(PLANT_CIRCLE_SCALE),
           'circle-color':          'rgba(0,0,0,0)',
           'circle-opacity':        1,
           'circle-stroke-width':   2,
@@ -497,7 +569,7 @@ export default function RegionPage() {
         filter: makeLayerFilter('planned', new Set(), 0),
         layout: { visibility: 'none' },
         paint: {
-          'circle-radius':         plantRadiusExpr(),
+          'circle-radius':         plantRadiusExpr(PLANT_CIRCLE_SCALE),
           'circle-color':          colorExpr,
           'circle-opacity':        0.22,
           'circle-stroke-width':   1,
@@ -593,20 +665,45 @@ export default function RegionPage() {
           map.setFeatureState(hoveredId, { hover: false });
         hoveredId = null;
       });
+      // A click on a plant or substation opens its card; any other click in a
+      // member country, lines included, goes to the country page. Lines are
+      // too thin and dense here to share the click, so they only hover.
+      const POINT_LAYERS = [...PLANT_STATUSES.map(s => `plants-${s}`), 'substations'];
+      const onPoint = ({ point }) => {
+        const layers = POINT_LAYERS.filter(id => map.getLayer(id));
+        return layers.length > 0 && map.queryRenderedFeatures(point, { layers }).length > 0;
+      };
+      const openCountry = iso => {
+        track('map_feature_click', { kind: 'country', iso, region: regionId });
+        navigate(`/country/${iso}`);
+      };
       map.on('click', 'region-fill', e => {
         const iso = e.features[0].properties.ISO_A3;
-        if (isos.includes(iso)) navigate(`/country/${iso}`);
+        if (isos.includes(iso) && !onPoint(e)) openCountry(iso);
       });
       const onZoneClick = e => {
         const iso = e.features[0].properties.ISO_A3 || e.features[0].properties.country;
-        if (isos.includes(iso)) navigate(`/country/${iso}`);
+        if (isos.includes(iso) && !onPoint(e)) openCountry(iso);
       };
       map.on('click', 'region-zones-fill', onZoneClick);
       map.on('mouseenter', 'region-zones-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', 'region-zones-fill', () => { map.getCanvas().style.cursor = ''; });
 
-      // ── Feature click → detail panel ──────────────────────────────────────
-      const LINE_LAYERS = VOLTAGE_BRACKETS.map(b => `lines-${b.key}`);
+      // ── Line hover, plant and substation click ────────────────────────────
+      // A line's properties for the popup. Tiled lines hold only
+      // v; the rest arrives with the attributes file, fetched once the map
+      // is idle. Before then apply() gets v at once and is called again with
+      // the rest.
+      let lineAttrs = null, lineAttrsP = null;
+      const loadLineAttrs = () => (lineAttrsP ??= fetchData(linesAttrs(regionId))
+        .then(d => (lineAttrs = d)).catch(() => null));
+      const withLineProps = (feat, apply) => {
+        if (!tiled) return apply(feat.properties);
+        if (lineAttrs) return apply(attrsProps(lineAttrs, feat));
+        apply({ v: feat.properties.v });
+        loadLineAttrs().then(d => { if (d && !disposed) apply(attrsProps(d, feat)); });
+      };
+      let hoverToken = 0; // a late answer for a line since left is dropped
 
       // Line hover → popup with exact voltage + endpoint substation names
       const nearestSubName = (coord) => {
@@ -626,16 +723,16 @@ export default function RegionPage() {
         map.on('mouseenter', `lines-${key}`, e => {
           map.getCanvas().style.cursor = 'pointer';
           const feat = e.features[0];
-          const geom = feat.geometry;
-          const coords = geom.type === 'LineString' ? geom.coordinates : geom.coordinates.flat();
-          const fromName = nearestSubName(coords[0]);
-          const toName   = nearestSubName(coords[coords.length - 1]);
-          popup.setLngLat(e.lngLat)
-            .setHTML(linePopupHTML(feat.properties, [fromName, toName]))
-            .addTo(map);
+          const token = ++hoverToken;
+          popup.setLngLat(e.lngLat);
+          withLineProps(feat, props => {
+            if (token !== hoverToken) return;
+            const [start, end] = lineEnds(props, feat);
+            popup.setHTML(linePopupHTML(props, [nearestSubName(start), nearestSubName(end)])).addTo(map);
+          });
         });
         map.on('mousemove', `lines-${key}`, e => { popup.setLngLat(e.lngLat); });
-        map.on('mouseleave', `lines-${key}`, () => { map.getCanvas().style.cursor = ''; popup.remove(); });
+        map.on('mouseleave', `lines-${key}`, () => { hoverToken++; map.getCanvas().style.cursor = ''; popup.remove(); });
       }
 
       // Plants — keep hover popup, add click for detail panel
@@ -643,41 +740,24 @@ export default function RegionPage() {
       for (const status of PLANT_STATUSES) {
         map.on('click', `plants-${status}`, e => {
           clickedPoint = true;
-          setSelFeature({ type: 'plant', props: e.features[0].properties });
+          const p = e.features[0].properties;
+          setSelFeature({ type: 'plant', props: p });
+          track('map_feature_click', { kind: 'plant', name: p.name, fuel: p.fuel, status: p.status, mw: p.mw, region: regionId });
         });
       }
 
       // Substations — keep hover popup, add click for detail panel
       map.on('click', 'substations', e => {
         clickedPoint = true;
-        setSelFeature({ type: 'substation', props: e.features[0].properties });
+        const p = e.features[0].properties;
+        setSelFeature({ type: 'substation', props: p });
+        track('map_feature_click', { kind: 'substation', name: p.name, region: regionId });
       });
 
-      // General map click: handle lines (queryRenderedFeatures with bbox) + background clear
-      map.on('click', e => {
-        if (clickedPoint) { clickedPoint = false; return; }
-        clickedPoint = false;
-
-        // Query line features within 8px radius of click
-        const { x, y } = e.point;
-        const bbox = [[x - 8, y - 8], [x + 8, y + 8]];
-        const activeLayers = LINE_LAYERS.filter(id => { try { return !!map.getLayer(id); } catch { return false; } });
-        const lineFeats = activeLayers.length ? map.queryRenderedFeatures(bbox, { layers: activeLayers }) : [];
-
-        if (lineFeats.length > 0) {
-          const props   = lineFeats[0].properties;
-          const v       = props.v;
-          const bracket = bracketFor(v);
-          const geom = lineFeats[0].geometry;
-          const coords = geom.type === 'LineString' ? geom.coordinates : geom.coordinates.flat();
-          setSelFeature({
-            type:  'line',
-            props: { ...props, voltageLabel: v ? `${Math.round(v / 1000)} kV` : bracket.label },
-            km:    lineKm(coords),
-          });
-        } else {
-          setSelFeature(null);
-        }
+      // Any other click closes the card.
+      map.on('click', () => {
+        if (clickedPoint) clickedPoint = false;
+        else setSelFeature(null);
       });
 
       raiseBoundaries(map);
@@ -688,8 +768,6 @@ export default function RegionPage() {
       // ── Data layers, each filled as its file arrives ─────────────────────
       const [plantsFile, linesFile, subsFile, lcFile] = regionDataFiles(regionId);
       const optional = p => fetchData(dataPath(p)).catch(() => empty());
-      const summary = await fetchSummary(regionId);
-      if (disposed) return;
       const lines = (async () => {
         const linesGJ = summary?.lines ? null : await fetchData(dataPath(linesFile));
         if (disposed) return;
@@ -707,19 +785,40 @@ export default function RegionPage() {
         // Regions with a 110 kV floor hold no 33-110 kV and no untagged lines;
         // an empty legend row would just be a dead checkbox.
         setPresentKvs(new Set(volts.map(v => bracketFor(v).key)));
-        map.getSource('lines')?.setData(linesGJ ?? absUrl(dataPath(linesFile)));
+        // Tiled lines are already on their way, and their attributes follow
+        // once the map is idle; a big untiled region draws its 220 kV+ lines
+        // first and the rest follow.
+        if (tiled) { map.once('idle', () => { if (!disposed) loadLineAttrs(); }); return; }
+        if (summary?.lines?.first)
+          setDataInStages(map, 'lines', absUrl(dataPath(firstPass(linesFile))),
+            absUrl(dataPath(linesFile)), () => !disposed).catch(e => console.error('region lines', e));
+        else map.getSource('lines')?.setData(linesGJ ?? absUrl(dataPath(linesFile)));
       })();
       const plants = (async () => {
         const facts = summary?.plants?.osm;
         const plantsGJ = facts ? null : await fetchData(dataPath(plantsFile));
         if (disposed) return;
-        const { adaptMin, fuels } = plantFacts(facts, plantsGJ);
+        // The starting min-MW comes from OSM's capacities whatever the source.
+        const { adaptMin } = plantFacts(facts, plantsGJ);
         setMinMw(adaptMin);
-        setPresentFuels(fuels);
         for (const status of PLANT_STATUSES)
           if (map.getLayer(`plants-${status}`))
             map.setFilter(`plants-${status}`, makeLayerFilter(status, new Set(), adaptMin));
-        map.getSource('plants')?.setData(plantsGJ ?? absUrl(dataPath(plantsFile)));
+        // The selected source straight away (GEM by default), not OSM first and
+        // then a second big file; OSM when the summary lists no such source.
+        // Without a summary, OSM as read above, and the source swap below
+        // brings in any other.
+        const want = plantSourceRef.current;
+        const source = summary && summary.plants[want] ? want : 'osm';
+        if (source !== want) setPlantSource('osm');
+        plantsShownRef.current = source;
+        const srcFacts = summary?.plants?.[source];
+        setPresentFuels(plantFacts(srcFacts, plantsGJ).fuels);
+        const file = `cache/region_plants_${regionId}${SOURCE_SUFFIX[source]}.geojson`;
+        if (srcFacts?.first)
+          setDataInStages(map, 'plants', absUrl(dataPath(firstPass(file))), absUrl(dataPath(file)),
+            () => !disposed && plantsShownRef.current === source).catch(e => console.error('region plants', e));
+        else map.getSource('plants')?.setData(plantsGJ ?? absUrl(dataPath(file)));
       })();
       const subs = optional(subsFile).then(gj => { if (!disposed) map.getSource('substations')?.setData(gj); });
       const lcs  = optional(lcFile).then(gj => { if (!disposed) map.getSource('load-centers')?.setData(gj); });
@@ -831,13 +930,14 @@ export default function RegionPage() {
     setFuelsOff(prev => {
       const next = new Set(prev);
       if (next.has(fuel)) next.delete(fuel); else next.add(fuel);
+      track('filter_change', { filter: 'fuel', value: fuel, on: !next.has(fuel), region: regionId });
       for (const s of PLANT_STATUSES) {
         if (map.getLayer(`plants-${s}`))
           map.setFilter(`plants-${s}`, makeLayerFilter(s, next, minMw));
       }
       return next;
     });
-  }, [minMw]);
+  }, [minMw, regionId]);
 
   const toggleStatus = useCallback(status => {
     const map = mapRef.current;
@@ -846,11 +946,12 @@ export default function RegionPage() {
       const next    = new Set(prev);
       const hiding  = !prev.has(status);
       if (hiding) next.add(status); else next.delete(status);
+      track('filter_change', { filter: 'status', value: status, on: !hiding, region: regionId });
       if (plantsOn)
         map.setLayoutProperty(`plants-${status}`, 'visibility', hiding ? 'none' : 'visible');
       return next;
     });
-  }, [plantsOn]);
+  }, [plantsOn, regionId]);
 
   const toggleKv = useCallback(key => {
     const map = mapRef.current;
@@ -859,9 +960,10 @@ export default function RegionPage() {
       const next = new Set(prev);
       if (next.has(key)) { next.delete(key); map.setLayoutProperty(`lines-${key}`, 'visibility', 'visible'); }
       else               { next.add(key);    map.setLayoutProperty(`lines-${key}`, 'visibility', 'none');    }
+      track('filter_change', { filter: 'voltage', value: key, on: !next.has(key), region: regionId });
       return next;
     });
-  }, []);
+  }, [regionId]);
 
   const toggleLines = useCallback(() => {
     const map = mapRef.current;
@@ -871,9 +973,10 @@ export default function RegionPage() {
       for (const { key } of VOLTAGE_BRACKETS)
         if (!kvsOff.has(key) && map.getLayer(`lines-${key}`))
           map.setLayoutProperty(`lines-${key}`, 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'lines', value: next, region: regionId });
       return next;
     });
-  }, [kvsOff]);
+  }, [kvsOff, regionId]);
 
   const togglePlants = useCallback(() => {
     const map = mapRef.current;
@@ -885,9 +988,10 @@ export default function RegionPage() {
         if (!statusOff.has(s))
           map.setLayoutProperty(`plants-${s}`, 'visibility', next ? 'visible' : 'none');
       }
+      track('map_option_change', { option: 'plants', value: next, region: regionId });
       return next;
     });
-  }, [statusOff]);
+  }, [statusOff, regionId]);
 
   const toggleSubs = useCallback(() => {
     const map = mapRef.current;
@@ -895,9 +999,10 @@ export default function RegionPage() {
     setSubsOn(prev => {
       const next = !prev;
       map.setLayoutProperty('substations', 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'substations', value: next, region: regionId });
       return next;
     });
-  }, []);
+  }, [regionId]);
 
   const handleMinMw = useCallback(mw => {
     const map = mapRef.current;
@@ -909,8 +1014,13 @@ export default function RegionPage() {
   }, [fuelsOff]);
 
   const toggleCountry = useCallback(iso => {
-    setCountriesOff(prev => { const n = new Set(prev); n.has(iso) ? n.delete(iso) : n.add(iso); return n; });
-  }, []);
+    setCountriesOff(prev => {
+      const n = new Set(prev);
+      n.has(iso) ? n.delete(iso) : n.add(iso);
+      track('filter_change', { filter: 'country', value: iso, on: !n.has(iso), region: regionId });
+      return n;
+    });
+  }, [regionId]);
   const selectAllCountries = useCallback(() => setCountriesOff(new Set()), []);
   const deselectAllCountries = useCallback(() => {
     if (!region) return;
@@ -934,9 +1044,10 @@ export default function RegionPage() {
       const next = !prev;
       for (const id of ['load-centers', 'load-centers-labels'])
         if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'load_centers', value: next, region: regionId });
       return next;
     });
-  }, []);
+  }, [regionId]);
 
   const handleLcMinPop = useCallback(pop => {
     const map = mapRef.current;
@@ -958,7 +1069,7 @@ export default function RegionPage() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map?.getSource('plants') || !mapReady) return;
-    const suffix = plantSource === 'gppd' ? '_gppd' : plantSource === 'gem' ? '_gem' : '';
+    const suffix = SOURCE_SUFFIX[plantSource];
     const f    = `region_plants_${regionId}${suffix}.geojson`;
     const cf   = dataPath(`cache/region_capacity_${regionId}${suffix}.json`);
     const cfBase = dataPath(`cache/region_capacity_${regionId}.json`);
@@ -967,9 +1078,14 @@ export default function RegionPage() {
         const facts = summary?.plants?.[SOURCE_KEY[suffix]];
         // A summary that lists no such source means the file is not there.
         if (summary && !facts) throw new Error(`no ${f}`);
-        const data = facts ? null : await fetchData(dataPath(`cache/${f}`));
-        map.getSource('plants').setData(data ?? absUrl(dataPath(`cache/${f}`)));
-        setPresentFuels(plantFacts(facts, data).fuels);
+        // The map may have opened on this source already; the capacity below
+        // is still this effect's to set.
+        if (plantsShownRef.current !== plantSource) {
+          const data = facts ? null : await fetchData(dataPath(`cache/${f}`));
+          map.getSource('plants').setData(data ?? absUrl(dataPath(`cache/${f}`)));
+          plantsShownRef.current = plantSource;
+          setPresentFuels(plantFacts(facts, data).fuels);
+        }
         return Promise.all([
           suffix ? fetchData(cfBase).catch(() => null) : Promise.resolve(null),
           fetchData(cf).catch(() => null),
@@ -1042,10 +1158,20 @@ export default function RegionPage() {
     setMinKv(kv);
     applyMinKv(kv, false);
     clearTimeout(minKvCommitRef.current);
-    minKvCommitRef.current = setTimeout(() => applyMinKv(kv, true), 250);
-  }, [applyMinKv]);
+    minKvCommitRef.current = setTimeout(() => {
+      applyMinKv(kv, true);
+      track('filter_change', { filter: 'min_kv', value: kv, region: regionId });
+    }, 250);
+  }, [applyMinKv, regionId]);
 
   useEffect(() => () => clearTimeout(minKvCommitRef.current), []);
+
+  // The basemap panel hands back the whole view; report the one field that changed.
+  const changeWbView = useCallback(next => {
+    setWbView(next);
+    const option = Object.keys(next).find(k => next[k] !== wbView[k]);
+    if (option) track('map_option_change', { option, value: next[option], region: regionId });
+  }, [wbView, regionId]);
 
   const handleDownloadLines = useCallback(async (format = 'geojson') => {
     track('data_download', { type: 'lines', format, region: regionId });
@@ -1073,6 +1199,7 @@ export default function RegionPage() {
     });
     downloadBlob([header, ...rows].map(r => r.join(',')).join('\n'),
       `capacity_${regionId}.csv`, 'text/csv');
+    track('data_download', { type: 'capacity', format: 'csv', region: regionId });
   }, [capacity, region, regionId]);
 
   const handleDownloadTariffs = useCallback(() => {
@@ -1085,6 +1212,7 @@ export default function RegionPage() {
     });
     downloadBlob(['country,iso,residential_usd_mwh,industrial_usd_mwh', ...rows.map(r => r.join(','))].join('\n'),
       `tariffs_${regionId}.csv`, 'text/csv');
+    track('data_download', { type: 'tariffs', format: 'csv', region: regionId });
   }, [tariffs, region, regionId]);
 
   const handleDownloadAccess = useCallback(() => {
@@ -1095,6 +1223,7 @@ export default function RegionPage() {
     });
     downloadBlob(['country,iso,total_pct,urban_pct,rural_pct', ...rows.map(r => r.join(','))].join('\n'),
       `access_${regionId}.csv`, 'text/csv');
+    track('data_download', { type: 'access', format: 'csv', region: regionId });
   }, [access, region, regionId]);
 
   // ── Render ────────────────────────────────────────────────────────────────
@@ -1141,7 +1270,7 @@ export default function RegionPage() {
         gppdAvailable={gppdAvailable} gemAvailable={gemAvailable} regionId={regionId}
         gridNote={region?.grid_note}
         presentFuels={presentFuels}
-        wbView={wbView} onWbView={setWbView}
+        wbView={wbView} onWbView={changeWbView}
         onToggleFuel={toggleFuel} onToggleStatus={toggleStatus}
         onToggleKv={toggleKv}
         onToggleLines={toggleLines} onTogglePlants={togglePlants}
@@ -1191,7 +1320,11 @@ export default function RegionPage() {
             <>
               {/* Potential Zonings toggle */}
               <button
-                onClick={() => setMapMode(m => m === 'zones' ? 'countries' : 'zones')}
+                onClick={() => {
+                  const next = mapMode === 'zones' ? 'countries' : 'zones';
+                  setMapMode(next);
+                  track('map_option_change', { option: 'map_mode', value: next, region: regionId });
+                }}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   fontSize: '0.58rem', letterSpacing: '0.5px', fontFamily: 'inherit',
@@ -1295,31 +1428,6 @@ export default function RegionPage() {
               color: t.lblMuted, fontSize: '0.9rem', lineHeight: 1, padding: 0,
             }}>✕</button>
 
-            {selFeature.type === 'line' && (
-              <>
-                <div style={{ fontWeight: 700, marginBottom: 6, color: t.lbl }}>
-                  {selFeature.props.nm || 'Transmission line'}
-                </div>
-                <Row label="Voltage" value={selFeature.props.voltageLabel} t={t} />
-                {selFeature.km > 0 && (
-                  <Row label="Length" value={`~${Math.round(selFeature.km)} km`} t={t} />
-                )}
-                {['op', 'c', 'f', 'l', 'st'].map(k => (
-                  selFeature.props[k] ? (
-                    <Row key={k} label={LINE_ATTR_LABELS[k]}
-                      value={lineAttrText(k, selFeature.props[k])} t={t} />
-                  ) : null
-                ))}
-                {selFeature.props.oid && (
-                  <Row label="Source" t={t} value={
-                    <a href={`https://www.openstreetmap.org/way/${selFeature.props.oid}`}
-                      target="_blank" rel="noreferrer"
-                      style={{ color: t.lblRow }}>OpenStreetMap ↗</a>
-                  } />
-                )}
-              </>
-            )}
-
             {selFeature.type === 'plant' && (() => {
               const p = selFeature.props;
               return (
@@ -1358,15 +1466,23 @@ export default function RegionPage() {
           </div>
         )}
 
-        {/* Equal Earth export — top-left of the map (under Legend & Filter on phones) */}
-        <ExportControl
-          mapRef={mapRef} ready={mapReady} t={t} compact={isMobile}
-          style={isMobile ? { top: 56, left: 12 } : { top: 10, left: 12 }}
-          title={`Regional Power Explorer — ${region.name}`}
-          fileName={`regional-power-explorer-${regionId}`}
-          defaultBasemap={wbView.canvas}
-          legend={() => powerLegend({ presentFuels, fuelsOff, presentKvs, theme })}
-        />
+        {/* Back to the world view, and the Equal Earth export — top-left of the
+            map (under Legend & Filter on phones) */}
+        <div style={{
+          position: 'absolute', zIndex: 60, display: 'flex', alignItems: 'flex-start', gap: 6,
+          ...(isMobile ? { top: 56, left: 12 } : { top: 10, left: 12 }),
+        }}>
+          <WorldButton t={t} compact={isMobile} />
+          <ExportControl
+            mapRef={mapRef} ready={mapReady} t={t} compact={isMobile}
+            style={{ position: 'relative', left: 0 }}
+            title={`Regional Power Explorer — ${region.name}`}
+            fileName={`regional-power-explorer-${regionId}`}
+            defaultBasemap={wbView.canvas}
+            sourceData={{ lines: () => fetchData(dataPath(regionDataFiles(regionId)[1])) }}
+            legend={() => powerLegend({ presentFuels, fuelsOff, presentKvs, theme })}
+          />
+        </div>
 
         {/* ── Map disclaimer ── */}
         <div style={{
@@ -1377,7 +1493,7 @@ export default function RegionPage() {
           fontSize: '0.47rem', color: t.lblMuted, textAlign: 'center',
           whiteSpace: 'nowrap', letterSpacing: '0.3px',
         }}>
-          Pilot · Indicative data · Partly AI-generated, not fact-checked · Boundaries for reference only · Unofficial
+          Pilot
         </div>
       </div>
 

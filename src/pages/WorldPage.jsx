@@ -2,14 +2,15 @@ import { dataPath } from '../utils/paths';
 import { fetchData } from '../utils/dataCache';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { track } from '../analytics';
 import maplibregl from 'maplibre-gl';
 import { useTheme } from '../App';
 import { getT } from '../constants';
 import { buildWbStyle, useWbStyleBase } from '../utils/wbStyle';
 import MapChat from '../chat/LazyMapChat';
 import ExportControl from '../components/ExportControl';
-import { onFirstDraw } from '../utils/mapDrawn';
 import { prefetchPages } from './lazyPages';
+import { regionGroups } from '../utils/regionOrder';
 import { fetchBboxes, fetchNdlsa, prefetchGeo, addGeoSource, geoDetail, countryLayer, featureTarget, isArea, areaName, isNamed, nameHtml, isItalicName, regionFilter, addNdlsaLayer, raiseBoundaries, fillAnchor } from '../utils/basemap';
 
 // The world map's last view, kept for the visit: the page builds a new map each
@@ -27,6 +28,7 @@ export default function WorldPage() {
   const metaMarkersRef = useRef([]);
   const metaActiveRef = useRef(null);
   const [regions, setRegions] = useState(null);
+  const [legend, setLegend] = useState(null);
   const [mapReady, setMapReady] = useState(false);
   const wbBase = useWbStyleBase();
   const [metaActive, setMetaActive] = useState(null); // region obj or null
@@ -42,7 +44,7 @@ export default function WorldPage() {
   useEffect(() => {
     prefetchGeo('world');
     fetchBboxes().catch(() => {}); // so a click frames the region at once
-    fetchData(dataPath('regions.json')).then(d => setRegions(d.regions));
+    fetchData(dataPath('regions.json')).then(d => { setRegions(d.regions); setLegend(d.legend); });
   }, []);
 
   // Once the world map has drawn, fetch the region and country page code.
@@ -177,8 +179,6 @@ export default function WorldPage() {
           ...availableIsos.flatMap(iso => [iso, isoToRegions[iso][0].color]),
           'transparent',
         ];
-        // The welcome screen (index.html) lets the visitor in once these are drawn.
-        onFirstDraw(map, 'countries', () => window.rpeWelcome?.mapReady());
         map.addLayer({
           id: 'region-fill',
           type: 'fill',
@@ -212,15 +212,16 @@ export default function WorldPage() {
         const f = e.features[0];
         if (!isNamed(f)) { popup.remove(); return; }
         const rs = regionsFor(f);
+        if (rs.length === 0) { popup.remove(); return; }
         // The polygon's own Bank name, not regions.json's: the popup names what the map draws.
         const countryName = areaName(f) || rs[0]?.countryName || f.properties.ISO_A3;
+        // Each region with its map colour, as the click chooser draws it.
+        const swatch = r => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${r.color};margin-right:5px"></span>${r.name}`;
         const subtitle = rs.length > 1
-          ? rs.map(r => r.name).join(' · ') + ' · click to choose'
-          : rs.length === 1
-            ? rs[0].name + ' · click to explore'
-            : 'Non-determined legal status area';
+          ? rs.map(swatch).join('<br>') + '<br><span style="opacity:0.65">Click to choose</span>'
+          : swatch(rs[0]) + ' <span style="opacity:0.65">· click to explore</span>';
         popup.setLngLat(e.lngLat)
-          .setHTML(`<b>${nameHtml(countryName)}</b><br><span style="opacity:0.65">${subtitle}</span>`)
+          .setHTML(`<b>${nameHtml(countryName)}</b><br>${subtitle}`)
           .addTo(map);
       });
 
@@ -238,6 +239,7 @@ export default function WorldPage() {
         const rs = regionsFor(f);
         const name = isNamed(f) ? areaName(f) || rs[0]?.countryName : null;
         if (rs.length === 0) return;
+        track('map_feature_click', { kind: 'country', iso, region: rs.length === 1 ? rs[0].id : undefined });
         if (rs.length === 1) {
           navigate(`/region/${rs[0].id}`);
         } else {
@@ -267,17 +269,15 @@ export default function WorldPage() {
     };
   }, [regions, theme, wbBase]);
 
-  // Build flattened legend items (main regions + sub-regions when meta is active)
-  const legendItems = regions
-    ? regions.flatMap(r => {
-        if (r.type === 'sub') return [];
-        const items = [r];
-        if (r.type === 'meta' && metaActive?.id === r.id) {
-          items.push(...regions.filter(s => s.parent === r.id));
-        }
-        return items;
-      })
-    : [];
+  // The legend lists regions by geography, as regions.json `legend` lays them
+  // out; a meta-region unfolds its sub-regions under it while active.
+  const legendGroups = regionGroups(regions, legend).map(g => ({
+    ...g,
+    items: g.regions.flatMap(r =>
+      r.type === 'meta' && metaActive?.id === r.id
+        ? [r, ...regions.filter(s => s.parent === r.id)]
+        : [r]),
+  }));
 
   return (
     <div style={{ height: 'calc(100vh - 46px)', position: 'relative', backgroundColor: t.bg }}>
@@ -314,7 +314,11 @@ export default function WorldPage() {
               {disambig.regions.map(r => (
                 <button
                   key={r.id}
-                  onClick={e => { e.stopPropagation(); setDisambig(null); navigate(`/region/${r.id}`); }}
+                  onClick={e => {
+                    e.stopPropagation(); setDisambig(null);
+                    track('map_feature_click', { kind: 'region', region: r.id, iso: disambig.iso });
+                    navigate(`/region/${r.id}`);
+                  }}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8,
                     background: 'none', border: `1px solid ${r.color}44`,
@@ -351,48 +355,58 @@ export default function WorldPage() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7,
             overflowY: 'auto', minHeight: 0, marginRight: -6, paddingRight: 6 }}>
-          {legendItems.map(r => {
-            const isSub = r.type === 'sub';
-            const isMeta = r.type === 'meta';
-            const isActive = isMeta && metaActive?.id === r.id;
-            return (
-              <div
-                key={r.id}
-                onClick={() => {
-                  if (isMeta) { handleMetaToggle(r); return; }
-                  if (r.status === 'available') navigate(`/region/${r.id}`);
-                }}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 8,
-                  paddingLeft: isSub ? 14 : 0,
-                  cursor: r.status === 'available' ? 'pointer' : 'default',
-                  opacity: r.status === 'available' ? 1 : 0.38,
-                }}
-              >
-                <span style={{
-                  width: isSub ? 6 : 9,
-                  height: isSub ? 6 : 9,
-                  borderRadius: (isMeta || isSub) ? '50%' : 2,
-                  backgroundColor: r.color,
-                  flexShrink: 0,
-                }} />
-                <span style={{ fontSize: isSub ? '0.68rem' : '0.75rem', color: isSub ? t.muted : t.text }}>
-                  {r.name}
-                </span>
-                {isMeta && (
-                  <span style={{ marginLeft: 'auto', fontSize: '0.58rem', color: t.muted, paddingLeft: 4 }}>
-                    {isActive ? '▲' : '▼'}
-                  </span>
-                )}
-                {!isMeta && !isSub && r.status !== 'available' && (
-                  <span style={{ fontSize: '0.58rem', color: t.lblMuted }}>soon</span>
-                )}
-                {isSub && (
-                  <span style={{ marginLeft: 'auto', fontSize: '0.55rem', color: t.muted }}>→</span>
-                )}
-              </div>
-            );
-          })}
+          {legendGroups.map((g, gi) => (
+            <div key={g.label || 'other'} style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+              {g.label && (
+                <div style={{ fontSize: '0.46rem', letterSpacing: '1.5px', fontWeight: 700,
+                  color: t.lblMuted, textTransform: 'uppercase', marginTop: gi ? 5 : 0 }}>
+                  {g.label}
+                </div>
+              )}
+              {g.items.map(r => {
+                const isSub = r.type === 'sub';
+                const isMeta = r.type === 'meta';
+                const isActive = isMeta && metaActive?.id === r.id;
+                return (
+                  <div
+                    key={r.id}
+                    onClick={() => {
+                      if (isMeta) { handleMetaToggle(r); return; }
+                      if (r.status === 'available') navigate(`/region/${r.id}`);
+                    }}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 8,
+                      paddingLeft: isSub ? 14 : 0,
+                      cursor: r.status === 'available' ? 'pointer' : 'default',
+                      opacity: r.status === 'available' ? 1 : 0.38,
+                    }}
+                  >
+                    <span style={{
+                      width: isSub ? 6 : 9,
+                      height: isSub ? 6 : 9,
+                      borderRadius: (isMeta || isSub) ? '50%' : 2,
+                      backgroundColor: r.color,
+                      flexShrink: 0,
+                    }} />
+                    <span style={{ fontSize: isSub ? '0.68rem' : '0.75rem', color: isSub ? t.muted : t.text }}>
+                      {r.name}
+                    </span>
+                    {isMeta && (
+                      <span style={{ marginLeft: 'auto', fontSize: '0.58rem', color: t.muted, paddingLeft: 4 }}>
+                        {isActive ? '▲' : '▼'}
+                      </span>
+                    )}
+                    {!isMeta && !isSub && r.status !== 'available' && (
+                      <span style={{ fontSize: '0.58rem', color: t.lblMuted }}>soon</span>
+                    )}
+                    {isSub && (
+                      <span style={{ marginLeft: 'auto', fontSize: '0.55rem', color: t.muted }}>→</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
           </div>
         </div>
       )}
@@ -427,7 +441,8 @@ export default function WorldPage() {
         style={{ top: isMobile ? 62 : 52, right: 12 }}
         title="Regional Power Explorer — power pools and regions"
         fileName="regional-power-explorer-world"
-        legend={() => (regions || []).filter(r => r.status === 'available' && r.type !== 'meta' && r.type !== 'sub')
+        legend={() => regionGroups(regions, legend).flatMap(g => g.regions)
+          .filter(r => r.status === 'available' && r.type !== 'meta')
           .map(r => ({ color: r.color, alpha: 0.28, label: r.name }))}
       />
 
@@ -440,20 +455,9 @@ export default function WorldPage() {
         fontSize: '0.47rem', color: t.lblMuted, textAlign: 'center',
         whiteSpace: 'nowrap', letterSpacing: '0.3px',
       }}>
-        Pilot · Indicative data · Partly AI-generated, not fact-checked · Boundaries for reference only · Unofficial
+        Pilot
       </div>
 
-      {/* ── About this map: reopens the welcome screen in index.html. Top right,
-          under the export button: the bottom-right corner is the chat's. ── */}
-      <button onClick={() => window.rpeWelcome?.show()} style={{
-        position: 'absolute', top: isMobile ? 100 : 86, right: 12, zIndex: 50,
-        backgroundColor: t.panel, border: `1px solid ${t.panelBorder}`,
-        borderRadius: 6, padding: '4px 10px', cursor: 'pointer',
-        fontSize: '0.6rem', fontWeight: 600, fontFamily: 'inherit', color: t.lbl,
-        boxShadow: '0 1px 8px rgba(0,0,0,.18)',
-      }}>
-        About this map
-      </button>
     </div>
   );
 }

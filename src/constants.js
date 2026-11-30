@@ -310,6 +310,11 @@ export function fuelColorExpr() {
   ];
 }
 
+// Region and country pages open with plant circles at this scale, where 1
+// is the size plantRadiusExpr draws on its own; the layer panel slider
+// takes it from there.
+export const PLANT_CIRCLE_SCALE = 0.6;
+
 export function plantRadiusExpr(scale = 1) {
   return [
     'interpolate', ['linear'], ['get', 'mw'],

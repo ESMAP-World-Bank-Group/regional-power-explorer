@@ -6,10 +6,11 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { track } from '../analytics';
 import maplibregl from 'maplibre-gl';
 import { useTheme } from '../App';
-import { getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, LINE_ATTR_LABELS, lineAttrText, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON, plantRadiusExpr, lcRadiusExpr, adaptiveMinMw, defaultNZones, PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX, BRIEFS_ENABLED } from '../constants';
+import { getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, LINE_ATTR_LABELS, lineAttrText, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON, plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, adaptiveMinMw, defaultNZones, PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX, BRIEFS_ENABLED } from '../constants';
 import LayerPanel from '../components/LayerPanel';
 import MapChat from '../chat/LazyMapChat';
 import ExportControl from '../components/ExportControl';
+import WorldButton from '../components/WorldButton';
 import { powerLegend } from '../utils/exportLegend';
 import CountryOverview from '../components/CountryOverview';
 import REResourcesTab from '../components/tabs/REResourcesTab';
@@ -92,7 +93,7 @@ export default function CountryPage() {
   const [plantsOn,     setPlantsOn]     = useState(true);
   const [subsOn,       setSubsOn]       = useState(false);
   const [minMw,        setMinMw]        = useState(100);
-  const [circleScale,  setCircleScale]  = useState(1.0);
+  const [circleScale,  setCircleScale]  = useState(PLANT_CIRCLE_SCALE);
   const [plantSource,        setPlantSource]        = useState('gem');
   const [selFeature,         setSelFeature]         = useState(null);
   const [gppdAvailable,      setGppdAvailable]      = useState(null);
@@ -106,7 +107,6 @@ export default function CountryPage() {
   const [minKv,            setMinKv]            = useState(0);
   const [kvFloor,          setKvFloor]          = useState(110);
   const [presentKvs,       setPresentKvs]       = useState(null);
-  const [countryCenter,      setCountryCenter]      = useState(null);
   const [countryReady,       setCountryReady]       = useState(false);
   const [activeTab,          setActiveTab]          = useState('overview');
   const [panelWidth,         setPanelWidth]         = useState(PANEL_WIDTH_DEFAULT); // same starting size as RegionPage
@@ -140,6 +140,7 @@ export default function CountryPage() {
     setEditForm({ passage, suggestion: '' });
     setEditStatus('idle');
     setEditOpen(true);
+    track('form_open', { form: 'edit_suggestion', iso });
   };
 
   function submitEditSuggestion(e) {
@@ -155,6 +156,7 @@ export default function CountryPage() {
     ].join('\n');
     openMail(`Briefing note edit: ${country?.name || iso}`, body);
     setEditStatus('sent');
+    track('form_submit', { form: 'edit_suggestion', iso });
   }
   const mapReadyRef        = useRef(false);
   const [mapReady,        setMapReady]        = useState(false);
@@ -245,9 +247,9 @@ export default function CountryPage() {
       }
     });
     setFuelsOff(new Set()); setStatusOff(new Set()); setKvsOff(new Set());
-    setLinesOn(true); setPlantsOn(true); setSubsOn(false); setMinMw(100); setCircleScale(1.0);
+    setLinesOn(true); setPlantsOn(true); setSubsOn(false); setMinMw(100); setCircleScale(PLANT_CIRCLE_SCALE);
     setLcCircleScale(1.0);
-    setPlantSource('gem'); setGppdAvailable(null); setGemAvailable(null); setCountryCenter(null);
+    setPlantSource('gem'); setGppdAvailable(null); setGemAvailable(null);
     setZoneMode('plain'); setNZones(null); setZoneLabelsOn(false);
     setHasNote(null); setNoteOpen(false); setCountryReady(false);
     setMarketAvailable(null);
@@ -287,10 +289,6 @@ export default function CountryPage() {
       const bounds = boundsFor(bboxes, 'countries', iso, 0.8);
       if (disposed || !bounds) return;
       map.fitBounds(bounds, { padding: 60, duration: 0, maxZoom: 9 });
-      setCountryCenter({
-        lon: (bounds[0][0] + bounds[1][0]) / 2,
-        lat: (bounds[0][1] + bounds[1][1]) / 2,
-      });
     }).catch(err => console.error('bboxes', err));
 
     const popup = new maplibregl.Popup({
@@ -404,11 +402,14 @@ export default function CountryPage() {
           clickedPoint = true;
           const p = e.features[0].properties;
           setSelFeature({ type: 'plant', props: { ...p, fuel } });
+          track('map_feature_click', { kind: 'plant', name: p.name, fuel, status: p.status, mw: p.mw, iso });
         });
       }
       map.on('click', 'substations', e => {
         clickedPoint = true;
-        setSelFeature({ type: 'substation', props: e.features[0].properties });
+        const p = e.features[0].properties;
+        setSelFeature({ type: 'substation', props: p });
+        track('map_feature_click', { kind: 'substation', name: p.name, iso });
       });
       const LINE_LAYERS = VOLTAGE_BRACKETS.map(b => `lines-${b.key}`);
 
@@ -460,6 +461,12 @@ export default function CountryPage() {
             props: { ...props, voltageLabel: v ? `${Math.round(v / 1000)} kV` : bracket.label },
             km:    lineKm(coords),
           });
+          track('map_feature_click', { kind: 'line', name: props.nm, kv: v ? Math.round(v / 1000) : undefined, iso });
+        } else if (countryFeatureRef.current
+            && !pointInFeature([e.lngLat.lng, e.lngLat.lat], countryFeatureRef.current)) {
+          // A click outside the country goes back out to its region.
+          track('map_feature_click', { kind: 'region', region: region.id, iso });
+          navigate(`/region/${region.id}`);
         } else {
           setSelFeature(null);
         }
@@ -679,7 +686,7 @@ export default function CountryPage() {
             source: 'plants',
             filter: buildPlantFilter(fuel, adaptMin, new Set(['planned'])),
             paint: {
-              'circle-radius':  plantRadiusExpr(),
+              'circle-radius':  plantRadiusExpr(PLANT_CIRCLE_SCALE),
               'circle-color':   color,
               'circle-opacity': 0.90,
               'circle-stroke-width': 0.6,
@@ -747,9 +754,10 @@ export default function CountryPage() {
       const next = new Set(prev);
       if (next.has(fuel)) { next.delete(fuel); map.setLayoutProperty(`plants-${fuel}`, 'visibility', 'visible'); }
       else                { next.add(fuel);    map.setLayoutProperty(`plants-${fuel}`, 'visibility', 'none');    }
+      track('filter_change', { filter: 'fuel', value: fuel, on: !next.has(fuel), iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const toggleKv = useCallback(key => {
     const map = mapRef.current;
@@ -758,9 +766,10 @@ export default function CountryPage() {
       const next = new Set(prev);
       if (next.has(key)) { next.delete(key); map.setLayoutProperty(`lines-${key}`, 'visibility', 'visible'); }
       else               { next.add(key);    map.setLayoutProperty(`lines-${key}`, 'visibility', 'none');    }
+      track('filter_change', { filter: 'voltage', value: key, on: !next.has(key), iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const toggleLines = useCallback(() => {
     const map = mapRef.current;
@@ -770,9 +779,10 @@ export default function CountryPage() {
       for (const { key } of VOLTAGE_BRACKETS)
         if (!kvsOff.has(key) && map.getLayer(`lines-${key}`))
           map.setLayoutProperty(`lines-${key}`, 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'lines', value: next, iso });
       return next;
     });
-  }, [kvsOff]);
+  }, [kvsOff, iso]);
 
   const togglePlants = useCallback(() => {
     const map = mapRef.current;
@@ -782,9 +792,10 @@ export default function CountryPage() {
       for (const fuel of presentFuels)
         if (!fuelsOff.has(fuel) && map.getLayer(`plants-${fuel}`))
           map.setLayoutProperty(`plants-${fuel}`, 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'plants', value: next, iso });
       return next;
     });
-  }, [presentFuels, fuelsOff]);
+  }, [presentFuels, fuelsOff, iso]);
 
   const toggleSubs = useCallback(() => {
     const map = mapRef.current;
@@ -792,9 +803,10 @@ export default function CountryPage() {
     setSubsOn(prev => {
       const next = !prev;
       map.setLayoutProperty('substations', 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'substations', value: next, iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const toggleStatus = useCallback(status => {
     const map = mapRef.current;
@@ -802,13 +814,14 @@ export default function CountryPage() {
     setStatusOff(prev => {
       const next = new Set(prev);
       next.has(status) ? next.delete(status) : next.add(status);
+      track('filter_change', { filter: 'status', value: status, on: !next.has(status), iso });
       for (const fuel of Object.keys(FUEL_COLORS)) {
         if (!map.getLayer(`plants-${fuel}`)) continue;
         map.setFilter(`plants-${fuel}`, buildPlantFilter(fuel, minMw, next));
       }
       return next;
     });
-  }, [minMw]);
+  }, [minMw, iso]);
 
   const toggleLoadCenters = useCallback(() => {
     const map = mapRef.current;
@@ -818,9 +831,10 @@ export default function CountryPage() {
       for (const id of ['load-centers', 'load-centers-labels']) {
         if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', next ? 'visible' : 'none');
       }
+      track('map_option_change', { option: 'load_centers', value: next, iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const toggleZoneLabels = useCallback(() => {
     const map = mapRef.current;
@@ -828,9 +842,10 @@ export default function CountryPage() {
     setZoneLabelsOn(prev => {
       const next = !prev;
       map.setLayoutProperty('zone-labels', 'visibility', next ? 'visible' : 'none');
+      track('map_option_change', { option: 'zone_labels', value: next, iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const toggleZoneCorridors = useCallback(() => {
     const map = mapRef.current;
@@ -840,9 +855,10 @@ export default function CountryPage() {
       for (const id of ['zone-corridors-ex', 'zone-corridors-labels', 'zone-corridors-dots']) {
         if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', next ? 'visible' : 'none');
       }
+      track('map_option_change', { option: 'zone_corridors', value: next, iso });
       return next;
     });
-  }, []);
+  }, [iso]);
 
   const handleLcMinPop = useCallback(pop => {
     const map = mapRef.current;
@@ -1099,10 +1115,20 @@ export default function CountryPage() {
     setMinKv(kv);
     applyMinKv(kv, false);
     clearTimeout(minKvCommitRef.current);
-    minKvCommitRef.current = setTimeout(() => applyMinKv(kv, true), 250);
-  }, [applyMinKv]);
+    minKvCommitRef.current = setTimeout(() => {
+      applyMinKv(kv, true);
+      track('filter_change', { filter: 'min_kv', value: kv, iso });
+    }, 250);
+  }, [applyMinKv, iso]);
 
   useEffect(() => () => clearTimeout(minKvCommitRef.current), []);
+
+  // The basemap panel hands back the whole view; report the one field that changed.
+  const changeWbView = useCallback(next => {
+    setWbView(next);
+    const option = Object.keys(next).find(k => next[k] !== wbView[k]);
+    if (option) track('map_option_change', { option, value: next[option], iso });
+  }, [wbView, iso]);
 
   const handleDownloadLines = useCallback((format = 'geojson') => {
     if (!filteredLinesData) return;
@@ -1151,7 +1177,7 @@ export default function CountryPage() {
         plantSource={plantSource} gppdAvailable={gppdAvailable} gemAvailable={gemAvailable} regionId={region.id} iso={iso}
         gridNote={region.grid_note}
         presentFuels={presentFuels}
-        wbView={wbView} onWbView={setWbView}
+        wbView={wbView} onWbView={changeWbView}
         onToggleFuel={toggleFuel} onToggleStatus={toggleStatus} onToggleKv={toggleKv}
         onToggleLines={toggleLines} onTogglePlants={togglePlants}
         onToggleSubs={toggleSubs}
@@ -1225,6 +1251,7 @@ export default function CountryPage() {
                   <button key={mode} disabled={disabled}
                     onClick={() => {
                       setZoneMode(mode);
+                      track('map_option_change', { option: 'zones', value: mode, iso });
                       if (mode === 'modeling' && !nZones && zonesIndex[iso]?.length) {
                         setNZones(defaultNZones(zonesIndex[iso]));
                       }
@@ -1364,15 +1391,22 @@ export default function CountryPage() {
           </div>
         )}
 
-        {/* Equal Earth export — top-left of the map (under Legend & Filter on phones) */}
-        <ExportControl
-          mapRef={mapRef} ready={mapReady} t={t} compact={isMobile}
-          style={isMobile ? { top: zonesIndex !== null ? 104 : 56, left: 12 } : { top: 10, left: 12 }}
-          title={`Regional Power Explorer — ${country.name}`}
-          fileName={`regional-power-explorer-${iso}`}
-          defaultBasemap={wbView.canvas}
-          legend={() => powerLegend({ presentFuels, fuelsOff, presentKvs, theme })}
-        />
+        {/* Back to the world view, and the Equal Earth export — top-left of the
+            map (under Legend & Filter on phones) */}
+        <div style={{
+          position: 'absolute', zIndex: 60, display: 'flex', alignItems: 'flex-start', gap: 6,
+          ...(isMobile ? { top: zonesIndex !== null ? 112 : 56, left: 12 } : { top: 10, left: 12 }),
+        }}>
+          <WorldButton t={t} compact={isMobile} />
+          <ExportControl
+            mapRef={mapRef} ready={mapReady} t={t} compact={isMobile}
+            style={{ position: 'relative', left: 0 }}
+            title={`Regional Power Explorer — ${country.name}`}
+            fileName={`regional-power-explorer-${iso}`}
+            defaultBasemap={wbView.canvas}
+            legend={() => powerLegend({ presentFuels, fuelsOff, presentKvs, theme })}
+          />
+        </div>
 
         {/* ── Map disclaimer ── */}
         <div style={{
@@ -1383,7 +1417,7 @@ export default function CountryPage() {
           fontSize: '0.47rem', color: t.lblMuted, textAlign: 'center',
           whiteSpace: 'nowrap', letterSpacing: '0.3px',
         }}>
-          Pilot · Indicative data · Partly AI-generated, not fact-checked · Boundaries for reference only · Unofficial
+          Pilot
         </div>
       </div>
 
@@ -1610,7 +1644,7 @@ export default function CountryPage() {
             })}
             {hasNote && (
               <button
-                onClick={() => setNoteOpen(o => !o)}
+                onClick={() => { if (!noteOpen) track('note_open', { iso }); setNoteOpen(o => !o); }}
                 title="Open sector briefing note"
                 style={{
                   flex: 1, fontSize: TAB_FONT_SIZE, letterSpacing: TAB_LETTER_SPACING,
@@ -1698,7 +1732,7 @@ export default function CountryPage() {
           )}
 
           {activeTab === 're' && (
-            <REResourcesTab center={countryCenter} theme={theme} />
+            <REResourcesTab iso={iso} theme={theme} />
           )}
 
           {activeTab === 'load' && (
@@ -1709,7 +1743,10 @@ export default function CountryPage() {
             <ZoningTab
               iso={iso} theme={theme} regionId={region.id}
               nZones={nZones}
-              onSelectZones={(n) => { setZoneMode('modeling'); setNZones(n); }}
+              onSelectZones={(n) => {
+                setZoneMode('modeling'); setNZones(n);
+                track('map_option_change', { option: 'zones', value: 'modeling', zones: n, iso });
+              }}
             />
           )}
 
