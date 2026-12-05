@@ -42,6 +42,27 @@ a { text-decoration: none; color: inherit; }
 .maplibregl-ctrl-logo   { display: none !important; }
 .maplibregl-ctrl-bottom-right { display: none !important; }
 .maplibregl-ctrl-bottom-right:has(.imaps-ai-chat-ctrl) { display: block !important; }
+/* Assistant open/close: a labelled button instead of the package's bare icon,
+   plus a × in the panel's header corner (both wired in src/chat/MapChat.jsx). */
+.maplibregl-ctrl-group button.rpe-chat-toggle {
+  width: auto; height: 34px; padding: 0 12px 0 10px; gap: 7px;
+  font: 600 12.5px 'Open Sans', system-ui, sans-serif; white-space: nowrap;
+  color: var(--rpe-chat-text, #2C3E52); background: transparent; cursor: pointer;
+}
+.maplibregl-ctrl-group button.rpe-chat-toggle svg { width: 16px; height: 16px; flex: none; }
+.maplibregl-ctrl-group button.rpe-chat-toggle:hover { background: var(--rpe-chat-hover, rgba(0,0,0,.05)); }
+.maplibregl-ctrl-group button.rpe-chat-toggle[aria-expanded="true"] { background: var(--primary, #5F82AA); color: #fff; }
+.rpe-chat-close {
+  position: absolute; top: 9px; right: 9px; z-index: 2; width: 28px; height: 28px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 6px; background: transparent; cursor: pointer;
+  color: var(--rpe-chat-text, #2C3E52);
+}
+.rpe-chat-close svg { width: 16px; height: 16px; }
+.rpe-chat-close:hover { background: var(--rpe-chat-hover, rgba(0,0,0,.06)); }
+.rpe-chat-close:focus-visible, .maplibregl-ctrl-group button.rpe-chat-toggle:focus-visible {
+  outline: 2px solid var(--primary, #5F82AA); outline-offset: 1px;
+}
 /* Phones: the region/country pages dock a 96 px data sheet over the map's
    bottom edge; keep the assistant button clear of it (isMobile is < 700 px). */
 @media (max-width: 699px) {
