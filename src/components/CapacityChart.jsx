@@ -1,4 +1,4 @@
-import { FUEL_COLORS, FUEL_LABELS, getT } from '../constants';
+import { FUEL_COLORS, FUEL_LABELS, PLANT_SOURCE_LABEL, getT } from '../constants';
 
 const RE_FUELS = new Set(['solar', 'wind', 'hydro', 'geothermal', 'biomass', 'biogas', 'wood']);
 
@@ -19,9 +19,9 @@ function donutArc(cx, cy, R, r, start, end) {
   return `M${s1.x.toFixed(2)},${s1.y.toFixed(2)} A${R},${R},0,${lg},1,${e1.x.toFixed(2)},${e1.y.toFixed(2)} L${e2.x.toFixed(2)},${e2.y.toFixed(2)} A${r},${r},0,${lg},0,${s2.x.toFixed(2)},${s2.y.toFixed(2)} Z`;
 }
 
-function KpiCard({ label, value, accent, t }) {
+function KpiCard({ label, value, accent, title, t }) {
   return (
-    <div style={{
+    <div title={title} style={{
       padding: '7px 10px', borderRadius: 5,
       backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}`,
     }}>
@@ -99,23 +99,18 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
         <KpiCard label="Total Capacity" value={`${(totalMW / 1000).toFixed(1)} GW`} t={t} />
         <KpiCard label="RE Share"       value={reShare !== null ? `${reShare}%` : '—'} accent="#3887C4" t={t} />
         <KpiCard label="Countries"      value={region.countries.length} t={t} />
-        {plantCount != null && <KpiCard label="Gen. Units"    value={plantCount} t={t} />}
+        {plantCount != null && <KpiCard label="Plants"        value={plantCount} t={t} />}
         <KpiCard label="Fuel Types"     value={fuelsWithData.length} t={t} />
       </div>
-
-      {/* ── Reference years (data vintage) ─────────────────────── */}
-      <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', margin: '-8px 0 16px', lineHeight: 1.5 }}>
-        Reference years — installed capacity: {source === 'gppd' ? 'GPPD 2021' : 'GEM 2026'}
-        {tradeSnapshot?.tradeYear ? ` · electricity traded: ${tradeSnapshot.tradeYear}` : ''}
-        {aMin !== null ? ` · access: ${access.year}` : ''}
-      </p>
 
       {/* ── Cross-border integration snapshot (R1) ─────────────── */}
       {tradeSnapshot && (tradeSnapshot.withData > 0 || tradeSnapshot.isolated > 0) && (
         <div style={{ marginBottom: 16 }}>
           <span style={sec}>Cross-border Integration</span>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-            <KpiCard label="With Trade Data" value={`${tradeSnapshot.withData}/${tradeSnapshot.total}`} t={t} />
+            {tradeSnapshot.withData > 0 && (
+              <KpiCard label="With Trade Data" value={`${tradeSnapshot.withData}/${tradeSnapshot.total}`} t={t} />
+            )}
             {tradeSnapshot.tradedGwh > 0 && (
               <KpiCard
                 label={`Electricity Traded${tradeSnapshot.tradeYear ? ` · ${tradeSnapshot.tradeYear}` : ''}`}
@@ -123,22 +118,16 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
                   ? `${(tradeSnapshot.tradedGwh / 1000).toFixed(1)} TWh`
                   : `${Math.round(tradeSnapshot.tradedGwh)} GWh`}
                 accent="#3887C4"
+                title="Cross-border imports of member countries"
                 t={t}
               />
             )}
-            <KpiCard label="Net Exporters" value={tradeSnapshot.netExp} accent="#2D7A45" t={t} />
-            <KpiCard label="Net Importers" value={tradeSnapshot.netImp} accent="#B8720A" t={t} />
+            {tradeSnapshot.withData > 0 && <KpiCard label="Net Exporters" value={tradeSnapshot.netExp} accent="#2D7A45" t={t} />}
+            {tradeSnapshot.withData > 0 && <KpiCard label="Net Importers" value={tradeSnapshot.netImp} accent="#B8720A" t={t} />}
+            {tradeSnapshot.isolated > 0 && (
+              <KpiCard label="Not Interconnected" value={`${tradeSnapshot.isolated}/${tradeSnapshot.total}`} t={t} />
+            )}
           </div>
-          {tradeSnapshot.tradedGwh > 0 && (
-            <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 6, fontStyle: 'italic', lineHeight: 1.5 }}>
-              Electricity traded = cross-border imports of member countries, latest available year.
-            </p>
-          )}
-          {tradeSnapshot.isolated > 0 && (
-            <p style={{ fontSize: '0.6rem', color: t.lblMuted, marginTop: 6, lineHeight: 1.5 }}>
-              {tradeSnapshot.isolated} isolated system{tradeSnapshot.isolated > 1 ? 's' : ''} with no cross-border interconnection.
-            </p>
-          )}
         </div>
       )}
 
@@ -160,9 +149,8 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
               {reShare}%
             </span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-            <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>RE: {(reMW / 1000).toFixed(1)} GW</span>
-            <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>Total: {(totalMW / 1000).toFixed(1)} GW</span>
+          <div style={{ marginTop: 4 }}>
+            <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>{(reMW / 1000).toFixed(1)} GW</span>
           </div>
         </div>
       )}
@@ -202,10 +190,13 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
               )}
             </div>
           </div>
+          <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
+            {PLANT_SOURCE_LABEL[source] || source}
+          </p>
         </div>
       ) : (
         <p style={{ fontSize: '0.65rem', color: t.muted, fontStyle: 'italic', marginBottom: 12 }}>
-          No capacity data available.
+          No capacity data
         </p>
       )}
 
@@ -232,8 +223,8 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
               </span>
             </span>
           </div>
-          <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-            USD/MWh · {tariffs.year} · {tariffs.source}
+          <p title={tariffs.source} style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
+            USD/MWh, {tariffs.year}
           </p>
         </div>
       )}
@@ -252,25 +243,18 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
               </div>
               <span style={{ fontSize: '1rem', fontWeight: 700, color, minWidth: 38, textAlign: 'right' }}>{avg}%</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
+            <div style={{ marginTop: 4 }}>
               <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>
                 Lowest: {aMinIso} {aMin}%
               </span>
-              <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>
-                of total population
-              </span>
             </div>
             <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 4, fontStyle: 'italic' }}>
-              World Bank / SE4All · {access.year}
+              WDI {access.year}
             </p>
           </div>
         );
       })()}
 
-      {/* ── Source attribution ────────────────── */}
-      <p style={{ fontSize: '0.52rem', color: t.lblMuted, marginTop: 4, fontStyle: 'italic' }}>
-        Capacity: {source === 'gppd' ? 'WRI GPPD v1.3' : 'OpenStreetMap'} · may be incomplete
-      </p>
     </div>
   );
 }

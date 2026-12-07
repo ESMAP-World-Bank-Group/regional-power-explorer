@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nepal Electricity Sector — Briefing Note</title>
+<title>Nepal Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,297 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Nepal</div>
-    <div class="doc-sub">3,422 MW · 95% hydropower · Upper Tamakoshi 456 MW · NEA net exporter to India · NPR 17.5B export revenue FY2025 · 10,000 MW target 2029</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">3,422 MW</div><div class="kpi-lbl">Installed capacity (Mar 2025)</div></div>
-    <div class="kpi"><div class="kpi-val">95%</div><div class="kpi-lbl">Hydropower share</div></div>
-    <div class="kpi"><div class="kpi-val">2,380 GWh</div><div class="kpi-lbl">Export to India (FY2024-25)</div></div>
-    <div class="kpi"><div class="kpi-val">456 MW</div><div class="kpi-lbl">Upper Tamakoshi HPP</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Nepali electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.5 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">98.8%</div><div class="kpi-lbl">Hydro share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">97.9%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">2.8 TWh</div><div class="kpi-lbl">Net exports, NEA (FY 2025/26)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Nepal has <strong>3,422 MW</strong> of installed electricity capacity as of March 2025, of which an extraordinary <strong>95% (3,256 MW) is hydropower</strong>. The country has transformed over the past decade from chronic load-shedding (up to 18 hours/day in 2015) to a net electricity exporter, as a wave of run-of-river and storage hydropower plants came online. The milestone of becoming a net exporter to India — earning <strong>NPR 17.5 billion</strong> from electricity exports in FY2024-25 — marks the most consequential shift in Nepal's energy economy in its history.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (March 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C85020"></span>Thermal (backup)</span>
-          <span><span class="lsq" style="background:#5CB85C"></span>Co-generation</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">3,422 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: NEA; Annapurna Express; Rising Nepal Daily; Kathmandu Post</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Upper Tamakoshi: 456 MW</strong>Nepal's largest; Dolakha district; run-of-river; 6×76 MW Francis turbines; commissioned July 2021; suffered landslide damage Sept 2024, fully restored June 2025</div>
-        <div class="stat-item"><strong>Kali Gandaki A: 144 MW</strong>Syangja district; Nepal's second-largest; NEA-operated; storage type; commissioned 2002; key season-balancing plant</div>
-        <div class="stat-item"><strong>Marsyangdi + Middle Marsyangdi: 69+70 MW</strong>Two-plant cascade on Marsyangdi River; NEA-operated; important baseload</div>
-        <div class="stat-item"><strong>Net export position: 668 GWh (FY24-25)</strong>Gross export 2,380 GWh to India; gross import 1,712 GWh from India (dry-season backup); net positive for first time in history</div>
-        <div class="stat-item"><strong>India approval: 1,010 MW from 30 plants</strong>India approved Nepal to export up to 1,010 MW from 30 named hydropower plants; cross-border transmission expanding; Bangladesh also receiving ~40 MW via India</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Nepal is a landlocked country of about 30 million people between India and China, with an economy based on remittances, services and farming. It has no commercial oil, gas or coal, but official estimates put its hydropower potential in the tens of gigawatts. Dry-season load-shedding of many hours a day ended in 2016–2018 through tighter load management by the Nepal Electricity Authority (NEA), more imports and new plants. Private run-of-river projects and the 456 MW Upper Tamakoshi plant (2021) have since roughly quadrupled capacity, and grid losses fell from 22.9% in FY2016/17 to 12.2% in FY2025/26. Nepal has been a net exporter since FY2023/24, and a January 2024 agreement with India sets a goal of 10,000 MW of exports within ten years.</p>
 
-    <h2>NEA &amp; Market Structure</h2>
-    <ul>
-      <li><strong>NEA (Nepal Electricity Authority):</strong> Vertically integrated state utility; generation + transmission + distribution; the key institution in Nepal's power sector; improving financial position as export revenues grow.</li>
-      <li><strong>IPPs:</strong> Private hydropower IPPs have driven most capacity additions in the 2010s and 2020s; they sell power to NEA under PPAs; sector increasingly relies on private developers for new projects while NEA manages the grid.</li>
-      <li><strong>IPPAN:</strong> Independent Power Producers Association of Nepal; represents a large and growing IPP community.</li>
-      <li><strong>Interconnections:</strong> Multiple 220 kV and 132 kV cross-border lines to India (PGCIL–NEA); capacity being expanded under the Power Trade Agreement. A new 400 kV cross-border line is under development to increase export capacity.</li>
-      <li><strong>Bangladesh link:</strong> Nepal now exports ~40 MW to Bangladesh via India's grid — the first South Asian tri-country electricity trade arrangement.</li>
-    </ul>
-
-    <div class="callout">
-      Nepal's transition from 18-hour daily load shedding in 2015 to net electricity exporter in 2025 is one of Asia's most dramatic energy transformation stories. The key was a wave of run-of-river hydropower projects by private IPPs, many financed by the IFC and development banks, that added ~2,000 MW in roughly eight years. Nepal's 42,000 MW theoretical hydro potential — less than 10% developed — means this is only the beginning of what could become a major regional clean energy export economy.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Nepal's electricity export to India is transforming its geopolitical and economic relationship with its southern neighbour.</strong> For decades, Nepal imported electricity from India in the dry season and was a net electricity debtor. Now Nepal earns NPR 17.5 billion annually from exports and has approval to export 1,010 MW. This shift — from dependency to partnership — strengthens Nepal's negotiating position across bilateral relations beyond energy.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The seasonal mismatch between Nepal's run-of-river hydro and India's demand pattern is the central technical challenge.</strong> Nepal's rivers peak in the monsoon (June–September) when India's demand is partly met by its own hydro. Nepal's dry-season (November–May) output is lower — exactly when Nepal needs to import from India. Storage hydropower (multi-year reservoirs like Upper Arun, Dudhkoshi, Budhigandaki) would shift Nepal's generation profile toward dry-season export, which commands premium prices. Nepal's pipeline of storage hydro is critical to maximising export value.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The 10,000 MW by 2029 target is achievable only if transmission infrastructure keeps pace with generation.</strong> Nepal is adding ~500–800 MW/year in new hydro capacity; the bottleneck is increasingly cross-border transmission capacity to India, not the hydro projects themselves. The planned 400 kV cross-border line and transmission corridor upgrades are critical path items; delays will strand generation capacity that Nepal has invested to build.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Upper Tamakoshi's landslide vulnerability is a warning about Nepal's infrastructure risk.</strong> The September 2024 landslide that knocked Nepal's largest power plant (456 MW) offline for 88 days caused a significant supply shortfall and economic loss. As climate change increases extreme rainfall events in the Himalayas, hydropower plants in steep river gorges face escalating geological risk. Disaster resilience — in plant design, access road redundancy, and rapid repair capacity — must be incorporated into all future projects.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Nepal's emergence as a power exporter creates a new model for Himalayan small states.</strong> With Bhutan already exporting ~70% of its hydro production to India, and Nepal now joining as a net exporter, the Himalayan corridor from Bhutan to western Nepal is becoming the renewable energy backbone of South Asian electricity trade. If Pakistan ultimately connects via India, this corridor could evolve into a South Asian Green Energy Belt — replacing the region's coal dependency with low-cost Himalayan hydro.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Rising Nepal Daily — Nepal exports power worth Rs 17.5bn to India and Bangladesh ·
-      Annapurna Express — NEA exporting 350 MW to India, Bangladesh ·
-      Kathmandu Post — India raises imports of Nepal's energy to nearly 1,000 MW ·
-      Kathmandu Post — Upper Tamakoshi resumes full power generation (June 2025)·
-      NEA — 40th Anniversary publication (Aug 2025) ·
-      SAARC Chamber — Nepal's Energy Trade ·
-      Borderlens — From darkness to light: Nepal's hydropower journey
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">11.1</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>NEA reports 4,120 MW at mid-July 2026 and 14.0 TWh generated in FY2024/25, above Ember's 2024 figures, partly because its fiscal year ends in mid-July and about 500 MW is added each year.</p>
+<ul>
+  <li>Hydro (93.5% of capacity, 98.8% of generation in 2024): 3,906 MW at mid-July 2026, almost all run-of-river. The largest plants are Upper Tamakoshi (456 MW), Kali Gandaki A (144 MW), Rasuwagadhi (111 MW) and Madhya Bhotekoshi (102 MW).</li>
+  <li>Solar (4.8% of capacity): 155 MW grid-connected at mid-July 2026. NEA has signed solar PPAs for 1,050 MW, 675 MW of them through competitive bidding in FY2025/26.</li>
+  <li>Oil and bioenergy: the Duhabi (39 MW) and Hetauda (14 MW) diesel plants are on standby, and sugar mills run 6 MW of bagasse plants.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>NEA reports domestic consumption of 12,376 GWh in FY2025/26 (496 kWh per person), up 9%, with households taking 42% and industry 36%. Domestic peak demand reached 2,479 MW in June 2026, and 3,226 MW including exports. Access was 99.7% in urban areas and 94.2% in rural areas in 2024 (World Bank WDI, counting off-grid solar).</p>
+<div class="callout"><strong>Tariffs (FY2025/26):</strong> NEA's average selling price was NRs 9.68/kWh. Residential energy charges rise in blocks from NRs 3.00/kWh for the first 20 kWh to NRs 11.00/kWh above 250 kWh a month.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>NEA owns and operates the grid: 7,110 circuit-km of high-voltage lines at mid-July 2026. The 400 kV Hetauda–Dhalkebar–Inaruwa line, started in 2012 under the World Bank-financed Nepal-India Electricity Transmission and Trade Project, is in service between Dhalkebar and Inaruwa, and NEA expects the Hetauda–Dhalkebar section by December 2026.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Dhalkebar–Muzaffarpur (India)</strong></td><td>400 kV, in service. Nepal section owned by PTCN (NEA 50%)</td><td>About 1,000 MW. Most exports</td></tr>
+  <tr><td><strong>Dhalkebar–Sitamarhi (India)</strong></td><td>400 kV, near completion (NEA, July 2026)</td><td>With Muzaffarpur: 1,650 MW of exports, 1,400 MW of imports agreed</td></tr>
+  <tr><td><strong>New Butwal–Gorakhpur (India)</strong></td><td>400 kV. Nepal section (MCC) finished September 2026</td><td>220 kV at first: 200 MW out, 130 MW in</td></tr>
+  <tr><td><strong>Radial 132 kV links (India)</strong></td><td>Kataiya–Kusaha, Raxaul–Parwanipur, Tanakpur–Mahendranagar and others</td><td>Dry-season imports, small exports</td></tr>
+  <tr><td><strong>Inaruwa–Purnia, Lamki–Bareilly (India)</strong></td><td>400 kV, planned. Joint ventures signed October 2025</td><td>Eastern and far-western corridors</td></tr>
+  <tr><td><strong>Chilime–Rasuwagadhi–Kerung (China)</strong></td><td>220 kV, study stage</td><td>First link to China</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">India <span class="trade-badge">Main market</span></div>
+      <p class="trade-body">Since November 2021 NEA has sold on the Indian Energy Exchange (IEX) through NTPC Vidyut Vyapar Nigam (NVVN), and bilaterally to Haryana (2 × 200 MW) and Bihar (up to 200 MW). By mid-2026 India's Central Electricity Authority (CEA) had given 37 plant approvals for about 1,200 MW.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Bangladesh via India <span class="trade-badge trade-badge-grey">Seasonal</span></div>
+      <p class="trade-body">A five-year agreement of October 2024 between NEA, NVVN and the Bangladesh Power Development Board (BPDB) covers 40 MW from mid-June to mid-November at 6.40 US cents/kWh. The August 2026 floods stopped supply until 23 October 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Dry-season imports <span class="trade-badge trade-badge-grey">Winter</span></div>
+      <p class="trade-body">NEA bought 1,171 GWh for NRs 10.56 billion in FY2025/26 (about NRs 9.0/kWh), while its exports earned NRs 29.3 billion (about NRs 7.4/kWh). India approved up to 350 MW of exchange purchases from November 2026 to July 2027, and NEA expects a winter deficit of 800–900 MW at peak.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Nepal runs a single-buyer model: NEA, a wholly state-owned statutory corporation, generates, transmits, distributes and dispatches power, buys the output of other plants under power purchase agreements (PPAs) and handles all cross-border trade. In FY2025/26, 58% of the electricity available to NEA came from private plants, 21% from NEA subsidiaries, 15% from NEA's own plants and 6% from imports. The Electricity Regulatory Commission (ERC) sets tariffs and approves PPAs, the Department of Electricity Development (DoED) under the Ministry of Energy, Water Resources and Irrigation (MoEWRI) issues licences, and the Investment Board Nepal (IBN) handles projects above 200 MW. A new Electricity Bill to replace the 1992 Electricity Act was still under consultation in 2026.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MoEWRI</strong></td><td>Energy policy, licensing (DoED)</td><td>Government</td></tr>
+  <tr><td><strong>ERC</strong></td><td>Tariffs, PPA approval</td><td>Statutory commission (2017 act)</td></tr>
+  <tr><td><strong>IBN</strong></td><td>Projects above 200 MW</td><td>Government board</td></tr>
+  <tr><td><strong>NEA</strong></td><td>Own plants (661 MW), grid, dispatch, distribution, single buyer, trader</td><td>State-owned corporation</td></tr>
+  <tr><td><strong>NEA subsidiaries</strong></td><td>748 MW of hydro (Upper Tamakoshi, Chilime group). Upper Arun, Tanahu</td><td>NEA-controlled, some with public shareholders</td></tr>
+  <tr><td><strong>Private IPPs (IPPAN)</strong></td><td>2.7 GW of hydro and solar under PPAs</td><td>Private, many listed</td></tr>
+  <tr><td><strong>MCA-Nepal</strong></td><td>400 kV lines under the MCC Compact</td><td>Government entity</td></tr>
+  <tr><td><strong>AEPC</strong></td><td>Off-grid solar and mini-hydro</td><td>Government agency</td></tr>
+  <tr><td><strong>NVVN, CEA (India)</strong></td><td>Trade counterparty, approval of each plant</td><td>Indian state entities</td></tr>
+  <tr><td><strong>BPDB (Bangladesh)</strong></td><td>Buys 40 MW a season</td><td>State utility</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Nepali electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">IBN</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Projects above 200 MW</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">MoEWRI</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · DoED licences</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">ERC</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · PPA approval</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">MCA-Nepal</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">400 kV lines (MCC)</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">large projects</text>
+<line x1="250" y1="70" x2="250" y2="118" class="arrd"/>
+<text class="lbl" x="257" y="100">owns NEA</text>
+<path d="M410 70 L410 96 L320 96 L320 118" class="arrd"/>
+<text class="lbl" x="365" y="90" text-anchor="middle">regulates</text>
+<path d="M650 70 L650 100 L480 100 L480 118" class="arrd"/>
+<text class="lbl" x="565" y="94" text-anchor="middle">builds lines</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">NEA, subsidiaries,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">private IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">NEA single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · trade</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">NEA grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">400/220/132 kV · LDC</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">NEA distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">+ community entities</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">5.9 million (NEA)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">FY 2025/26</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">NEA plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">0.66 GW</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">Kali Gandaki A</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Subsidiaries</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">0.75 GW</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">Upper Tamakoshi</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">2.71 GW</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">IPPAN members</text>
+
+<!-- ROW 3: trade partners and off-grid -->
+<rect x="370" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">India: NVVN, CEA</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">IEX and bilateral sales</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">~1,200 MW approved</text>
+<path d="M420 240 L420 215 L310 215 L310 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="365" y="208" text-anchor="middle">exports / imports</text>
+<rect x="590" y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="258" text-anchor="middle" dominant-baseline="central">BPDB</text>
+<text class="ns" x="650" y="274" text-anchor="middle" dominant-baseline="central">Bangladesh</text>
+<text class="ns" x="650" y="290" text-anchor="middle" dominant-baseline="central">40 MW seasonal</text>
+<line x1="560" y1="276" x2="588" y2="276" class="arr"/>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">AEPC</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Off-grid solar,</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">mini-hydro</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Nepali electricity sector. Capacity by owner from NEA, mid-July 2026. Supply to Bangladesh is wheeled through India's grid.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Seasonal surplus and flood damage</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">NEA electricity exports and imports by fiscal year (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Electricity exports and imports, FY2016/17 to FY2025/26 (fiscal years end in mid-July; FY2025/26 provisional). Source: NEA, A Year in Review FY2025/26 (2026).</p>
+<p>Run-of-river plants produce most in the monsoon and least from December to April. In July 2026 NEA put possible monsoon output at about 4,100 MW against about 3,200 MW of domestic use and exports, and was cutting output at about 30 plants with weak grid connections. Kulekhani I (60 MW) and its cascade are the only seasonal storage. The Tanahu storage plant (140 MW), financed by ADB, JICA and the EIB, was 78% complete in mid-2026, and the Dudhkoshi storage plant (670 MW) targets commissioning by 2035. Floods in September 2024 took Upper Tamakoshi out for 88 days, and a glacial lake outburst in July 2025 damaged Rasuwagadhi (111 MW). On 26 August 2026 a flood from a glacial collapse on the border with China damaged 12 generating sites (431 MW) and 15 projects under construction (470 MW) in the Bhotekoshi–Trishuli valley.</p>
+
+<h3>4.2 Export approvals in India</h3>
+<p>India's 2021 cross-border procedure, under which the CEA approves each exporting plant, restricts trade from plants with investment from a neighbouring country that has no power agreement with India. Developers say it is also applied to Chinese contractors and equipment: Upper Tamakoshi, whose civil works were built by a Chinese contractor, still had no export approval in July 2026. Approvals lapse when a plant stops producing, as after the August 2026 floods, and must be sought again.</p>
+
+<h3>4.3 PPAs and NEA finances</h3>
+<p>Private developers built most recent capacity under PPAs with NEA, which were mostly take-or-pay until 2025. By mid-July 2026 NEA had signed 545 PPAs for 12,135 MW, and 213 projects (6,472 MW) were under construction. The FY2025/26 budget (May 2025) moved new run-of-river PPAs to take-and-pay, under which NEA pays only for the power it takes, and in July 2026, 281 projects of 16,426 MW were waiting for a PPA. NEA's pre-tax profit fell to NRs 5.0 billion in FY2025/26 from NRs 12.2 billion, mainly because of an NRs 11.5 billion foreign-exchange loss.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower, almost all run-of-river and mostly private, produced 98.8% of 2024 generation; capacity reached 4.1 GW in mid-2026, with 6.5 GW under construction.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Nepal has been a net exporter since FY2023/24 (NRs 18.8 billion surplus in FY2025/26) but curtails output in the monsoon and imports in winter.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Each exporting plant needs India's approval (about 1,200 MW approved by mid-2026), and most exports use one 400 kV line of about 1,000 MW.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 2025 switch of new run-of-river PPAs to take-and-pay left 281 projects (16.4 GW) waiting, and NEA's pre-tax profit more than halved in FY2025/26.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Floods damaged plants in 2024, 2025 and 2026, and the storage plants that could firm winter supply (Tanahu, Dudhkoshi) are not yet in service.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Nepal Electricity Authority, A Year in Review: Fiscal Year 2025/26 (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Central Electricity Authority (India), Procedure for Import/Export (Cross Border) of Electricity (2021) &nbsp;·&nbsp; The Kathmandu Post, Nepal, India ink 10-year 10,000MW power trade (2024) &nbsp;·&nbsp; The Kathmandu Post, Nepal, India and Bangladesh sign trilateral electricity trade deal (2024) &nbsp;·&nbsp; The Kathmandu Post, Upper Tamakoshi project resumes full power generation (2025) &nbsp;·&nbsp; The Kathmandu Post, Nepal's energy sector rocked by take-and-pay budget policy (2025) &nbsp;·&nbsp; The Kathmandu Post, Nepal, India sign deal to build two 400kV transmission lines (2025) &nbsp;·&nbsp; The Kathmandu Post, NEA directs hydropower projects to cut output amid monsoon surplus (2026) &nbsp;·&nbsp; The Kathmandu Post, India opening power transmission sector to Chinese-linked firms (2026) &nbsp;·&nbsp; The Kathmandu Post, Nepal records Rs18.76 billion electricity trade surplus (2026) &nbsp;·&nbsp; The Kathmandu Post, Nepal power monopoly yet to commit purchases from 281 projects (2026) &nbsp;·&nbsp; The Kathmandu Post, 18 km cross-border transmission line under MCC completed (2026) &nbsp;·&nbsp; The Kathmandu Post (via ANN), Nepal resumes power exports to Bangladesh after flood disruption (2026) &nbsp;·&nbsp; The Kathmandu Post, Nepal gets India's approval to import 350MW and export 56MW (2026) &nbsp;·&nbsp; Columbia University Center on Global Energy Policy, Nepal floods test resilience of its hydropower-dependent economy (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Solar PV', 'Thermal (backup)', 'Co-generation'],
-    datasets: [{ data: [3256, 107, 53, 6], backgroundColor: ['#1E9AF5','#FFD700','#C85020','#5CB85C'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/NPL.json)
+legend('leg1',['Hydro','Solar','Wind','Oil &amp; other fossil','Bioenergy'],['#1E9AF5','#FFD700','#44DAEC','#7A7068','#52C860']);
+const L1=['Hydro','Solar','Oil & other fossil','Bioenergy'];
+const C1=['#1E9AF5','#FFD700','#7A7068','#52C860'];
+const D1=[3290,170,50,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Solar','Wind'];
+const C2=['#1E9AF5','#FFD700','#44DAEC'];
+const D2=[11000,120,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[3430,4150,4490,4750,6060,6090,9530,10590,10590,11000];
+const solar=[20,20,80,80,80,80,90,100,100,120];
+const wind=[10,10,10,10,10,10,10,10,10,10];
+const dem=[5230,6350,7160,7620,7770,8950,10680,11190,10650,11030];
+legend('leg3',['Hydro','Solar','Wind','Demand'],['#1E9AF5','#FFD700','#44DAEC','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: NEA exports and imports by fiscal year, GWh (FY2025/26 provisional)
+const fy=['2016/17','2017/18','2018/19','2019/20','2020/21','2021/22','2022/23','2023/24','2024/25','2025/26'];
+const exp=[3,3,35,107,38,494,1346,1946,2380,3965];
+const imp=[2175,2582,2813,1729,2806,1543,1833,1895,1681,1171];
+legend('leg4',['Exports','Imports'],['#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:fy,datasets:[
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

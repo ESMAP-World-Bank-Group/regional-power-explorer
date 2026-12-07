@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sri Lanka Electricity Sector — Briefing Note</title>
+<title>Sri Lanka Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,304 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Sri Lanka</div>
-    <div class="doc-sub">CEB state utility · 4,636 MW · Norochcholai 900 MW coal · Rooftop solar boom 1,433 MW · Adani wind cancelled · 2022 crisis · 70% RE by 2030</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">4,636 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">1,433 MW</div><div class="kpi-lbl">Rooftop solar (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">42.5%</div><div class="kpi-lbl">Hydropower share</div></div>
-    <div class="kpi"><div class="kpi-val">70%</div><div class="kpi-lbl">RE target by 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Sri Lankan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">7.1 GW</div><div class="kpi-lbl">Installed capacity, PUCSL (end-2025)</div></div>
+  <div class="kpi"><div class="kpi-val">17.3 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">62.7%</div><div class="kpi-lbl">Renewable share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Sri Lanka has <strong>4,636 MW</strong> of installed capacity, split roughly between thermal (47.5% — coal + oil), hydropower (42.5%), and grid-scale solar/wind + rooftop (10%). The defining feature of 2024 was the extraordinary rooftop solar boom: installed rooftop PV capacity more than doubled, from 632 MW to <strong>1,433 MW</strong> in a single year, driven by households and businesses investing in solar following the 2022 economic crisis and its electricity supply disruptions. This grassroots solar expansion is reshaping the daily load curve and creating grid management challenges even as it reduces fuel import dependency.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>Coal (Norochcholai)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Oil / HFO thermal</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (rooftop + ground)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">4,636 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: World Bank PADHI01242; PUCSL Q1 2024 RE Report; CEB LTGEP 2025–44</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Norochcholai Coal: 900 MW</strong>Lakvijaya Power Station; China-financed (CDB); three 300 MW units; Sri Lanka's largest plant; coal imported from South Africa/Indonesia; frequent breakdowns historically</div>
-        <div class="stat-item"><strong>Hydro: ~1,970 MW</strong>Mahaweli cascade (Victoria 210 MW, Randenigala 122 MW, Rantambe 49 MW, Kotmale 201 MW) + Samanalawewa 120 MW + many smaller plants; seasonal variation; drought risk</div>
-        <div class="stat-item"><strong>Rooftop solar: 1,433 MW (2024)</strong>Largest single-year PV addition in South Asian history by %; post-crisis household investment; net metering; creating midday surplus and curtailment challenges</div>
-        <div class="stat-item"><strong>Adani wind cancelled (Nov 2024)</strong>484 MW at Mannar/Pooneryn; $442M; PPA revoked after US DoJ indicted Adani; Adani withdrew Feb 2025; tender relaunched for same sites</div>
-        <div class="stat-item"><strong>CEB LTGEP 2025–2044</strong>Plans predominantly renewable additions: solar, wind, mini-hydro, biomass; 70% RE target by 2030 requires ~2.5 GW of new RE within 4 years</div>
-      </div>
+<h2>1. Energy context</h2>
+<p>Sri Lanka is an island of 21.8 million people (2024 census) with hydropower, solar and wind resources and no oil, gas or coal production. Fuel imports cost about US$4 billion in 2025. Hydropower met most demand until the late 1990s; oil-fired plants, many of them private, then supplied most of the growth, joined in 2011 by the Lakvijaya coal plant. In 2022 a foreign-exchange crisis left the country unable to pay for fuel, leading to long power cuts and, from August 2022, tariff increases. In March 2026 six state-owned companies replaced the Ceylon Electricity Board (CEB) under the Sri Lanka Electricity Act of 2024, and the government targets 70% renewable generation by 2030.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity, PUCSL (end-2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>The 2022 Crisis &amp; Its Energy Legacy</h2>
-    <p>Sri Lanka's <strong>2022 economic crisis</strong> — the worst since independence — was partly an energy crisis. Foreign exchange shortages prevented fuel imports; power cuts of 7–13 hours daily paralysed industry and households; CEB's accumulated losses reached ~$1.7 billion (3.1% of public debt) from below-cost tariffs. The crisis forced several structural changes:</p>
-    <ul>
-      <li><strong>Tariff reform:</strong> Electricity prices were raised sharply for the first time in years — a painful but necessary correction that reduced CEB's fiscal drain.</li>
-      <li><strong>Rooftop solar surge:</strong> Fear of recurrence drove mass investment in household and commercial solar as an energy security hedge — the 1,433 MW of rooftop solar in 2024 is a direct legacy of 2022 blackouts.</li>
-      <li><strong>IPP opaqueness scrutiny:</strong> A post-crisis review of how overpriced power contracts with private generators had contributed to CEB's losses led to greater scrutiny of new PPA terms — directly relevant to the Adani wind controversy.</li>
-      <li><strong>IMF programme:</strong> Sri Lanka's IMF programme (2023) includes energy sector conditionality around tariff cost-recovery and CEB financial reform.</li>
-    </ul>
-
-    <div class="callout">
-      The Adani wind saga encapsulates Sri Lanka's post-crisis energy governance dilemma: it needs 484 MW of clean wind power urgently to meet its 2030 RE target and reduce fossil fuel imports — but the PPA was approved at nearly double the rate local developers offered ($0.083 vs $0.048/kWh). The US indictment gave the government a face-saving reason to cancel a contract it should not have approved at those terms. The deeper question — how to attract credible wind developers at competitive prices without the secrecy that fuelled the 2022 crisis — remains unresolved.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Sri Lanka's rooftop solar boom is the most significant bottom-up energy transition in South Asia.</strong> 1,433 MW of rooftop solar installed in a single year — in a country of 22 million with 4,636 MW total capacity — represents a transformation driven by households responding to energy insecurity, not government planning. Managing this distributed generation (net metering, grid stability, curtailment during midday surplus) is now a critical CEB operational challenge that its systems and regulations were not designed for.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The 70% RE by 2030 target is ambitious but technically achievable if procurement is rapid and transparent.</strong> Sri Lanka has excellent wind resources in the northern coast (Mannar/Pooneryn) and good solar irradiance year-round. The 484 MW Adani site is being retendered; if won by a competent developer at market tariffs, it could commission by 2028. The bottleneck is not resource or technology but procurement process speed and CEB's ability to manage variable RE integration.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Norochcholai coal plant is both a liability and an unavoidable reality for the next decade.</strong> The 900 MW plant — Sri Lanka's largest generator — cannot be retired without replacement, and its fuel costs (imported coal, USD-denominated) are a major contributor to CEB's financial volatility. A managed retirement plan linked to renewable additions and the planned India subsea cable (if realised) would reduce exposure; unplanned early retirement without replacement capacity would risk supply security.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>CEB's financial reform is the enabling condition for everything else.</strong> Without cost-reflective tariffs and a sustainable CEB balance sheet, no new RE procurement is credible (developers need a counterparty that can pay), no grid upgrade investment can be funded, and Sri Lanka remains dependent on government fiscal transfers to keep the lights on. The IMF programme's CEB conditionality and the 2022 tariff reforms moved in the right direction — maintaining that trajectory under political pressure is the key governance test.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>An India–Sri Lanka submarine power cable would be a strategic game-changer if realised.</strong> A proposed HVDC subsea cable linking southern India's grid to Sri Lanka would give Sri Lanka access to India's large and increasingly renewable power market — importing surplus solar/wind from Tamil Nadu in real time, exporting when Sri Lanka has surplus hydro, and providing a reliability backstop that eliminates the worst-case blackout risk. The technical feasibility is proven (similar cables exist in Europe); the stumbling block is financing and political alignment between the two governments.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      World Bank — Assessment Sri Lanka Power Sector (PADHI01242) ·
-      CEB — Long Term Generation Expansion Plan 2025–2044 ·
-      PUCSL — Renewable Generation Report Q1 2024 ·
-      Energy for Growth Hub — Power contract secrecy and Sri Lanka's 2022 crisis ·
-      Tamil Guardian — Sri Lanka and Adani Mannar wind project ·
-      Business and Human Rights Centre — Adani Mannar project Sri Lanka ·
-      Deccan Herald — Sri Lanka appoints committee to review Adani wind projects ·
-      U.S. Commercial Service — Sri Lanka Energy Guide</div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">17.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity at 31 December 2025, including 2,472 MW of rooftop solar, and generation by source, 2025. Sources: PUCSL, Renewable Generation Report Q4 2025 (2026); Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The capacity chart uses data from the Public Utilities Commission of Sri Lanka (PUCSL), which counts 1,296 MW of oil-fired plants against Ember's 490 MW.</p>
+<ul>
+  <li>Hydro (38% of 2025 generation): 1,531 MW in large plants, among them Victoria (210 MW), Kotmale (201 MW) and Uma Oya (120 MW, 2024), and about 440 MW of private mini hydro.</li>
+  <li>Coal (27%): the Lakvijaya plant at Norochcholai, three 300 MW units commissioned in 2011–2014 and financed by China's Export-Import Bank (810 MW in PUCSL data).</li>
+  <li>Solar (18%): 2,472 MW on rooftops, 352 MW of it on the network of the Lanka Electricity Company (LECO), and 253 MW in ground-mounted plants.</li>
+  <li>Oil (10%): 801 MW of CEB plants in 2024, mainly at Kelanitissa and Sapugaskanda, and two plants at Kerawalapitiya under power purchase agreements (PPAs), West Coast (270 MW) and Sobadhanavi (212 MW, 2024), the latter designed for LNG.</li>
+  <li>Wind (5%) and bioenergy (1%): the CEB's Mannar wind farm (100 MW, 2020–2021), 163 MW of private wind farms and 64 MW of biomass and waste plants.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source, 2015–2025. Sri Lanka has no electricity imports, so Ember's demand equals generation. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>CEB sales were 15,191 GWh in 2024 across 7.1 million accounts: households and religious premises took 31%, industry 30%, commercial, hotel and government users 27%, and bulk sales to LECO 11%. Consumption fell in 2022 and 2023 with the crisis and the tariff increases. The night peak reached 2,673 MW on 26 September 2024, and network losses were 9.5% that year.</p>
+<div class="callout"><strong>Tariffs (2024–2026):</strong> The CEB's average selling price was LKR 36.01/kWh in 2024. The April 2026 revision raised tariffs by 10% on average, and by 25% for households using more than 180 kWh a month.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The high-voltage grid, now run by the National Transmission Network Service Provider (NTNSP), has 998 km of 220 kV and 2,405 km of 132 kV lines. The national grid has no link to another country, and three small islands off Jaffna run on diesel generators.</p>
+<table>
+  <tr><th>Grid or system</th><th>Capacity</th><th>Main plants or status</th></tr>
+  <tr><td><strong>National grid</strong></td><td>7.1 GW installed (end-2025); night peak 2,673 MW (2024)</td><td>Lakvijaya (coal), Victoria and Kotmale (hydro), Kelanitissa (oil), Mannar (wind), 2.5 GW of rooftop solar</td></tr>
+  <tr><td><strong>Delft, Nainativu, Analaitivu</strong></td><td>Off-grid island systems, diesel</td><td>Hybrid system being built (June 2026): 1.7 MW solar, 750 kW wind, 2.4 MWh battery</td></tr>
+  <tr><td><strong>Grid batteries</strong></td><td>62.5 MW expected in October and 169 MW by December 2026 (NSO)</td><td>Tender for 16 × 10 MW; Q4 2026 capacity costs approved by PUCSL</td></tr>
+  <tr><td><strong>Sampur–Kappalthurai line</strong></td><td>38 km, 220 kV double circuit, run at 132 kV at first</td><td>AIIB loan of US$22 million (September 2025) and a new Sampur substation, for the planned Sampur solar plant</td></tr>
+  <tr><td><strong>India–Sri Lanka link</strong></td><td>2 × 500 MW HVDC, Madurai–Mannar</td><td>Under study; first 500 MW in 2039 in the CEB's base case</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Coal for Lakvijaya <span class="trade-badge">Imported fuel</span></div>
+      <p class="trade-body">Lakvijaya burned 2.24 million tonnes of imported coal in 2024, which cost the CEB LKR 108 billion. Energy Minister Kumara Jayakody resigned on 17 April 2026 so that investigations into alleged imports of low-quality coal for the plant could proceed.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oil products and LNG <span class="trade-badge">Imported fuel</span></div>
+      <p class="trade-body">The Ceylon Petroleum Corporation (CPC) imports crude oil and oil products and supplies the oil-fired plants. In March 2022 the government could not pay US$52 million for a diesel cargo. The CEB's 2025–2044 plan says LNG imports, through a floating terminal off Kerawalapitiya, could start in 2028, and an MoU with India's Petronet LNG on interim supply to Sobadhanavi carries no commitment.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">India interconnection <span class="trade-badge trade-badge-grey">Study</span></div>
+      <p class="trade-body">A ±320 kV, 2 × 500 MW HVDC link from Madurai in India to Mannar is under study, and the two governments signed an MoU on it in April 2025. Replacing the overhead sea crossing with an undersea cable raised the cost of the first 500 MW to US$1,225 million and delayed it in the CEB's plans from 2034 to 2039.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Until March 2026 the CEB, set up in 1969, ran most generation, all transmission and most distribution, and bought the output of private plants under PPAs. On 9 March 2026 its business passed to six companies whose shares are held by the Secretary to the Treasury, among them the National System Operator (NSO), which dispatches the system and is the single buyer, the NTNSP, Electricity Generation Lanka (EGL) and Electricity Distribution Lanka (EDL). A 2025 amendment provides for a Final Transfer Plan, due a year after the split, to divide generation and distribution among several companies, with major hydropower kept wholly state-owned. PUCSL, the regulator, issues licences and approves tariffs.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Policy; appoints the boards of the successor companies</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Treasury holds the companies' shares; consulted on tariffs; LKR 15 billion subsidy (2026)</td><td>Government</td></tr>
+  <tr><td><strong>PUCSL</strong></td><td>Licences, tariffs, PPA review</td><td>Statutory commission</td></tr>
+  <tr><td><strong>Sri Lanka Sustainable Energy Authority (SLSEA)</strong></td><td>Permits for renewable projects</td><td>Government agency</td></tr>
+  <tr><td><strong>NSO</strong></td><td>Dispatch, planning, single buyer under PPAs</td><td>State-owned company (2026)</td></tr>
+  <tr><td><strong>NTNSP</strong></td><td>220 kV and 132 kV grid; holds the CEB's shares in LTL Holdings and Sri Lanka Energies</td><td>State-owned company (2026)</td></tr>
+  <tr><td><strong>EGL</strong></td><td>Former CEB plants: hydro, Lakvijaya, oil, Mannar wind; share in Trincomalee Power Company</td><td>State-owned company (2026)</td></tr>
+  <tr><td><strong>EDL</strong></td><td>Four former CEB distribution divisions; the CEB's LECO shares</td><td>State-owned company (2026)</td></tr>
+  <tr><td><strong>LECO</strong></td><td>Distribution in parts of the Western and Southern provinces</td><td>Majority state-owned</td></tr>
+  <tr><td><strong>Independent power producers (IPPs)</strong></td><td>Oil plants (West Coast, Sobadhanavi), mini hydro, wind, solar and biomass under PPAs</td><td>Mostly private</td></tr>
+  <tr><td><strong>Rooftop solar owners</strong></td><td>2,472 MW at end-2025; net metering or feed-in tariffs</td><td>Households and businesses</td></tr>
+  <tr><td><strong>CPC, Lanka Coal Company</strong></td><td>Oil imports and refining; coal imports for Lakvijaya</td><td>State-owned</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Sri Lankan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.arrp{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:2 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">SLSEA</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Renewable permits</text>
+<rect x="205" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Policy · appoints boards</text>
+<rect x="400" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="490" y="34" text-anchor="middle" dominant-baseline="central">PUCSL</text>
+<text class="ns" x="490" y="54" text-anchor="middle" dominant-baseline="central">Licences · tariffs · PPAs</text>
+<rect x="605" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="690" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="690" y="54" text-anchor="middle" dominant-baseline="central">Shareholder · subsidy</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">permits</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">appoints boards</text>
+<line x1="490" y1="70" x2="490" y2="118" class="arrd"/>
+<text class="lbl" x="497" y="100">regulates</text>
+<line x1="650" y1="70" x2="650" y2="118" class="arrd"/>
+<text class="lbl" x="657" y="100">owns the companies</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EGL, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">rooftop solar</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">NSO single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · PPAs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">NTNSP grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">220 kV and 132 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EDL and LECO</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution · retail</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">7.1 million CEB</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">accounts (2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M80 226 L332 226 M80 226 L80 238 M206 226 L206 238 M332 226 L332 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="80"  y="258" text-anchor="middle" dominant-baseline="central">EGL</text>
+<text class="ns" x="80"  y="274" text-anchor="middle" dominant-baseline="central">Hydro, coal, oil,</text>
+<text class="ns" x="80"  y="290" text-anchor="middle" dominant-baseline="central">Mannar wind</text>
+<rect x="146" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="206" y="258" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<text class="ns" x="206" y="274" text-anchor="middle" dominant-baseline="central">Oil, mini hydro,</text>
+<text class="ns" x="206" y="290" text-anchor="middle" dominant-baseline="central">wind, solar (PPAs)</text>
+<rect x="272" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="332" y="258" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="332" y="274" text-anchor="middle" dominant-baseline="central">2.5 GW, end-2025</text>
+<text class="ns" x="332" y="290" text-anchor="middle" dominant-baseline="central">households, firms</text>
+
+<!-- ROW 3: fuel suppliers and India -->
+<rect x="420" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="505" y="258" text-anchor="middle" dominant-baseline="central">CPC, Lanka Coal</text>
+<text class="ns" x="505" y="274" text-anchor="middle" dominant-baseline="central">Oil and coal imports</text>
+<text class="ns" x="505" y="290" text-anchor="middle" dominant-baseline="central">State-owned</text>
+<path d="M450 240 L450 214 L140 214 L140 192" class="arr"/>
+<text class="lbl" x="300" y="208" text-anchor="middle">fuel</text>
+<rect x="620" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="705" y="258" text-anchor="middle" dominant-baseline="central">India</text>
+<text class="ns" x="705" y="274" text-anchor="middle" dominant-baseline="central">Madurai–Mannar</text>
+<text class="ns" x="705" y="290" text-anchor="middle" dominant-baseline="central">2 × 500 MW HVDC</text>
+<path d="M705 240 L705 206 L470 206 L470 192" class="arrp"/>
+<text class="lbl" x="590" y="200" text-anchor="middle">link under study</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid</text>
+<rect x="280" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="294" y="349">Single buyer / consumers</text>
+<rect x="455" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="469" y="349">Generation</text>
+<rect x="545" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="559" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+<line x1="340" y1="366" x2="362" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="2 3" marker-end="url(#ar)"/>
+<text class="lbl" x="368" y="370">link under study</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Sri Lankan electricity sector after the CEB was split on 9 March 2026. Rooftop capacity from PUCSL (end-2025); accounts from the CEB Sales and Generation Data Book (2024).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The 2022 crisis and cost-reflective tariffs</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Average tariff change at each PUCSL revision, 2022–2026 (%)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Average change in electricity tariffs at each revision, August 2022 to April 2026. Reviews that left tariffs unchanged are not shown. On 11 May 2026 tariffs rose 18% for about 5% of consumers, mainly households above 180 kWh a month, government and large users, with a government subsidy of LKR 15 billion for the rest. Source: PUCSL tariff decisions (2022–2026).</p>
+<p>Tariffs were not revised between 2014 and 2022. In March 2022 fuel shortages led to power cuts of up to 13 hours a day, and the CEB lost LKR 298 billion that year. Cost-recovery pricing was a commitment under the US$3 billion IMF Extended Fund Facility approved on 20 March 2023. The CEB made a profit of LKR 141.6 billion in 2024 and lost LKR 38.7 billion in 2025, which the energy minister attributed to lower tariffs. Restoring cost-recovery pricing for fuel and electricity was a prior action for the IMF's combined fifth and sixth reviews, completed on 27 May 2026.</p>
+
+<h3>4.2 The Electricity Act and CEB unbundling</h3>
+<p>The Sri Lanka Electricity Act No. 36 of 2024 repealed the CEB Act of 1969 and the Electricity Act of 2009. The boards of the four main companies were appointed in October 2025, and in March 2026 CEB staff were assigned to them, except those who took voluntary retirement. In November 2026 EGL's plants still had no PPAs, and a draft PPA for Lakvijaya had been submitted to PUCSL. ADB supported the reform with two US$100 million policy-based loans, in July 2024 and December 2025.</p>
+
+<h3>4.3 Rooftop solar, grid stability and new renewables</h3>
+<p>On 9 February 2025 a disturbance at the Panadura substation caused an island-wide blackout, which the CEB attributed to low system inertia when solar supplied more than half of demand. Rooftop systems connected after 5 March 2026 cannot use net metering, and from 25 August 2026 new systems are paid feed-in tariffs of LKR 15.81–23.11/kWh. Adani Green Energy withdrew in February 2025 from 484 MW of wind farms at Mannar and Pooneryn after the government elected in 2024 moved to renegotiate the approved tariff of 8.26 US cents/kWh. In June 2025 the World Bank approved a US$150 million programme, Secure, Affordable, and Sustainable Energy for Sri Lanka, to add 1 GW of solar and wind.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables supplied 62.7% of generation in 2025, and rooftop systems made up 2.5 GW of the 2.7 GW of solar capacity at end-2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Sri Lanka imports all its fossil fuel, about US$4 billion worth in 2025, and coal and oil plants produced 37% of its electricity that year.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Cost-recovery pricing is a commitment under the IMF programme, and in May 2026 a government subsidy of LKR 15 billion limited an 18% tariff increase to about 5% of consumers.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>On 9 March 2026 six state-owned companies replaced the CEB, with the NSO as single buyer, and a second stage is to split generation and distribution further.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The national grid has no link to another country, and the CEB's base case puts the first 500 MW of an HVDC link to India in 2039.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Public Utilities Commission of Sri Lanka, Renewable Generation Report Q4 2025 (2026) &nbsp;·&nbsp; Public Utilities Commission of Sri Lanka, Decision on Electricity Tariffs: May 2026 (2026) &nbsp;·&nbsp; Public Utilities Commission of Sri Lanka, Decision on Electricity Tariffs: November 2026 (2026) &nbsp;·&nbsp; Ceylon Electricity Board, Sales and Generation Data Book 2024 (2025) &nbsp;·&nbsp; Ceylon Electricity Board, Long Term Generation Expansion Plan 2025–2044 (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Government of Sri Lanka, Sri Lanka Electricity (Amendment) Act No. 14 of 2025 (2025) &nbsp;·&nbsp; LIRNEasia for UNDP, Advancing Electricity Reforms (2026) &nbsp;·&nbsp; IMF, IMF completes combined fifth and sixth reviews under the EFF with Sri Lanka (2026) &nbsp;·&nbsp; World Bank, World Bank Group to support Sri Lanka's clean energy transition with $150 million program (2025) &nbsp;·&nbsp; Asian Development Bank, ADB approves support to strengthen power sector reforms in Sri Lanka (2025) &nbsp;·&nbsp; AIIB, Sampur–Kappalthurai Transmission Infrastructure Development Project (2025) &nbsp;·&nbsp; High Commission of India in Colombo, List of outcomes: visit of Prime Minister to Sri Lanka, 4–6 April 2025 (2025) &nbsp;·&nbsp; Ada Derana, Sri Lanka's fuel import bill expected to rise sharply in 2026: CBSL forecast (2026) &nbsp;·&nbsp; Daily Mirror, CEB no more: major power sector restructuring begins (2026) &nbsp;·&nbsp; Daily FT, Electricity tariff hike no April Fool's joke (2026) &nbsp;·&nbsp; Daily FT, PUCSL approves 18% electricity tariff hike from today (2026) &nbsp;·&nbsp; The Morning, CEB records Rs 39b loss in 2025 (2026) &nbsp;·&nbsp; Echelon, After shocks: CEB reports profits (2024) &nbsp;·&nbsp; Al Jazeera, Sri Lanka crisis forces 13-hour blackouts, hospitals stop surgery (2022) &nbsp;·&nbsp; Daily Mirror, Feb 9 islandwide power outage caused by low system stability (2025) &nbsp;·&nbsp; pv magazine, Sri Lanka replaces net metering with feed-in tariffs for rooftop solar (2026) &nbsp;·&nbsp; Ada Derana, Adani Group withdraws from Sri Lanka wind project citing delays (2025) &nbsp;·&nbsp; The Star, Sri Lanka's energy minister resigns (2026) &nbsp;·&nbsp; Newswire, Delft Island to receive solar-powered electricity under hybrid energy project (2026) &nbsp;·&nbsp; Newswire, Sri Lanka 2024 census final report launched today (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro', 'Coal (Norochcholai)', 'Oil / HFO thermal', 'Solar (rooftop + ground)', 'Wind'],
-    datasets: [{ data: [1970, 900, 1304, 352, 110], backgroundColor: ['#1E9AF5','#3A3A3A','#C85020','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: PUCSL installed capacity at end-2025, MW (Renewable Generation Report Q4 2025)
+// Fig. 2: Ember generation 2025, GWh (public/data/supply/LKA.json)
+legend('leg1',['Hydro','Coal','Solar','Oil &amp; other fossil','Wind','Bioenergy','Other renewables'],['#1E9AF5','#808890','#FFD700','#7A7068','#44DAEC','#52C860','#D4A820']);
+const L1=['Solar','Hydro','Oil & other fossil','Coal','Wind','Bioenergy'];
+const C1=['#FFD700','#1E9AF5','#7A7068','#808890','#44DAEC','#52C860'];
+const D1=[2725,1969,1296,810,263,64];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Coal','Solar','Oil & other fossil','Wind','Bioenergy','Other renewables'];
+const C2=['#1E9AF5','#808890','#FFD700','#7A7068','#44DAEC','#52C860','#D4A820'];
+const D2=[6590,4620,3030,1810,930,230,40];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, 2015-2025, GWh (no imports, so demand equals generation)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[6000,4250,4030,6410,4820,4980,7230,6770,5980,7010,6590];
+const coal=[4460,5070,5120,5300,5920,6360,6110,5730,5150,5560,4620];
+const oil=[2310,4520,5150,3720,5120,4270,2750,2590,3280,2010,1810];
+const wind=[340,350,370,330,350,330,650,740,820,870,930];
+const solar=[40,50,150,220,340,460,640,840,1000,1370,3030];
+const bio=[60,70,70,90,120,100,90,50,120,200,230];
+const othr=[null,null,null,null,null,0,40,30,40,40,40];
+legend('leg3',['Hydro','Coal','Oil &amp; other fossil','Wind','Solar','Bioenergy','Other renewables'],['#1E9AF5','#808890','#7A7068','#44DAEC','#FFD700','#52C860','#D4A820']);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Other renewables',data:othr,backgroundColor:'#D4A820',stack:'gen'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${(c.parsed.y||0).toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: average tariff change at each PUCSL revision, % (August 2022 to April 2026)
+const rev=['Aug 2022','Feb 2023','Jul 2023','Oct 2023','Mar 2024','Jul 2024','Jan 2025','Jun 2025','Apr 2026'];
+const chg=[75,66,-14.2,18,-21.9,-22.5,-20,15,10];
+legend('leg4',['Increase','Cut'],['#C0392B','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:rev,datasets:[
+  {label:'Average change',data:chg,backgroundColor:chg.map(v=>v>0?'#C0392B':'#2E75B6')}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y>0?'+':''}${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false},title:{display:true,text:'%',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

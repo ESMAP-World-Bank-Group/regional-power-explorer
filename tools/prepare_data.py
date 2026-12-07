@@ -56,6 +56,8 @@ def convert_plants(region_id, suffix=""):
                     "mw":      _safe_mw(p.get("mw")),
                     "country": p.get("country") or "",
                     "status":  p.get("status") or "operating",
+                    # GEM plants merged from several units (prepare_gem.merge_units)
+                    **({"units": p["units"]} if (p.get("units") or 1) > 1 else {}),
                 },
             }
             for i, p in enumerate(plants)

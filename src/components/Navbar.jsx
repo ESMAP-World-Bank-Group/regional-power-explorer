@@ -198,17 +198,8 @@ export default function Navbar() {
         )}
       </div>
 
-      {/* Center: hint — desktop only */}
-      {!isMobile && (
-        <div style={{ flex: 1, textAlign: 'center', pointerEvents: 'none' }}>
-          <span style={{
-            fontStyle: 'italic', fontSize: '0.6rem', letterSpacing: '0.25px',
-            color: t.navHint,
-          }}>
-            Click a region or country to explore &nbsp;·&nbsp; click a legend to filter the map
-          </span>
-        </div>
-      )}
+      {/* Spacer: pushes the controls to the right on desktop */}
+      {!isMobile && <div style={{ flex: 1 }} />}
 
       {/* Right: theme toggle | EPM Suite | Data Sources | Contact */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -273,11 +264,8 @@ export default function Navbar() {
                   </span>
                 ) : (
                   <>
-                    <span style={{ color: t.lbl, fontWeight: 600, display: 'block', marginBottom: 4 }}>
+                    <span style={{ color: t.lbl, fontWeight: 600, display: 'block' }}>
                       EPM model not published yet
-                    </span>
-                    <span style={{ fontStyle: 'italic' }}>
-                      No EPM results available for this country or region.
                     </span>
                   </>
                 )}

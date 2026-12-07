@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>South Sudan Electricity Sector — Briefing Note</title>
+<title>South Sudan Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
   :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -26,13 +27,32 @@
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
   li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
-  .callout-crit{background:#FEE2E2;border-left:4px solid #C0392B;padding:13px 17px;margin:14px 0;font-size:13px;color:#7F1D1D;line-height:1.65;border-radius:0 4px 4px 0}
-  .callout-warn{background:#FEF3C7;border-left:4px solid #B7770D;padding:13px 17px;margin:14px 0;font-size:13px;color:#78350F;line-height:1.65;border-radius:0 4px 4px 0}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
+  .chart-legend span{display:flex;align-items:center;gap:5px}
+  .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
+  .chart-wrap{position:relative}
+  .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-lbl{font-size:10px;color:var(--muted)}
+  .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
+  .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
+  .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
   tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
   .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
@@ -46,92 +66,305 @@
 
 <div class="doc-header">
   <div class="label">Sector Briefing Note</div>
-  <div class="doc-title">The South Sudanese<br>electricity sector</div>
-  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; June 2026</div>
+  <div class="doc-title">The South Sudanese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~100 MW</div><div class="kpi-lbl">Effective capacity (diesel; Juba-centred)</div></div>
-  <div class="kpi"><div class="kpi-val">5.4%</div><div class="kpi-lbl">Electrification rate (World Bank 2023)</div></div>
-  <div class="kpi"><div class="kpi-val">None</div><div class="kpi-lbl">National grid (does not exist)</div></div>
-  <div class="kpi"><div class="kpi-val">~$0.50</div><div class="kpi-lbl">Average tariff (per kWh)</div></div>
+  <div class="kpi"><div class="kpi-val">230 MW</div><div class="kpi-lbl">Installed capacity, Ember (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">560 GWh</div><div class="kpi-lbl">Generation, Ember (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">5.4%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">$0.27/kWh</div><div class="kpi-lbl">Juba household tariff (Nov 2025)</div></div>
 </div>
 
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-<div class="callout-crit"><strong>Data quality warning — Fragile and conflict-affected state.</strong> South Sudan has experienced recurring armed conflict since independence (2011) including a devastating civil war (2013–2018) and ongoing sub-national violence. Reliable electricity sector statistics are largely unavailable; most figures are rough estimates by the World Bank, UNDP, or aid organisations working in Juba. The 5.4% electrification rate (World Bank 2023) is itself uncertain and refers primarily to very limited diesel-powered supply in Juba. The situation in secondary cities and rural areas is essentially undocumented in terms of electricity access.</div>
-
 <h2>1. Energy context</h2>
-<p>South Sudan holds the lowest electricity access rate in Africa and one of the lowest on earth: approximately <strong>5.4% of the population</strong> has access to electricity (World Bank 2023). In a country of ~12 million people, this means roughly <strong>11 million lack any electricity access</strong>. There is <strong>no national electricity grid</strong>. What exists is a small diesel-powered system centred almost entirely on the capital Juba, operated by a combination of the state-owned Juba Power Station (~37 MW), private diesel generators from Ezra Energy (an IPP), and numerous small informal generators serving individual buildings and neighbourhoods.</p>
-<p>South Sudan is paradoxically oil-rich: oil revenue (~USD 2–3 billion/year at pre-conflict peak) funded the state budget but virtually none was channelled into electricity infrastructure. Oil production has declined sharply from ~350,000 bbl/day at independence (2011) to ~120,000–140,000 bbl/day by 2024. Most oil fields are in the Unity State and Upper Nile region — where conflict has been most intense and where almost no electricity infrastructure exists.</p>
-<p>The 2018 Revitalised Agreement on the Resolution of the Conflict in South Sudan (R-ARCSS) nominally ended the worst of the civil war. But political tensions, sub-national armed group activity, and a fragile transitional government have prevented serious investment in electricity infrastructure. The most credible donor vehicle is the <strong>World Bank EASE project (Electricity Access Scale-up and Expansion, ~USD 125 million, approved 2022)</strong>, which focuses primarily on Juba and peri-urban solar hybrid systems.</p>
+<p>South Sudan became independent from Sudan in 2011. Oil, exported through a pipeline across Sudan, provided 90–95% of government revenue in 2026, while power plants run on imported diesel. There is no national grid. Since 2019 Juba has been supplied by a private diesel plant built by Ezra Construction and Development Group (Ezra) under a 2017 agreement with the government, and a few state capitals have small plants. Since 2025 Ezra has added a 20 MW solar plant, a presidential order has cut tariffs in Juba, and Uganda has launched its section of a 400 kV line to Juba.</p>
 
 <h2>2. The electricity system</h2>
-<h3>2.1 Generation — diesel islands</h3>
-<p>South Sudan has no grid-scale generation in the conventional sense. Its electricity "system" consists of:</p>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">230</div><div class="chart-center-lbl">MW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">560</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's 200 MW of oil-fired capacity is more than twice the output of the Juba plant and is not broken down by plant.</p>
 <ul>
-  <li><strong>Juba Power Station:</strong> State-owned diesel generators, approximately 37 MW total installed. Output is highly variable depending on fuel availability. Frequent and prolonged outages are normal. Fuel supply (diesel) must be imported at significant cost via road from Uganda or Kenya.</li>
-  <li><strong>Ezra Energy (Juba):</strong> Private IPP operating diesel HFO generators under a concession with the South Sudan Electricity Corporation (SSEC). Capacity estimates vary; reportedly ~25–40 MW operating at times. Power Purchase Agreement with the government has faced payment arrears issues.</li>
-  <li><strong>Isolated generators (secondary cities):</strong> Malakal, Wau, Aweil, Torit, and other provincial capitals have minimal isolated diesel supply from municipal generators or aid organisations, typically ranging from 0.5 to 5 MW per town. These are not connected to any grid.</li>
-  <li><strong>Off-grid solar:</strong> Growing presence of PAYGo solar home systems (d.light, BBOXX, SunFunder partners) particularly in rural areas. These provide lighting and phone charging but minimal productive use. Total off-grid solar installed base: estimated 50,000–100,000 small systems.</li>
+  <li>Oil and diesel (87% of capacity, 98% of generation in 2024): Ezra's Juba plant, generating 79 MW in January 2026 according to the energy minister, and the town plants in 2.3.</li>
+  <li>Solar (13% of capacity, 2% of generation): Ezra's 20 MW plant with 14 MWh of batteries, launched in February 2025, supplies about 19% of the energy sold by the Juba Electricity Distribution Company (JEDCO). The government's Nesitu plant (4.2) was not yet in service in March 2026.</li>
 </ul>
-<div class="callout-warn"><strong>Tariff context:</strong> Electricity in Juba costs approximately USD 0.40–0.60/kWh from the grid and USD 0.80–1.50/kWh from informal diesel vendors — among the most expensive power in the world relative to local incomes. The median monthly household income in Juba is USD 80–120; a reliable electricity connection would consume a significant fraction of household income. This is why even when supply exists, it reaches only a small minority.</div>
 
-<h3>2.2 Grid — nothing exists outside Juba</h3>
-<p>South Sudan has no national transmission grid. There are no 132 kV or higher voltage lines connecting any two points in the country. Juba has a small 33 kV distribution network of limited reliability. All other urban centres operate on isolated low-voltage diesel grids of a few MVA or less. Rural South Sudan — 80% of the population — has no electricity infrastructure whatsoever beyond donor-funded solar installations.</p>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-grid-3">
+  <div style="grid-column:1/3">
+    <div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c3"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-title">Access to electricity, % (2024)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 3–4. Generation by source (bars) and demand (line), 2015–2024, and access to electricity, 2024. Sources: Ember Yearly Electricity Data (2024), as shown in this explorer; World Bank WDI (2024), which counts off-grid solar.</p>
+<p>Ember records no imports, although Renk takes power from Sudan's grid (2.4), so its demand series equals generation. Most power infrastructure outside Juba was out of service in 2023. A $53m World Bank (IDA) access project, launched in January 2025, aims to connect 40,000 more households in Juba.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> set in US dollars. A presidential order cut them by 6–10% from 1 November 2025 (Fig. 6), removed a $3.01 monthly charge on single-phase meters and lowered the single-phase connection fee from $320 to $128.</div>
 
-<h3>2.3 Interconnections and development projects</h3>
+<h3>2.3 Grid and interconnections</h3>
+<p>South Sudan has no transmission grid. Juba, Renk and a few state capitals have separate local networks.</p>
 <table>
-  <tr><th>Link / Project</th><th>Capacity</th><th>Status</th></tr>
-  <tr><td><strong>Uganda–South Sudan 220 kV (Nimule–Juba)</strong></td><td>~100 MW design capacity</td><td>Under construction (NELSAP financed). Repeatedly delayed by SSD political instability and financing gaps. Would bring Uganda's surplus hydro to Juba and could transform the capital's electricity supply. No commissioning date confirmed as of mid-2026.</td></tr>
-  <tr><td><strong>Grand Fula Hydropower</strong></td><td>~220 MW potential (White Nile)</td><td>Pre-feasibility only. Requires political stability, large external financing, and years of construction. Not a near-term option.</td></tr>
-  <tr><td><strong>World Bank EASE Project</strong></td><td>~125 MW solar hybrid target (system-wide)</td><td>Approved 2022. Under implementation. Focuses on Juba solar hybrid system, peri-urban mini-grids, and household solar. Credible but small relative to need.</td></tr>
-  <tr><td><strong>Kenya–South Sudan interconnector</strong></td><td>Planned (distant)</td><td>Part of EAPP long-term plan. No feasibility study completed.</td></tr>
+  <tr><th>Grid or link</th><th>Status</th><th>Notes</th></tr>
+  <tr><td><strong>Juba (JEDCO)</strong></td><td>Isolated network, in service since 2019</td><td>Supplied by Ezra's diesel and solar plants. IDA finances extensions</td></tr>
+  <tr><td><strong>Rumbek, Yambio</strong></td><td>Isolated town plants, 2026</td><td>Rumbek 2.88 MW, Yambio 2 × 3 MW, donated by Egypt</td></tr>
+  <tr><td><strong>Renk–Sudan</strong></td><td>In service, cut twice in 2025</td><td>Only supply from a neighbour's grid</td></tr>
+  <tr><td><strong>Olwiyo (Uganda)–Nimule–Juba</strong></td><td>400 kV double circuit, planned</td><td>300.5 km, 149 km in South Sudan; up to 2,000 MW. Design validated July 2025</td></tr>
+  <tr><td><strong>Gambella (Ethiopia)–Malakal</strong></td><td>230 kV, planned (MoU, May 2022)</td><td>357 km; a later line of about 700 km toward Juba</td></tr>
 </table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel imports <span class="trade-badge">No interconnection</span></div>
+      <p class="trade-body">Apart from Renk, South Sudan's networks have no link to a neighbour, and the explorer records no electricity trade. The Juba plant runs on imported fuel, which Ezra transports in batches, and in March 2026 JEDCO began rotating evening power cuts across Juba, citing disrupted global energy supply. The Nile Basin Initiative (NBI) put the cost of diesel power at about $0.40/kWh in 2026, against about $0.09/kWh for imports from Uganda.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Sudan (Renk) <span class="trade-badge trade-badge-grey">Local supply</span></div>
+      <p class="trade-body">Renk, in Upper Nile State, takes its power from Sudan's grid. Supply stopped for two weeks in January 2025 because of fighting in Sudan, and again in February 2025 after a drone strike on a transformer in Sudan's White Nile State.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Uganda and Ethiopia <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">Uganda Electricity Transmission Company Limited (UETCL) and the South Sudan Electricity Corporation (SSEC) have agreed to operate the Uganda line jointly, and the NBI's Nile Equatorial Lakes Subsidiary Action Program (NELSAP) coordinates the project. Under the May 2022 MoU, Ethiopian Electric Power would supply 100 MW, rising to 400 MW, and in September 2025 President Salva Kiir said he looked forward to signing a power import agreement with Ethiopia.</p>
+    </div>
+  </div>
+</div>
 
 <h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The government signed a power purchase agreement (PPA) and an implementation agreement with Ezra in August 2017 for 100 MW of thermal capacity in four phases (30, 30, 20 and 20 MW). The PPA runs for 17 years at an average tariff of $0.373/kWh, after which the plant passes to the government. JEDCO, set up in 2018 by Ezra (52%) and the state-owned SSEC (48%), distributes Ezra's output in Juba. The Ministry of Energy and Dams (MoED) acts as regulator. An electricity bill that would create a regulatory authority was passed by the National Legislative Assembly in 2015 but had not become law by 2023, when the World Bank project included support for it.</p>
+
+<h3>3.2 Key actors</h3>
 <table>
-  <tr><th>Actor</th><th>Role</th><th>Notes</th></tr>
-  <tr><td><strong>Ministry of Energy and Dams</strong></td><td>Policy — sector oversight, SSEC governance, Grand Fula promotion</td><td>Government of South Sudan (GOSS). Limited institutional capacity.</td></tr>
-  <tr><td><strong>South Sudan Electricity Corporation (SSEC)</strong></td><td>State utility — owns Juba Power Station; distribution in Juba</td><td>State-owned. Chronic underfunding. ~37 MW diesel installed.</td></tr>
-  <tr><td><strong>Electricity Regulatory Authority (ERA)</strong></td><td>Regulatory body — licences IPPs, tariff oversight</td><td>Under-resourced. Limited enforcement capacity.</td></tr>
-  <tr><td><strong>Ezra Energy</strong></td><td>Private IPP — diesel/HFO in Juba; PPA with SSEC</td><td>International private. Payment arrears have periodically disrupted operations.</td></tr>
-  <tr><td><strong>World Bank / IDA</strong></td><td>EASE Project (USD 125M, 2022) — Juba solar hybrid, mini-grids, household solar</td><td>Primary sector financier.</td></tr>
-  <tr><td><strong>UNHCR / UNICEF / NGOs</strong></td><td>Off-grid solar for health facilities, schools, refugee camps</td><td>Humanitarian sector. Significant installed base but no utility function.</td></tr>
-  <tr><td><strong>Uganda (UETCL)</strong></td><td>Potential electricity exporter — Nimule–Juba interconnection</td><td>Would be transformational for Juba if completed.</td></tr>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MoED</strong></td><td>Policy, PPA with Ezra, acts as regulator, runs the IDA project</td><td>Government ministry</td></tr>
+  <tr><td><strong>Office of the President</strong></td><td>PPA review (May 2025), tariff and JEDCO order (September 2025)</td><td>Government</td></tr>
+  <tr><td><strong>SSEC</strong></td><td>48% of JEDCO, partner for the Uganda line</td><td>State-owned, 2011 act</td></tr>
+  <tr><td><strong>Ezra Construction and Development Group</strong></td><td>IPP: Juba diesel plant and 20 MW solar plant (2025)</td><td>Private</td></tr>
+  <tr><td><strong>JEDCO</strong></td><td>Distribution and sales in Juba since 2019</td><td>Ezra 52%, SSEC 48%; 60% for SSEC ordered in 2025</td></tr>
+  <tr><td><strong>Elsewedy Electric</strong></td><td>Contractor for the Nesitu plant (2019)</td><td>Listed company, Egypt</td></tr>
+  <tr><td><strong>World Bank (IDA)</strong></td><td>Access project, $53m, 2023–2028</td><td>Multilateral</td></tr>
+  <tr><td><strong>AfDB, EU</strong></td><td>Finance for the Uganda line</td><td>Multilateral, EU</td></tr>
+  <tr><td><strong>NBI (NELSAP-CU)</strong></td><td>Prepares and coordinates the Uganda line</td><td>Nile Basin intergovernmental body</td></tr>
+  <tr><td><strong>UETCL</strong></td><td>Ugandan section, joint operation with SSEC</td><td>State-owned, Uganda</td></tr>
+  <tr><td><strong>Ethiopian Electric Power</strong></td><td>2022 MoU for 100–400 MW</td><td>State-owned, Ethiopia</td></tr>
+  <tr><td><strong>Government of Egypt</strong></td><td>Town plants in Rumbek and Yambio</td><td>Bilateral donor</td></tr>
 </table>
 
-<h2>4. Key issues and dynamics</h2>
-<h3>4.1 Oil curse and electricity deficit</h3>
-<ul>
-  <li>South Sudan's oil revenues — the dominant source of government income — have not been converted into electricity infrastructure. The political economy of a rentier state where elites capture oil revenues and have no interest in broad service delivery is the central explanation for 5.4% electrification despite >10 years of independence.</li>
-  <li>Declining oil production (reservoir depletion, pipeline disputes with Sudan) has further squeezed the fiscal space. The pipeline through Sudan to Port Sudan was disrupted from April 2023 (Sudan war) through much of 2024–2025, periodically halting South Sudan's oil exports entirely and pushing the government toward economic crisis.</li>
-</ul>
-<h3>4.2 The Uganda interconnector — game-changer if completed</h3>
-<ul>
-  <li>The Nimule–Juba 220 kV transmission line, if completed, would connect Juba to Uganda's surplus hydro from Karuma and Owen Falls. Uganda has ~1 GW of excess capacity looking for buyers; Juba is a natural near-term off-taker. At 100 MW, this single interconnection would roughly triple the current electricity available to the capital.</li>
-  <li>The project has been in development for over a decade. NELSAP (Nile Equatorial Lakes Subsidiary Action Program) financing has been partially secured. Construction progress has been intermittent. The binding constraint is not engineering or financing — it is South Sudan's political environment, which makes contractors and financiers reluctant to commit to large-scale infrastructure.</li>
-</ul>
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>South Sudanese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
 
-<h2>5. Five things to take away</h2>
+<!-- ROW 1: policy, regulation, regional body -->
+<rect x="20"  y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="115" y="34" text-anchor="middle" dominant-baseline="central">MoED</text>
+<text class="ns" x="115" y="54" text-anchor="middle" dominant-baseline="central">Ministry of Energy and Dams</text>
+<rect x="240" y="18" width="190" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="335" y="34" text-anchor="middle" dominant-baseline="central">No regulator</text>
+<text class="ns" x="335" y="54" text-anchor="middle" dominant-baseline="central">MoED acts as regulator</text>
+<rect x="460" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="555" y="34" text-anchor="middle" dominant-baseline="central">Presidency</text>
+<text class="ns" x="555" y="54" text-anchor="middle" dominant-baseline="central">Tariff order, Sept 2025</text>
+<rect x="680" y="18" width="220" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="790" y="34" text-anchor="middle" dominant-baseline="central">NELSAP-CU (NBI)</text>
+<text class="ns" x="790" y="54" text-anchor="middle" dominant-baseline="central">Prepares the Uganda line</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="105" y1="70" x2="105" y2="118" class="arrd"/>
+<text class="lbl" x="111" y="98">PPA (2017)</text>
+<line x1="600" y1="70" x2="600" y2="110" class="arrd"/>
+<text class="lbl" x="594" y="94" text-anchor="end">tariff order</text>
+
+<!-- JEDCO joint venture -->
+<rect x="249" y="112" width="422" height="86" rx="10" fill="none" stroke="#CBD5E0" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="lbl" x="257" y="106">JEDCO: Ezra 52%, SSEC 48%</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="170" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="105" y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="105" y="163" text-anchor="middle" dominant-baseline="central">Ezra (IPP),</text>
+<text class="ns" x="105" y="178" text-anchor="middle" dominant-baseline="central">Nesitu (state)</text>
+<line x1="190" y1="155" x2="255" y2="155" class="arr"/>
+<rect x="257" y="120" width="170" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="342" y="145" text-anchor="middle" dominant-baseline="central">Juba network</text>
+<text class="ns" x="342" y="163" text-anchor="middle" dominant-baseline="central">JEDCO</text>
+<text class="ns" x="342" y="178" text-anchor="middle" dominant-baseline="central">no national grid</text>
+<line x1="427" y1="155" x2="491" y2="155" class="arr"/>
+<rect x="493" y="120" width="170" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="578" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="578" y="163" text-anchor="middle" dominant-baseline="central">JEDCO sales</text>
+<text class="ns" x="578" y="178" text-anchor="middle" dominant-baseline="central">tariffs in US$</text>
+<line x1="663" y1="155" x2="728" y2="155" class="arr"/>
+<rect x="730" y="120" width="170" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="815" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="815" y="163" text-anchor="middle" dominant-baseline="central">5.4% access (2024)</text>
+<text class="ns" x="815" y="178" text-anchor="middle" dominant-baseline="central">0.7% rural</text>
+
+<!-- ROW 3: plants -->
+<path d="M105 190 L105 226 M68 226 L280 226 M68 226 L68 238 M172 226 L172 238 M280 226 L280 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="96" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="68"  y="258" text-anchor="middle" dominant-baseline="central">Ezra diesel</text>
+<text class="ns" x="68"  y="274" text-anchor="middle" dominant-baseline="central">79 MW (2026)</text>
+<text class="ns" x="68"  y="290" text-anchor="middle" dominant-baseline="central">+21 MW planned</text>
+<rect x="124" y="240" width="96" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="172" y="258" text-anchor="middle" dominant-baseline="central">Ezra solar</text>
+<text class="ns" x="172" y="274" text-anchor="middle" dominant-baseline="central">20 MW, 14 MWh</text>
+<text class="ns" x="172" y="290" text-anchor="middle" dominant-baseline="central">since 2025</text>
+<rect x="228" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="280" y="258" text-anchor="middle" dominant-baseline="central">Nesitu solar</text>
+<text class="ns" x="280" y="274" text-anchor="middle" dominant-baseline="central">20 MW, 35 MWh</text>
+<text class="ns" x="280" y="290" text-anchor="middle" dominant-baseline="central">not in service</text>
+
+<!-- ROW 3: line, owners, financiers, off-grid -->
+<rect x="348" y="240" width="136" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="416" y="258" text-anchor="middle" dominant-baseline="central">Uganda line</text>
+<text class="ns" x="416" y="274" text-anchor="middle" dominant-baseline="central">400 kV, planned</text>
+<text class="ns" x="416" y="290" text-anchor="middle" dominant-baseline="central">AfDB, EU finance</text>
+<line x1="416" y1="240" x2="416" y2="200" class="arrd"/>
+<text class="lbl" x="422" y="226">planned imports</text>
+<rect x="496" y="240" width="120" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="556" y="258" text-anchor="middle" dominant-baseline="central">SSEC</text>
+<text class="ns" x="556" y="274" text-anchor="middle" dominant-baseline="central">state utility</text>
+<text class="ns" x="556" y="290" text-anchor="middle" dominant-baseline="central">2011 act</text>
+<line x1="556" y1="240" x2="556" y2="200" class="arrd"/>
+<text class="lbl" x="562" y="226">48% owner</text>
+<rect x="628" y="240" width="128" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="692" y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="692" y="274" text-anchor="middle" dominant-baseline="central">IDA $50m (2023)</text>
+<text class="ns" x="692" y="290" text-anchor="middle" dominant-baseline="central">Egypt: town plants</text>
+<line x1="650" y1="240" x2="650" y2="200" class="arrd"/>
+<text class="lbl" x="656" y="226">grid extension</text>
+<rect x="768" y="240" width="132" height="72" rx="8" fill="#1A7A4A"/>
+<text class="nt" x="834" y="258" text-anchor="middle" dominant-baseline="central">Off-grid</text>
+<text class="ns" x="834" y="274" text-anchor="middle" dominant-baseline="central">IDA: clinic solar,</text>
+<text class="ns" x="834" y="290" text-anchor="middle" dominant-baseline="central">mini-grid pilot</text>
+<line x1="834" y1="240" x2="834" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / financiers</text>
+<rect x="176" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="190" y="349">Regulator</text>
+<rect x="256" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="270" y="349">Grid / regional</text>
+<rect x="368" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="382" y="349">SSEC / consumers</text>
+<rect x="486" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="500" y="349">Generation</text>
+<rect x="570" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="584" y="349">Distribution</text>
+<rect x="666" y="340" width="10" height="10" rx="2" fill="#1A7A4A"/><text class="lbl" x="680" y="349">Off-grid</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / finance / planned</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the South Sudanese electricity sector. Capacities from the Ministry of Energy and Dams (2026) and Ezra (2025); Nesitu status as of March 2026. Renk and the town plants are not shown.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Ezra, JEDCO and tariffs</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">JEDCO tariffs before and after 1 November 2025 (US$/kWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. JEDCO tariffs by customer category before and after the presidential order, in force from 1 November 2025. Sources: Sudans Post and Radio Tamazuj (2025).</p>
+<p>In March 2021 Ezra threatened to shut its plant, saying the government had missed over 85% of the payments due under the PPA over the previous 15 months. JEDCO cut tariffs by 13% in April 2025 on a ministry directive, and in May 2025 President Kiir set up a committee, chaired by the ministry's undersecretary, to review the PPA, the causes of high tariffs and the shareholding in JEDCO. In September 2025 he ordered the cuts in Fig. 6 and a restructuring of JEDCO so that SSEC would hold 60% and Ezra 40%. Ezra first objected, then applied the new tariffs from 1 November 2025. Reports in March 2026 still gave Ezra 52% of JEDCO.</p>
+
+<h3>4.2 Uganda line and Nesitu solar</h3>
+<p>The South Sudan–Uganda Power Interconnection Project was costed at UA 195.19m (about $260m) in May 2026, with the African Development Bank (AfDB) as lead financier, an EU grant of EUR 48.93m and a $31m gap in South Sudan's share. Uganda launched its section in September 2026 with African Development Fund financing of about $121m for 2026–2029, while the NBI's May 2026 brief listed construction and commissioning dates as to be determined. The NBI expects the line to raise access from about 7% to about 10%. The government's Nesitu solar plant, contracted to Elsewedy Electric in 2019, was declared complete in April 2024 but lacked funds for commissioning; in February 2026 the minister said it would supply Juba within four months.</p>
+
+<h3>4.3 Oil revenue and politics</h3>
+<p>Damage to the main export pipeline in Sudan in February 2024 stopped exports through it until April 2025. Average inflation was estimated at about 143% in FY2024/25, and the IMF agreed a nine-month staff-monitored programme in June 2025. In November 2025 a drone struck the Heglig oil facility near the border, which processes South Sudanese crude, and in December 2025 South Sudan's army deployed there under a reported three-way arrangement with Sudan's army and the Rapid Support Forces. The National Elections Commission has moved the general elections from 22 December 2026 to 11 February 2027.</p>
+
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>South Sudan has the lowest electrification rate in Africa — approximately 5.4% of its 12 million people have access to electricity. There is no national grid; the entire electricity system consists of a small diesel operation in Juba plus scattered isolated generators in provincial towns. This is not a development challenge — it is a near-total absence of modern energy infrastructure.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>Electricity in Juba costs USD 0.40–0.60/kWh from the grid and up to USD 1.50/kWh from informal vendors — among the most expensive in the world relative to local incomes. High costs reflect the diesel-dependent supply chain, which requires expensive fuel imports by road from Uganda. This cost structure is self-perpetuating: without a grid, there is no scale for cost reduction; without cost reduction, demand remains low.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>The Uganda–South Sudan 220 kV interconnector (Nimule–Juba) is the single highest-impact electricity infrastructure project for South Sudan. Uganda has surplus clean hydro; Juba needs reliable supply. The engineering is straightforward and the economics are workable. The binding constraint is South Sudan's political instability, which has prevented commitment from contractors and financiers for over a decade.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>Oil revenues — the primary source of government income — have not been invested in electricity infrastructure. The political economy of oil-state governance (elite capture, no fiscal incentive for public service delivery) explains why an oil exporter has the world's lowest electrification rate. Declining oil production and the 2023 Sudan war (which disrupted South Sudan's export pipeline) have eliminated even the theoretical fiscal resource for investment.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>The World Bank EASE project (USD 125 million) is the most credible current investment vehicle, focusing on solar hybrid supply for Juba, peri-urban mini-grids, and household solar. It will make a real difference for tens of thousands of households but is orders of magnitude below what nationwide electrification requires. Without peace, political stability, and a functioning government, no financing programme can deliver transformation.</div></div>
+  <div class="pt"><div class="pt-n">1</div><div>Ember puts capacity at 230 MW and generation at 560 GWh in 2024, 98% of it from oil, and 5.4% of people had access to electricity that year.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Juba depends on one private supplier, Ezra, whose diesel plant was generating 79 MW in January 2026 and whose 20 MW solar plant was launched in February 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>A presidential order cut JEDCO's tariffs, which are set in US dollars, by 6–10% from 1 November 2025 and called for SSEC to raise its share of JEDCO from 48% to 60%.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 400 kV line from Uganda, with a $31m gap in South Sudan's share of its financing in May 2026, would bring imported power to Juba for the first time.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Oil provided 90–95% of government revenue in 2026, and exports through the main pipeline across Sudan stopped from February 2024 to April 2025.</div></div>
 </div>
 
 <div class="sources"><strong>Sources</strong><br>
-World Bank — Electricity Access Scale-up and Expansion (EASE) South Sudan (P178566, 2022) &nbsp;·&nbsp; World Bank — Access to Electricity, South Sudan (2023) &nbsp;·&nbsp; IRENA South Sudan country profile &nbsp;·&nbsp; NELSAP — Regional Energy Access Improvement Project &nbsp;·&nbsp; IMF South Sudan Article IV 2024 &nbsp;·&nbsp; UNDP South Sudan energy sector &nbsp;·&nbsp; IEA Africa Energy Outlook 2022 — fragile states annex &nbsp;·&nbsp; Juba Monitor — electricity coverage reporting (2024) &nbsp;·&nbsp; Africa Energy Portal — South Sudan country page &nbsp;·&nbsp; USAID South Sudan energy &nbsp;·&nbsp; GSMA Mobile for Development — South Sudan off-grid solar
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Energy Sector Access and Institutional Strengthening Project (P178891), Project Appraisal Document and Financing Agreement (2023) &nbsp;·&nbsp; World Bank, South Sudan Economic Monitor (2025) &nbsp;·&nbsp; IMF, IMF and South Sudan reach agreement on 9-month staff-monitored program, Press Release 25/200 (2025) &nbsp;·&nbsp; Nile Basin Initiative (NELSAP-CU), South Sudan–Uganda Power Interconnection Project brief (2026) &nbsp;·&nbsp; Nile Post via AllAfrica, Uganda launches South Sudan power interconnection project (2026) &nbsp;·&nbsp; Eye Radio, Kiir forms committee to review electricity agreement (2025) &nbsp;·&nbsp; Eye Radio, Ezra bows to Presidential Order, power rates to drop November 1 (2025) &nbsp;·&nbsp; Eye Radio, JEDCO to cut power to several areas across Juba in rationing over global energy crisis (2026) &nbsp;·&nbsp; Eye Radio, Energy minister urges Ezra to expand power supply in Juba (2026) &nbsp;·&nbsp; Eye Radio, The South Sudan-Uganda power link: timeline, cost and impact (2026) &nbsp;·&nbsp; Eye Radio, South Sudan's oil lifeline is back, but the bigger questions remain (2026) &nbsp;·&nbsp; Eye Radio, Kiir says 20 MW Nesitu solar power plant ready for launch (2024) &nbsp;·&nbsp; Eye Radio, Renk restores Sudan-supplied power after two-week blackout (2025) &nbsp;·&nbsp; Sudans Post, Kiir slashes JEDCO tariffs, orders restructuring to make power affordable (2025) &nbsp;·&nbsp; Sudans Post, Energy minister inspects Nesitu solar project ahead of planned June launch (2026) &nbsp;·&nbsp; Radio Tamazuj, South Sudan's Kiir orders cut to Juba's electricity tariffs (2025) &nbsp;·&nbsp; Radio Tamazuj, Power outages in northern town of Renk (2025) &nbsp;·&nbsp; Radio Tamazuj, South Sudan launches $53 million energy access project (2025) &nbsp;·&nbsp; Radio Community, Rumbek gets 2.88 MW power supply (2026) &nbsp;·&nbsp; SolarQuarter, Ezra Group launches 20 MW solar project with 14 MWh storage (2025) &nbsp;·&nbsp; Ezra Construction and Development Group, Juba power plant shutdown notice (2021) &nbsp;·&nbsp; pv magazine, South Sudan to get 20 MW/35 MWh solar-plus-storage plant (2019) &nbsp;·&nbsp; Fana Broadcasting Corporate, Ethiopia, South Sudan ink MoU for power infrastructure integration (2022) &nbsp;·&nbsp; Dabanga, South Sudan army deploys to Heglig (2025) &nbsp;·&nbsp; Al Jazeera, South Sudan postpones general elections to February 2027 (2026)
 </div>
 </div>
 
 <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
+
+<script>
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/SSD.json)
+legend('leg1',['Oil and diesel','Solar'],['#7A7068','#FFD700']);
+const L1=['Oil and diesel','Solar'];
+const C1=['#7A7068','#FFD700'];
+const D1=[200,30];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[550,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[580,520,540,540,550,550,560,500,550,550];
+const sol=[0,0,0,0,0,10,10,10,10,10];
+const dem=[580,520,540,540,550,560,570,510,560,560];
+legend('leg3',['Oil and diesel','Solar','Demand'],['#7A7068','#FFD700','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil and diesel',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:sol,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: access to electricity, WDI 2024 (public/data/access.json)
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:['National','Urban','Rural'],datasets:[{data:[5.4,22.8,0.7],backgroundColor:['#1B3A5C','#2E75B6','#B7770D'],borderWidth:0,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:0,max:30,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}}}}});
+
+// Fig. 6: JEDCO tariffs before and after the presidential order, US$/kWh
+legend('leg5',['Before 1 Nov 2025','From 1 Nov 2025'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['Domestic, <100 kWh','Domestic, >100 kWh','Commercial','Industrial','Government'],datasets:[
+  {label:'Before 1 Nov 2025',data:[0.303,0.316,0.348,0.348,0.336],backgroundColor:'#B0B8C4'},
+  {label:'From 1 Nov 2025',data:[0.273,0.285,0.32,0.32,0.316],backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: $${c.parsed.y.toFixed(3)}/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,max:0.4,ticks:{color:tc,font:{size:10},callback:v=>'$'+v.toFixed(2)},grid:{color:gc},border:{display:false},title:{display:true,text:'US$/kWh',color:tc,font:{size:10}}}}}});
+</script>
 </body>
 </html>

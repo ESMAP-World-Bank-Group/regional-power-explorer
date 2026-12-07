@@ -335,6 +335,32 @@ def build_capacity(plants):
     return capacity
 
 
+def merge_units(plants):
+    """One row per plant. GIPT lists most thermal plants unit by unit: India's
+    Vindhyachal is 13 rows of 210 and 500 MW at one point. The map drew each
+    unit as its own circle, stacked, and the min-MW filter compared units, so a
+    4,760 MW plant vanished under an 800 MW floor. Units of a named plant with
+    the same fuel, status and point are summed here; `units` keeps their count
+    when there is more than one, and `year` the first unit's."""
+    out, by_key = [], {}
+    for p in plants:
+        key = (p.get("country"), p.get("name"), p.get("fuel"), p.get("status"),
+               p.get("lat"), p.get("lon")) if p.get("name") else None
+        m = by_key.get(key) if key else None
+        if m is None:
+            m = dict(p)
+            out.append(m)
+            if key:
+                by_key[key] = m
+            continue
+        if p.get("mw"):
+            m["mw"] = round((m.get("mw") or 0) + p["mw"], 1)
+        m["units"] = m.get("units", 1) + p.get("units", 1)
+        if p.get("year") and (not m.get("year") or p["year"] < m["year"]):
+            m["year"] = p["year"]
+    return out
+
+
 def load_regions(only=None):
     with open(DATA_DIR / "regions.yaml", encoding="utf-8") as f:
         regions = [r for r in yaml.safe_load(f)["regions"] if r["status"] == "available"]
@@ -557,9 +583,10 @@ if __name__ == "__main__":
 
         rid = region["id"]
         out_plants = OUT_DIR / f"region_plants_{rid}_gem.json"
+        merged = merge_units(sub)
         with open(out_plants, "w", encoding="utf-8") as f:
-            json.dump(sub, f, separators=(",", ":"), ensure_ascii=False)
-        print(f"  Saved {out_plants.name}")
+            json.dump(merged, f, separators=(",", ":"), ensure_ascii=False)
+        print(f"  Saved {out_plants.name}  ({len(merged)} plants from {len(sub)} units)")
 
         capacity = build_capacity(sub)
         out_cap = OUT_DIR / f"region_capacity_{rid}_gem.json"

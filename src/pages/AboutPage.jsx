@@ -17,8 +17,8 @@ const SOURCES = [
         version: 'Per country',
         updated: '2022–2025',
         freq:    'Annual',
-        coverage:'Most countries; source varies by country — see badge in Load tab',
-        quality: 'Variable — source reliability differs by country. Official TSO data where available; cross-validated estimates elsewhere.',
+        coverage:'Most countries; source per country',
+        quality: 'Variable. Official data where available, estimates elsewhere.',
         anchor:  '#method-demand',
         url:     'https://data.worldbank.org',
       },
@@ -29,13 +29,13 @@ const SOURCES = [
     rows: [
       {
         layer:   'Generation mix · installed capacity · demand',
-        source:  'Ember — Yearly Electricity Data',
+        source:  'Ember Yearly Electricity Data',
         abbr:    'Ember',
         version: 'Yearly release',
         updated: '2024–2025',
         freq:    'Annual',
-        coverage:'Most countries; the reference every country\'s series is checked against',
-        quality: 'Good — harmonised from national statistics. Small island states may be approximate.',
+        coverage:'Most countries',
+        quality: 'Good. Harmonised national statistics; small islands approximate.',
         url:     'https://ember-energy.org/data/yearly-electricity-data/',
       },
       {
@@ -46,7 +46,7 @@ const SOURCES = [
         updated: '2024–2025',
         freq:    'Annual / monthly',
         coverage:'European countries',
-        quality: 'Variable — metered TSO data. Trade flows are shown as reported. Annual generation and capacity totals often miss whole fuels (Norway\'s capacity was 11% of Ember\'s), so charts use Ember; ENTSO-E\'s finer split (reservoir vs run-of-river hydro, lignite vs hard coal, offshore wind) is kept for the AI assistant.',
+        quality: 'Variable. Trade flows as reported. Annual totals can miss whole fuels, so charts use Ember; the finer fuel split feeds the AI assistant.',
         url:     'https://transparency.entsoe.eu',
       },
       {
@@ -57,7 +57,7 @@ const SOURCES = [
         updated: '2024',
         freq:    'Annual',
         coverage:'Turkiye',
-        quality: 'Good — official national statistics. Files 9, 26, 63 from TEİAŞ statistical yearbook.',
+        quality: 'Good. Official statistics (yearbook files 9, 26, 63).',
         url:     'https://www.teias.gov.tr',
       },
       {
@@ -68,7 +68,7 @@ const SOURCES = [
         updated: '2024–2025',
         freq:    'Annual',
         coverage:'Azerbaijan',
-        quality: 'Good — official national statistics. Tables 5.3 & 5.4. Trade supplemented by Caliber.az / Galt & Taggart.',
+        quality: 'Good. Official statistics (tables 5.3, 5.4); trade also from Caliber.az and Galt & Taggart.',
         url:     'https://stat.gov.az',
       },
       {
@@ -79,7 +79,7 @@ const SOURCES = [
         updated: '2024–2025',
         freq:    'Annual',
         coverage:'Georgia',
-        quality: 'Good — ESCO annual electricity balance; trade from GNERC annual reports.',
+        quality: 'Good. ESCO electricity balance; trade from GNERC reports.',
         url:     'https://gnerc.org',
       },
     ],
@@ -95,7 +95,7 @@ const SOURCES = [
         updated: 'Continuous',
         freq:    'Daily',
         coverage:'Global',
-        quality: 'Variable — good density in Europe/Asia, sparse in Sub-Saharan Africa. Often missing MW values.',
+        quality: 'Variable. Dense in Europe and Asia, sparse in Sub-Saharan Africa; MW often missing.',
         url:     'https://www.openstreetmap.org',
       },
       {
@@ -106,18 +106,18 @@ const SOURCES = [
         updated: '2021',
         freq:    'Ad hoc',
         coverage:'Global (~35 k plants)',
-        quality: 'Good all-around coverage. Threshold ~1 MW. Frozen since 2021.',
+        quality: 'Good coverage from ~1 MW. Frozen since 2021.',
         url:     'https://datasets.wri.org/dataset/globalpowerplantdatabase',
       },
       {
         layer:   'Plants · status (operating / construction / planned)',
-        source:  'Global Energy Monitor — Global Integrated Power Tracker',
+        source:  'Global Energy Monitor, Global Integrated Power Tracker',
         abbr:    'GEM',
         version: '2026 release',
         updated: '2026',
         freq:    'Semi-annual',
-        coverage:'Global — fossil & RE trackers',
-        quality: 'Best for fossil fuels (unit-level). Actively maintained. Fetched by tools/prepare_gem.py.',
+        coverage:'Global',
+        quality: 'Best for fossil fuels. Unit-level; the map sums units per plant.',
         url:     'https://globalenergymonitor.org',
       },
     ],
@@ -133,7 +133,7 @@ const SOURCES = [
         updated: 'Continuous',
         freq:    'Daily',
         coverage:'Global',
-        quality: 'Best available open source. Coverage varies significantly by country.',
+        quality: 'Best open source. Coverage varies by country.',
         url:     'https://www.openstreetmap.org',
       },
     ],
@@ -149,7 +149,7 @@ const SOURCES = [
         updated: '~2022–2023',
         freq:    'Annual',
         coverage:'Global',
-        quality: 'Official national statistics. Some countries report with 1–3 year lag.',
+        quality: 'Official statistics; some lag 1–3 years.',
         url:     'https://trackingsdg7.esmap.org',
       },
     ],
@@ -164,8 +164,8 @@ const SOURCES = [
         version: '—',
         updated: '2022–2024',
         freq:    'Irregular',
-        coverage:'Partial — not all countries covered',
-        quality: 'Compiled manually. Precision varies. Use as indicative only.',
+        coverage:'Partial',
+        quality: 'Compiled manually. Indicative only.',
         url:     'https://www.irena.org',
       },
     ],
@@ -181,7 +181,7 @@ const SOURCES = [
         updated: '2020',
         freq:    'Ad hoc (tools/prepare_re.py)',
         coverage:'Global up to 60°N',
-        quality: 'Good — official country statistics over every ~250 m cell: mean, median, best 10%.',
+        quality: 'Good. Atlas country statistics (~250 m cells): mean, median, best 10%.',
         anchor:  '#method-solar',
         url:     'https://globalsolaratlas.info',
       },
@@ -193,7 +193,7 @@ const SOURCES = [
         updated: '2025',
         freq:    'Ad hoc (tools/prepare_re.py)',
         coverage:'Global',
-        quality: 'Good — 250 m model, averaged over the World Bank country outline, weighted by area.',
+        quality: 'Good. 250 m model, area-weighted over the country.',
         anchor:  '#method-wind',
         url:     'https://globalwindatlas.info',
       },
@@ -205,7 +205,7 @@ const SOURCES = [
         updated: '—',
         freq:    'Ad hoc (tools/prepare_re.py)',
         coverage:'Global',
-        quality: 'Variable — coarse (0.5–1°) cells at up to 12 points per country; only the seasonal shape is used.',
+        quality: 'Variable. Coarse cells (0.5–1°); only the seasonal shape is used.',
         anchor:  '#method-wind',
         url:     'https://power.larc.nasa.gov',
       },
@@ -217,7 +217,7 @@ const SOURCES = [
         updated: '~2022',
         freq:    'Annual',
         coverage:'Global',
-        quality: 'Good — official national statistics. Some lag.',
+        quality: 'Good. Official statistics, some lag.',
         url:     'https://data.worldbank.org',
       },
     ],
@@ -384,8 +384,7 @@ export default function AboutPage() {
             Data Sources
           </h1>
           <p style={{ fontSize: '0.75rem', color: t.muted, maxWidth: 620, lineHeight: 1.65 }}>
-            The Regional Explorer aggregates open-access data from multiple sources.
-            Coverage and accuracy vary by region; all figures are indicative.
+            Open data from many sources. All figures are indicative.
           </p>
           {meta && (
             <div style={{
@@ -486,8 +485,7 @@ export default function AboutPage() {
             Methodology &amp; Estimations
           </h2>
           <p style={{ fontSize: '0.72rem', color: t.muted, maxWidth: 660, lineHeight: 1.65, marginBottom: 32 }}>
-            Some indicators displayed in the tool are not directly sourced but derived or estimated.
-            This section documents the methods used so that results can be correctly interpreted.
+            How derived and estimated figures are computed.
           </p>
 
           {/* §1 Electricity Demand */}
@@ -496,17 +494,17 @@ export default function AboutPage() {
               Electricity Demand
             </h3>
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              Annual demand is displayed in TWh/year in the Load tab. Data is sourced in the following priority order:
+              Annual demand (TWh) in the Load tab, in order of priority:
             </p>
             <ol style={{ paddingLeft: 18, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
-                <strong style={{ color: t.lbl }}>National supply data file</strong> — per-country JSON with figures
-                from Ember or, for a few countries, national statistics (TEİAŞ, SSC Azerbaijan, GSE Georgia, SIAT). Each file indicates its source; the Load tab displays
-                an <em>Official</em> or <em>Estimated</em> badge accordingly.
+                <strong style={{ color: t.lbl }}>National supply file</strong>: Ember, or national statistics
+                for a few countries (TEİAŞ, SSC Azerbaijan, GSE Georgia, SIAT). The Load tab shows
+                an <em>Official</em> or <em>Estimated</em> badge.
               </li>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
-                <strong style={{ color: t.lbl }}>WB WDI fallback</strong> — when no supply file exists, national
-                demand is derived from two World Bank WDI indicators:
+                <strong style={{ color: t.lbl }}>WDI fallback</strong>: with no supply file, demand comes
+                from two World Bank WDI indicators:
               </li>
             </ol>
             <Formula t={t} label="National demand · WDI fallback"
@@ -517,30 +515,25 @@ export default function AboutPage() {
               ]} />
 
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              <strong style={{ color: t.lbl }}>Demand projection.</strong> When at least 3 years of data are
-              available, an OLS (ordinary least squares) linear trend is fitted and extrapolated 10 years forward.
-              The projected series is shown as a dashed line labelled "Linear extrap." It is a mechanical trend
-              extension — not a scenario forecast. Actual demand will differ based on economic growth, efficiency,
-              and structural change.
+              <strong style={{ color: t.lbl }}>Demand projection.</strong> With 3 or more years of data, a
+              linear (OLS) trend is extended 11 years as a dashed line. A mechanical trend, not a forecast.
             </p>
             <Formula t={t} label="Demand projection · linear trend"
               eq="E(t) = m·t + b     (OLS fit on historical series)"
               note={[
                 'm, b  estimated by minimising Σ(E_obs − E_fit)²',
-                'projected for t = last_year + 1 … last_year + 10',
+                'projected for t = last_year + 1 … last_year + 11',
               ]} />
 
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              <strong style={{ color: t.lbl }}>Peak demand estimation.</strong> When peak demand is not directly
-              available in the data, it is estimated from annual consumption using an assumed load factor (LF).
-              Results are flagged with a ~ prefix and labelled "est. LF = 55%".
+              <strong style={{ color: t.lbl }}>Peak demand.</strong> When missing, estimated from annual
+              demand with an assumed load factor (LF) and shown with a ~ prefix.
             </p>
             <Formula t={t} label="Peak demand · load factor"
               eq="P_peak [GW] = E_annual [TWh] × 1000 / (8760 h × LF)"
               note={['LF = 0.55  (assumed; typical developing-grid range 0.40–0.75)']} />
             <p style={{ fontSize: '0.62rem', color: t.lblMuted, fontStyle: 'italic', lineHeight: 1.6 }}>
-              The load factor assumption is a rough approximation. For countries with strong seasonal
-              variation or high AC penetration, actual LF may be significantly lower.
+              A rough assumption: LF is often lower with strong seasons or heavy air conditioning.
             </p>
           </div>
 
@@ -550,14 +543,13 @@ export default function AboutPage() {
               Solar Irradiance Resources
             </h3>
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              The RE Resources tab shows each country&rsquo;s{' '}
+              The RE Resources tab shows{' '}
               <a href="https://globalsolaratlas.info" target="_blank" rel="noopener noreferrer"
                 style={{ color: 'rgba(74,143,204,0.85)', textDecoration: 'none' }}>
                 Global Solar Atlas
               </a>{' '}
-              (ESMAP / World Bank) country statistics: the mean, median and best 10% of every ~250 m cell
-              in the country, for GHI, DNI and PV output (PVOUT). They are published as daily totals and
-              shown as yearly ones; the PV capacity factor follows from PVOUT:
+              (ESMAP / World Bank) country statistics: mean, median and best 10% of all ~250 m cells, for
+              GHI, DNI and PV output (PVOUT). Daily totals are shown as yearly ones:
             </p>
             <Formula t={t} label="Solar · annual totals and PV capacity factor"
               eq={[
@@ -569,8 +561,7 @@ export default function AboutPage() {
                 'The atlas stops at 60°N, so Finland and Iceland have no solar figures.',
               ]} />
             <p style={{ fontSize: '0.62rem', color: t.lblMuted, fontStyle: 'italic', lineHeight: 1.6 }}>
-              The monthly GHI chart takes its seasonal shape from NASA POWER (see below) and is scaled
-              so that its average equals the atlas figure. For site assessment, use the atlas itself.
+              Monthly GHI: NASA POWER shape, scaled to the atlas average. For site assessment, use the atlas.
             </p>
           </div>
 
@@ -580,15 +571,14 @@ export default function AboutPage() {
               Wind Resource at 100 m
             </h3>
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              Wind figures come from the{' '}
+              From the{' '}
               <a href="https://globalwindatlas.info" target="_blank" rel="noopener noreferrer"
                 style={{ color: 'rgba(74,143,204,0.85)', textDecoration: 'none' }}>
                 Global Wind Atlas
               </a>{' '}
-              v4 (DTU / ESMAP) at 100 m above ground: mean wind speed, power density and the capacity factor
-              of an IEC class 2 turbine. Its country rasters are read at a reduced resolution (about 1–8 km
-              cells, depending on country size), clipped to the World Bank country outline, and averaged
-              with each cell weighted by its area:
+              v4 (DTU / ESMAP) at 100 m: mean speed, power density and the capacity factor of an IEC
+              class 2 turbine. Rasters are read at 1–8 km, clipped to the country outline and
+              weighted by cell area:
             </p>
             <Formula t={t} label="Wind · area-weighted country average"
               eq="mean = Σ (value × cos latitude) / Σ cos latitude   over cells inside the outline"
@@ -597,19 +587,16 @@ export default function AboutPage() {
                 'Capacity factor is modelled for one turbine type everywhere; real fleets usually run lower.',
               ]} />
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              <strong style={{ color: t.lbl }}>Monthly profiles</strong> — the seasonal shape of solar and
-              wind comes from the{' '}
+              <strong style={{ color: t.lbl }}>Monthly profiles.</strong> Seasonal shape from the{' '}
               <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener noreferrer"
                 style={{ color: 'rgba(74,143,204,0.85)', textDecoration: 'none' }}>
                 NASA POWER
               </a>{' '}
-              climatology (ALLSKY_SFC_SW_DWN and WS50M) at up to 12 points spread over the country.
-              Only the shape is kept: each profile is scaled so that its average equals the atlas figure.
+              climatology (ALLSKY_SFC_SW_DWN, WS50M) at up to 12 points per country, scaled to the
+              atlas average.
             </p>
             <p style={{ fontSize: '0.62rem', color: t.lblMuted, fontStyle: 'italic', lineHeight: 1.6 }}>
-              All figures are computed ahead of time by tools/prepare_re.py, so the tab makes no request
-              outside the explorer. They are long-term averages and change only when the atlases publish
-              new versions.
+              Long-term averages, precomputed by tools/prepare_re.py.
             </p>
           </div>
 
@@ -619,17 +606,8 @@ export default function AboutPage() {
               Daily Load Profile
             </h3>
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, maxWidth: 660 }}>
-              Hourly demand shape data is available only for countries with ENTSO-E metered data
-              (EU member states and a set of neighbouring TSOs: Turkiye, Georgia, Armenia, Azerbaijan,
-              Balkans, and North Africa HVDC partners). For these, the Load tab displays a typical
-              European weekday profile — a 24-hour shape normalised to a peak index of 100, derived
-              from ENTSO-E historical averages. The shape reflects a characteristic mid-morning plateau
-              and an evening peak around 18–20h.
-            </p>
-            <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginTop: 10, maxWidth: 660 }}>
-              For all other countries, no hourly profile is available and the panel shows
-              "No load profile available for this country." National TSO reports or IRENA country profiles
-              are the best alternative sources for countries outside the ENTSO-E zone.
+              Countries with ENTSO-E data get a typical European weekday shape: 24 hours, peak = 100,
+              from ENTSO-E averages. Other countries have no profile.
             </p>
           </div>
         </div>
@@ -651,21 +629,18 @@ export default function AboutPage() {
             Limitations &amp; Disclaimer
           </h2>
           <p style={{ fontSize: '0.72rem', color: t.muted, maxWidth: 640, lineHeight: 1.65, marginBottom: 18 }}>
-            This tool aggregates third-party open data for analytical reference. Figures are
-            indicative — a good basis for an overview and for data collection; where they inform
-            planning or investment decisions, cross-check the key ones against the relevant
-            national sources where feasible.
+            Third-party open data, for reference. Figures are indicative: check key ones against
+            national sources before using them for planning or investment decisions.
           </p>
           <ul style={{ listStyle: 'none', paddingLeft: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 11 }}>
             {[
-              'Data is indicative only. Figures reflect the reference year of each source and may be 1–3 years behind current conditions.',
-              'Coverage varies significantly by country. SIDS and fragile states have the most data gaps — supply data is often partial, grid data sparse, and tariff figures may be absent.',
-              'Power plant databases (GPPD v1.3, GEM) typically omit plants below ~1 MW and may not reflect recent commissioning or decommissioning.',
-              'Grid and infrastructure layers from OpenStreetMap are community-maintained: coverage and currency vary by region — some areas are richly mapped and current, others sparse or several years out of date.',
-              'Electricity tariff data sourced from GlobalPetrolPrices.com is indicative only and may not reflect current regulated rates. Licence terms are under review.',
-              'Load profiles are available only for countries with ENTSO-E hourly data. For all other countries the Load tab shows no intraday profile.',
-              'Parts of this tool — narrative text and country summaries in particular — were drafted with AI assistance and have not been fully fact-checked. AI-generated text can state wrong figures confidently and can mis-handle contested or politically sensitive topics. Do not cite it as a source.',
-              'Country boundaries are sourced from the World Bank Official Boundaries dataset (Admin 0) and are shown for reference purposes only. Areas the Bank attributes to no country — Western Sahara, Abyei, Arunachal Pradesh, the Kashmir area north of the line of control, the Kuril Islands and the UN buffer zone in Cyprus — are drawn as land belonging to no country. Their land boundaries, and the national boundaries the Bank itself draws broken, carry the dashed, tightly dashed and dotted styles of the Bank’s own reference map. Boundaries, colours, denominations and any other information shown do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of any boundary or territorial delimitation.',
+              'Figures reflect each source’s reference year and may be 1–3 years old.',
+              'Coverage varies by country. Small island and fragile states have the most gaps.',
+              'Plant databases (GPPD, GEM) usually omit plants under ~1 MW and may miss recent changes.',
+              'OpenStreetMap grid layers are community-maintained; some areas are sparse or out of date.',
+              'Tariffs (GlobalPetrolPrices.com) are indicative and may differ from current regulated rates. Licence terms are under review.',
+              'Parts of this tool, notably the country notes, were drafted with AI assistance and are not fully fact-checked. They can contain wrong figures or mishandle sensitive topics. Do not cite them as a source.',
+              'Country boundaries are sourced from the World Bank Official Boundaries dataset (Admin 0) and are shown for reference purposes only. Areas the Bank attributes to no country (Western Sahara, Abyei, Arunachal Pradesh, the Kashmir area north of the line of control, the Kuril Islands and the UN buffer zone in Cyprus) are drawn as land belonging to no country. Their land boundaries, and the national boundaries the Bank itself draws broken, carry the dashed, tightly dashed and dotted styles of the Bank’s own reference map. Boundaries, colours, denominations and any other information shown do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of any boundary or territorial delimitation.',
               'The findings, interpretations, and conclusions expressed in this tool are those of the author(s) alone. They do not represent the views of any institution, its governing bodies, or the governments they represent, and carry no institutional endorsement.',
             ].map((item, i) => (
               <li key={i} style={{ position: 'relative', paddingLeft: 18, fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>

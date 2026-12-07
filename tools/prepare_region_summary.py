@@ -16,9 +16,10 @@ Outputs (public/data/cache/):
         plants.<source>  per plant source present ('osm', 'gppd', 'gem'):
                          count    number of plants
                          fuels    distinct fuel names
-                         top_mw   the 151 largest capacities (MW), descending --
+                         top_mw   the 401 largest capacities (MW) of plants not
+                                  planned (those start hidden), descending --
                                   enough for adaptiveMinMw() in src/constants.js,
-                                  which caps the map at the ~150 largest plants
+                                  which caps the map at the ~400 largest plants
         lines.tiles      true when public/data/tiles/region_lines_<id>.pmtiles
                          exists (prepare_line_tiles.py); the page then draws
                          the lines from it and needs no lines first pass
@@ -28,7 +29,7 @@ Outputs (public/data/cache/):
     region_lines_<id>_first.geojson    lines of 220 kV and up
     region_plants_<id>[_gppd|_gem]_first.geojson
                          the plants the map shows at first: those at or above
-                         the starting min-MW, which the page takes from OSM
+                         the starting min-MW of that source
         Only for files over FIRST_PASS_BYTES that the cut makes much smaller
         (Europe's 110-150 kV lines are 2/3 of its 21 MB). The region page draws
         the first-pass file, then swaps in the full one, which stays the file
@@ -44,10 +45,10 @@ from pathlib import Path
 CACHE = Path(__file__).resolve().parents[1] / "public" / "data" / "cache"
 TILES = CACHE.parent / "tiles"
 SOURCES = {"": "osm", "_gppd": "gppd", "_gem": "gem"}
-TOP = 151
 FIRST_PASS_BYTES = 5_000_000
 FIRST_KV = 220_000
-MAX_MARKERS = 150
+MAX_MARKERS = 400  # REGION_MAX_PLANTS in src/constants.js
+TOP = MAX_MARKERS + 1
 
 
 def adaptive_min_mw(mws):
@@ -89,23 +90,23 @@ def summarise(region):
             lines.with_name(lines.name.replace(".geojson", "_first.geojson")).unlink(missing_ok=True)
         elif write_first_pass(lines, feats, lambda p: (p.get("v") or 0) >= FIRST_KV):
             out["lines"]["first"] = True
-    floor = 0
     for suffix, name in SOURCES.items():
         path = CACHE / f"region_plants_{region}{suffix}.geojson"
         if not path.exists():
             continue
         feats = features(path)
         props = [f.get("properties") or {} for f in feats]
-        mws = sorted((p.get("mw") or 0 for p in props if (p.get("mw") or 0) > 0), reverse=True)
+        # Planned plants start hidden, so they do not count towards the cap.
+        mws = sorted((p.get("mw") or 0 for p in props
+                      if (p.get("mw") or 0) > 0 and p.get("status") != "planned"), reverse=True)
         out["plants"][name] = {
             "count": len(feats),
             "fuels": sorted({p["fuel"] for p in props if p.get("fuel")}),
             "top_mw": mws[:TOP],
         }
-        # The page's starting min-MW comes from OSM's capacities whichever
-        # source it opens on, so every source's first pass is cut there.
-        if name == "osm":
-            floor = adaptive_min_mw(mws)
+        # The page's starting min-MW comes from the source it opens on, so
+        # each source's first pass is cut at its own floor.
+        floor = adaptive_min_mw(mws)
         if floor and write_first_pass(path, feats, lambda p: (p.get("mw") or 0) >= floor):
             out["plants"][name]["first"] = True
     return out

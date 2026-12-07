@@ -101,14 +101,16 @@ function aggregateNetTrade(tradeByIso, members) {
   // Members with usable bilateral flows
   const have = [];
   // Members absent from the chart, split by reason. "isolated" = no
-  // interconnection at all (a real zero); "unreported" = interconnected but no
-  // usable series in the source. Conflating the two would let a reader conclude
-  // that a country does not trade when in fact nobody declared its flows.
-  const isolated = [], unreported = [];
+  // interconnection at all (a real zero); "joint" = flows published inside a
+  // neighbour's figures (Kosovo in Serbia's block, Luxembourg in DE-LU);
+  // "unreported" = interconnected but no usable series in the source.
+  // Conflating them would let a reader conclude that a country does not trade
+  // when in fact nobody declared its flows.
+  const isolated = [], joint = [], unreported = [];
   members.forEach(({ iso, name }, i) => {
     const d = tradeByIso[iso];
     if (!d) { unreported.push(iso); return; }
-    if (d.status) { isolated.push(iso); return; }
+    if (d.status) { (d.status === 'merged' ? joint : isolated).push(iso); return; }
     const imp = d.imports || {}, exp = d.exports || {};
     if (!Object.keys(imp).length && !Object.keys(exp).length) { unreported.push(iso); return; }
     const net = {};
@@ -124,27 +126,22 @@ function aggregateNetTrade(tradeByIso, members) {
   // Strict common window across members that have data → no jump.
   const start = Math.max(...have.map(r => r.years[0]));
   const end   = Math.min(...have.map(r => r.years[r.years.length - 1]));
-  if (start > end) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, unreported };
+  if (start > end) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, joint, unreported };
   const years = [];
   for (let y = start; y <= end; y++) years.push(y);
   const rows = have.map(({ iso, name, net, color }) => ({ iso, name, color, net }));
-  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, unreported };
+  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, joint, unreported };
 }
 
-// Spells out which members are missing and why, so an absent country is never
-// read as a country that does not trade. Interconnectors between two unreported
-// members (e.g. OMVS, CLSG in West Africa) are invisible on this chart.
-function missingNote(net) {
-  const bits = [];
-  if (net.unreported?.length) {
-    bits.push(`No usable series for ${net.unreported.join(', ')} — absent from the chart, `
-            + 'which is not the same as no trade: flows between two such members do not appear at all');
-  }
-  if (net.isolated?.length) {
-    bits.push(`${net.isolated.join(', ')} ${net.isolated.length > 1 ? 'have' : 'has'} no cross-border interconnection`);
-  }
-  return bits.length ? bits.join('. ') + '.' : '';
-}
+// Members absent from a chart are named on hover, so an absent country is never
+// read as a country that does not trade. Members with no data mark the chart
+// "Incomplete" (interconnectors between two of them, e.g. OMVS or CLSG in West
+// Africa, are invisible). Isolated members are a real zero and jointly reported
+// ones sit inside a neighbour's figures: neither makes the chart incomplete.
+const absentTip = net => [
+  net.isolated?.length && `No interconnection: ${net.isolated.join(', ')}`,
+  net.joint?.length && `Reported jointly: ${net.joint.join(', ')}`,
+].filter(Boolean).join('\n');
 
 // ── hover wrapper + tooltip ───────────────────────────────────────────────────
 function HoverChart({ t, render, tooltip }) {
@@ -198,7 +195,10 @@ function NetTradeChart({ data, hidden, hoveredYi, onHover, t }) {
 
   return (
     <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', overflow: 'visible' }}>
-      <text transform={`translate(8,${pT + iH / 2}) rotate(-90)`} textAnchor="middle" fill={t.lblMuted} fontSize={6}>GWh net</text>
+      {[[posH, pT + posH / 2, 'Net imports, GWh', 'Imports'], [negH, zeroY + negH / 2, 'Net exports, GWh', 'Exports']]
+        .map(([h, y, long, short]) => h > 30 && (
+          <text key={short} transform={`translate(8,${y}) rotate(-90)`} textAnchor="middle" fill={t.lblMuted} fontSize={6}>{h > 60 ? long : short}</text>
+        ))}
       {posTicks.slice(1).map(tk => (
         <g key={`p${tk}`}>
           <line x1={pL} x2={pL + iW} y1={toY(tk)} y2={toY(tk)} stroke={t.panelBorder} strokeWidth={0.4} strokeDasharray="2,3" />
@@ -340,7 +340,6 @@ function SideLegend({ t, onAll, onNone, children }) {
   };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <span style={{ fontSize: '0.45rem', color: '#8A94A6', lineHeight: 1, marginBottom: 1, userSelect: 'none' }}>click to filter</span>
       {(onAll || onNone) && (
         <div style={{ display: 'flex', gap: 3, marginBottom: 2 }}>
           <button onClick={onAll} style={mini}>All</button>
@@ -389,7 +388,7 @@ export default function RegionSupplyTrade({ region, theme }) {
     )).then(results => {
       if (cancelled) return;
       const sup = [], trd = {};
-      results.forEach(([s, tr], i) => { if (s) sup.push(s); trd[members[i].iso] = tr; });
+      results.forEach(([s, tr], i) => { if (s) sup.push({ ...s, iso: members[i].iso }); trd[members[i].iso] = tr; });
       setSupplies(sup); setTradeByIso(trd);
     });
     return () => { cancelled = true; };
@@ -400,9 +399,12 @@ export default function RegionSupplyTrade({ region, theme }) {
   }
 
   const members = region.countries.map(c => ({ iso: c.iso, name: c.name }));
-  const memberCount = members.length;
   const supplySec = aggregateSupply(supplies, view);
   const net = aggregateNetTrade(tradeByIso, members);
+  const withSupply = new Set(supplies.filter(s => s?.[view]?.years?.length).map(s => s.iso));
+  const noSupply = members.map(m => m.iso).filter(iso => !withSupply.has(iso));
+  // All members island systems (Pacific SIDS): say so rather than "No data".
+  const noLinks = members.every(m => tradeByIso[m.iso]?.status === 'none');
 
   // ── exports (match the charts above) ──────────────────────────────────────
   const slug = (region.id || region.name || 'region').toString().toLowerCase().replace(/\s+/g, '_');
@@ -500,22 +502,18 @@ export default function RegionSupplyTrade({ region, theme }) {
                 </SideLegend>
               }
             />
-            <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginTop: 6, lineHeight: 1.5 }}>
-              Common years {supplySec.window[0]}–{supplySec.window[1]} · {supplySec.nMembers}/{memberCount} countries with data
-              {supplySec.demand ? ' · dashed line = electricity demand' : ''}. Window kept identical for all members to avoid coverage jumps.
-            </p>
-            <ChartCaption sources={supplySec.sources} t={t} />
+            <ChartCaption sources={supplySec.sources} missing={noSupply} t={t} />
           </>
         ) : (
           <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>
-            {supplySec ? 'Not enough overlapping years across members for a comparable series.' : `No ${view} data available.`}
+            {supplySec ? 'No common years' : 'No data'}
           </p>
         )}
       </div>
 
       {/* ── Cross-border trade: net by country (below) ── */}
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 14 }}>
-        <span style={secStyle(t)}>Cross-border Trade · Net Position by Country</span>
+        <span style={secStyle(t)}>Net Trade by Country</span>
         {net && net.years.length ? (
           <>
             <ChartRow
@@ -529,23 +527,19 @@ export default function RegionSupplyTrade({ region, theme }) {
                 </SideLegend>
               }
             />
-            <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginTop: 6, lineHeight: 1.5 }}>
-              Net imports (imports − exports) per member. Above zero = net importer, below = net exporter.
-              Common years {net.window[0]}–{net.window[1]} · {net.nMembers}/{memberCount} countries with data (window kept identical for all to avoid jumps).
-            </p>
-            <ChartCaption sources={net.sources} t={t} extra={missingNote(net)} />
+            <ChartCaption sources={net.sources} missing={net.unreported} extra={absentTip(net)} t={t} />
           </>
         ) : (
           <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>
-            {net ? 'Not enough overlapping years across members for a comparable series.' : 'No trade data available for this region.'}
+            {net ? 'No common years' : noLinks ? 'No interconnection' : 'No data'}
           </p>
         )}
       </div>
 
-      {/* ── Export the data behind these charts ── */}
+      {/* ── Export the data behind these charts. No heading: the page's own
+          Export Data section follows right below. ── */}
       {(supplySec || net) && (
         <div style={{ marginTop: 16, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-          <span style={secStyle(t)}>Export Data</span>
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {aggregateSupply(supplies, 'generation') && <button style={dlBtn} onClick={() => exportSupply('generation')}>Generation CSV</button>}
             {aggregateSupply(supplies, 'capacity') && <button style={dlBtn} onClick={() => exportSupply('capacity')}>Capacity CSV</button>}

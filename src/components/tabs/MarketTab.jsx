@@ -97,7 +97,7 @@ export default function MarketTab({ iso, theme }) {
   }, [block]);
 
   if (loading) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8 }}>Loading…</p>;
-  if (!data)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No market data available for this country.</p>;
+  if (!data)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No data</p>;
 
   const unit = block?.unit || 'TL/MWh';
 

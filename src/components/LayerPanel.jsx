@@ -256,17 +256,12 @@ export default function LayerPanel({
           {(() => {
             const rel = sourceReliability(regionId, plantSource, iso);
             return rel ? (
-              <p style={{ fontSize: '0.44rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 3, lineHeight: 1.3 }}>
+              <p title={rel.label} style={{ fontSize: '0.44rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 3, lineHeight: 1.3 }}>
                 <span style={{ color: rel.color, fontSize: '0.5rem', lineHeight: 1, flexShrink: 0 }}>●</span>
-                <span>~{rel.pct}% of capacity · {rel.label}</span>
+                <span>~{rel.pct}% of capacity</span>
               </p>
             ) : null;
           })()}
-          {gemAvailable === false && (
-            <p style={{ fontSize: '0.44rem', color: '#B8860B', fontStyle: 'italic', marginBottom: 4 }}>
-              GEM: run prepare_gem.py
-            </p>
-          )}
         </>
       )}
 

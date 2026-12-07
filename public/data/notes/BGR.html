@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bulgaria Electricity Sector — Briefing Note</title>
+<title>Bulgaria Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,8 +26,7 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
@@ -48,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -70,636 +64,352 @@
 <body>
 <div class="page">
 
-  <!-- HEADER -->
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Bulgaria</div>
-    <div class="doc-sub">EU member · ENTSO-E synchronous grid · Southeast Europe's largest electricity exporter</div>
-  </div>
-
-  <!-- KPI ROW -->
-  <div class="kpi-row">
-    <div class="kpi">
-      <div class="kpi-val">~13 GW</div>
-      <div class="kpi-lbl">Installed capacity</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">~42 TWh</div>
-      <div class="kpi-lbl">Annual generation</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">~33%</div>
-      <div class="kpi-lbl">Nuclear share</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">#1 SE Eur.</div>
-      <div class="kpi-lbl">Largest regional exporter</div>
-    </div>
-  </div>
-
-  <!-- BODY -->
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div class="body">
-
-    <!-- GENERATION MIX -->
-    <h2>Generation Mix (2024 estimates)</h2>
-    <p>Bulgaria's generation profile is anchored by two nuclear units at Kozloduy and a large lignite complex in the Maritza East basin, supplemented by hydro and rapidly growing renewables. The country generates far more power than it consumes domestically, exporting 8–12 TWh per year across five border interconnections.</p>
-
-    <div class="chart-grid-2">
-      <!-- Donut: share of generation by TWh -->
-      <div>
-        <div class="chart-title">Generation by source — TWh</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">42 TWh</div>
-            <div class="chart-center-lbl">total</div>
-          </div>
-        </div>
-        <p class="fig-caption">Sources: EWRC, ESO EAD Annual Report 2024 (estimates)</p>
-      </div>
-
-      <!-- Donut: installed capacity GW -->
-      <div>
-        <div class="chart-title">Installed capacity by source — GW</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~13 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Sources: EWRC, Kozloduy NPP EAD, ESO EAD</p>
-      </div>
-    </div>
-
-    <h3>Generation detail</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Source</th>
-          <th>TWh (2024 est.)</th>
-          <th>Share</th>
-          <th>Capacity (MW)</th>
-          <th>Key assets</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Nuclear</strong></td>
-          <td>~14</td>
-          <td>33%</td>
-          <td>2 000</td>
-          <td>Kozloduy NPP Units 5 &amp; 6 (2× VVER-1000)</td>
-        </tr>
-        <tr>
-          <td><strong>Coal (lignite)</strong></td>
-          <td>~12</td>
-          <td>28%</td>
-          <td>~3 500</td>
-          <td>AES Galabovo, ContourGlobal Maritsa East 3, TPP Maritsa East 2</td>
-        </tr>
-        <tr>
-          <td><strong>Hydro</strong></td>
-          <td>~5</td>
-          <td>12%</td>
-          <td>~3 300</td>
-          <td>NEK / EVN reservoir &amp; run-of-river assets</td>
-        </tr>
-        <tr>
-          <td><strong>Solar PV</strong></td>
-          <td>~4</td>
-          <td>10%</td>
-          <td>~2 500</td>
-          <td>Distributed utility &amp; rooftop; accelerating</td>
-        </tr>
-        <tr>
-          <td><strong>Wind</strong></td>
-          <td>~4</td>
-          <td>10%</td>
-          <td>~1 700</td>
-          <td>North Bulgaria plains; offshore pipeline emerging</td>
-        </tr>
-        <tr>
-          <td><strong>Gas (CCGT/OCGT)</strong></td>
-          <td>~3</td>
-          <td>7%</td>
-          <td>~900</td>
-          <td>Various IPPs; backup/balancing role</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- MARKET STRUCTURE -->
-    <h2>Market Structure &amp; Regulation</h2>
-    <p>Bulgaria joined the EU in 2007 and operates within the ENTSO-E Continental Europe synchronous area. The power sector is partially liberalised: a wholesale day-ahead market via <strong>IBEX</strong> (Independent Bulgarian Energy Exchange, launched 2016) coexists with regulated tariffs for households and certain industrials.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> EWRC (Energy and Water Regulatory Commission) — sets network tariffs, approves generation licences, oversees retail.</li>
-      <li><strong>TSO:</strong> ESO EAD (Electroenergien Sistemen Operator) — state-owned; operates transmission, manages balancing, interfaces with ENTSO-E.</li>
-      <li><strong>DSOs:</strong> EVN Bulgaria (Austrian), CEZ (Czech, largely acquired by Électricité de France subsidiaries), and Elektrohold (private).</li>
-      <li><strong>Wholesale market:</strong> IBEX day-ahead and intraday; Bulgaria participates in the EU single day-ahead coupling (SDAC).</li>
-      <li><strong>Vertically integrated legacy:</strong> National Electricity Company (NEK EAD) remains dominant in hydro, wholesale import/export, and as single buyer for regulated consumers.</li>
-    </ul>
-
-    <div class="callout">
-      Bulgaria's electricity prices have historically ranked among the lowest in the EU — a consequence of cheap Maritza lignite and fully amortised nuclear assets at Kozloduy. EU carbon pricing (ETS) is now rapidly eroding this advantage and making all coal plant uneconomical.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-
-        <!-- Background lanes -->
-        <rect x="0" y="0" width="760" height="340" fill="#F4F5F7" rx="8"/>
-
-        <!-- Lane labels -->
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600" letter-spacing="0.07em" text-transform="uppercase">REGULATION</text>
-        <text x="12" y="92" font-size="9.5" fill="#8A94A6" font-weight="600" letter-spacing="0.07em">TRANSMISSION</text>
-        <text x="12" y="162" font-size="9.5" fill="#8A94A6" font-weight="600" letter-spacing="0.07em">DISTRIBUTION</text>
-        <text x="12" y="232" font-size="9.5" fill="#8A94A6" font-weight="600" letter-spacing="0.07em">GENERATION</text>
-        <text x="12" y="302" font-size="9.5" fill="#8A94A6" font-weight="600" letter-spacing="0.07em">MARKET / END USE</text>
-
-        <!-- Lane separators -->
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="105" x2="760" y2="105" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="175" x2="760" y2="175" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="245" x2="760" y2="245" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="315" x2="760" y2="315" stroke="#E2E6EA" stroke-width="1"/>
-
-        <!-- EWRC box -->
-        <rect x="300" y="42" width="160" height="40" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="58" text-anchor="middle" fill="white" font-weight="600" font-size="12">EWRC</text>
-        <text x="380" y="73" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy &amp; Water Regulatory Commission</text>
-
-        <!-- ESO EAD box -->
-        <rect x="300" y="113" width="160" height="40" rx="5" fill="#2E75B6"/>
-        <text x="380" y="129" text-anchor="middle" fill="white" font-weight="600" font-size="12">ESO EAD</text>
-        <text x="380" y="144" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO (state-owned)</text>
-
-        <!-- DSO boxes -->
-        <rect x="170" y="183" width="110" height="38" rx="5" fill="#2E75B6" opacity="0.75"/>
-        <text x="225" y="199" text-anchor="middle" fill="white" font-weight="600" font-size="11">EVN Bulgaria</text>
-        <text x="225" y="213" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">DSO (Austrian)</text>
-
-        <rect x="295" y="183" width="110" height="38" rx="5" fill="#2E75B6" opacity="0.75"/>
-        <text x="350" y="199" text-anchor="middle" fill="white" font-weight="600" font-size="11">CEZ / EDF</text>
-        <text x="350" y="213" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">DSO (Czech/French)</text>
-
-        <rect x="420" y="183" width="110" height="38" rx="5" fill="#2E75B6" opacity="0.75"/>
-        <text x="475" y="199" text-anchor="middle" fill="white" font-weight="600" font-size="11">Elektrohold</text>
-        <text x="475" y="213" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">DSO (private)</text>
-
-        <!-- Generation boxes -->
-        <!-- Nuclear -->
-        <rect x="30" y="252" width="115" height="42" rx="5" fill="#C8A8F0" opacity="0.9"/>
-        <text x="87" y="269" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">Kozloduy NPP EAD</text>
-        <text x="87" y="283" text-anchor="middle" fill="#1B3A5C" font-size="9.5">Nuclear · 2 000 MW</text>
-        <text x="87" y="295" text-anchor="middle" fill="#1B3A5C" font-size="9">(state-owned)</text>
-
-        <!-- Hydro -->
-        <rect x="158" y="252" width="105" height="42" rx="5" fill="#1E9AF5" opacity="0.8"/>
-        <text x="210" y="269" text-anchor="middle" fill="white" font-weight="600" font-size="11">NEK EAD</text>
-        <text x="210" y="283" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">Hydro · ~3 300 MW</text>
-        <text x="210" y="295" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">(state-owned)</text>
-
-        <!-- Coal -->
-        <rect x="276" y="252" width="200" height="42" rx="5" fill="#808890" opacity="0.85"/>
-        <text x="376" y="269" text-anchor="middle" fill="white" font-weight="600" font-size="11">Maritza East Complex</text>
-        <text x="376" y="283" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">AES Galabovo · ContourGlobal · TPP ME2</text>
-        <text x="376" y="295" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">Coal lignite · ~3 500 MW</text>
-
-        <!-- RE / Gas -->
-        <rect x="490" y="252" width="120" height="42" rx="5" fill="#44DAEC" opacity="0.8"/>
-        <text x="550" y="269" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">RE / Gas IPPs</text>
-        <text x="550" y="283" text-anchor="middle" fill="#1B3A5C" font-size="9.5">Wind · Solar · CCGT</text>
-        <text x="550" y="295" text-anchor="middle" fill="#1B3A5C" font-size="9">~5 100 MW combined</text>
-
-        <!-- Export / IBEX -->
-        <rect x="630" y="252" width="110" height="42" rx="5" fill="#1B3A5C" opacity="0.15" stroke="#1B3A5C" stroke-width="1"/>
-        <text x="685" y="269" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">Export</text>
-        <text x="685" y="283" text-anchor="middle" fill="#5A6474" font-size="9.5">GR · RO · TR · RS · MK</text>
-        <text x="685" y="295" text-anchor="middle" fill="#5A6474" font-size="9">8–12 TWh/yr</text>
-
-        <!-- Market / consumers -->
-        <rect x="200" y="322" width="110" height="11" rx="3" fill="#B7770D" opacity="0.7"/>
-        <text x="255" y="331" text-anchor="middle" fill="white" font-size="9" font-weight="600">IBEX Wholesale Market</text>
-
-        <rect x="330" y="322" width="110" height="11" rx="3" fill="#5B3FA0" opacity="0.7"/>
-        <text x="385" y="331" text-anchor="middle" fill="white" font-size="9" font-weight="600">Industrial Consumers</text>
-
-        <rect x="460" y="322" width="110" height="11" rx="3" fill="#0F7B72" opacity="0.7"/>
-        <text x="515" y="331" text-anchor="middle" fill="white" font-size="9" font-weight="600">Residential Consumers</text>
-
-        <!-- Arrows: EWRC → ESO -->
-        <line x1="380" y1="82" x2="380" y2="112" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <!-- ESO → DSOs -->
-        <line x1="340" y1="153" x2="260" y2="183" stroke="#2E75B6" stroke-width="1.2" marker-end="url(#arr2)"/>
-        <line x1="380" y1="153" x2="350" y2="183" stroke="#2E75B6" stroke-width="1.2" marker-end="url(#arr2)"/>
-        <line x1="420" y1="153" x2="460" y2="183" stroke="#2E75B6" stroke-width="1.2" marker-end="url(#arr2)"/>
-        <!-- Generation → ESO (upward inject) -->
-        <line x1="87" y1="252" x2="320" y2="153" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="210" y1="252" x2="350" y2="153" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="376" y1="252" x2="380" y2="153" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="550" y1="252" x2="410" y2="153" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-
-        <!-- Arrowhead markers -->
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/>
-          </marker>
-          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#2E75B6"/>
-          </marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L7,3 z" fill="#808890"/>
-          </marker>
-        </defs>
-      </svg>
-    </div>
-    <p class="fig-caption">Simplified actor map. Solid arrows = regulatory/operational authority; dashed arrows = power injection into grid.</p>
-
-    <!-- NUCLEAR -->
-    <h2>Nuclear — Kozloduy &amp; the Belene Question</h2>
-    <h3>Kozloduy NPP</h3>
-    <p>Kozloduy Nuclear Power Plant, located on the Danube in north-western Bulgaria, is the country's single largest source of electricity. Two operational units — Unit 5 and Unit 6 (each ~1 000 MW VVER-1000, Soviet design) — operate under <strong>Kozloduy NPP EAD</strong>, a state-owned company. Four older VVER-440 units (Units 1–4) were closed by 2006 as a condition of EU accession, removing ~1 760 MW from the system.</p>
-    <ul>
-      <li><strong>Unit 5 licence:</strong> expires 2027 — life extension application under review by nuclear regulator BNRA.</li>
-      <li><strong>Unit 6 licence:</strong> expires 2030 — life extension also being pursued.</li>
-      <li><strong>Unit 7 (new build):</strong> 1 000 MW AP1000 reactor with Westinghouse Electric Company. Framework agreement signed; FID expected circa 2026. Would lock in western technology and cement nuclear at &gt;40% of generation.</li>
-    </ul>
-    <div class="callout">
-      The Unit 7 AP1000 decision is the single most consequential energy investment Bulgaria faces. It represents a geopolitical as much as an economic choice — moving firmly from Russian reactor technology toward a US-designed platform, with implications for Bulgaria–Russia relations and long-term fuel supply chains.
-    </div>
-
-    <h3>Belene NPP — the unresolved question</h3>
-    <p>The Belene site, also on the Danube ~100 km east of Kozloduy, has been intermittently developed since 1981. Two VVER-1000 reactors were ordered from Russia's Atomstroyexport; the contract was cancelled in 2012 after political reversals, triggering a €600 million arbitration award paid by Bulgaria to Atomstroyexport. Pre-fabricated reactor vessel components remain on-site.</p>
-    <ul>
-      <li>Revival proposals resurfaced in 2018–2020 but were blocked by parliament.</li>
-      <li>Approximately €2 billion of sunk costs (site, components, legal costs) make the project politically impossible to formally abandon.</li>
-      <li>Post-2022, any Russian involvement is politically toxic; western investor interest (including a brief EDF/Framatome approach) has not materialised into a viable consortium.</li>
-      <li>Status as of 2026: formally suspended, but kept alive by political factions and energy security arguments around growing demand.</li>
-    </ul>
-
-    <!-- COAL -->
-    <h2>Coal &amp; the Just Transition Challenge</h2>
-    <p>The Maritza East lignite complex in the Stara Zagora region is the backbone of Bulgaria's thermal generation but its future is acutely threatened by EU carbon pricing. The three main plants together represent the largest source of CO₂ emissions in Bulgaria.</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Plant</th>
-          <th>Capacity (MW)</th>
-          <th>Owner</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>AES Galabovo (Maritza East 1)</strong></td>
-          <td>700</td>
-          <td>AES Corporation (USA)</td>
-          <td>Operating; under ETS pressure</td>
-        </tr>
-        <tr>
-          <td><strong>ContourGlobal Maritsa East 3</strong></td>
-          <td>908</td>
-          <td>ContourGlobal / KKR</td>
-          <td>Operating; power purchase agreements under review</td>
-        </tr>
-        <tr>
-          <td><strong>TPP Maritsa East 2</strong></td>
-          <td>~1 600</td>
-          <td>Maritsa Iztok 2 EAD (state)</td>
-          <td>Oldest; highest emissions intensity; partial mothballing ongoing</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>The complex directly employs approximately <strong>15 000 people</strong> and indirectly sustains much of Stara Zagora's regional economy. Bulgaria has submitted a Just Transition Territorial Plan under the EU Just Transition Mechanism (JTM), but critical questions around retraining, alternative economic activity, and a binding coal phase-out date remain unresolved.</p>
-    <div class="callout">
-      Under EU ETS Phase 4, carbon prices above €60–80/t make Bulgarian lignite uncompetitive against gas and increasingly against renewables. All three Maritza plants are economically marginal or loss-making at current carbon prices. The question is no longer <em>whether</em> they close, but <em>when</em> and at what social cost.
-    </div>
-
-    <!-- RENEWABLES -->
-    <h2>Renewables — Accelerating Growth</h2>
-    <p>Solar PV and wind have grown rapidly since 2020, driven by falling technology costs, EU taxonomy alignment, and the push to reduce coal dependence. Bulgaria's renewable potential is significant: the south has high solar irradiance and the northern Danubian plain offers good wind resources.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">RE capacity growth trajectory (schematic)</div>
-        <canvas id="reGrowthChart" height="190"></canvas>
-        <p class="fig-caption">Indicative trajectory based on NECP targets &amp; recent connection data</p>
-      </div>
-      <div class="stat-note" style="padding-left:10px">
-        <div class="stat-item">
-          <strong>~2 500 MW</strong>
-          Solar PV installed (2024); rooftop segment accelerating post-energy crisis
-        </div>
-        <div class="stat-item">
-          <strong>~1 700 MW</strong>
-          Wind installed; concentrated in northern plains; offshore Black Sea pipeline emerging
-        </div>
-        <div class="stat-item">
-          <strong>~3 300 MW</strong>
-          Hydro (large + small); largely NEK-owned; limited new large hydro potential
-        </div>
-        <div class="stat-item">
-          <strong>NECP target</strong>
-          Bulgaria's National Energy and Climate Plan targets ~27% RES share in gross final energy by 2030 — broadly below EU ambition
-        </div>
-        <div class="stat-item">
-          <strong>Grid integration</strong>
-          ESO EAD reports curtailment emerging in high-solar hours; storage and grid reinforcement investment lagging deployment
-        </div>
-      </div>
-    </div>
-
-    <!-- GAS -->
-    <h2>Gas &amp; Energy Security after 2022</h2>
-    <p>Bulgaria was among the EU member states most dependent on Russian natural gas: before 2022, Gazprom supplied over <strong>90%</strong> of Bulgaria's gas via the TurkStream pipeline and the Ukrainian transit route. In April 2022, Gazprom cut supplies to Bulgaria after the government refused to pay in roubles — making Bulgaria one of the first EU states to be cut off.</p>
-    <ul>
-      <li><strong>Immediate response:</strong> Emergency imports via Greece (Alexandroupolis LNG terminal, IGB interconnector) and reverse flow from Romania.</li>
-      <li><strong>TurkStream continuation:</strong> Despite the cutoff, Bulgaria remains a transit corridor for Russian gas to Serbia and Hungary via the TurkStream/BalkanStream pipeline — a politically awkward dependency that has continued under successive governments.</li>
-      <li><strong>IGB interconnector:</strong> The Interconnector Greece–Bulgaria (3 bcm/yr capacity) opened in October 2022, providing diversification via Azerbaijani gas (TAP/TANAP) and LNG regasification in Greece.</li>
-      <li><strong>Alexandroupolis FSRU:</strong> The floating LNG terminal in northern Greece, operational from 2024, provides an additional regional supply source accessible via IGB.</li>
-      <li><strong>Power sector impact:</strong> Gas-fired generation (~900 MW) plays a balancing and backup role. Gas price volatility in 2021–2023 reduced dispatch and highlighted the value of nuclear baseload and storage hydro.</li>
-    </ul>
-
-    <!-- INTERCONNECTIONS -->
-    <h2>Cross-Border Interconnections</h2>
-    <p>Bulgaria's grid position — between the Balkans, Türkiye, and the Romanian hub — gives it strategic trading value. All interconnections operate within the ENTSO-E Continental Europe synchronous area. Exports flow primarily to Greece and Türkiye; imports are rare except during hydro drought years.</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Neighbour</th>
-          <th>NTC Capacity</th>
-          <th>Status</th>
-          <th>Notes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Romania</strong></td>
-          <td>~1 400 MW</td>
-          <td>Active</td>
-          <td>Synchronous ENTSO-E; shared Danube corridor; balancing trade</td>
-        </tr>
-        <tr>
-          <td><strong>Greece</strong></td>
-          <td>~1 400 MW</td>
-          <td>Active</td>
-          <td>Synchronous ENTSO-E; primary export route; IGB gas link parallels power corridor</td>
-        </tr>
-        <tr>
-          <td><strong>Türkiye</strong></td>
-          <td>~400 MW</td>
-          <td>Active</td>
-          <td>Synchronous ENTSO-E; significant bilateral trade; geopolitically sensitive</td>
-        </tr>
-        <tr>
-          <td><strong>Serbia</strong></td>
-          <td>~400 MW</td>
-          <td>Active</td>
-          <td>Synchronous ENTSO-E; transit flows to Western Balkans</td>
-        </tr>
-        <tr>
-          <td><strong>North Macedonia</strong></td>
-          <td>~200 MW</td>
-          <td>Active</td>
-          <td>Synchronous ENTSO-E; smaller bilateral; North Macedonia net importer</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="chart-grid-2" style="margin-top:10px">
-      <div>
-        <div class="chart-title">Indicative export direction split (TWh/yr)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#2E75B6"></span>Greece</span>
-          <span><span class="lsq" style="background:#0F7B72"></span>Türkiye</span>
-          <span><span class="lsq" style="background:#C8A8F0"></span>Romania</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Serbia / MK</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="exportChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~10 TWh</div>
-            <div class="chart-center-lbl">net exports</div>
-          </div>
-        </div>
-        <p class="fig-caption">Approximate distribution; varies year-to-year with hydro and coal output</p>
-      </div>
-      <div class="stat-note" style="padding-left:12px">
-        <div class="stat-item">
-          <strong>Structural exporter</strong>
-          Nuclear baseload + lignite historically produced large surpluses. Even as coal declines, growing RE will sustain export capacity.
-        </div>
-        <div class="stat-item">
-          <strong>Greece — critical route</strong>
-          Bulgaria is Greece's most important electricity import source for system security during peak demand.
-        </div>
-        <div class="stat-item">
-          <strong>Türkiye coupling</strong>
-          Türkiye is a synchronous ENTSO-E member (since 2015 test phase; full from 2026); growing trade volumes.
-        </div>
-        <div class="stat-item">
-          <strong>Future capacity</strong>
-          Projects to expand Bulgaria–Greece NTC under TYNDP 2024 Projects of Common Interest (PCIs) are under development.
-        </div>
-      </div>
-    </div>
-
-    <!-- FIVE TAKEAWAYS -->
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>Kozloduy Unit 7 (AP1000/Westinghouse) is Bulgaria's most consequential energy decision.</strong> It would cement nuclear at &gt;40% of generation, lock in western technology, and mark a definitive break from Soviet-era reactor platforms — with major implications for Bulgaria–Russia relations and regional energy security.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>The Maritza coal complex is Bulgaria's most politically difficult energy problem.</strong> Cheap lignite power for decades, now a stranded asset and Just Transition liability: ~15 000 direct jobs, an entire regional economy, and no credible managed exit plan. EU carbon pricing is already making the economics untenable.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>Bulgaria is Southeast Europe's structural electricity exporter</strong> — its grid position between Romania, Greece, and Türkiye gives it durable trading value. Growing renewables will reinforce rather than diminish this role, provided grid integration investment keeps pace.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>The 2022 gas crisis exposed Bulgaria's acute vulnerability to Gazprom.</strong> The April 2022 supply cut — the first in the EU — revealed how limited Bulgaria's diversification options were. The IGB interconnector and Alexandroupolis FSRU have improved the picture, but TurkStream transit dependency and political ambiguity persist.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>The Belene question will not go away.</strong> With ~€2 billion in sunk costs, Russian arbitration compensation already paid, pre-fabricated reactor components on-site, and rising power demand projections, Belene remains a live political issue regardless of official suspension — and will resurface with each election cycle.</div>
-      </div>
-    </div>
-
-    <!-- SOURCES -->
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EWRC (Energy and Water Regulatory Commission) — annual regulatory reports and tariff decisions ·
-      ESO EAD — Annual Reports and TYNDP submissions ·
-      Kozloduy NPP EAD — operational data and licensing documents ·
-      IEA — Bulgaria Energy Profile 2024 ·
-      European Commission — Bulgaria National Energy and Climate Plan (NECP) 2023 ·
-      ENTSO-E — Winter Outlook, Summer Outlook, Statistical Factsheet ·
-      World Nuclear Association — Bulgaria country profile ·
-      Ember Climate — European Electricity Review 2024 ·
-      European Parliament Research Service — Just Transition in Bulgaria briefing ·
-      Bruegel — Energy security in Southeast Europe post-2022
-    </div>
-
-  </div><!-- /body -->
-
-  <!-- FOOTER -->
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Bulgarian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
-</div><!-- /page -->
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">17.1 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">38.0 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">39%</div><div class="kpi-lbl">Nuclear share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.2 GW</div><div class="kpi-lbl">Battery storage in operation (Oct 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="body">
+
+<h2>1. Energy context</h2>
+<p>Bulgaria joined the European Union in 2007 and adopted the euro on 1 January 2026. Its own energy resources are lignite in the Maritsa East basin near Stara Zagora, hydropower and solar. The Kozloduy nuclear plant closed its four oldest units in 2002 and 2006, and its two remaining units, whose licences have had no expiry date since 2024, produce the largest share of the country's electricity. Coal output fell by more than 60% between 2015 and 2025, while solar output grew about fivefold. Bulgaria has remained a net exporter, but its net exports fell from 12.1 TWh in 2022 to 1.0 TWh in 2024.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">17.1</div><div class="chart-center-lbl">GW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">38.0</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Nuclear (11.7% of capacity, 39.1% of generation in 2025): Kozloduy units 5 and 6, two VVER-1000 reactors of 1,003 MW net each, owned by the state through Bulgarian Energy Holding (BEH).</li>
+  <li>Coal (27.2% and 22.5%): mainly the lignite plants of the Maritsa East basin, the largest of which is the state-owned Maritsa East 2.</li>
+  <li>Solar (34.5% and 18.2%): private plants, most of them built since 2022.</li>
+  <li>Hydro (14.9% and 6.7%): mainly plants of the National Electricity Company (NEK). Its 864 MW Chaira pumped-storage plant has worked at reduced capacity since an accident in March 2022.</li>
+  <li>Gas (6.9% and 4.9%), wind (4.1% and 3.5%) and bioenergy (0.5% and 4.5%) supply most of the rest.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>With demand between 37 and 39 TWh a year, the fall in coal output cut the surplus of generation over demand from 10.6 TWh in 2015 to 1.3 TWh in 2025. Access to electricity was 100% in 2024, in both urban and rural areas.</p>
+<div class="callout"><strong>Household prices:</strong> the Energy and Water Regulatory Commission (EWRC) sets regulated household prices, usually for twelve months from 1 July. It raised them by an average of 8.42% in January 2025, 2.58% in July 2025 and 3.05% in July 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The Electricity System Operator (ESO) has owned and operated the transmission grid since its separation from NEK in 2014.</p>
+<table>
+  <tr><th>Border</th><th>Main 400 kV lines</th><th>Capacity allocation</th></tr>
+  <tr><td><strong>Romania</strong></td><td>Kozloduy–Tântăreni (double circuit); Varna–Medgidia South; Dobrudja–Medgidia South</td><td>Day-ahead market coupling</td></tr>
+  <tr><td><strong>Greece</strong></td><td>Blagoevgrad–Thessaloniki; Maritsa East–Nea Santa (151 km, trial operation from June 2023)</td><td>Day-ahead market coupling</td></tr>
+  <tr><td><strong>Türkiye</strong></td><td>Maritsa East–Hamitabat; Maritsa East–Babaeski</td><td>Explicit auctions</td></tr>
+  <tr><td><strong>Serbia</strong></td><td>Nishava line from the Sofia area</td><td>Explicit auctions</td></tr>
+  <tr><td><strong>North Macedonia</strong></td><td>Chervena Mogila–Štip</td><td>Explicit auctions</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Market coupling <span class="trade-badge">EU</span></div>
+      <p class="trade-body">The Independent Bulgarian Energy Exchange (IBEX) runs the day-ahead and intraday markets and is Bulgaria's nominated electricity market operator (NEMO). Its day-ahead market joined the EU Single Day-Ahead Coupling (SDAC) on the Greek border in May 2021 and on the Romanian border in October 2021, so day-ahead capacity on both borders is allocated together with the energy.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Romania and Greece <span class="trade-badge">EU</span></div>
+      <p class="trade-body">Romania was Bulgaria's largest trading partner in 2024 in both directions. The second line to Greece, Maritsa East–Nea Santa, cost €57.3 million, of which up to €28.6 million came from the EU's Connecting Europe Facility.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Türkiye, Serbia and North Macedonia <span class="trade-badge trade-badge-grey">Non-EU</span></div>
+      <p class="trade-body">Exports to these three neighbours fell from 8.0 TWh in 2015 to 2.7 TWh in 2024, while imports from them rose to 1.8 TWh. Since 1 January 2026, electricity imported into the EU has been covered by the definitive phase of the Carbon Border Adjustment Mechanism (CBAM), under which importers pay for its embedded emissions.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity exports (above zero) and imports (below zero) by neighbour, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows by neighbour, with net exports (line), 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Wholesale electricity is traded on IBEX and through bilateral contracts. EWRC certified ESO as an independent transmission operator in 2015. Each of the three main distribution companies has an affiliated end supplier that sells to regulated household customers in its area. In May 2025 parliament postponed indefinitely the move of these customers to the free market. Since 1 July 2025 the end suppliers have bought power on IBEX and sold it at prices set by EWRC, and the Electricity System Security Fund has covered the difference when exchange prices were higher.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Energy policy, owner of BEH</td><td>Government</td></tr>
+  <tr><td><strong>EWRC</strong></td><td>Licences, network tariffs, regulated household prices</td><td>Independent regulator</td></tr>
+  <tr><td><strong>Nuclear Regulatory Agency</strong></td><td>Nuclear safety and licensing</td><td>State agency</td></tr>
+  <tr><td><strong>BEH</strong></td><td>Holding of the state energy companies</td><td>State, 100%</td></tr>
+  <tr><td><strong>NEK</strong></td><td>Hydro plants including Chaira; 27% of Maritsa East 3</td><td>BEH</td></tr>
+  <tr><td><strong>Kozloduy NPP</strong></td><td>Units 5 and 6</td><td>BEH</td></tr>
+  <tr><td><strong>Maritsa East 2, Mini Maritsa Iztok</strong></td><td>Lignite plant and mines</td><td>BEH; moving to a new state company (2026)</td></tr>
+  <tr><td><strong>Kozloduy NPP-New Build</strong></td><td>Units 7 and 8</td><td>State project company</td></tr>
+  <tr><td><strong>ESO</strong></td><td>Transmission, dispatch, cross-border capacity</td><td>BEH</td></tr>
+  <tr><td><strong>IBEX</strong></td><td>Day-ahead and intraday markets, NEMO</td><td>Bulgarian Stock Exchange (since 2018)</td></tr>
+  <tr><td><strong>Main distribution companies</strong></td><td>ERM Zapad (west), Elektrorazpredelenie Yug (south-east), Elektrorazpredelenie Sever (north-east)</td><td>Eurohold; EVN (Austria); Energo-Pro (Czechia)</td></tr>
+  <tr><td><strong>End suppliers</strong></td><td>Regulated household supply</td><td>Same three groups, plus ESP Golden Sands</td></tr>
+  <tr><td><strong>Electricity System Security Fund</strong></td><td>Covers suppliers' price gap</td><td>State fund</td></tr>
+  <tr><td><strong>AES Galabovo, ContourGlobal Maritsa East 3</strong></td><td>Private lignite plants, idle</td><td>AES; ContourGlobal, NEK 27%</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU association of TSOs; EU agency of energy regulators</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Bulgarian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation and the EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">NRA</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Nuclear regulator</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy, ownership</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">BEH</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">State holding</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">EWRC</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Prices, licences</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ACER · ENTSO-E</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">EU regulators, TSOs</text>
+<line x1="345" y1="44" x2="368" y2="44" class="arrd"/>
+<line x1="720" y1="44" x2="697" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="67" y="100">licensing</text>
+<path d="M400 70 L400 96 L130 96 L130 118" class="arrd"/>
+<line x1="460" y1="70" x2="460" y2="118" class="arrd"/>
+<text class="lbl" x="430" y="88" text-anchor="middle">owns</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<path d="M620 96 L500 96 L500 118" class="arrd"/>
+<text class="lbl" x="627" y="88">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Nuclear, coal, hydro,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">solar, batteries</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">IBEX</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">Power exchange (NEMO)</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ESO</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Transmission, dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Independent (ITO)</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Three main DSOs</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Eurohold, EVN,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Energo-Pro</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Households: regulated</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Business: free market</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L306 226 M72 226 L72 238 M184 226 L184 238 M306 226 L306 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Kozloduy</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">2 × 1,003 MW</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">State (BEH)</text>
+<rect x="132" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="184" y="258" text-anchor="middle" dominant-baseline="central">State plants</text>
+<text class="ns" x="184" y="274" text-anchor="middle" dominant-baseline="central">Maritsa East 2,</text>
+<text class="ns" x="184" y="290" text-anchor="middle" dominant-baseline="central">NEK hydro</text>
+<rect x="244" y="240" width="124" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="306" y="258" text-anchor="middle" dominant-baseline="central">Private</text>
+<text class="ns" x="306" y="274" text-anchor="middle" dominant-baseline="central">Solar, batteries</text>
+<text class="ns" x="306" y="290" text-anchor="middle" dominant-baseline="central">Idle coal plants</text>
+
+<!-- ROW 3: neighbours and suppliers -->
+<rect x="385" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="258" text-anchor="middle" dominant-baseline="central">Romania, Greece</text>
+<text class="ns" x="470" y="274" text-anchor="middle" dominant-baseline="central">EU market coupling</text>
+<text class="ns" x="470" y="290" text-anchor="middle" dominant-baseline="central">SDAC since 2021</text>
+<path d="M420 240 L420 214 L320 214 L320 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="370" y="207" text-anchor="middle">market coupling</text>
+<rect x="580" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="665" y="258" text-anchor="middle" dominant-baseline="central">Non-EU neighbours</text>
+<text class="ns" x="665" y="274" text-anchor="middle" dominant-baseline="central">Türkiye, Serbia,</text>
+<text class="ns" x="665" y="290" text-anchor="middle" dominant-baseline="central">North Macedonia</text>
+<path d="M620 240 L620 214 L490 214 L490 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="555" y="207" text-anchor="middle">explicit auctions</text>
+<rect x="770" y="240" width="130" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="835" y="258" text-anchor="middle" dominant-baseline="central">End suppliers</text>
+<text class="ns" x="835" y="274" text-anchor="middle" dominant-baseline="central">Buy on IBEX,</text>
+<text class="ns" x="835" y="290" text-anchor="middle" dominant-baseline="central">sell at EWRC prices</text>
+<line x1="835" y1="240" x2="835" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state body</text>
+<rect x="170" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="184" y="349">Regulator</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid / market</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution / supply</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Bulgarian electricity sector, 2026. Ownership from BEH (2026); Kozloduy unit sizes from the World Nuclear Association (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Solar and battery storage</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Installed capacity by source, 2015–2025 (MW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Installed capacity by source, 2015–2025; battery storage is not included. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Battery storage in operation reached 6.23 GW and more than 19 GWh in late October 2026, up from 3.43 GW at the end of May, according to ESO data reported by Capital. The RESTORE scheme, funded by the EU Recovery and Resilience Facility, awarded €587 million in April 2025 to 82 projects with 9.71 GWh, covering up to 50% of their cost, and a second round in December 2025 added 31 projects with more than 4 GWh. Ember estimates that solar and batteries met nearly 24% of demand between 19:00 and 21:00 in the first half of 2026.</p>
+
+<h3>4.2 Lignite plants</h3>
+<p>Bulgaria's two private lignite plants at Maritsa East sold their output to NEK under long-term contracts. ContourGlobal Maritsa East 3 stopped supplying the grid when its contract expired in February 2024, ran two units again in early 2025 and stopped again in April 2025. NEK owns 27% of the plant, and in August 2026 Nomad Capital Group notified the Commission for the Protection of Competition of a plan to acquire it. AES Galabovo's 15-year contract with NEK expired on 8 May 2026 and the plant was mothballed, with a layoff notice covering more than 300 workers. In June 2026 the government decided to move Maritsa East 2 and the Mini Maritsa Iztok mines from BEH to a new state company, a step the energy minister linked to more than €1 billion of EU recovery funds. The territorial just transition plans for Stara Zagora, Kyustendil and Pernik (2023) assume that coal-fired generation ends by 2038.</p>
+
+<h3>4.3 New nuclear units and fuel</h3>
+<p>Kozloduy NPP-New Build, a state project company, signed an engineering contract with Westinghouse and Hyundai E&amp;C in November 2024 for two AP1000 reactors, units 7 and 8, with target dates of 2035 and 2037. The government approved $270 million for the project in October 2023, and a consortium of Laurentis, BWXT and CNPSA was hired as owner's engineer in December 2025. By November 2026 no construction contract had been signed and no cost estimate published. Unit 5 has used Westinghouse fuel since May 2024, while unit 6 still runs on Russian fuel; Framatome has a contract to supply unit 6 for 2025–2034. Parliament confirmed the abandonment of the Belene plant in 2013, and NEK paid €620 million to Atomstroyexport after a 2016 arbitration award.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Kozloduy's two units produced 39% of Bulgaria's electricity in 2025, and two AP1000 units are planned for 2035 and 2037 without a construction contract or a published cost estimate.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Coal generation fell from 22.5 TWh in 2015 to 8.6 TWh in 2025, and both private lignite plants stopped after their contracts with NEK ended in 2024 and 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar capacity reached 5.9 GW in 2025 and battery storage 6.2 GW in October 2026, helped by EU recovery-fund grants for storage.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Net exports fell from 12.1 TWh in 2022 to 1.0 TWh in 2024, and day-ahead trade with Romania and Greece has cleared through EU market coupling since 2021.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Households still pay prices set by EWRC, because in May 2025 parliament postponed indefinitely their move to the free market.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-border physical flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Nuclear Association, Nuclear Power in Bulgaria (2026) &nbsp;·&nbsp; Banque de France, 21st member of the euro area in 2026: Bulgaria (2026) &nbsp;·&nbsp; Bulgarian Energy Holding, About BEH (2026) &nbsp;·&nbsp; NEK, Main functions (2026) &nbsp;·&nbsp; IBEX, Profile (2026) &nbsp;·&nbsp; Energo-Pro, Elektrorazpredelenie Sever is the new name of Energo-Pro Grid (2018) &nbsp;·&nbsp; IPTO, New Greece–Bulgaria electrical interconnection has been completed (2023) &nbsp;·&nbsp; EXAA, Extension of Single Day-Ahead Coupling (SDAC) to Bulgaria (2021) &nbsp;·&nbsp; Nord Pool, Closing the loop: inclusion of the Bulgarian-Romanian border into the Single Day-Ahead Coupling (2021) &nbsp;·&nbsp; EBRD, 400 kV Štip–Chervena Mogila interconnection: environmental study (2002) &nbsp;·&nbsp; European Commission, CBAM definitive regime (2026) &nbsp;·&nbsp; Ministry of Energy, Territorial Just Transition Plan for Stara Zagora (2023) &nbsp;·&nbsp; World Nuclear News, Engineering contract for Bulgarian units signed with Hyundai and Westinghouse (2024) &nbsp;·&nbsp; World Nuclear News, Bulgaria's Kozloduy using first Westinghouse fuel (2024) &nbsp;·&nbsp; Balkan Green Energy News, Second Greece–Bulgaria power interconnection becomes operational (2023) &nbsp;·&nbsp; Balkan Green Energy News, Bulgaria surpasses 6 GW in battery storage power (2026) &nbsp;·&nbsp; BTA, Bulgaria emerges as global leader in battery storage, Ember analysis shows (2026) &nbsp;·&nbsp; Balkan Green Energy News, Bulgaria grants EUR 587 million to 82 battery storage projects (2025) &nbsp;·&nbsp; Balkan Green Energy News, Bulgaria approves RESTORE funds for over 4 GWh in BESS projects (2025) &nbsp;·&nbsp; Balkan Green Energy News, Wrecked pumped storage hydropower plant Chaira gets one unit back online (2024) &nbsp;·&nbsp; BNR, ContourGlobal Maritsa East 3 TPP shutdown after contract with NEC expires (2024) &nbsp;·&nbsp; Balkan Green Energy News, Coal plant ContourGlobal Maritsa East 3 restarted to preserve energy security in Bulgaria (2025) &nbsp;·&nbsp; BTA, Recently registered company states intention to acquire Bulgaria's second largest coal plant (2026) &nbsp;·&nbsp; BTA, Future employment at AES Galabovo power plant will depend on evolving operations (2026) &nbsp;·&nbsp; BNR, Hundreds of jobs to be cut as Bulgarian coal plant nears closure (2026) &nbsp;·&nbsp; BTA, Energy Minister: Maritsa Iztok mines and TPP Maritsa Iztok 2 separate from BEH (2026) &nbsp;·&nbsp; Balkan Green Energy News, Bulgaria: all companies set to enter the free electricity market from 1 October 2020 (2020) &nbsp;·&nbsp; Capital, Household electricity prices will continue to depend on the state (2025) &nbsp;·&nbsp; BTA, Electricity price for households increased by 8.42% on average as of January 1 (2025) &nbsp;·&nbsp; BTA, Household electricity prices go up by 2.58% on average starting July 1 (2025) &nbsp;·&nbsp; Sofia Globe, Bulgaria regulator approves 3.05% hike in electricity prices for household consumers (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
 
 <script>
-// ─── Chart defaults ───────────────────────────────────────────────
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-Chart.defaults.plugins.legend.display = false;
-Chart.defaults.plugins.tooltip.callbacks = {};
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
 
-const FUEL = {
-  nuclear: '#C8A8F0',
-  coal:    '#808890',
-  hydro:   '#1E9AF5',
-  solar:   '#FFD700',
-  wind:    '#44DAEC',
-  gas:     '#9A7040',
-  biomass: '#52C860'
-};
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/BGR.json)
+legend('leg1',['Nuclear','Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy'],['#C8A8F0','#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860']);
+const L1=['Solar','Coal','Hydro','Nuclear','Gas','Wind','Bioenergy'];
+const C1=['#FFD700','#808890','#1E9AF5','#C8A8F0','#9A7040','#44DAEC','#52C860'];
+const D1=[5910,4660,2550,2010,1180,710,90];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Nuclear','Coal','Solar','Hydro','Gas','Bioenergy','Wind','Oil & other fossil'];
+const C2=['#C8A8F0','#808890','#FFD700','#1E9AF5','#9A7040','#52C860','#44DAEC','#7A7068'];
+const D2=[14850,8550,6910,2530,1850,1710,1320,260];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
 
-const doughnutOpts = {
-  type: 'doughnut',
-  options: {
-    cutout: '62%',
-    animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: {
-        label: ctx => ` ${ctx.label}: ${ctx.parsed} (${Math.round(ctx.parsed / ctx.dataset.data.reduce((a,b)=>a+b,0)*100)}%)`
-      }
-    }},
-    layout: { padding: 4 }
-  }
-};
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const nuclear=[15380,15780,15550,16130,16560,16630,16490,16460,16160,15780,14850];
+const coal=[22530,19370,20920,18660,17200,13510,17090,21790,11730,8760,8550];
+const gas=[1860,2050,1930,2020,2150,2290,3050,2050,1940,2040,1850];
+const oil=[190,290,310,320,320,240,280,350,200,260,260];
+const hydro=[5650,3880,2830,5150,2930,2820,4820,3800,3080,2790,2530];
+const wind=[1450,1420,1500,1320,1320,1480,1430,1500,1580,1460,1320];
+const solar=[1380,1390,1400,1340,1420,1470,1470,2090,3520,5490,6910];
+const bio=[270,350,400,1570,1820,1700,2590,2240,1870,1720,1710];
+const dem=[38130,38160,39360,38700,37910,36730,38440,38090,36750,37310,36660];
+legend('leg3',['Nuclear','Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Demand'],['#C8A8F0','#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Nuclear',data:nuclear,backgroundColor:'#C8A8F0',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 
-// 1. Generation mix TWh
-new Chart(document.getElementById('genMixChart'), {
-  ...doughnutOpts,
-  data: {
-    labels: ['Nuclear', 'Coal', 'Hydro', 'Solar', 'Wind', 'Gas'],
-    datasets: [{
-      data: [14, 12, 5, 4, 4, 3],
-      backgroundColor: [FUEL.nuclear, FUEL.coal, FUEL.hydro, FUEL.solar, FUEL.wind, FUEL.gas],
-      borderWidth: 2,
-      borderColor: '#fff'
-    }]
-  }
+// Fig. 4: ENTSO-E cross-border physical flows (A11) by neighbour, 2015-2024, GWh (public/data/trade/BGR.json)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const tr=[
+  ['Romania','#2E75B6',[123,182,450,1211,1008,817,2333,3653,1270,2322],[4032,4317,3551,2079,2716,3113,1484,1183,3520,3156]],
+  ['Greece','#B7770D',[3515,2505,2049,2108,2223,1863,1959,1956,2235,1859],[0,14,20,8,38,15,64,95,171,899]],
+  ['Türkiye','#5B3FA0',[3440,4604,2026,2064,1972,1699,1067,2297,1292,540],[2,4,102,96,124,325,259,124,404,1037]],
+  ['Serbia','#C0392B',[2176,1362,2094,2286,1327,774,2688,3188,1268,1127],[24,221,4,19,76,229,29,22,248,527]],
+  ['North Macedonia','#178F6B',[2340,2157,2205,2279,2217,1855,2404,2438,1601,1002],[0,1,0,0,8,4,2,20,43,242]]
+];
+const net=[7536,6253,5147,7748,5786,3322,8613,12085,3281,988];
+legend('leg4',[...tr.map(t=>t[0]),'Net exports'],[...tr.map(t=>t[1]),'#1B3A5C'],[0,0,0,0,0,1]);
+const ds4=[];
+tr.forEach(([n,col,ex,im])=>{
+  ds4.push({label:n,dir:'Exports to',data:ex,backgroundColor:col,stack:'f'});
+  ds4.push({label:n,dir:'Imports from',data:im.map(v=>-v),backgroundColor:col,stack:'f'});
 });
+ds4.push({label:'Net exports',data:net,type:'line',stack:'net',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:ds4},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.dir?` ${c.dataset.dir} ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`:` Net exports: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 
-// 2. Installed capacity GW (×100 for display in MW, labels in GW)
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Nuclear', 'Coal', 'Hydro', 'Solar', 'Wind', 'Gas'],
-    datasets: [{
-      data: [2000, 3500, 3300, 2500, 1700, 900],
-      backgroundColor: [FUEL.nuclear, FUEL.coal, FUEL.hydro, FUEL.solar, FUEL.wind, FUEL.gas],
-      borderWidth: 2,
-      borderColor: '#fff'
-    }]
-  },
-  options: {
-    cutout: '62%',
-    animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: {
-        label: ctx => ` ${ctx.label}: ${(ctx.parsed/1000).toFixed(1)} GW`
-      }
-    }},
-    layout: { padding: 4 }
-  }
-});
-
-// 3. RE growth trajectory (bar chart)
-new Chart(document.getElementById('reGrowthChart'), {
-  type: 'bar',
-  data: {
-    labels: ['2018','2019','2020','2021','2022','2023','2024','2025e','2026e','2027e'],
-    datasets: [
-      {
-        label: 'Solar PV (MW)',
-        data: [1040, 1060, 1120, 1250, 1600, 2050, 2500, 3100, 3800, 4600],
-        backgroundColor: FUEL.solar,
-        stack: 'a'
-      },
-      {
-        label: 'Wind (MW)',
-        data: [700, 710, 720, 760, 920, 1350, 1700, 2100, 2600, 3100],
-        backgroundColor: FUEL.wind,
-        stack: 'a'
-      }
-    ]
-  },
-  options: {
-    plugins: {
-      legend: { display: true, position: 'bottom', labels: { font: { size: 10 }, boxWidth: 12 } },
-      tooltip: { mode: 'index', intersect: false }
-    },
-    scales: {
-      x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
-      y: { stacked: true, ticks: { font: { size: 10 }, callback: v => v >= 1000 ? (v/1000).toFixed(1)+'GW' : v }, grid: { color: '#E2E6EA' } }
-    },
-    animation: { duration: 800 }
-  }
-});
-
-// 4. Export direction doughnut
-new Chart(document.getElementById('exportChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Greece', 'Türkiye', 'Romania', 'Serbia / N. Macedonia'],
-    datasets: [{
-      data: [4.5, 2.5, 1.5, 1.5],
-      backgroundColor: ['#2E75B6', '#0F7B72', '#C8A8F0', '#FFD700'],
-      borderWidth: 2,
-      borderColor: '#fff'
-    }]
-  },
-  options: {
-    cutout: '62%',
-    animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: {
-        label: ctx => ` ${ctx.label}: ~${ctx.parsed} TWh`
-      }
-    }},
-    layout: { padding: 4 }
-  }
-});
+// Fig. 6: Ember installed capacity by fuel, 2015-2025, MW
+const cNuc=[1980,1970,1970,2010,2010,2010,2010,2010,2010,2010,2010];
+const cCoal=[5060,5060,5110,5110,5110,5110,5110,5110,5110,4660,4660];
+const cGas=[550,550,550,550,1180,1180,1180,1180,1180,1180,1180];
+const cHyd=[2360,2360,2510,2520,2510,2510,2510,2560,2560,2550,2550];
+const cWind=[700,700,700,700,700,700,700,700,700,710,710];
+const cSol=[1030,1030,1030,1030,1040,1100,1270,1740,2930,4560,5910];
+const cBio=[50,60,50,70,60,50,50,80,80,90,90];
+legend('leg5',['Nuclear','Coal','Gas','Hydro','Wind','Solar','Bioenergy'],['#C8A8F0','#808890','#9A7040','#1E9AF5','#44DAEC','#FFD700','#52C860']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Nuclear',data:cNuc,backgroundColor:'#C8A8F0',stack:'cap'},
+  {label:'Coal',data:cCoal,backgroundColor:'#808890',stack:'cap'},
+  {label:'Gas',data:cGas,backgroundColor:'#9A7040',stack:'cap'},
+  {label:'Hydro',data:cHyd,backgroundColor:'#1E9AF5',stack:'cap'},
+  {label:'Wind',data:cWind,backgroundColor:'#44DAEC',stack:'cap'},
+  {label:'Solar',data:cSol,backgroundColor:'#FFD700',stack:'cap'},
+  {label:'Bioenergy',data:cBio,backgroundColor:'#52C860',stack:'cap'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
 </script>
 </body>
 </html>

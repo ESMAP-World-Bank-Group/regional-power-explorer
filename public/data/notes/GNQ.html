@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Equatorial Guinea Electricity Sector — Briefing Note</title>
+<title>Equatorial Guinea Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,121 +64,289 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Equatorial Guinea</div>
-    <div class="doc-sub">CAPP member · SEGESA state utility · Oil &amp; gas economy · Djibloho hydro · Sendje HPP under construction · Bioko–mainland split</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Equatorial Guinean electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~349 MW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~67%</div><div class="kpi-lbl">Gas share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">120 MW</div><div class="kpi-lbl">Djibloho HPP (2012)</div></div>
-    <div class="kpi"><div class="kpi-val">~67%</div><div class="kpi-lbl">National electrification rate</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">410 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1.49 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">65.1%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">5.1%</div><div class="kpi-lbl">Rural electricity access (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Equatorial Guinea has approximately 349 MW of installed capacity across two geographically separated grids — Bioko Island (capital Malabo) and the mainland region (Bata). Gas-fired plants — burning associated gas from the Gulf of Guinea offshore fields — account for roughly 67% of generation (~0.98 TWh/yr), with hydropower at 33% (~0.48 TWh/yr) and negligible oil. The <strong>Djibloho HPP (120 MW)</strong> — commissioned in 2012 on the Wele River in the mainland interior — was the country's biggest clean energy addition; the larger <strong>Sendje HPP (200 MW)</strong> downstream is now under construction.</p>
+<h2>1. Energy context</h2>
+<p>Equatorial Guinea's economy depends on oil and gas, which provided 81% of budget revenue in 2024. The IMF estimated in December 2025 that hydrocarbon output fell by 14% in the first three quarters of 2025 and that real GDP would fall by about 6.4% that year. Bioko island, where the capital Malabo lies, and the mainland have separate grids. Bioko depends on the gas-fired Turbogas plant, and the mainland mostly on the 120 MW Djibloho hydropower plant, built with Chinese finance and opened in 2012. The 200 MW Sendje hydropower plant, started in 2012, has stalled in a dispute with its contractor, and Malabo had repeated outages in 2026.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Generation by source (2023)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Gas</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#C85020"></span>Oil</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1.47 TWh</div>
-            <div class="chart-center-lbl">total</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Enerdata, Wikipedia — Energy in Equatorial Guinea</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Djibloho HPP: 120 MW</strong>Wele River, mainland; commissioned 2012; first large domestic hydro plant; run-of-river with seasonal variation</div>
-        <div class="stat-item"><strong>Sendje HPP: 200 MW (under construction)</strong>Downstream of Djibloho on the Wele; when complete, will more than double hydro capacity and shift the generation mix decisively toward renewables</div>
-        <div class="stat-item"><strong>Punta Europa gas plants (Bioko)</strong>Associated gas from LNG operations on Bioko Island; serves the capital Malabo; linked to Marathon Oil and Noble Energy gas supply chain</div>
-        <div class="stat-item"><strong>Gas plants (mainland — Bata)</strong>Several gas units serving the mainland grid; gas from offshore associated production</div>
-        <div class="stat-item"><strong>ExxonMobil exit (2024)</strong>ExxonMobil transferred the giant Zafiro field to GEPetrol (national oil company) in 2024; Marathon and Chevron remain; gas supply for power generation relies partly on associated gas from these operators</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">410</div><div class="chart-center-lbl">MW total</div></div>
     </div>
-
-    <h2>The Bioko–Mainland Grid Split</h2>
-    <p>Equatorial Guinea's electricity system is divided into two structurally separate grids with different supply profiles:</p>
-    <ul>
-      <li><strong>Bioko Island grid (Malabo):</strong> Powered primarily by gas plants fed by associated offshore gas; relatively reliable supply in the capital; benefits from proximity to the LNG complex at Punta Europa.</li>
-      <li><strong>Mainland grid (Bata region):</strong> More dependent on hydro (Djibloho, and eventually Sendje); also has gas backup; mainland electrification rate significantly lower than Bioko; significant rural population without grid access.</li>
-    </ul>
-    <p>Bioko Island and the mainland are physically separated by 20+ km of ocean, making a grid interconnection between them extremely costly. Each operates independently; shortfalls on one cannot be balanced from the other.</p>
-
-    <div class="callout">
-      Equatorial Guinea's oil-funded economy has not translated into comprehensive electricity access. Despite being one of sub-Saharan Africa's highest-income countries per capita (from oil), the national electrification rate sits at ~67% and rural mainland access remains far lower. The same governance patterns that have concentrated oil wealth in a narrow elite have limited investment in public infrastructure, including electricity.
-    </div>
-
-    <h2>Market Structure &amp; Key Actors</h2>
-    <ul>
-      <li><strong>SEGESA (Sociedad de Electricidad de Guinea Ecuatorial):</strong> State national utility; operates through three subsidiaries — SEGESA Generation, SEGESA Transmission, SEGESA Commercial. Monopoly on all power sector activities.</li>
-      <li><strong>Ministry of Mines and Hydrocarbons:</strong> Oversees both the oil &amp; gas sector and energy policy; electricity sector governance is closely tied to hydrocarbon policy.</li>
-      <li><strong>GEPetrol:</strong> National oil company; expanded role following ExxonMobil's 2024 exit from the Zafiro field; gas supply for power generation is partly dependent on associated gas from GEPetrol-operated or joint-venture fields.</li>
-      <li><strong>International oil companies:</strong> Marathon and Chevron remain the primary offshore operators producing associated gas used in Bioko Island power generation.</li>
-    </ul>
-
-    <h2>Sendje HPP — The Sector-Defining Project</h2>
-    <p>The <strong>Sendje Hydroelectric Project (200 MW)</strong> on the Wele River downstream of Djibloho is the most important near-term energy investment in Equatorial Guinea. When complete, it will:</p>
-    <ul>
-      <li>Nearly double the country's hydropower capacity (from 120 MW to ~320 MW hydro)</li>
-      <li>Shift the mainland grid from gas-dominant to hydro-dominant generation — significantly reducing fuel costs and import dependency</li>
-      <li>Improve supply reliability in the Bata region and create capacity for expanded rural electrification</li>
-      <li>Reduce the sector's vulnerability to gas supply disruptions from aging offshore infrastructure</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Sendje HPP (200 MW) is the single most transformative energy project Equatorial Guinea has underway.</strong> When completed, it doubles hydro capacity and could shift the generation mix to majority-renewable — a significant step for a country whose power sector has been historically locked into gas. Commissioning timeline and construction progress are the key metrics to watch.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The ExxonMobil exit (2024) creates uncertainty about long-term gas supply for Bioko power generation.</strong> Associated gas from offshore fields is the fuel source for Bioko's gas plants; as IOC positions change — ExxonMobil out, GEPetrol expanded — the reliability and cost of gas supply to SEGESA's Bioko plants will evolve. This is particularly relevant as offshore fields mature and gas volumes decline.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Bioko–mainland separation is a structural constraint that no affordable technology can overcome.</strong> The 20+ km ocean gap means both islands/regions must be self-sufficient in generation. Any supply crisis on one cannot be relieved by the other. This argues for diverse, resilient generation portfolios on each side — not a single dominant source.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Equatorial Guinea's electrification gap is primarily political, not technical.</strong> At ~67% national access in a high-income-per-capita country, the gap is a reflection of governance priorities rather than resource constraints. Oil revenues are sufficient to fund universal access; the question is whether political will exists to prioritise it.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>SEGESA's vertically integrated monopoly limits private investment in the sector.</strong> Without IPP frameworks, competitive generation procurement, or regulatory independence, Equatorial Guinea cannot attract the private capital needed to diversify beyond gas and hydro into solar and storage — technologies that would be well-suited to both Bioko and the mainland given their equatorial solar resource.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      SEGESA — institutional data·
-      Enerdata — Equatorial Guinea Energy Market Report ·
-      Africa Energy Portal — Equatorial Guinea ·
-      Energy Capital &amp; Power — Equatorial Guinea energy security 2024 ·
-      The Energy Year — Power shifts in Equatorial Guinea ·
-      Key Facts Energy — Equatorial Guinea country profile ·
-      IEA — Equatorial Guinea Energy Profile
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.49</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>SEGESA reported 1,175 GWh of output for 2024, 21% less than Ember. Ember shows 120 MW of oil-fired capacity, but national sources list no oil plant in service.</p>
+<ul>
+  <li>Gas (39% of capacity, 72% of generation in 2024): Turbogas, a simple-cycle plant on Bioko, had 28 MW in 2011 and now has six working turbines rated at 188 MW, of which about 157 MW is available at local air temperatures. Its output rose 10.5% in 2024.</li>
+  <li>Hydro (32% of capacity, 27% of generation): Djibloho (120 MW) was built by PowerChina with China Exim Bank finance. In 2018 PowerChina said it could meet about 90% of the mainland's needs and completed a regulating reservoir to reduce diesel use in dry seasons. On Bioko, the Riaba (4 MW) and Musola small hydro plants are out of service.</li>
+  <li>Oil (29% of capacity, under 1% of generation): the 7 MW Semu diesel plant on Bioko is out of service.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>SEGESA's output rose 9% between 2020 and 2024. The population of the island region, mostly on Bioko, grew from 334,463 at the 2015 census to 442,871 in 2025. Access was 89.3% in urban areas and 5.1% in rural areas in 2024 (World Bank WDI, counting off-grid solar).</p>
+<div class="callout"><strong>Tariffs (2025):</strong> the tariff law sets a flat social rate of CFAF 1,500 a month up to 250 kWh, then CFAF 55–85/kWh by monthly consumption band, and bills add a capacity charge and a connection maintenance fee. Payment at a flat rate (iguala) is one of SEGESA's largest commercial losses.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>SEGESA's Bioko network runs at 66 kV and 33 kV, and distribution transformers in Malabo run above their rated capacity.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Ebebiyin–Bitam (Gabon)</strong></td><td>20 kV, in service since February 2025</td><td>3 MW at first. Limit raised from 2 to 5 MW in February 2026 (SEEG)</td></tr>
+  <tr><td><strong>Oyem–Medzeng and Medouneu extensions (Gabon)</strong></td><td>Under construction: 50% and 40% complete (August 2026)</td><td>Part of a planned 10 MW supply to northern Gabon</td></tr>
+  <tr><td><strong>Mongomo–Oyem–Makokou (Gabon)</strong></td><td>220 kV and 225 kV, planned (PIDA, 2025)</td><td>300 MW, 394.5 km</td></tr>
+  <tr><td><strong>Cameroon</strong></td><td>No line in service</td><td>No project details found</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ebebiyin–Bitam (Gabon) <span class="trade-badge">In service</span></div>
+      <p class="trade-body">SEEG and SEGESA signed a sale contract in Brazzaville on 7 July 2023 under the Central African Power Pool (CAPP), and an operating agreement on 20 March 2025. The two presidents inaugurated the line on 22 February 2025, with 3 MW of a planned 10 MW. In February 2026 Equatorial Guinea said Gabon owed about CFAF 235 million, and SEEG said it had paid CFAF 257 million of CFAF 505 million billed to 31 January 2026, after corrections.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Mongomo–Oyem–Makokou (Gabon) <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">The PIDA project sheet of October 2025 puts the cost at €226 million, with €181 million (80%) to be raised as debt and the rest as government equity. The feasibility study was completed in 2025, and the environmental and social impact assessment was under way.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>SEGESA, the state utility, runs transmission, distribution and sales on both grids, and the Turbogas plant is run by a separate company with technical assistance from China's CMEC. In June 2025, in a signing supervised by the Vice-President, CMEC took a maintenance contract for substations and transmission lines nationwide and Sinohydro one for the Bata and Mongomeyen networks, for CFAF 12 billion and 4 billion, down from 32 billion and 9 billion. Electricity and renewable energy have their own ministry, headed by Gervasio Engonga Mba in 2025 and in the government named in June 2026. Tariffs are set by law.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Vice-President</strong></td><td>Oversees contracts, Sendje and solar talks</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of Electricity and Renewable Energy</strong></td><td>Electricity policy; minister Gervasio Engonga Mba</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of Hydrocarbons and Mining Development</strong></td><td>Oil and gas, including SONAGAS</td><td>Government</td></tr>
+  <tr><td><strong>SEGESA</strong></td><td>Transmission, distribution and sales on both grids</td><td>State-owned company</td></tr>
+  <tr><td><strong>Turbogas</strong></td><td>Bioko gas plant, about 157 MW available (2025)</td><td>Operating company, CMEC technical assistance</td></tr>
+  <tr><td><strong>Djibloho hydropower plant</strong></td><td>Mainland supply, 120 MW (2012)</td><td>State; built by PowerChina, China Exim Bank finance</td></tr>
+  <tr><td><strong>CMEC, Sinohydro</strong></td><td>Maintenance of substations, lines and networks (2025)</td><td>Chinese state-owned companies</td></tr>
+  <tr><td><strong>Duglas Alliance, AFRY</strong></td><td>Sendje contractor and project manager</td><td>Private (Ukraine, Sweden)</td></tr>
+  <tr><td><strong>ConocoPhillips, Chevron, SONAGAS</strong></td><td>Alba gas field and gas processing plant</td><td>Private and state (SONAGAS)</td></tr>
+  <tr><td><strong>Beijing Weineng Investment (BWI)</strong></td><td>500 MWp solar framework contract with CMEC (2026)</td><td>Chinese company</td></tr>
+  <tr><td><strong>BDEAC</strong></td><td>Sendje loan, €122 million (2020)</td><td>Regional development bank (CEMAC)</td></tr>
+  <tr><td><strong>SEEG (Gabon)</strong></td><td>Buys power through the Ebebiyin–Bitam line</td><td>Gabonese state utility</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Equatorial Guinean electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and tariffs -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Hydrocarbons ministry</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Oil and gas, SONAGAS</text>
+<rect x="210" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="295" y="34" text-anchor="middle" dominant-baseline="central">Vice-President</text>
+<text class="ns" x="295" y="54" text-anchor="middle" dominant-baseline="central">Oversees contracts</text>
+<rect x="400" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="495" y="34" text-anchor="middle" dominant-baseline="central">Electricity ministry</text>
+<text class="ns" x="495" y="54" text-anchor="middle" dominant-baseline="central">Electricity, renewables</text>
+<rect x="610" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="695" y="34" text-anchor="middle" dominant-baseline="central">Tariff law</text>
+<text class="ns" x="695" y="54" text-anchor="middle" dominant-baseline="central">No separate regulator</text>
+
+<!-- mandate and ownership arrows (dashed) -->
+<path d="M20 44 L8 44 L8 276 L18 276" class="arrd"/>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="283" y="100" text-anchor="end">contracts, plans</text>
+<path d="M450 70 L450 96 L330 96 L330 118" class="arrd"/>
+<text class="lbl" x="390" y="90" text-anchor="middle">oversees</text>
+<line x1="650" y1="70" x2="650" y2="118" class="arrd"/>
+<text class="lbl" x="657" y="100">sets tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Turbogas (Bioko)</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Djibloho (mainland)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">SEGESA</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">State utility</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">both grids</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Two grids</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Bioko: 66 and 33 kV</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">not interconnected</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">SEGESA, sales</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">flat-rate iguala</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Access 65.1% (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">rural 5.1%</text>
+
+<!-- ROW 3: gas supply, plants and Gabon -->
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#4A5568"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">Gas supply</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">ConocoPhillips</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">onshore plant</text>
+<line x1="50" y1="240" x2="50" y2="192" class="arr"/>
+<text class="lbl" x="56" y="222">gas</text>
+<path d="M140 190 L140 226 M140 226 L560 226 M200 226 L200 238 M320 226 L320 238 M440 226 L440 238 M560 226 L560 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="145" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="200" y="258" text-anchor="middle" dominant-baseline="central">Turbogas</text>
+<text class="ns" x="200" y="274" text-anchor="middle" dominant-baseline="central">Bioko, gas</text>
+<text class="ns" x="200" y="290" text-anchor="middle" dominant-baseline="central">157 MW available</text>
+<rect x="265" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="320" y="258" text-anchor="middle" dominant-baseline="central">Djibloho</text>
+<text class="ns" x="320" y="274" text-anchor="middle" dominant-baseline="central">Mainland, hydro</text>
+<text class="ns" x="320" y="290" text-anchor="middle" dominant-baseline="central">120 MW (2012)</text>
+<rect x="385" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="440" y="258" text-anchor="middle" dominant-baseline="central">Sendje</text>
+<text class="ns" x="440" y="274" text-anchor="middle" dominant-baseline="central">Hydro, 200 MW</text>
+<text class="ns" x="440" y="290" text-anchor="middle" dominant-baseline="central">70% built (2025)</text>
+<rect x="505" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="560" y="258" text-anchor="middle" dominant-baseline="central">Solar</text>
+<text class="ns" x="560" y="274" text-anchor="middle" dominant-baseline="central">500 MWp, BOOT</text>
+<text class="ns" x="560" y="290" text-anchor="middle" dominant-baseline="central">CMEC, BWI (2026)</text>
+<rect x="650" y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="710" y="258" text-anchor="middle" dominant-baseline="central">SEEG (Gabon)</text>
+<text class="ns" x="710" y="274" text-anchor="middle" dominant-baseline="central">Bitam, 20 kV</text>
+<text class="ns" x="710" y="290" text-anchor="middle" dominant-baseline="central">up to 5 MW (2026)</text>
+<path d="M495 190 L495 208 L710 208 L710 238" class="arr"/>
+<text class="lbl" x="602" y="203" text-anchor="middle">power to Gabon</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / other</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Tariff law</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="264" y="349">Utility / consumers</text>
+<rect x="395" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="409" y="349">Grid</text>
+<rect x="450" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="464" y="349">Generation</text>
+<rect x="540" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="554" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / gas / money</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Equatorial Guinean electricity sector. Turbogas capacity from Sioto Roca (2025), Sendje status from Ecomatin (2025), access from World Bank WDI (2024).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Turbogas plant and outages on Bioko</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">SEGESA electricity production by region, January 2025 to March 2026 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Monthly electricity production by region (GWh). No mainland figures for January to March 2025 and no Bioko figure for November 2025. Source: INEGE, quarterly statistical bulletins Q1 2025 to Q1 2026 (2026), data from SEGESA.</p>
+<p>An audit of Turbogas in May 2026 found low turbine efficiency, faults in fire protection and auxiliary transformers and no backup generator, and recommended 18 months of heavy maintenance. At a meeting on repeated outages on 28 October 2026, officials reported a turbine at the plant out of service for about 45 days of maintenance and line faults on the mainland. The plant burns offshore gas processed onshore at a ConocoPhillips plant. ConocoPhillips operates the offshore Alba Unit and holds 52.2% of the Alba gas processing plant, with Chevron and SONAGAS.</p>
+
+<h3>4.2 Sendje hydropower plant</h3>
+<p>Work on the 200 MW Sendje plant, estimated at USD 525 million, began in 2012 under the Ukrainian contractor Duglas Alliance, with AFRY as project manager. Delivery was due in 2017 and then in 2021. The plant was 70% complete in February 2025, when Duglas claimed €30 million in unpaid amounts and AFRY estimated that construction faults could leave Duglas owing the state more than €191 million. On 14 November 2025 a meeting chaired by the Vice-President set conditions for restarting work: a €68 million financial guarantee, a €3.6 million bank guarantee for two transformers damaged in transport, a ten-year warranty, a 5% retention on payments and a supplementary contract with penalties. BDEAC had lent €122 million for the plant in 2020.</p>
+
+<h3>4.3 Solar contracts and SEGESA finances</h3>
+<p>On 9 September 2026 the Vice-President approved talks with Beijing Weineng Investment (BWI) on a USD 150 million solar investment, with the power to be sold to SEGESA. On 15 October 2026 he asked for a plan to make SEGESA profitable, citing maintenance costs, debts to suppliers and shortages of spare parts. On 3 November 2026 the government signed a framework contract with CMEC and BWI for a 500 MWp plant costing USD 750 million (about CFAF 439 billion) under a build-own-operate-transfer model. The site and timetable were not published.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Bioko runs on the Turbogas gas plant (about 157 MW available in 2025) and the mainland on the 120 MW Djibloho hydro plant, and the mainland grid has supplied northern Gabon through a 20 kV line since February 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Ember puts 2024 generation at 1,490 GWh, 27% above SEGESA's 1,175 GWh, and counts 120 MW of oil-fired capacity that national sources do not show in service.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>In 2024, 65.1% of the population had access to electricity, 89.3% in urban areas and 5.1% in rural areas.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 200 MW Sendje hydro plant was 70% complete in February 2025, 13 years after work began, and in November 2025 the government made its restart conditional on guarantees from the contractor.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A May 2026 audit of Turbogas recommended 18 months of heavy maintenance, and in November 2026 the government signed a framework contract with CMEC and BWI for a 500 MWp solar plant.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; INEGE, Guinea Ecuatorial en cifras 2025 (2025) &nbsp;·&nbsp; INEGE, Boletín estadístico trimestral, Q1 2025 to Q1 2026 (2026) &nbsp;·&nbsp; IMF, Republic of Equatorial Guinea: Third Review under the Staff-Monitored Program (2026) &nbsp;·&nbsp; ConocoPhillips, Form 10-K for 2025 (2026) &nbsp;·&nbsp; J. P. Sioto Roca (Ahora EG), Crecimiento demográfico y eficiencia energética en la ciudad de Malabo (2025) &nbsp;·&nbsp; Xinhua (Belt and Road Portal), Chinese-built hydropower project to boost Equatorial Guinea economy (2018) &nbsp;·&nbsp; Republic of Equatorial Guinea (PR Newswire), Equatorial Guinea inaugurates new high-capacity power plant in Djibloho (2012) &nbsp;·&nbsp; AUDA-NEPAD (PIDA), Gabon–Equatorial Guinea High Voltage Grid Interconnection (2025) &nbsp;·&nbsp; SEEG, Interconnexion électrique Gabon–Guinée équatoriale: signature de la convention d'exploitation des réseaux électriques (2025) &nbsp;·&nbsp; Ecomatin, Guinée équatoriale: 45 milliards FCFA de garanties pour relancer la centrale de Sendje (2025) &nbsp;·&nbsp; Ecomatin, Obiang Nguema reconduit l'essentiel de son gouvernement (2026) &nbsp;·&nbsp; Ecomatin, Malabo négocie un investissement chinois de 150 millions USD dans le solaire (2026) &nbsp;·&nbsp; Ecomatin, La Chine s'engage à investir 439 milliards FCFA dans une méga centrale solaire (2026) &nbsp;·&nbsp; Sika Finance, La Chine projette construire une centrale solaire de 500 MW (2026) &nbsp;·&nbsp; Alwihda Info, Signature d'un contrat avec CMEC et Sinohydro sur les infrastructures électriques (2025) &nbsp;·&nbsp; Afrik21, BDEAC lends €122 million for Sendje hydropower plant (2020) &nbsp;·&nbsp; Gabonreview, Le Gabon et la Guinée équatoriale valident le contrat d'achat-vente (2023) &nbsp;·&nbsp; Gabonreview, 10 MW d'électricité équato-guinéenne pour cinq villes du septentrion (2025) &nbsp;·&nbsp; Gabonreview, Le Gabon doit 235 millions de FCFA à la Guinée équatoriale (2026) &nbsp;·&nbsp; Gabonreview, La SEEG dément les rumeurs de dette (2026) &nbsp;·&nbsp; AFP (Connaissance des Énergies), Le Gabon connecte son réseau électrique à celui de la Guinée équatoriale (2025) &nbsp;·&nbsp; Gabonmediatime, L'interconnexion électrique avec la Guinée équatoriale avance dans le Woleu-Ntem (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Gas', 'Hydro', 'Oil'],
-    datasets: [{ data: [0.98, 0.48, 0.01], backgroundColor: ['#9A7040','#1E9AF5','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} TWh (${Math.round(ctx.parsed/1.47*100)}%)` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/GNQ.json)
+legend('leg1',['Gas','Hydro','Oil &amp; other fossil'],['#9A7040','#1E9AF5','#7A7068']);
+const L1=['Gas','Hydro','Oil & other fossil'];
+const C1=['#9A7040','#1E9AF5','#7A7068'];
+const D1=[160,130,120];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Hydro','Oil & other fossil'];
+const C2=['#9A7040','#1E9AF5','#7A7068'];
+const D2=[1080,400,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[820,920,890,900,940,910,950,1020,1070,1080];
+const hydro=[470,470,440,440,450,490,470,480,350,400];
+const oil=[10,10,10,10,10,10,10,10,10,10];
+const dem=[1300,1400,1340,1350,1400,1410,1430,1510,1430,1490];
+legend('leg3',['Gas','Hydro','Oil &amp; other fossil','Demand'],['#9A7040','#1E9AF5','#7A7068','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: SEGESA production by region, Jan 2025 - Mar 2026, GWh (INEGE quarterly bulletins)
+const mon=['Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26'];
+const bioko=[66.8,63.6,70.7,65.7,67.1,60.4,55.9,54.2,55.3,56.4,null,63.2,63.3,57.8,72.7];
+const mainland=[null,null,null,44.6,48.1,45.9,43.3,43.3,43.7,46.6,46.3,51.2,52.2,46.5,53.1];
+legend('leg4',['Bioko (island region)','Mainland (continental region)'],['#1B3A5C','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:mon,datasets:[
+  {label:'Bioko',data:bioko,backgroundColor:'#1B3A5C'},
+  {label:'Mainland',data:mainland,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

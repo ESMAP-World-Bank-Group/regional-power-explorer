@@ -8,7 +8,7 @@ import { Protocol, PMTiles } from 'pmtiles';
 import { useTheme } from '../App';
 import {
   getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON,
-  plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, fuelColorExpr, PLANT_STATUSES, zoneColorExpr, adaptiveMinMw,
+  plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, fuelColorExpr, PLANT_STATUSES, zoneColorExpr, adaptiveMinMw, REGION_MAX_PLANTS,
   PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX,
 } from '../constants';
 import LayerPanel from '../components/LayerPanel';
@@ -90,10 +90,12 @@ function warm(path) {
 
 /** Default min-MW, fuels present and plant count, from a summary or a parsed file. */
 function plantFacts(facts, fc) {
-  const mws = facts ? facts.top_mw : fc.features.map(f => f.properties.mw || 0);
+  // The summary's top_mw already leaves out planned plants, which start hidden.
+  const mws = facts ? facts.top_mw
+    : fc.features.filter(f => f.properties.status !== 'planned').map(f => f.properties.mw || 0);
   return {
-    // Cap the map to the ~150 largest plants, 0 if fewer.
-    adaptMin: adaptiveMinMw(mws.map(mw => ({ properties: { mw } })), 150),
+    // Cap the map to the largest plants it shows, 0 if fewer.
+    adaptMin: adaptiveMinMw(mws.map(mw => ({ properties: { mw } })), REGION_MAX_PLANTS),
     fuels: new Set((facts ? facts.fuels : fc.features.map(f => f.properties.fuel)).filter(f => FUEL_COLORS[f])),
     count: facts ? facts.count : fc.features.length,
   };
@@ -297,7 +299,8 @@ export default function RegionPage() {
     });
     setCapacity(null); setFleetAge(null);
     fetchData(dataPath(`cache/region_capacity_${regionId}.json`)).then(setCapacity).catch(() => {});
-    setFuelsOff(new Set()); setStatusOff(new Set()); setKvsOff(new Set());
+    // Planned plants start hidden, as their layer is created hidden.
+    setFuelsOff(new Set()); setStatusOff(new Set(['planned'])); setKvsOff(new Set());
     setLinesOn(true); setPlantsOn(true); setSubsOn(false);
     setLoadCentersOn(false); setLcMinPop(300_000); setLcCircleScale(1.0);
     setMinMw(100); setCircleScale(PLANT_CIRCLE_SCALE);
@@ -584,7 +587,7 @@ export default function RegionPage() {
           map.getCanvas().style.cursor = 'pointer';
           const p = e.features[0].properties;
           const name   = p.name ? `<b>${p.name}</b><br>` : '';
-          const mwText = p.mw   ? ` · ${p.mw} MW` : '';
+          const mwText = (p.mw ? ` · ${p.mw} MW` : '') + (p.units > 1 ? ` · ${p.units} units` : '');
           const badge  = status !== 'operating'
             ? ` <span style="opacity:.55;font-size:.85em">[${status}]</span>` : '';
           popup.setLngLat(e.features[0].geometry.coordinates)
@@ -795,25 +798,24 @@ export default function RegionPage() {
         else map.getSource('lines')?.setData(linesGJ ?? absUrl(dataPath(linesFile)));
       })();
       const plants = (async () => {
-        const facts = summary?.plants?.osm;
-        const plantsGJ = facts ? null : await fetchData(dataPath(plantsFile));
+        // The selected source straight away (GEM by default), not OSM first and
+        // then a second big file; OSM when the summary lists no such source.
+        // Without a summary, the OSM file is read here, and the source swap
+        // below brings in any other.
+        const want = plantSourceRef.current;
+        const source = summary && summary.plants[want] ? want : 'osm';
+        const srcFacts = summary?.plants?.[source];
+        const plantsGJ = srcFacts ? null : await fetchData(dataPath(plantsFile));
         if (disposed) return;
-        // The starting min-MW comes from OSM's capacities whatever the source.
-        const { adaptMin } = plantFacts(facts, plantsGJ);
+        if (source !== want) setPlantSource('osm');
+        plantsShownRef.current = source;
+        // The starting min-MW comes from the plants shown at first.
+        const { adaptMin, fuels } = plantFacts(srcFacts, plantsGJ);
         setMinMw(adaptMin);
         for (const status of PLANT_STATUSES)
           if (map.getLayer(`plants-${status}`))
             map.setFilter(`plants-${status}`, makeLayerFilter(status, new Set(), adaptMin));
-        // The selected source straight away (GEM by default), not OSM first and
-        // then a second big file; OSM when the summary lists no such source.
-        // Without a summary, OSM as read above, and the source swap below
-        // brings in any other.
-        const want = plantSourceRef.current;
-        const source = summary && summary.plants[want] ? want : 'osm';
-        if (source !== want) setPlantSource('osm');
-        plantsShownRef.current = source;
-        const srcFacts = summary?.plants?.[source];
-        setPresentFuels(plantFacts(srcFacts, plantsGJ).fuels);
+        setPresentFuels(fuels);
         const file = `cache/region_plants_${regionId}${SOURCE_SUFFIX[source]}.geojson`;
         if (srcFacts?.first)
           setDataInStages(map, 'plants', absUrl(dataPath(firstPass(file))), absUrl(dataPath(file)),
@@ -1112,14 +1114,14 @@ export default function RegionPage() {
     const url  = dataPath(`cache/region_plants_${regionId}${suffix}.geojson`);
     const data = await fetchData(url);
     if (format === 'csv') {
-      const header = 'name,fuel,mw,country,status,lat,lon,source';
+      const header = 'name,fuel,mw,country,status,lat,lon,source,units';
       const rows = data.features.map(f => {
         const p = f.properties;
         const [lon, lat] = f.geometry.coordinates;
         return [
           `"${(p.name || '').replace(/"/g, '""')}"`,
           p.fuel || '', p.mw || '', p.country || '', p.status || '',
-          lat.toFixed(5), lon.toFixed(5), plantSource,
+          lat.toFixed(5), lon.toFixed(5), plantSource, p.units || 1,
         ].join(',');
       });
       downloadBlob([header, ...rows].join('\n'), `plants_${regionId}${suffix}.csv`, 'text/csv');
@@ -1405,11 +1407,8 @@ export default function RegionPage() {
             <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
             <path d="M13 13l6 6"/>
           </svg>
-          <div>
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>
-              {isMobile ? 'Tap' : 'Click'} a country
-            </div>
-            <div style={{ fontSize: '0.55rem', color: t.muted, lineHeight: 1.3 }}>to explore its data</div>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>
+            {isMobile ? 'Tap' : 'Click'} a country
           </div>
         </div>
 
@@ -1443,6 +1442,7 @@ export default function RegionPage() {
                     </span>
                   } t={t} />
                   {p.mw > 0 && <Row label="Capacity" value={`${p.mw} MW`} t={t} />}
+                  {p.units > 1 && <Row label="Units" value={p.units} t={t} />}
                   <Row label="Country" value={p.country} t={t} />
                   {p.status !== 'operating' && (
                     <Row label="Status" value={p.status} t={t} />
@@ -1580,7 +1580,7 @@ export default function RegionPage() {
 
         {activeTab === 'overview'        && <CapacityChart capacity={capacity} region={region} theme={theme} source={plantSource} tariffs={tariffs} access={access} plantCount={plantCount} tradeSnapshot={tradeSnapshot} />}
         {activeTab === 'supply & trade'  && <RegionSupplyTrade region={region} theme={theme} />}
-        {activeTab === 'countries'       && <StatsPanel    capacity={capacity} region={region} theme={theme} source={plantSource} tariffs={tariffs} fleetAge={fleetAge} access={access} />}
+        {activeTab === 'countries'       && <StatsPanel    region={region} theme={theme} fleetAge={fleetAge} access={access} />}
 
         {/* Export section */}
         <div style={{ marginTop: 20, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
@@ -1611,9 +1611,6 @@ export default function RegionPage() {
               </button>
             ))}
           </div>
-          <p style={{ fontSize: '0.47rem', color: t.lblMuted, marginTop: 6, fontStyle: 'italic' }}>
-            Source: {plantSource.toUpperCase()} · {region.name}
-          </p>
         </div>
         </div>{/* content wrapper */}
       </div>

@@ -131,16 +131,17 @@ def prepare_plants(regions):
                 status, fuel, mw = p.get("status") or "unknown", p.get("fuel") or "unknown", p.get("mw") or 0
                 cell = by_status[status][fuel]
                 cell[0] += mw
-                cell[1] += 1
+                # A GEM plant carries its unit count (prepare_gem.merge_units).
+                cell[1] += p.get("units") or 1
                 groups[status, fuel].append(p)
             top = []
             for (status, fuel), group in groups.items():
-                # GEM lists a plant unit by unit: one row per named plant.
+                # One row per named plant, whatever the points or units under it.
                 named = defaultdict(lambda: [0.0, 0])
                 for p in group:
                     cell = named[p.get("name") or ""]
                     cell[0] += p.get("mw") or 0
-                    cell[1] += 1
+                    cell[1] += p.get("units") or 1
                 top += [[name, fuel, round(mw, 1), status, units]
                         for name, (mw, units) in sorted(named.items(), key=lambda kv: -kv[1][0])[:TOP]]
             out[source] = {

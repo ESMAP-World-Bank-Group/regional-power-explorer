@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chad Electricity Sector — Briefing Note</title>
+<title>Chad Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,114 +64,302 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Chad</div>
-    <div class="doc-sub">CAPP member · SNE state utility · ~4% electrification rate · Diesel-dependent · Desert-to-Power solar frontier</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Chadian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~285 MW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~400 GWh</div><div class="kpi-lbl">Annual generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~4%</div><div class="kpi-lbl">National electrification rate</div></div>
-    <div class="kpi"><div class="kpi-val">$0.45/kWh</div><div class="kpi-lbl">Generation cost (diesel)</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">280 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">370 GWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">13.4%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">95%</div><div class="kpi-lbl">Oil share of generation (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Electricity Sector Overview</h2>
-    <p>Chad has one of the lowest electricity access rates in the world — approximately <strong>4% of the population</strong> has a grid connection, making it an extreme outlier even by sub-Saharan African standards. The electricity system is almost entirely diesel and heavy fuel oil thermal generation, concentrated in N'Djamena (the capital) and a handful of secondary towns. There is no national interconnected grid; each city operates its own isolated thermal plant. Installed capacity of ~285 MW serves a country of over 18 million people, with generation totalling ~400 GWh/yr — less than a small EU city.</p>
+<h2>1. Energy context</h2>
+<p>Chad is a landlocked country of 18.3 million people (2023). Oil provides about two-thirds of exports and 40% of budget revenue, wood is the main household fuel, and solar irradiation is 4.5–6.5 kWh/m² a day. The state utility supplies N'Djamena from oil-fired plants and runs isolated thermal grids in 12 secondary towns; there is no national grid and no line to a neighbouring country. In April 2024 the director general of the Société Nationale d'Électricité (SNE) said it was bankrupt, and a decree of 7 July 2025 replaced it with La Tchadienne d'Électricité (TchadElec). A 50 MW solar plant began supplying N'Djamena in September 2025.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (est. 2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>HFO / Diesel thermal</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (off-grid + mini-grid)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~285 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Enerdata, IEA Chad, World Bank</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>N'Djamena grid: ~150 MW</strong>Central thermal plant (HFO) serving the capital; SNE-operated; chronic maintenance issues and fuel supply disruptions</div>
-        <div class="stat-item"><strong>Regional towns: ~100 MW combined</strong>Moundou, Sarh, Abéché — isolated HFO plants; erratic supply; high costs; often run below nameplate capacity</div>
-        <div class="stat-item"><strong>Solar mini-grids: ~30 MW</strong>Rapidly expanding through donor and private sector programmes (World Bank, AfDB, bilateral donors); scattered across hundreds of villages</div>
-        <div class="stat-item"><strong>Generation cost: $0.45/kWh</strong>Average diesel generation cost far exceeds average tariff (~$0.25/kWh); SNE operates at a structural loss, requiring perpetual government subsidy</div>
-        <div class="stat-item"><strong>Electrification target: 30% by 2030</strong>From 4% — an extremely ambitious target requiring massive off-grid solar and mini-grid deployment</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">280</div><div class="chart-center-lbl">MW total</div></div>
     </div>
-
-    <h2>SNE — A Utility Under Extreme Stress</h2>
-    <p>The <strong>SNE (Société Nationale d'Electricité)</strong> is Chad's national utility, responsible for generation, transmission, and distribution in the grid-connected towns. It is one of the most financially and operationally distressed utilities in Africa:</p>
-    <ul>
-      <li><strong>Revenue gap:</strong> Average tariff (~$0.25/kWh) is roughly half the generation cost ($0.45/kWh). SNE cannot recover its costs from customers, requiring chronic government transfers that are themselves unreliable due to Chad's volatile oil revenues.</li>
-      <li><strong>Ageing infrastructure:</strong> Most of SNE's diesel generating sets are old, poorly maintained, and frequently out of service. Available capacity is consistently below nameplate capacity.</li>
-      <li><strong>Fuel supply disruptions:</strong> Chad imports all its diesel and HFO. Landlocked geography means fuel transport costs are among the highest in Africa; fuel supply chains are vulnerable to regional insecurity and border disruptions.</li>
-      <li><strong>Human capacity:</strong> SNE lacks trained technical staff; maintenance is often deferred until complete failure; there is no systematic asset management framework.</li>
-    </ul>
-
-    <div class="callout">
-      Chad is one of the most extreme cases of energy poverty in the world. An electrification rate of 4% in a country of 18+ million means that 17+ million people have no grid electricity — not because resources are absent (Chad has the world's best solar irradiance), but because the institutional and financial infrastructure to deliver electricity simply does not exist at scale. Diesel generators power the privileged few at enormous cost; the rest use kerosene and biomass.
-    </div>
-
-    <h2>The Solar Opportunity — Desert-to-Power</h2>
-    <p>Chad lies in the global solar belt, with irradiance levels among the highest on earth (GHI 5.5–7.0 kWh/m²/day in the north). The <strong>Desert-to-Power</strong> initiative, led by the African Development Bank, specifically targets Chad and 10 other Sahelian countries for large-scale solar deployment to replace diesel and extend electrification:</p>
-    <ul>
-      <li><strong>Target:</strong> AfDB's Desert-to-Power programme aims to develop 10 GW of solar across the Sahel; Chad's share is proportionate to its solar resource and population.</li>
-      <li><strong>Off-grid priority:</strong> Given Chad's dispersed population and lack of transmission infrastructure, off-grid solar (mini-grids, SHS) is far more cost-effective than grid extension for the vast majority of villages.</li>
-      <li><strong>World Bank Energy Access Scale-Up Project:</strong> Active programme focused on solar mini-grids and solar home systems for rural households; represents the most impactful near-term intervention in Chad's energy access crisis.</li>
-      <li><strong>Economic case:</strong> Solar PV + battery mini-grids now cost $0.30–0.50/kWh all-in — comparable to or cheaper than SNE diesel even before accounting for reliability. The economics have decisively shifted in favour of solar off-grid for rural Chad.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Chad's energy crisis is primarily an access crisis, not a supply mix crisis.</strong> With 4% electrification, the most important metric is not what fuel generates power but how many people gain access to any power at all. Every interventional dollar is better spent on solar mini-grids and SHS than on reforming the grid mix.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Diesel dependency at $0.45/kWh is economically catastrophic for Chad.</strong> SNE's structural loss — selling at half its generation cost — requires perpetual state subsidies in a country with limited and volatile fiscal revenues. This is not a sustainable model. The only viable exit is rapid solar substitution, which is now cost-competitive even in Chad's landlocked markets.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Desert-to-Power initiative is the most relevant strategic framework for Chad's energy transition.</strong> Cross-border solar corridors and Sahelian interconnections are long-horizon aspirations, but the immediate Desert-to-Power programme — off-grid solar, mini-grids, solar irrigation — addresses Chad's most pressing energy needs without requiring institutional reform of the broken SNE.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Chad's security situation severely constrains energy investment.</strong> Ongoing regional insecurity (Lake Chad Basin conflict, Sudan spillover), political instability, and governance challenges create a risk environment that makes private investment in formal energy infrastructure extremely difficult. Donor-financed and NGO-operated off-grid programmes are the realistic delivery mechanism in most of the country.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Oil revenues have not been converted into energy infrastructure — and there is no sign this will change soon.</strong> Chad has been an oil exporter since 2003 (Chad–Cameroon pipeline). Those revenues have gone primarily to security, debt service, and elite consumption. Breaking this pattern to fund universal energy access requires political economy change that external energy programming alone cannot achieve.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      IEA — Chad Countries &amp; Regions profile ·
-      World Bank — Chad Energy Access Scale Up Project (P174495) ·
-      World Bank — Access to Electricity data, Chad ·
-      AfDB — Desert-to-Power Roadmap for Chad (updated 2024) ·
-      Enerdata — Chad Energy Market Report ·
-      Africa Energy Portal — Chad ·
-      Our World in Data — Chad Energy Profile ·
-      U.S. Commercial Service — Chad Renewable Energy and Electricity Infrastructure
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">370</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's capacity is 280 MW in every year from 2015 to 2024 and includes no solar. Its 120 MW of gas has no recorded output: CNPC and Perenco use associated gas at their oil fields, and no gas plant supplies the public grid. The compact gives 487 MW of installed capacity, including projects under way, and 235 MW available (2024).</p>
+<ul>
+  <li>Oil (95% of 2024 generation): TchadElec's plants in N'Djamena, including Farcha, burn crude oil and heavy fuel oil, a switch made under the 2021–2023 emergency plan. CET-Power (40 MW installed, 15 MW available), Green Energy (20 MW, 10 MW) and the refinery company SRN (20 MW, 10 MW) rent units to the utility or sell power to it.</li>
+  <li>Solar: Noor Tchad at Djermaya, built and run by Global South Utilities (GSU) with support from the United Arab Emirates, opened on 27 September 2025. AFSIA counted 110 MW of solar in early 2026, including 35 MW of residential systems and 11 MW of mini-grids.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Ember records no imports, so demand equals generation. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>In January 2026 the Minister of Water and Energy told the Senate that nominal capacity was about 240 MW but daytime output was capped at about 120 MW. Demand in N'Djamena exceeded available capacity, and the utility made preventive cuts. Urban access was 51.0% in 2024 (World Bank WDI, counting off-grid solar); the compact puts rural access below 1%. The utility had 70,639 customers, 33,239 of them prepaid, and consumption was 47 kWh per person a year, against 109 kWh in Central Africa.</p>
+<div class="callout"><strong>Tariffs (2024):</strong> set in 2012 by order of the Ministry of Commerce; a tariff study was under way. The average end-user price was US$0.175/kWh and thermal generation cost about CFAF 200/kWh, or US$0.33.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The compact lists 114 km of high-voltage, 882 km of medium-voltage and 1,383 km of low-voltage lines (2024).</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Djermaya–Lamadji</strong></td><td>66 kV, in service</td><td>Links the Djermaya area, north of the city, to N'Djamena</td></tr>
+  <tr><td><strong>N'Djamena loop</strong></td><td>90 kV, in service</td><td>Rehabilitation and SCADA under PIRECT, due December 2026 (World Bank, 2026)</td></tr>
+  <tr><td><strong>Secondary towns</strong></td><td>Isolated thermal grids</td><td>AfDB study on adding solar to the thermal plants of 8 towns (compact)</td></tr>
+  <tr><td><strong>Cameroon–Chad (PIRECT)</strong></td><td>225 kV. Cross-border line expected December 2028, works not started (World Bank, June 2026)</td><td>At least 120 MW of hydropower from Cameroon (compact, 2024)</td></tr>
+  <tr><td><strong>National 225 kV loop</strong></td><td>Planned</td><td>More than 2,000 km (compact)</td></tr>
+  <tr><td><strong>Other neighbours</strong></td><td>None</td><td>No interconnection (compact)</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Cameroon (PIRECT) <span class="trade-badge">Planned</span></div>
+      <p class="trade-body">The World Bank approved $385 million for the Cameroon–Chad interconnection (PIRECT) in June 2020; AfDB, the Islamic Development Bank and the EU co-finance it. In August 2026 Cameroon's grid company Sonatrel tendered the substations, including a new one at Kousseri opposite N'Djamena, while the Maroua–Yagoua–border section awaited more financing. The compact expected exchanges from 2027; after an AfDB mission in October 2026, Cameroun24 reported a first 100 MW for Chad by 2030.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Central African Power Pool (PEAC) <span class="trade-badge trade-badge-grey">Member</span></div>
+      <p class="trade-body">Chad belongs to the Central African Power Pool (PEAC) but has no line to any other member. Trade over PIRECT requires a harmonised PEAC transmission tariff; Chad and Cameroon have agreed a term sheet on transmission and supply terms under PEAC supervision.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The electricity law of 26 August 2019 and five decrees of 8 November 2019 created the regulator ARSE and the rural electrification agency ADERM and set rules for licences and third-party access. The Ministry of Water and Energy sets policy and supervises TchadElec, which is wholly state-owned. TchadElec generates, transmits and distributes power and buys the output of private producers, which enter through a memorandum with the ministry and a purchase contract with the utility. A competitive procurement framework, due by June 2026, was in progress at the end of 2025 (Mission 300 progress report).</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MEE</strong></td><td>Ministry of Water and Energy: policy, supervision of TchadElec, memoranda with private producers</td><td>Government</td></tr>
+  <tr><td><strong>ARSE</strong></td><td>Electricity regulator (2019 decree)</td><td>Public agency</td></tr>
+  <tr><td><strong>ADERM</strong></td><td>Rural electrification</td><td>Public agency</td></tr>
+  <tr><td><strong>TchadElec (SNE until 2025)</strong></td><td>Generation, grid, distribution, buyer of private output</td><td>State-owned company</td></tr>
+  <tr><td><strong>CET-Power, Green Energy</strong></td><td>Rented thermal units (40 MW and 20 MW installed)</td><td>Private</td></tr>
+  <tr><td><strong>SRN</strong></td><td>Djermaya refinery, fuel, 20 MW plant</td><td>CNPC 60%, state company SHT 40%</td></tr>
+  <tr><td><strong>GSU</strong></td><td>Noor Tchad (50 MW), 20-year operation then transfer to the state</td><td>UAE company</td></tr>
+  <tr><td><strong>Release by Scatec</strong></td><td>36 MWp solar plant with 20 MWh of storage in N'Djamena</td><td>Private (Norway)</td></tr>
+  <tr><td><strong>ARSAT</strong></td><td>Downstream oil regulator</td><td>Public agency</td></tr>
+  <tr><td><strong>World Bank Group</strong></td><td>PIRECT, PAAET, RESPITE; IFC and MIGA for Release</td><td>Multilateral</td></tr>
+  <tr><td><strong>AfDB</strong></td><td>PIRECT co-financing, PASET grid project, Desert to Power (Plan Djédid, studies)</td><td>Multilateral</td></tr>
+  <tr><td><strong>PEAC</strong></td><td>Central African Power Pool</td><td>ECCAS institution</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Chadian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation and power pool -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">ARSE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Regulator (2019)</text>
+<rect x="220" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="310" y="34" text-anchor="middle" dominant-baseline="central">MEE</text>
+<text class="ns" x="310" y="54" text-anchor="middle" dominant-baseline="central">Ministry of Water and Energy</text>
+<rect x="440" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="520" y="34" text-anchor="middle" dominant-baseline="central">ADERM</text>
+<text class="ns" x="520" y="54" text-anchor="middle" dominant-baseline="central">Rural electrification</text>
+<rect x="650" y="18" width="248" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="774" y="34" text-anchor="middle" dominant-baseline="central">PEAC</text>
+<text class="ns" x="774" y="54" text-anchor="middle" dominant-baseline="central">Central African Power Pool · ECCAS</text>
+<line x1="220" y1="44" x2="172" y2="44" class="arrd"/>
+<text class="lbl" x="196" y="37" text-anchor="middle">mandate</text>
+<line x1="400" y1="44" x2="438" y2="44" class="arrd"/>
+<text class="lbl" x="419" y="37" text-anchor="middle">agency</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<path d="M95 70 L95 90 L230 90 L230 110" class="arrd"/>
+<text class="lbl" x="160" y="84" text-anchor="middle">regulates</text>
+<line x1="310" y1="70" x2="310" y2="110" class="arrd"/>
+<text class="lbl" x="316" y="96">owns TchadElec</text>
+<path d="M520 70 L520 98 L818 98 L818 118" class="arrd"/>
+<text class="lbl" x="680" y="92" text-anchor="middle">rural programmes</text>
+
+<!-- ROW 2: power chain -->
+<rect x="185" y="112" width="524" height="86" rx="10" fill="none" stroke="#CBD5E0" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="lbl" x="190" y="212">TchadElec (state-owned, vertically integrated)</text>
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">TchadElec plants,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">private producers</text>
+<line x1="170" y1="155" x2="192" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="266" y="145" text-anchor="middle" dominant-baseline="central">TchadElec</text>
+<text class="ns" x="266" y="163" text-anchor="middle" dominant-baseline="central">Buyer · dispatch</text>
+<line x1="338" y1="155" x2="373" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="447" y="145" text-anchor="middle" dominant-baseline="central">N'Djamena grid</text>
+<text class="ns" x="447" y="163" text-anchor="middle" dominant-baseline="central">90 kV loop · 66 kV</text>
+<line x1="519" y1="155" x2="555" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="629" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="629" y="163" text-anchor="middle" dominant-baseline="central">TchadElec</text>
+<text class="ns" x="629" y="178" text-anchor="middle" dominant-baseline="central">39% ATCC losses</text>
+<line x1="701" y1="155" x2="737" y2="155" class="arr"/>
+<rect x="738" y="120" width="160" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="818" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="818" y="163" text-anchor="middle" dominant-baseline="central">70,639 customers</text>
+<text class="ns" x="818" y="178" text-anchor="middle" dominant-baseline="central">13.4% access (2024)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M72 226 L296 226 M72 226 L72 240 M184 226 L184 240 M296 226 L296 240" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Solar</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">Noor Tchad (GSU)</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">Release (Scatec)</text>
+<rect x="132" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="184" y="258" text-anchor="middle" dominant-baseline="central">Thermal IPPs</text>
+<text class="ns" x="184" y="274" text-anchor="middle" dominant-baseline="central">CET-Power,</text>
+<text class="ns" x="184" y="290" text-anchor="middle" dominant-baseline="central">Green Energy</text>
+<rect x="244" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="296" y="258" text-anchor="middle" dominant-baseline="central">TchadElec</text>
+<text class="ns" x="296" y="274" text-anchor="middle" dominant-baseline="central">Farcha and other</text>
+<text class="ns" x="296" y="290" text-anchor="middle" dominant-baseline="central">oil-fired plants</text>
+
+<!-- ROW 3: fuel, Cameroon, financiers, off-grid -->
+<rect x="386" y="240" width="112" height="72" rx="8" fill="#7A7068"/>
+<text class="nt" x="442" y="258" text-anchor="middle" dominant-baseline="central">SRN refinery</text>
+<text class="ns" x="442" y="274" text-anchor="middle" dominant-baseline="central">Djermaya: fuel,</text>
+<text class="ns" x="442" y="290" text-anchor="middle" dominant-baseline="central">20 MW plant</text>
+<line x1="386" y1="276" x2="350" y2="276" class="arr"/>
+<text class="lbl" x="367" y="268" text-anchor="middle">fuel</text>
+<rect x="512" y="240" width="100" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="562" y="258" text-anchor="middle" dominant-baseline="central">Cameroon</text>
+<text class="ns" x="562" y="274" text-anchor="middle" dominant-baseline="central">PIRECT 225 kV</text>
+<text class="ns" x="562" y="290" text-anchor="middle" dominant-baseline="central">expected 2028</text>
+<path d="M548 240 L548 222 L500 222 L500 192" class="arr"/>
+<text class="lbl" x="554" y="234">planned</text>
+<rect x="626" y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="686" y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="686" y="274" text-anchor="middle" dominant-baseline="central">World Bank Group,</text>
+<text class="ns" x="686" y="290" text-anchor="middle" dominant-baseline="central">AfDB, EU, UAE</text>
+<line x1="686" y1="240" x2="686" y2="200" class="arrd"/>
+<text class="lbl" x="692" y="228">grants, loans</text>
+<rect x="758" y="240" width="140" height="72" rx="8" fill="#1A7A4A"/>
+<text class="nt" x="828" y="258" text-anchor="middle" dominant-baseline="central">Off-grid</text>
+<text class="ns" x="828" y="274" text-anchor="middle" dominant-baseline="central">Solar kits, mini-grids</text>
+<text class="ns" x="828" y="290" text-anchor="middle" dominant-baseline="central">145,000 kits (2025)</text>
+<line x1="828" y1="240" x2="828" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / financiers</text>
+<rect x="172" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="186" y="349">Regulator</text>
+<rect x="254" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="268" y="349">Grid / power pool</text>
+<rect x="383" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="397" y="349">Buyer / consumers</text>
+<rect x="512" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="526" y="349">Generation</text>
+<rect x="600" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="614" y="349">Distribution</text>
+<rect x="700" y="340" width="10" height="10" rx="2" fill="#1A7A4A"/><text class="lbl" x="714" y="349">Off-grid</text>
+<rect x="776" y="340" width="10" height="10" rx="2" fill="#7A7068"/><text class="lbl" x="790" y="349">Fuel supply</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="172" y1="366" x2="194" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="200" y="370">ownership / mandate / finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Chadian electricity sector. Capacities from the national energy compact (2024). The Cameroon line is not yet built.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Fuel supply and load shedding in N'Djamena</h3>
+<p>TchadElec's plants depend on fuel from the Djermaya refinery, run by SRN. On 26 July 2026 a fire at the Farcha plant destroyed three units of 18–21 MW in total, and the President ordered that households be supplied first. In early October 2026 the minister said about 56 MW could not run for lack of fuel, with refinery maintenance cutting supply. The refinery stopped for maintenance on 15 October and all units had restarted by 29 November, about 10 days early. In May 2026 the ministry was in talks with Algeria's Sonelgaz on a tri-fuel plant in N'Djamena.</p>
+
+<h3>4.2 Solar plants near N'Djamena</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Solar plants near N'Djamena by status (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Solar plants near N'Djamena by status: Noor Tchad as reported to the Senate (January 2026), RESPITE and Release as of October 2026, Axian as of November 2025. Sources: Tchadinfos (2025–2026), World Bank CPF (2026), SolarQuarter (2025).</p>
+<p>The compact plans 866 MW of new capacity by 2030, 520 MW of it solar. Noor Tchad could at first inject only 12 MW because of grid constraints, and in January 2026 a 20 MW transformer was to raise its output to 40 MW. Grid tests at RESPITE (IDA $60 million, 60 MWh of batteries) were set for the end of October 2026, after a July target. The Mission 300 progress report gives renewables 31% of national generation in 2025, up from 9% in 2023; Ember's 2024 data predate Noor Tchad. The same report records no private capital mobilised in 2025, against a 2030 target of $1,324 million.</p>
+
+<h3>4.3 Utility finances and access programmes</h3>
+<p>The compact lists the utility's problems as high production costs, overstaffing, low billing and collection rates, and tariffs below cost with little state compensation. Technical, commercial and collection losses were 39%, and the administration and public enterprises owed it $32 million (2024). AfDB's Plan Djédid, under Desert to Power, covers its commercial and financial restructuring. The World Bank's 2026 country framework cites budget transfers for thermal generation and tariffs below cost recovery but above what most households can afford. PAAET (IDA $295 million, 2022) aims at 30% access by 2027 and had financed 145,000 subsidised solar kits by December 2025. The Mission 300 progress report counts 806,257 people gaining access in 2025; the compact targets 14 million more by 2030.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Oil-fired plants produced 95% of Chad's 370 GWh in 2024, and in January 2026 daytime output was capped at about 120 MW against about 240 MW of nominal capacity.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Access was 13.4% in 2024 (WDI); the energy compact targets 90% by 2030, and 806,257 people gained access in 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>In 2026 a fire at the Farcha plant destroyed 18–21 MW in July, and about 56 MW stood idle for lack of fuel in October.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Noor Tchad (50 MW) has supplied the grid since September 2025, and RESPITE and Release (71 MWp, both with storage) were under construction in October 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Chad has no cross-border line; the 225 kV link from Cameroon under PIRECT is expected in December 2028 (World Bank) or 2030 (press reports).</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Republic of Chad, Pacte national de l'énergie pour la République du Tchad, Mission 300 compact (2024) &nbsp;·&nbsp; Mission 300, Chad Compact Progress Report Q1 2026 (2026) &nbsp;·&nbsp; World Bank Group, Country Partnership Framework for the Republic of Chad FY26–FY31 (2026) &nbsp;·&nbsp; World Bank, Cameroon–Chad Power Interconnection Project, Implementation Status and Results Report (2026) &nbsp;·&nbsp; World Bank, Promoting regional power interconnection in Central Africa (2020) &nbsp;·&nbsp; World Bank, Le Tchad accélère son accès à l'énergie (2022) &nbsp;·&nbsp; World Bank, Solar power brings new life to Chad (2025) &nbsp;·&nbsp; pv magazine, Chad's installed PV capacity hits 110 MW, supplying 37% of electricity (2026) &nbsp;·&nbsp; Tchadinfos, Une centrale solaire de 50 mégawatts inaugurée à Djermaya (2025) &nbsp;·&nbsp; Alwihda Info, Création de la société d'État TchadElec par décret (2025) &nbsp;·&nbsp; Tchadinfos, Électricité : la SNE est en faillite (2024) &nbsp;·&nbsp; Tchadinfos, Accès à l'eau et l'électricité : les sénateurs interpellent le ministre de tutelle (2026) &nbsp;·&nbsp; Tchadinfos, Incendie à Tchadelec : trois groupes détruits (2026) &nbsp;·&nbsp; Tchadinfos, Le ministère de l'Énergie mise sur le solaire pour réduire la dépendance au thermique (2026) &nbsp;·&nbsp; Tchadinfos, Raffinerie de Djarmaya : fin des opérations de maintenance (2026) &nbsp;·&nbsp; Cameroon Tribune, Interconnexion des réseaux électriques Cameroun-Tchad : on prépare la mise en service (2026) &nbsp;·&nbsp; Cameroun24, Cameroun-Tchad : 145 milliards de FCFA pour l'interconnexion électrique (2026) &nbsp;·&nbsp; Ecomatin, Tchad : Sonelgaz en discussions pour une centrale électrique à gaz à N'Djamena (2026) &nbsp;·&nbsp; SolarQuarter, Chad partners with Axian Energy to develop 100 MW solar-storage project (2025) &nbsp;·&nbsp; Oil &amp; Gas Journal, Chad refinery shuts down again amid 'dialogue of the deaf' (2012)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['HFO / Diesel thermal', 'Solar (mini-grids + off-grid)'],
-    datasets: [{ data: [255, 30], backgroundColor: ['#C85020','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/TCD.json)
+legend('leg1',['Oil &amp; other fossil','Gas','Wind','Bioenergy'],['#7A7068','#9A7040','#44DAEC','#52C860']);
+const L1=['Oil & other fossil','Gas'];
+const C1=['#7A7068','#9A7040'];
+const D1=[160,120];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Wind','Bioenergy'];
+const C2=['#7A7068','#44DAEC','#52C860'];
+const D2=[350,10,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[290,290,300,320,330,330,410,370,340,350];
+const wind=[0,10,10,10,10,10,10,10,10,10];
+const bio=[10,10,10,10,10,10,10,10,10,10];
+const dem=[300,310,320,340,350,350,430,390,360,370];
+legend('leg3',['Oil &amp; other fossil','Wind','Bioenergy','Demand'],['#7A7068','#44DAEC','#52C860','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: solar plants near N'Djamena by status, MW (Tchadinfos 2025-2026, World Bank CPF 2026, SolarQuarter 2025)
+const plants=['Noor Tchad (GSU)','RESPITE (IDA)','Release by Scatec (IFC, MIGA)','Axian (MoU)'];
+const L4=['Delivering to the grid','Built, not yet delivering','Under construction','Memorandum of understanding'];
+const C4=['#FFD700','#FBE7A1','#A0AEC0','#E2E8F0'];
+const S4=[[24,0,0,0],[26,0,0,0],[0,35,36,0],[0,0,0,100]];
+legend('leg4',L4,C4);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:plants,datasets:L4.map((l,i)=>({label:l,data:S4[i],backgroundColor:C4[i],borderWidth:0,borderRadius:2}))},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x} MW`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

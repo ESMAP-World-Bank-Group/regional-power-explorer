@@ -49,10 +49,9 @@ export default function ContactPage() {
           About
         </h1>
         <p style={{ fontSize: '0.75rem', color: t.muted, lineHeight: 1.65, marginBottom: 10 }}>
-          An open tool for exploring power-sector data across regions — generation mix, installed
-          capacity, power plants, grid infrastructure, renewable energy resources, and country profiles.
-          It is a pilot, is not an official product of any institution, and carries no institutional
-          endorsement. Figures are indicative and parts of the content were drafted with AI assistance.
+          An open map of power-sector data: generation, capacity, plants, grids, renewables and
+          country profiles. A pilot, not an official product of any institution, with no institutional
+          endorsement. Figures are indicative; parts of the content were drafted with AI assistance.
         </p>
         {/* Support, not endorsement — kept deliberately quiet, and separate from the
             paragraph above so it cannot be read as walking back the disclaimer. */}
@@ -69,11 +68,10 @@ export default function ContactPage() {
           fontSize: '0.68rem', color: t.muted, lineHeight: 1.6,
         }}>
           <span aria-hidden="true" style={{ marginRight: 6 }}>⚠</span>
-          Data figures are aggregated and derived from open and public sources, which may not
-          always be up to date.{' '}
+          Open data, not always up to date.{' '}
           <Link to="/about#limitations" style={{ color: 'rgba(74,143,204,0.88)', textDecoration: 'none', fontWeight: 600 }}>
             See Limitations &amp; Disclaimer
-          </Link>{' '}on the Data Sources page.
+          </Link>
         </div>
 
         {/* ── Request a feature or dataset ────────────────────────── */}
@@ -87,7 +85,7 @@ export default function ContactPage() {
             Want something added?
           </div>
           <p style={{ fontSize: '0.66rem', color: t.muted, lineHeight: 1.6, marginBottom: 12 }}>
-            Missing a country, dataset, or feature? Write it here and send it from your email app.
+            Missing a country, dataset or feature? Opens your email app.
           </p>
 
           {reqStatus === 'sent' ? (
@@ -96,15 +94,14 @@ export default function ContactPage() {
               backgroundColor: 'rgba(64,192,87,0.08)', border: '1px solid rgba(64,192,87,0.25)',
               fontSize: '0.7rem', color: t.muted,
             }}>
-              Your email app should now be open with the request ready to send. If it isn't,
-              write to {CONTACT_EMAIL}.
+              Opened in your email app. Otherwise, write to {CONTACT_EMAIL}.
             </div>
           ) : (
             <form onSubmit={handleRequestSubmit}>
               <textarea
                 value={req} required rows={3}
                 onChange={e => setReq(e.target.value)}
-                placeholder="What would you like added or changed? (country, dataset, feature…)"
+                placeholder="What should be added or changed?"
                 style={{
                   width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 6,
                   border: `1px solid ${t.panelBorder}`, backgroundColor: t.panel, color: t.text,
@@ -144,8 +141,7 @@ export default function ContactPage() {
               border: '1px solid rgba(64,192,87,0.25)',
               fontSize: '0.7rem', color: t.muted,
             }}>
-              Your email app should now be open with the message ready to send. If it isn't,
-              write to {CONTACT_EMAIL}.
+              Opened in your email app. Otherwise, write to {CONTACT_EMAIL}.
             </div>
           ) : (
             <form onSubmit={handleSubmit}>

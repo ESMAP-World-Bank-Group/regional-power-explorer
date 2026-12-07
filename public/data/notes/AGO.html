@@ -3,179 +3,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Angola Electricity Sector — Briefing Note</title>
+<title>Angola Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
-  .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
-  .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
-  .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
-  .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
-  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
-  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
-  .kpi-lbl{font-size:11.5px;color:var(--muted)}
-  .body{padding:48px 56px}
-  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
-  h2:first-child{margin-top:0}
-  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
-  p{margin-bottom:11px}
-  ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
-  .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
-  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
-  .chart-legend span{display:flex;align-items:center;gap:5px}
-  .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-  .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
-  .chart-wrap{position:relative}
-  .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
-  .chart-center-lbl{font-size:10px;color:var(--muted)}
-  .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
-  .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
-  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
-  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
-  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
-  .trade-item{display:flex;gap:17px;padding:18px 20px}
-  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
-  .trade-badge-grey{background:#8A94A6}
-  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
-  .trade-divider{height:1px;background:var(--border);margin:0 20px}
-  .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
-  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
-  .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
-  .sources strong{color:var(--navy)}
-  .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
+:root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+.page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
+.doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
+.doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
+.label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+.doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+.doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+.kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+.kpi-lbl{font-size:11.5px;color:var(--muted)}
+.body{padding:48px 56px}
+h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+h2:first-child{margin-top:0}
+h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
+p{margin-bottom:11px}
+ul{padding-left:20px;margin:7px 0 13px}
+li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
+.callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+.chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
+.chart-wrap{position:relative}
+.chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
+.chart-center-lbl{font-size:10px;color:var(--muted)}
+.chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
+.fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
+.stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+.stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+.trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+.trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+.trade-badge-grey{background:#8A94A6}
+.trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+.trade-divider{height:1px;background:var(--border);margin:0 20px}
+.actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
+.five-pts{margin:10px 0}
+.pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+.pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+.sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
+.sources strong{color:var(--navy)}
+.doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
 <div class="page">
+
 <div class="doc-header">
-  <div class="label">Sector Briefing Note · Southern African Power Pool</div>
-  <div class="doc-title">Angola electricity<br>sector</div>
-  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; June 2026</div>
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Angolan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
+
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~6.9 GW</div><div class="kpi-lbl">Installed capacity (2024 est.)</div></div>
-  <div class="kpi"><div class="kpi-val">15.8 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-  <div class="kpi"><div class="kpi-val">~47%</div><div class="kpi-lbl">Electrification rate</div></div>
-  <div class="kpi"><div class="kpi-val">Laúca 2,070 MW</div><div class="kpi-lbl">Largest hydro in Angola</div></div>
+  <div class="kpi"><div class="kpi-val">6.5 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">70.6%</div><div class="kpi-lbl">Hydro share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">55.5%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">ENDE collection rate (H1 2024)</div></div>
 </div>
+
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+
 <div class="body">
 
 <h2>1. Energy context</h2>
-<p>Angola is sub-Saharan Africa's second-largest oil producer and, increasingly, one of the continent's most significant hydropower developers. The commissioning of the Laúca hydropower plant (2,070 MW, on the Kwanza River) between 2017–2020 transformed Angola's generation mix: for the first time, the country generates more electricity from hydro than from imported oil — a reversal of the colonial-era diesel dependence that persisted through the 27-year civil war (1975–2002) and its reconstruction aftermath. With Caculo Cabaça (2,172 MW, also on the Kwanza, under construction by China Three Gorges, expected 2025–2027) nearing completion, Angola is on a path to become a significant electricity exporter in southern and central Africa.</p>
-<p>Yet the paradox of Angola's energy sector remains acute: 71% hydro generation at the national level coexists with urban diesel generator dependence in Luanda and other cities (grid reliability remains poor, compelling middle-class households to run diesel backup generators) and near-total energy poverty in rural areas (electrification: ~3%). The grid — destroyed during the civil war and rebuilt with Chinese financing — remains fragmented: the Northern, Southern, and Benguela grids were only recently interconnected, and many provincial capitals still rely on isolated diesel systems. Angola's energy challenge is not a generation capacity problem but a distribution and reliability problem.</p>
+<p>Angola is an oil economy: in IMF figures published in 2025, oil made up about 94% of exports and 60% of fiscal revenue. Installed power capacity almost tripled between 2015 and 2024, mainly through dams on the middle Kwanza river and a gas plant at Soyo. State companies run the sector from generation to retail, depend on state subsidies and owe large sums to Sonangol, the state oil company. Since 2025 the government has raised tariffs, opened transmission to private firms and agreed Angola's first cross-border power line, to Namibia.</p>
 
 <h2>2. The electricity system</h2>
+
 <h3>2.1 Generation mix</h3>
 <div class="chart-legend" id="leg1"></div>
 <div class="chart-grid-2">
   <div>
-    <div class="chart-title">Installed capacity (~6.9 GW, 2024 est.)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c1"></canvas>
-      <div class="chart-center"><div class="chart-center-val">6.9</div><div class="chart-center-lbl">GW</div></div>
-    </div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px"><canvas id="c1"></canvas><div class="chart-center"><div class="chart-center-val">6.5</div><div class="chart-center-lbl">GW total</div></div></div>
   </div>
   <div>
-    <div class="chart-title">Generation mix (2023, 15.8 TWh)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c2"></canvas>
-      <div class="chart-center"><div class="chart-center-val">15.8</div><div class="chart-center-lbl">TWh</div></div>
-    </div>
+    <div class="chart-title">Generation (2024)</div>
+    <div class="chart-wrap" style="height:185px"><canvas id="c2"></canvas><div class="chart-center"><div class="chart-center-val">15.6</div><div class="chart-center-lbl">TWh total</div></div></div>
   </div>
 </div>
-<p class="fig-caption">Fig. 1–2 — Angola installed capacity and 2023 generation. Laúca (2,070 MW) and Cambambe (960 MW) dominate hydro; gas-to-power at Soyo; oil/diesel for isolated grids. Sources: PRODEL/ENDE; Ember 2024; IEA AGO Profile; IRENA.</p>
-
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>PRODEL reports 16,745 GWh for 2024, about 10% of it thermal; Ember shows more thermal output and repeats its 2023 oil figure, which suggests an estimate.</p>
 <ul>
-  <li><strong>Hydro (~5 GW, ~71% of generation):</strong> Laúca (2,070 MW, Kwanza River, China Three Gorges/Sinohydro, commissioned 2017–2020), Cambambe (960 MW, upgraded 2012–2016), Capanda (520 MW, commissioned 2007), Gove (66 MW), plus smaller run-of-river stations. The Kwanza River basin is Angola's hydro heartland. Caculo Cabaça (2,172 MW, CTG-funded, under construction) will exceed Laúca when complete — potentially making Angola a major SAPP exporter.</li>
-  <li><strong>Oil/diesel (~17% of generation, ~1 GW):</strong> Distributed diesel generators across provincial capitals, Luanda diesel/HFO thermal plants (GAMEK), and isolated systems not yet integrated into the national grid. The high diesel share despite large hydro capacity reflects grid connectivity failures — the Kwanza hydro is in the north-central highlands while provincial towns across Angola's vast territory remain off-grid.</li>
-  <li><strong>Gas-to-power (~9% of generation, ~750 MW):</strong> Soyo combined-cycle gas plant (Luanda North, 750 MW, operated under concession, using associated gas from offshore Cabinda/Block 0 fields). ANGOGAS (state gas company) supplies pipeline gas. Gas-to-power is expanding as Angola seeks to reduce gas flaring from oil production — the power sector represents a commercially attractive use of associated gas that would otherwise be flared (flaring is declining but Angola still flares significant volumes from Cabinda).</li>
-  <li><strong>Solar (emerging, ~2.5% of generation):</strong> Several utility-scale solar plants are operational (100–150 MW aggregate) under the government's Distributed Solar Electrification Programme (PRODESI) — mainly targeting peri-urban and rural electrification in provinces unreachable by the main grid. ENDE has tendered solar IPPs; several Chinese-backed 50–100 MW projects are in various stages of development.</li>
+  <li><strong>Hydro</strong> (57% of capacity, 71% of generation in 2024): Laúca (2,070 MW), Cambambe (960 MW) and Capanda (520 MW), all on the middle Kwanza.</li>
+  <li><strong>Oil</strong> (25% of capacity, 17% of generation): diesel and fuel-oil plants, many in areas off the main grid. PRODEL said in 2026 that its diesel use had fallen by about 68% since 2015.</li>
+  <li><strong>Gas</strong> (11% of capacity, 9% of generation): the 750 MW Soyo combined-cycle plant in Zaire province, which burns gas from the Angola LNG plant.</li>
+  <li><strong>Solar</strong> (6% of capacity, 3% of generation): Biópio (189 MW) and Baía Farta (97 MW) in Benguela opened in July 2022, the first two of seven sites in a 370 MW programme.</li>
 </ul>
 
-<h3>2.2 Historical generation trend</h3>
-<div class="chart-wrap" style="height:180px"><canvas id="cDemand"></canvas></div>
-<p class="fig-caption">Fig. 3 — Angola generation and demand (TWh), 2015–2023. Strong upward trend driven by Laúca commissioning (2017–2020). Slight dip in 2023 reflects hydrology variability. Sources: PRODEL; Ember; IEA.</p>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source and demand, 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Over 99.5% of ENDE's 2.04 million customers in 2024 were low-voltage households, and 61% had no meter. The government put electrification at about 43% in 2024, below the 55.5% in WDI, which uses household surveys and counts off-grid solar.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> IRSEA raised tariffs from June 2025, the first rise since 2018, by 11.5% on average and by up to 48% for some household bands. In August 2026 business tariffs rose by up to 20%, while the average household tariff stayed at 12.8 Kz/kWh, under 2 US cents.</div>
 
-<h3>2.3 Grid structure and regional ambitions</h3>
+<h3>2.3 Grid and interconnections</h3>
+<p>The grid reaches Lubango in Huíla, but parts of the south, including Cunene, are isolated and run on diesel. In November 2025 the World Bank approved the Huíla–Cunene Interconnection Project, with a US$334 million loan and a US$16 million grant, for the first two lines below, an upgrade of the national control centre and a backup centre.</p>
 <table>
-  <tr><th>System</th><th>Coverage</th><th>Status</th></tr>
-  <tr><td><strong>Sistema Interligado Nacional (SIN)</strong></td><td>Luanda, Malanje, Kwanza provinces</td><td>Main national grid, fed by Laúca, Cambambe, Capanda. Recently interconnected with southern Angola. 400 kV + 220 kV backbone.</td></tr>
-  <tr><td><strong>Sistema Interligado do Norte (SIAN)</strong></td><td>Cabinda, Zaire province</td><td>Isolated northern system; supplied by local gas-to-power and diesel. Potential connection to DRC grid.</td></tr>
-  <tr><td><strong>Southern grid</strong></td><td>Huíla, Namibe, Cunene</td><td>Interconnected to SIN since 2022. Potential future export link to Namibia (Ruacana HPP/NamPower cooperation).</td></tr>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Lubango–Cahama</strong></td><td>400 kV; World Bank financing approved November 2025</td><td>Hydro power for the south; first leg of the Namibia link</td></tr>
+  <tr><td><strong>Cahama–Xangongo–Ondjiva</strong></td><td>220 kV, about 200 km; same project</td><td>Supplies Cunene, now on diesel</td></tr>
+  <tr><td><strong>Cahama–Kunene (Namibia)</strong></td><td>400 kV, about 160 km; agreements signed April 2026</td><td>Up to 500 MW; Angola's first link to SAPP</td></tr>
+  <tr><td><strong>Soyo–Inga–Cabinda</strong></td><td>Proposed by Meridia Energy; US$450 million; target 2030</td><td>Up to 800 MW, via Inga in the Democratic Republic of Congo</td></tr>
+  <tr><td><strong>Laúca–Kolwezi</strong></td><td>Proposed by Meridia Energy; US$1.25 billion; target 2030</td><td>Up to 1,400 MW to the Democratic Republic of Congo</td></tr>
+  <tr><td><strong>Middle Kwanza–Copperbelt</strong></td><td>HVDC, about 1,200 km; feasibility stage (2025)</td><td>About 2,000 MW to Zambia</td></tr>
 </table>
 
-<h2>3. Sector organisation</h2>
+<h3>2.4 Cross-border trade</h3>
 <div class="trade-box">
-  <div class="trade-item">
-    <div class="trade-content">
-      <div class="trade-title">ENDE — Empresa Nacional de Distribuição de Electricidade <span class="trade-badge">State Utility (distribution)</span></div>
-      <p class="trade-body">ENDE manages electricity distribution across Angola. The sector was restructured in 2014: generation (PRODEL — Produção de Electricidade) and distribution (ENDE) were separated, with RNT (Rede Nacional de Transporte) managing transmission. MINEA (Ministry of Energy and Water) provides sector oversight. ENDE operates at a significant financial loss due to subsidised tariffs, billing inefficiencies, and grid losses (~40% technical + commercial). The Angolan government heavily subsidises electricity — household tariffs are among the lowest in Africa (below USD 0.03/kWh in many categories) — a subsidy regime that is fiscally costly and benefits wealthy urban consumers disproportionately.</p>
-    </div>
-  </div>
+  <div class="trade-item"><div class="trade-flag"></div><div class="trade-content">
+    <div class="trade-title">Southern African Power Pool <span class="trade-badge">No trade</span></div>
+    <p class="trade-body">Angola is a member of the Southern African Power Pool, but no transmission line links it to a neighbour, so it does not trade electricity. The World Bank-financed Huíla–Cunene project aims to connect Angola to the pool.</p>
+  </div></div>
   <div class="trade-divider"></div>
-  <div class="trade-item">
-    <div class="trade-content">
-      <div class="trade-title">Sonangol / ANGOGAS — Oil and Gas sector <span class="trade-badge trade-badge-grey">State Oil Company</span></div>
-      <p class="trade-body">Sonangol (oil) and ANGOGAS (natural gas) manage Angola's hydrocarbon resources. Oil production has declined from a peak of 1.8 million bpd (2015) to ~1.1–1.2 million bpd (2023), reducing fiscal revenues that historically funded electricity sector investment. ANGOGAS is developing the gas-to-power value chain — supplying associated gas from offshore blocks to the Soyo CCGT and planning pipeline extensions to new power plants. The integration of declining oil revenues with growing electricity investment needs (Caculo Cabaça, distribution expansion) is Angola's core energy-fiscal challenge.</p>
-    </div>
-  </div>
+  <div class="trade-item"><div class="trade-flag"></div><div class="trade-content">
+    <div class="trade-title">Namibia <span class="trade-badge">Planned</span></div>
+    <p class="trade-body">RNT and NamPower signed a joint development agreement and a power purchase agreement in Luanda on 14 April 2026, for up to 500 MW, 300 MW of it on take-or-pay terms. Namibia plans to fund the N$4 billion project from its National Energy Fund and recover the cost through the tariff, while the World Bank's 2025 design assumed private finance for the Cahama–border section.</p>
+  </div></div>
+  <div class="trade-divider"></div>
+  <div class="trade-item"><div class="trade-flag"></div><div class="trade-content">
+    <div class="trade-title">Democratic Republic of Congo and Zambia <span class="trade-badge trade-badge-grey">Proposed</span></div>
+    <p class="trade-body">In July 2024 the government signed a non-binding agreement with ProMarks and Trafigura for a 2,000 MW line to mines in both countries; Reuters reported in July 2026 that Trafigura had pulled out.</p>
+  </div></div>
 </div>
 
-<h2>4. Key issues and challenges</h2>
-<ul>
-  <li><strong>Caculo Cabaça — the regional game-changer:</strong> When Caculo Cabaça (2,172 MW) comes online (expected 2025–2027, by China Three Gorges), Angola's hydro capacity will reach ~7+ GW — more than South Africa's entire non-coal fleet. At that point, Angola will have surplus generation capacity that could be exported to DRC, Namibia, and potentially South Africa via new transmission infrastructure. Caculo Cabaça positions Angola as a future regional electricity hub, but only if transmission interconnections are built simultaneously.</li>
-  <li><strong>Distribution gap — the unsolved puzzle:</strong> Angola has 6.9 GW of installed capacity but only 47% electrification — testament to the distribution infrastructure gap. Luanda city alone has unreliable supply despite being 60 km from Laúca. Provincial capitals operate on isolated diesel grids. The root causes: civil war destruction of distribution infrastructure, inadequate investment in 11 kV/LV networks, and billing/collection failures that make distribution commercially unviable without subsidy.</li>
-  <li><strong>Oil fiscal dependency and energy investment:</strong> Angola's electricity sector has been funded primarily by oil revenues channelled through Chinese loans (repaid in oil). As oil production declines and Chinese financing shifts, Angola must transition to multilateral and private financing for energy investment — a transition that requires tariff reform, improved governance, and creditworthy offtakers, none of which is straightforward given ENDE's financial position.</li>
-  <li><strong>Regional interconnection — the missing link:</strong> Angola's vast hydro capacity could serve DRC (an enormous potential market), Namibia (which imports 70% of its electricity), and beyond. But the transmission links do not yet exist. The Angola-DRC interconnection is a long-discussed project with no firm financing. The Namibia-Angola link (via the Cunene River corridor near Ruacana) is closer to feasibility. Building these interconnections is Angola's path to becoming a regional energy exporter — and requires multilateral investment in cross-border transmission.</li>
-</ul>
+<h2>3. Sector organisation and actors</h2>
 
-<h2>5. Five key takeaways</h2>
+<h3>3.1 Market structure</h3>
+<p>A 2014 decree split the sector into three state companies: PRODEL for generation, RNT for transmission and ENDE for distribution and sales. RNT is also the system operator and the single buyer. The Ministry of Energy and Water (MINEA) sets policy and grants concessions, and IRSEA regulates tariffs and service quality. Law 6/25 of July 2025 ends RNT's exclusive right to transmission and allows private concessions and regional links once secondary rules are issued. In December 2025 the minister said private firms would start running networks, metering and billing in 2026, paying a fee to ENDE under a single national tariff.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MINEA</strong></td><td>Policy and concessions</td><td>Government ministry</td></tr>
+  <tr><td><strong>IRSEA</strong></td><td>Tariffs and service quality</td><td>Public regulator</td></tr>
+  <tr><td><strong>PRODEL</strong></td><td>Generation; about 99.7% of supply (2024)</td><td>State-owned</td></tr>
+  <tr><td><strong>RNT</strong></td><td>Transmission, system operator, single buyer</td><td>State-owned</td></tr>
+  <tr><td><strong>ENDE</strong></td><td>Distribution and retail</td><td>State-owned</td></tr>
+  <tr><td><strong>Sonangol</strong></td><td>Gas and diesel supplier; PRODEL's largest creditor</td><td>State oil company</td></tr>
+  <tr><td><strong>CGGC</strong></td><td>Contractor for Caculo Cabaça (2,172 MW)</td><td>Chinese state-owned</td></tr>
+  <tr><td><strong>NamPower</strong></td><td>Partner and buyer on the Namibia link</td><td>Namibian state utility</td></tr>
+  <tr><td><strong>World Bank, AfDB, AFD</strong></td><td>Loans, grants and guarantees</td><td>Multilateral and bilateral lenders</td></tr>
+  <tr><td><strong>SAPP</strong></td><td>Regional power pool</td><td>Angola is a member, not yet connected</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Actor map of the Angolan electricity sector</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<rect x="20"  y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="120" y="34" text-anchor="middle" dominant-baseline="central">MINEA</text>
+<text class="ns" x="120" y="54" text-anchor="middle" dominant-baseline="central">Ministry of Energy and Water</text>
+<rect x="245" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="335" y="34" text-anchor="middle" dominant-baseline="central">IRSEA</text>
+<text class="ns" x="335" y="54" text-anchor="middle" dominant-baseline="central">Tariffs, service quality</text>
+<rect x="450" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="550" y="34" text-anchor="middle" dominant-baseline="central">World Bank, AfDB, AFD</text>
+<text class="ns" x="550" y="54" text-anchor="middle" dominant-baseline="central">Loans, grants, guarantees</text>
+
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">oversees PRODEL, RNT, ENDE</text>
+<line x1="320" y1="70" x2="320" y2="118" class="arrd"/>
+<text class="lbl" x="327" y="100">regulates</text>
+<line x1="480" y1="70" x2="480" y2="118" class="arr"/>
+<line x1="620" y1="70" x2="620" y2="118" class="arr"/>
+<text class="lbl" x="550" y="100" text-anchor="middle">loans</text>
+
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">PRODEL: 99.7% of</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">supply (2024)</text>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">RNT single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Buys bulk power,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">runs the system</text>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">RNT grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Transmission, open to</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">private firms (2025)</text>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">ENDE</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution and</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">retail sales</text>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Mostly low-voltage</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">households</text>
+
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+
+<path d="M150 190 L150 226 M150 226 L347 226 M210 226 L210 238 M347 226 L347 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+<rect x="20"  y="240" width="115" height="72" rx="6" fill="#4A5568"/>
+<text class="nt" x="77"  y="258" text-anchor="middle" dominant-baseline="central">Sonangol</text>
+<text class="ns" x="77"  y="277" text-anchor="middle" dominant-baseline="central">Gas and diesel;</text>
+<text class="ns" x="77"  y="292" text-anchor="middle" dominant-baseline="central">PRODEL's creditor</text>
+<line x1="45" y1="240" x2="45" y2="192" class="arr"/>
+<text class="lbl" x="52" y="220">fuel</text>
+<rect x="150" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="210" y="258" text-anchor="middle" dominant-baseline="central">PRODEL</text>
+<text class="ns" x="210" y="277" text-anchor="middle" dominant-baseline="central">Laúca, Cambambe,</text>
+<text class="ns" x="210" y="292" text-anchor="middle" dominant-baseline="central">Capanda, Soyo</text>
+<rect x="285" y="240" width="125" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="347" y="258" text-anchor="middle" dominant-baseline="central">Caculo Cabaça</text>
+<text class="ns" x="347" y="277" text-anchor="middle" dominant-baseline="central">2,172 MW, by CGGC;</text>
+<text class="ns" x="347" y="292" text-anchor="middle" dominant-baseline="central">first unit 2027</text>
+<rect x="440" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="515" y="258" text-anchor="middle" dominant-baseline="central">NamPower (Namibia)</text>
+<text class="ns" x="515" y="277" text-anchor="middle" dominant-baseline="central">PPA signed April 2026,</text>
+<text class="ns" x="515" y="292" text-anchor="middle" dominant-baseline="central">300 MW firm</text>
+<line x1="470" y1="192" x2="470" y2="238" class="arr"/>
+<text class="lbl" x="477" y="220">planned exports</text>
+<rect x="610" y="240" width="110" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="665" y="258" text-anchor="middle" dominant-baseline="central">SAPP</text>
+<text class="ns" x="665" y="277" text-anchor="middle" dominant-baseline="central">Angola a member,</text>
+<text class="ns" x="665" y="292" text-anchor="middle" dominant-baseline="central">not yet linked</text>
+<line x1="590" y1="276" x2="608" y2="276" class="arr"/>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Off-grid solar</text>
+<text class="ns" x="820" y="277" text-anchor="middle" dominant-baseline="central">Mini-grids and solar</text>
+<text class="ns" x="820" y="292" text-anchor="middle" dominant-baseline="central">kits for rural areas</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/>
+<text class="lbl" x="34"  y="349">Ministry / other actors</text>
+<rect x="190" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/>
+<text class="lbl" x="204" y="349">Regulator</text>
+<rect x="275" y="340" width="10" height="10" rx="2" fill="#2E75B6"/>
+<text class="lbl" x="289" y="349">Grid / single buyer</text>
+<rect x="410" y="340" width="10" height="10" rx="2" fill="#0F7B72"/>
+<text class="lbl" x="424" y="349">Generation</text>
+<rect x="500" y="340" width="10" height="10" rx="2" fill="#C0392B"/>
+<text class="lbl" x="514" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Angolan electricity sector, 2026.</p>
+
+<h2>4. Key issues and dynamics</h2>
+
+<h3>4.1 Utility debts and revenue collection</h3>
+<p>Between 2019 and 2024 ENDE had on average 10,223 GWh a year to sell but was paid for 6,017 GWh, so about four kWh in ten brought no revenue. Its collection rate fell from 52% in 2019 to 46% in the first half of 2024. Debt across PRODEL, RNT and ENDE rose by 155% between 2020 and 2024, to 1.8 trillion Kz (US$2.0 billion), and about 70% of it is owed within the public supply chain, including to Sonangol. PRODEL owed Sonangol 502.5 billion Kz and was owed 469.7 billion Kz in state operating subsidies. A World Bank Group package of about US$1.1 billion, approved in March 2026, backs reforms that include tariff rises of about 60% between 2025 and 2028, in two steps, the second after the 2027 elections.</p>
+
+<h3>4.2 Kwanza hydro and Caculo Cabaça</h3>
+<p>Laúca, Cambambe and Capanda form a cascade on the middle Kwanza, so most supply depends on one river. Caculo Cabaça, on the same stretch, will add 2,172 MW from four 530 MW units and a 52 MW unit. China Gezhouba (CGGC) is the contractor; works were about 40% complete in November 2025, and the first unit is now due in 2027 instead of October 2026. PRODEL's future projects also include the 860 MW Baynes dam on the Kunene, shared with Namibia. In 2025 the World Bank described part of Angola's output as unused surplus that a link to the regional pool could export.</p>
+
+<h3>4.3 Rural access</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Access to electricity, 2024 (% of population)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Access to electricity, total, urban and rural, 2024. Source: World Bank WDI (2024), as shown in this explorer.</p>
+<p>The government aims for 50% electrification by 2027, and PRODEL plans solar and battery systems for more than 125 localities in 2027. In December 2026 the AfDB approved US$116 million for the Benguela Electrification Programme, under which ENDE will make 200,000 connections, 20,000 of them solar, by October 2031. A World Bank programme of US$250 million, led by ENDE and including results-based finance for off-grid solar, is planned for Board approval in January 2027. Both are tied to Angola's National Energy Compact for 2026–2030, prepared under Mission 300.</p>
+
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>Laúca (2,070 MW, 2017–2020) is the most significant electricity infrastructure achievement in post-war Angola — it shifted the country from diesel dependence to hydro majority in a single project and established Angola as a potential electricity exporter for the first time in its history.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>Caculo Cabaça (2,172 MW, under construction) will make Angola the second-largest hydro power country in SAPP after the DRC — when combined with Laúca and Cambambe, total installed hydro will exceed 7 GW, dwarfing domestic demand and creating the physical basis for regional electricity export.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>Angola's electricity paradox — 6.9 GW of installed capacity with only 47% electrification — is a distribution infrastructure problem, not a generation problem. Solving it requires investment in 11 kV and LV networks across a country the size of Western Europe, at a cost that Angola's oil-constrained fiscal position cannot finance alone.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>The Angola–DRC interconnection is one of the highest-impact, least-progressed energy infrastructure projects in southern Africa: DRC (SAPP's largest potential market, 100 million population, less than 20% electrification) lies adjacent to Angola's surplus hydro — the barrier is not technical but financial and political, requiring multilateral commitment that has not yet materialised.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>Angola's electricity subsidy regime (tariffs below USD 0.03/kWh) is fiscally unsustainable and regressive — it benefits Luanda's wealthier connected households while leaving 53% of the population without access. Subsidy reform, redirected toward grid extension and rural electrification, is the structural reform that would most benefit Angola's energy equity outcomes.</div></div>
+  <div class="pt"><div class="pt-n">1</div><div>Hydro from the middle Kwanza produced about 71% of electricity in 2024, and the 2,172 MW Caculo Cabaça dam is due to start generating in 2027.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Access was 55.5% in 2024 but only 1.3% in rural areas; an AfDB loan approved in December 2026 funds new ENDE connections, and a World Bank programme is planned for 2027.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>ENDE collected 46% of what it billed in the first half of 2024, and the debt of the three state utilities reached 1.8 trillion Kz (US$2.0 billion) that year.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Tariffs rose in 2025 for the first time since 2018, and Law 6/25 of July 2025 opened transmission to private investors.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Angola does not trade electricity yet: a 400 kV line to Namibia was agreed in April 2026, and links to the Democratic Republic of Congo and Zambia are proposals.</div></div>
 </div>
 
-<div class="sources">
-  <strong>Sources:</strong> PRODEL/ENDE Angola Annual Report 2023; MINEA Angola — sector data; Ember Electricity Data 2024; IEA Angola Energy Profile; IRENA Angola Country Profile 2024; China Three Gorges — Caculo Cabaça project updates; Sonangol — Annual Report 2023; World Bank Angola Energy Sector notes; AfDB Angola infrastructure financing; OSINERG Angola — regulatory data; Xinhua / Angop — Laúca and Caculo Cabaça construction updates 2022–2024; SAPP Pool Statistics 2023; Business Angola / AllAfrica — electricity sector coverage 2023–2024.
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Angola: Selected Issues (2025) &nbsp;·&nbsp; World Bank, Southern Transmission Network Expansion Project (P512716): Environmental and Social Review Summary (2025) &nbsp;·&nbsp; World Bank, Huíla–Cunene Interconnection Project (P512716), project page (2025) &nbsp;·&nbsp; World Bank, New World Bank Group financing supports Angola's economic reforms to promote inclusive growth and job creation (2026) &nbsp;·&nbsp; World Bank, World Bank and Southern African Power Pool partner to expand regional power trade (2025) &nbsp;·&nbsp; World Bank, Accelerating Sustainable and Clean Energy Access Transformation in Angola Program (P519121), project page (2026) &nbsp;·&nbsp; CMS, Amendment to the General Electricity Law: Angola Law No. 6/25 of 23 July (2025) &nbsp;·&nbsp; Expansão, Dívida do sector eléctrico público disparou 155% para 2 mil milhões USD (2025) &nbsp;·&nbsp; Expansão, ENDE perde 4 em cada 10 kWh de energia facturada por falta de cobrança (2025) &nbsp;·&nbsp; Expansão, Angola tem das tarifas de electricidade mais baixas do mundo (2025) &nbsp;·&nbsp; Expansão, Famílias vão pagar mais 48% pela luz e 30% pela água a partir de Junho (2025) &nbsp;·&nbsp; Expansão, Energia fica mais cara em até 20% para empresas e similares (2026) &nbsp;·&nbsp; Expansão, Financiamento do Banco Mundial obriga a novos aumentos das tarifas da água e energia até 2028 (2026) &nbsp;·&nbsp; Ver Angola, Água vai aumentar 30 por cento e electricidade 11,5 por cento (2025) &nbsp;·&nbsp; Ver Angola, Angola quer privados na comercialização de energia já em 2026, anuncia ministro (2025) &nbsp;·&nbsp; Ver Angola, The first turbine of the Caculo Cabaça Hydroelectric Project is expected to begin operating in 2027 (2025) &nbsp;·&nbsp; Ver Angola, Angola and Namibia move forward towards electricity interconnection with a joint development agreement (2026) &nbsp;·&nbsp; Ver Angola, African Development Bank lends 116 million dollars for electrification in Benguela (2026) &nbsp;·&nbsp; Ver Angola, João Lourenço inaugurates photovoltaic parks that will provide electricity to 1.5 million people (2022) &nbsp;·&nbsp; ANGOP (via AllAfrica), Angola: Filda 2026 - Prodel Bets in Renewable Energy (2026) &nbsp;·&nbsp; The Namibian, Namibia funds N$4 billion power link with Angola (2026) &nbsp;·&nbsp; Engineering News (Reuters), Trafigura backs out of Angola transmission line project, sources say (2026) &nbsp;·&nbsp; African Union PIDA, Angola Middle Kwanza–Zambia Copper Belt Interconnector, project fiche (2025)
 </div>
 </div>
-<div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+
+<div class="doc-footer"><span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span><span>December 2026</span></div>
 </div>
-</div>
+
 <script>
-const L1=['Hydro','Oil','Gas','Solar'];
-const C1=['#0F7B72','#5B3FA0','#2E75B6','#F59F00'];
-const GW1=[5.00,1.00,0.75,0.15];
-const L2=['Hydro','Oil','Gas','Solar'];
-const C2=['#0F7B72','#5B3FA0','#2E75B6','#F59F00'];
-const D2=[71,17,9,2];
-const TWh2=[11.22,2.70,1.39,0.39];
-const leg1=document.getElementById('leg1');
-L1.forEach((l,i)=>{leg1.innerHTML+=`<span><span class="lsq" style="background:${C1[i]}"></span>${l}</span>`});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
 const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
-new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:GW1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(2)} GW`}}}}});
-new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:TWh2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(2)} TWh (${D2[c.dataIndex]}%)`}}}}});
-const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
-const gen=[9.82,11.03,10.86,13.19,15.87,16.86,16.90,17.36,15.80];
-const dem=[9.5,10.5,10.5,12.0,14.0,14.5,14.5,15.0,15.75];
-const gc='rgba(0,0,0,.06)';const tc='#3d3d3a';
-new Chart(document.getElementById('cDemand'),{type:'line',data:{labels:yrs,datasets:[{label:'Generation',data:gen,borderColor:'#0F7B72',backgroundColor:'rgba(15,123,114,.10)',fill:true,tension:0.35,pointRadius:3,pointBackgroundColor:'#0F7B72',borderWidth:2},{label:'Demand',data:dem,borderColor:'#2E75B6',backgroundColor:'transparent',fill:false,tension:0.35,pointRadius:3,pointBackgroundColor:'#2E75B6',borderWidth:1.5,borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} TWh`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}},beginAtZero:false}}}});
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Ember 2024, as in public/data/supply/AGO.json
+const L=['Hydro','Oil & other fossil','Gas','Solar','Bioenergy'];
+const C=['#1E9AF5','#7A7068','#9A7040','#FFD700','#52C860'];
+legend('leg1',L,C);
+function donut(id,data,unit){const total=data.reduce((a,b)=>a+b,0);new Chart(document.getElementById(id),{type:'doughnut',data:{labels:L,datasets:[{data:data,backgroundColor:C,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} ${unit} (${(100*c.parsed/total).toFixed(1)}%)`}}}}})}
+donut('c1',[3730,1640,720,360,50],'MW');
+donut('c2',[11000,2700,1400,440,50],'GWh');
+
+// Ember 2015-2024; demand equals generation as Angola does not trade
+const yrs=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const gen=[[5280,6360,7650,10370,11510,12640,12640,12640,11220,11000],[4440,4550,3050,2620,2600,2450,2480,2560,2700,2700],[0,0,40,80,1640,1650,1660,1670,1390,1400],[20,20,20,20,20,20,20,390,390,440],[40,50,50,50,50,50,50,50,50,50]];
+const dem=[9780,10980,10810,13140,15820,16810,16850,17310,15750,15590];
+legend('leg3',[...L,'Demand'],[...C,'#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[...L.map((l,i)=>({label:l,data:gen[i],backgroundColor:C[i],stack:'gen'})),{label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// World Bank WDI 2024, as in public/data/access.json
+legend('leg4',['Total','Urban','Rural'],['#1B3A5C','#2E75B6','#8FB8DE']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:['Angola','Namibia','Zambia',['Democratic Republic','of Congo'],['Republic','of Congo']],datasets:[{label:'Total',data:[55.5,59.3,53.6,22.5,53.0],backgroundColor:'#1B3A5C'},{label:'Urban',data:[78.0,77.2,80.3,55.0,72.0],backgroundColor:'#2E75B6'},{label:'Rural',data:[1.3,41.1,31.3,1.0,19.4],backgroundColor:'#8FB8DE'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false},title:{display:true,text:'% of population',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

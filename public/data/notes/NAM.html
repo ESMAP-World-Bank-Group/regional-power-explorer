@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Namibia Electricity Sector — Briefing Note</title>
+<title>Namibia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
@@ -32,23 +32,27 @@
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
+  .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
   tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
   .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
-  .trade-item{display:flex;gap:17px;padding:18px 20px}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
   .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
-  .trade-badge-grey{background:#8A94A6}.trade-badge-green{background:#1A7A4A}
+  .trade-badge-grey{background:#8A94A6}
   .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
   .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
   .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
@@ -59,115 +63,296 @@
 </head>
 <body>
 <div class="page">
+
 <div class="doc-header">
-  <div class="label">Sector Briefing Note · Southern African Power Pool</div>
-  <div class="doc-title">Namibia electricity<br>sector</div>
-  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; June 2026</div>
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Namibian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
+
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~1.9 GW</div><div class="kpi-lbl">Installed capacity (with imports)</div></div>
-  <div class="kpi"><div class="kpi-val">1.9 TWh</div><div class="kpi-lbl">Domestic generation (2023)</div></div>
-  <div class="kpi"><div class="kpi-val">~56%</div><div class="kpi-lbl">Electrification rate</div></div>
-  <div class="kpi"><div class="kpi-val">Hyphen / HyNam</div><div class="kpi-lbl">3 GW green hydrogen project</div></div>
+  <div class="kpi"><div class="kpi-val">790 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1.6 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">59.3%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">59%</div><div class="kpi-lbl">Net imports, share of demand (2024)</div></div>
 </div>
+
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
 <h2>1. Energy context</h2>
-<p>Namibia is one of Africa's most sparsely populated countries (2.6 million people across 824,000 km²) and one of the most import-dependent electricity systems in SAPP: approximately 70% of Namibia's electricity is imported, primarily from South Africa (Eskom) and Zambia. NamPower, the state utility, operates the Ruacana hydropower plant (332 MW) on the Kunene/Cunene River (Angola border) as its primary domestic source — but Ruacana's output depends on water releases from Angola's Calueque Dam upstream, creating a geopolitical dependency within its domestic resource.</p>
-<p>What makes Namibia exceptionally interesting in the energy transition is its extraordinary renewable resource endowment: among Africa's highest solar irradiance (southern Namib, >6 kWh/m²/day), strong Benguela Atlantic wind (southern Namibia, Lüderitz region), and vast uninhabited land. These resources are the foundation for the Hyphen Hydrogen Energy project ("HyNam") — a proposed 3 GW wind+solar complex for green hydrogen and ammonia export, targeting European markets. If realised, it would be transformative for Namibia's economy and a reference project for the global green hydrogen industry.</p>
+<p>Namibia has about 3 million people and an economy based on mining. It produces no coal, oil or gas: the offshore Kudu gas field is undeveloped, and the oil found offshore since 2022 is not yet in production. The Ruacana hydro plant on the Kunene River supplies most domestic electricity, with coal and diesel plants as backup. The rest is imported from South Africa and, since the Caprivi Link opened in 2010, from Zambia. Private solar plants have been added since 2015. NamPower's plan for 2026–2030 aims at 80% self-sufficiency and 70% renewable capacity by 2030, and in April 2026 Namibia and Angola agreed to build a 400 kV interconnector.</p>
 
 <h2>2. The electricity system</h2>
-<h3>2.1 Domestic generation mix</h3>
-<div class="callout">Namibia's generation data (1.9 TWh domestic, 2023) covers only NamPower's own production. Total consumption is approximately 4.2 TWh — the 2.3 TWh gap is covered by SAPP imports (Eskom, Zambia). The charts below reflect domestic generation only.</div>
+<h3>2.1 Generation mix</h3>
 <div class="chart-legend" id="leg1"></div>
 <div class="chart-grid-2">
   <div>
-    <div class="chart-title">Domestic installed capacity (~460 MW)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c1"></canvas>
-      <div class="chart-center"><div class="chart-center-val">460</div><div class="chart-center-lbl">MW</div></div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">790</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
   <div>
-    <div class="chart-title">Domestic generation (2023, ~1.9 TWh)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c2"></canvas>
-      <div class="chart-center"><div class="chart-center-val">1.9</div><div class="chart-center-lbl">TWh</div></div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.6</div><div class="chart-center-lbl">TWh</div></div>
     </div>
   </div>
 </div>
-<p class="fig-caption">Fig. 1–2 — Namibia domestic capacity and generation, 2023. Ruacana hydro dominates; solar growing; total consumption ~4.2 TWh (2.3 TWh imported). Sources: NamPower; ECB Namibia; Ember 2024; IEA NAM Profile; IRENA.</p>
-
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>NamPower's own plants total 563.5 MW (2026), and local capacity including private plants reached 728 MW in 2024/25.</p>
 <ul>
-  <li><strong>Ruacana HPP (332 MW — the generation backbone):</strong> Ruacana is Namibia's largest and most important power asset, located on the Kunene/Cunene River on the Angola border. It produces run-of-river (flow-dependent) power. The critical constraint: Angola's Calueque Dam (upstream) controls water releases into Namibia. Angola's decisions on irrigation, hydropower, and releases directly affect Ruacana's output — a bilateral energy relationship managed through a Namibia-Angola Permanent Water Commission. In 2023, Ruacana produced ~1,320 GWh (~70% of domestic generation).</li>
-  <li><strong>Solar (~510 GWh, ~27% of domestic generation):</strong> Namibia has commissioned several utility-scale solar plants: Hardap Solar (45 MWp, Mariental, commissioned 2019, IPP by Solar Reserve/juwi, under NamPower PPA), Omburu (13 MW), plus a growing community of smaller commercial and rooftop installations. Solar is Namibia's fastest-growing domestic generation source and the key to reducing import dependence. NamPower's Renewable Energy Feed-in Tariff (REFIT) programme has supported multiple private solar projects.</li>
-  <li><strong>Van Eck (120 MW coal, Windhoek):</strong> Van Eck is Namibia's only coal-fired plant, an old and expensive station in Windhoek used for system balancing and backup. It runs on imported coal (from South Africa) and has one of the highest generation costs in the NamPower portfolio. It is scheduled for decommissioning as solar and gas alternatives are developed.</li>
+  <li>Hydro (44.3% of capacity, 61.0% of generation in 2024): Ruacana, a run-of-river plant on the Kunene River that can produce up to 347 MW.</li>
+  <li>Solar (30.4% and 35.4%): mostly private plants that sell to NamPower or to large customers, plus NamPower's 20 MW Omburu plant.</li>
+  <li>Coal (15.2% and 2.4%): Van Eck in Windhoek, 120 MW nameplate but counted at 30 MW in 2024 and run only when needed.</li>
+  <li>Oil (8.9% of capacity, almost no output in 2024): the Anixas I (22.5 MW) and Anixas II (54 MW, March 2024) engine plants at Walvis Bay.</li>
+  <li>Wind (1.3% and 1.2%): 10 MW. InnoVent's 44 MW Diaz wind farm near Lüderitz, which has a PPA with NamPower, was due by the end of 2026.</li>
 </ul>
 
-<h3>2.2 Historical generation and demand</h3>
-<div class="chart-wrap" style="height:180px"><canvas id="cDemand"></canvas></div>
-<p class="fig-caption">Fig. 3 — Namibia domestic generation vs. demand (TWh), 2015–2023. Large import gap throughout; 2020 spike in domestic generation reflects exceptionally high Kunene River flows. Sources: NamPower; Ember; IEA.</p>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Net imports make up the difference. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Peak demand reached a record 672 MW on 4 June 2024, up from 633 MW. Consumption was 440 GWh in February 2026, 13% more than a year earlier. World Bank data, which include off-grid solar, put access at 77.2% in urban and 41.1% in rural areas in 2024. The government targets 70% by 2030.</p>
+<div class="callout"><strong>Tariffs (2025/26 and 2026/27):</strong> The ECB raised NamPower's bulk tariff by 3.8% to N$2.06/kWh from July 2025, against a request of 17.44%, with a government subsidy of N$283 million. For 2026/27 it approved 4.8% against 8.4% requested, and N$90 million from the National Energy Fund cut the increase to 3.7% from August 2026.</div>
 
-<h2>3. Sector organisation</h2>
+<h3>2.3 Grid and interconnections</h3>
+<p>NamPower's transmission and distribution network has about 25,000 km of lines and more than 200 substations (2026). Imports enter from South Africa in the south and from Zambia through the Caprivi Link in the north-east.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Aries–Auas via Kokerboom (South Africa)</strong></td><td>400 kV AC, single circuit, inaugurated in August 1999</td><td>Main route for supply from Eskom</td></tr>
+  <tr><td><strong>Caprivi Link, Zambezi–Gerus (Zambia)</strong></td><td>±350 kV HVDC, 950 km, in service since 2010. Connects to Zambia at Katima Mulilo</td><td>300 MW. Imports from ZESCO. A second phase would raise it to 600 MW</td></tr>
+  <tr><td><strong>ANNA, Cahama–Kunene (Angola)</strong></td><td>400 kV AC. Agreements signed April 2026, completion due 2029</td><td>300 MW of firm supply to Namibia planned</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
 <div class="trade-box">
   <div class="trade-item">
+    <div class="trade-flag"></div>
     <div class="trade-content">
-      <div class="trade-title">NamPower — Namibia Power Corporation <span class="trade-badge">Transmission + Generation SOE</span></div>
-      <p class="trade-body">NamPower is responsible for bulk electricity generation and transmission; distribution is handled by regional electricity distributors (REDs) and some municipalities. NamPower is one of SAPP's more financially stable state utilities — it benefits from Namibia's relatively good governance and macroeconomic management. However, high import costs (purchasing from Eskom at above-average tariffs during ZAF load shedding) have been a financial pressure. NamPower manages the SAPP import arrangements, operates Ruacana, and is the contracting party for all IPP PPAs in Namibia.</p>
+      <div class="trade-title">South Africa <span class="trade-badge">Main supplier</span></div>
+      <p class="trade-body">In 2024 Eskom's contract with NamPower covered 100 MW of firm supply plus 300 MW when available. South Africa supplied 123 GWh in February 2026, 28% of consumption, up from 77 GWh a year earlier.</p>
     </div>
   </div>
   <div class="trade-divider"></div>
   <div class="trade-item">
+    <div class="trade-flag"></div>
     <div class="trade-content">
-      <div class="trade-title">Hyphen Hydrogen Energy (HyNam) <span class="trade-badge trade-badge-green">Green H2 Developer (in development)</span></div>
-      <p class="trade-body">Hyphen Hydrogen Energy Ltd (previously HDF Energy / private consortium including Nicholas Holdings) has proposed a 3 GW wind+solar complex in the Tsau //Khaeb National Park (southern Namibia, near Lüderitz) for green hydrogen and ammonia production for export to Europe. Environmental Impact Assessment approved in 2023. The project is divided into phases: Phase 1 (250 MW, FID target 2025–2026) would produce ~200,000 tonnes/year of green hydrogen. Total project cost estimated at USD 10+ billion for full build-out. This is the most significant proposed investment in Namibia's history, dwarfing current GDP in eventual capital deployed.</p>
+      <div class="trade-title">Zambia <span class="trade-badge">Second supplier</span></div>
+      <p class="trade-body">NamPower has two ZESCO contracts: 80 MW to 2027 and 100 MW to 2030, the second with a 70% minimum take. Zambia supplied 82 GWh in February 2026, 19% of consumption, up from 63 GWh. An 80 MW contract with Zimbabwe's ZPC was due to end in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Angola <span class="trade-badge trade-badge-grey">Planned link</span></div>
+      <p class="trade-body">NamPower and Angola's RNT-EP signed a joint development agreement and a PPA for the ANNA line in Luanda on 14 April 2026. Namibia funds its share through the National Energy Fund, and a 270 km Omatando–Otjikoto line will reinforce the Namibian side. A World Bank project prepared in 2025 proposes US$350 million of IBRD financing for the Angolan side.</p>
     </div>
   </div>
 </div>
 
-<h2>4. Key issues and challenges</h2>
-<ul>
-  <li><strong>Import dependency and Eskom exposure:</strong> Namibia's 70% import dependence on Eskom makes it highly vulnerable to South Africa's load shedding — when Eskom reduces exports during Stage 6+, NamPower must source emergency replacement power from Zambia and Mozambique (at higher cost and limited availability) or implement domestic load shedding. The structural fix is developing domestic solar and Ruacana reliability — but this takes years, and the Eskom exposure is immediate.</li>
-  <li><strong>Ruacana water governance:</strong> Ruacana's output depends on Angola releasing adequate water through Calueque Dam. Angola's upstream water use decisions — for its own agriculture, Soyo irrigation, and Ruacana HPP (Angola also has turbines at the Ruacana complex) — affect Namibia's electricity supply. The Namibia-Angola Permanent Water Commission provides a diplomatic framework, but in drought years the competing interests of the two countries for the same water resource create bilateral tension.</li>
-  <li><strong>Hyphen — scale, timeline, and bankability:</strong> The HyNam project faces three major challenges: (1) scale — 3 GW of renewable capacity in a remote, infrastructure-scarce desert requires enormous upfront infrastructure investment (water supply for electrolysis in a desert, port expansion at Lüderitz, worker accommodation); (2) offtake — European green hydrogen demand has developed more slowly than projected, making long-term PPAs for green ammonia uncertain; and (3) financing — at USD 10B+ total, it is beyond what Namibia's domestic financial market or any single DFI can provide. Phase 1 FID (250 MW) is the critical near-term test.</li>
-  <li><strong>Rural electrification gap:</strong> Despite 56% overall electrification, rural Namibia (the vast communal areas of the north, east, and south) has electrification rates below 20%. Grid extension is uneconomical across Namibia's vast distances. Solar home systems and mini-grids are the appropriate technology, but the national rollout programme (REEEI) has progressed slowly. The resources from a potential HyNam royalty stream could fund transformative rural access — if project economics and government revenue distribution policies align.</li>
-</ul>
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>NamPower, wholly state-owned, runs Ruacana, Van Eck and Anixas, owns the transmission grid, operates the system and, as single buyer, buys all imports and most private output. Under the modified single-buyer model, transmission-connected customers such as Orano Mining and Swakop Uranium may buy up to 30% of their energy from IPPs since September 2019, and distribution-connected customers above 1 MW since July 2021. The Electricity Control Board (ECB) issues licences and sets tariffs; by 2023 it had issued export licences for 1.2 GW of IPP projects. Regional electricity distributors (REDs), the City of Windhoek and other municipalities run distribution.</p>
 
-<h2>5. Five key takeaways</h2>
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Industries, Mines and Energy (MIME)</strong></td><td>Energy policy and planning, new-capacity determinations</td><td>Government</td></tr>
+  <tr><td><strong>ECB</strong></td><td>Licences, tariffs, market rules</td><td>Statutory regulator</td></tr>
+  <tr><td><strong>National Energy Fund (NEF)</strong></td><td>Tariff support, Namibia's share of ANNA</td><td>Statutory fund</td></tr>
+  <tr><td><strong>NamPower</strong></td><td>Ruacana, Van Eck, Anixas, Omburu. Grid, system operation, single buyer, imports</td><td>Wholly state-owned</td></tr>
+  <tr><td><strong>NORED, CENORED, Erongo RED</strong></td><td>Distribution in the north, the central north and Erongo</td><td>Mainly regional councils and local authorities</td></tr>
+  <tr><td><strong>City of Windhoek, other municipalities</strong></td><td>Distribution in their towns</td><td>Local authorities</td></tr>
+  <tr><td><strong>IPPs (e.g. InnoVent)</strong></td><td>Solar and wind plants, 8% of supply in February 2026</td><td>Private</td></tr>
+  <tr><td><strong>Mines and other large users</strong></td><td>Contestable customers, up to 30% from IPPs</td><td>Private and public</td></tr>
+  <tr><td><strong>Eskom, ZESCO</strong></td><td>Import contracts</td><td>State utilities of South Africa and Zambia</td></tr>
+  <tr><td><strong>RNT-EP</strong></td><td>ANNA partner. Owed NamPower N$70 million (2025)</td><td>Angolan state company</td></tr>
+  <tr><td><strong>Hyphen Hydrogen Energy</strong></td><td>Green hydrogen and ammonia project near Lüderitz</td><td>Nicholas Holdings, ENERTRAG. State option of 24%</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Namibian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, funding, ownership, regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MIME</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · planning</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">NEF</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">National Energy Fund</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Shareholder</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">ECB</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+
+<!-- mandate, ownership and money (down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">plans capacity</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arr"/>
+<text class="lbl" x="277" y="100">tariff support</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<path d="M620 88 L505 88 L505 118" class="arrd"/>
+<text class="lbl" x="627" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">NamPower plants,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">private IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">NamPower</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Single buyer (MSB)</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">PPAs · imports</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">NamPower grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Transmission,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">system operator</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distributors</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">REDs, Windhoek,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">other towns</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Access 59.3% (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">rural 41.1%</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L180 226 M72 226 L72 238 M180 226 L180 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">NamPower</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">Ruacana 347 MW</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">Van Eck, Anixas</text>
+<rect x="130" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="180" y="258" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<text class="ns" x="180" y="274" text-anchor="middle" dominant-baseline="central">Solar, wind</text>
+<text class="ns" x="180" y="290" text-anchor="middle" dominant-baseline="central">8% (Feb 2026)</text>
+
+<!-- ROW 3: imports -->
+<rect x="250" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="330" y="258" text-anchor="middle" dominant-baseline="central">Eskom, ZESCO</text>
+<text class="ns" x="330" y="274" text-anchor="middle" dominant-baseline="central">Import contracts</text>
+<text class="ns" x="330" y="290" text-anchor="middle" dominant-baseline="central">via SAPP</text>
+<line x1="300" y1="240" x2="300" y2="192" class="arr"/>
+<text class="lbl" x="306" y="220">imports</text>
+
+<!-- ROW 3: large customers -->
+<rect x="440" y="240" width="170" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="525" y="258" text-anchor="middle" dominant-baseline="central">Mines</text>
+<text class="ns" x="525" y="274" text-anchor="middle" dominant-baseline="central">Transmission-connected,</text>
+<text class="ns" x="525" y="290" text-anchor="middle" dominant-baseline="central">up to 30% from IPPs</text>
+<line x1="480" y1="190" x2="480" y2="238" class="arr"/>
+<text class="lbl" x="486" y="220">direct supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Namibian electricity sector. IPP share: February 2026.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Ruacana and the Kunene River</h3>
+<p>Ruacana's output follows Kunene flows, which Angola regulates upstream through the Gove (2,600 million m³) and Calueque (475 million m³) dams. In April 2023 the plant ran at 347 MW and briefly met more than 95% of demand, but in dry periods imports reach 70% of supply. Local plants met 52.2% of supply from January to May 2026. NamPower's plan counts on 440 MW in 2032/33 from Baynes, a hydro project shared with Angola downstream on the Kunene, costed at US$1.6 billion in January 2026.</p>
+
+<h3>4.2 New plants and the 2030 targets</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Projects in NamPower's 2026–2030 plan (MW)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Projects in NamPower's 2026–2030 Integrated Strategic Business Plan, with expected start of operation where given. Source: The Namibian, NamPower targets 70% renewable power by 2030 (2026).</p>
+<p>NamPower started building the 100 MW Sores !Gaib solar plant near Rosh Pinah in June 2025. Namibia's Mission 300 energy compact, launched in December 2025, targets 200,000 new household connections by 2030 and puts the investment needed at US$1.76 billion, US$1.05 billion of it private. Hyphen Hydrogen Energy plans 7.5 GW of renewables and 3 GW of electrolysers in the Tsau ǁKhaeb National Park near Lüderitz for green hydrogen and ammonia, and has moved its investment decision to the end of 2027. BW Energy, which holds 95% of the Kudu gas field, had set late 2026 as the target for a decision on gas-to-power.</p>
+
+<h3>4.3 Tariffs and arrears</h3>
+<p>Customers, including local authorities and the public sector, owed NamPower N$912 million in late 2025. Mariental municipality owed N$233 million and Angola's RNT N$70 million. NamPower cut supply to some defaulting towns in 2023; Cabinet then directed it not to disconnect local authorities pending a Cabinet committee's recommendations. Rehoboth has been converted to prepaid electricity, and the ECB withholds tariff increases where collection is poor or NamPower is not paid.</p>
+
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>Namibia imports 70% of its electricity while sitting on some of the world's best solar and wind resources — a paradox driven by the geographic concentration of renewable resources in the remote southern Namib and the absence of the transmission infrastructure to connect them to demand centres in the north.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>Ruacana (332 MW) is Namibia's most strategically important power asset, but its output is controlled in part by a foreign country (Angola's Calueque releases) — a sovereignty vulnerability that no domestic investment can resolve, only diplomacy and potentially the development of domestic solar to reduce Ruacana's share of total supply.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>The Hyphen/HyNam green hydrogen project, if realised at even 50% of its planned scale, would be the largest private investment in Namibia's history — transforming its economy from a mining-services base to a clean energy export hub and demonstrating that Africa's Saharan/Kalahari belt can be a global renewable energy production zone.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>South Africa's load shedding is Namibia's electricity crisis by proxy: every Stage 6+ event in South Africa triggers a supply emergency in Namibia that NamPower must manage with reduced import volumes, demonstrating that SAPP members' energy security is not merely correlated but coupled.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>Namibia's governance track record (rule of law, contractual reliability, SACU membership) is among the strongest in SAPP — this makes it, alongside Botswana, the most creditworthy environment for renewable energy IPP investment in the region, and the gap between Namibia's governance quality and its current renewable deployment is a market opportunity that targeted financing structures can unlock.</div></div>
+  <div class="pt"><div class="pt-n">1</div><div>Domestic plants met 41% of demand in 2024, imports came mainly from South Africa and Zambia, and a 400 kV line to Angola is due in 2029.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Ruacana (347 MW) produced 61% of domestic generation in 2024, and its output depends on Kunene flows regulated by dams in Angola.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar capacity grew from 10 MW in 2015 to 240 MW in 2024, and NamPower's 2026–2030 plan targets 80% self-sufficiency and 70% renewable capacity by 2030.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Access was 59.3% in 2024 and 41.1% in rural areas, and the energy compact aims to connect 200,000 households by 2030.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The ECB approved bulk tariff increases of 3.8% for 2025/26 and 3.7% for 2026/27, against requests of 17.44% and 8.4%, while customers owed NamPower N$912 million in late 2025.</div></div>
 </div>
 
-<div class="sources">
-  <strong>Sources:</strong> NamPower Annual Report 2023; ECB (Electricity Control Board) Namibia — Annual Report 2023; Ember Electricity Data 2024; IEA Namibia Energy Profile; IRENA Namibia Country Profile 2024; Hyphen Hydrogen Energy — EIA approval and project documentation 2023; World Bank Namibia Energy Sector notes; AfDB — Hardap Solar project; SAPP Pool Statistics 2023; The Namibian / New Era — electricity sector coverage 2023–2024; Namibia-Angola Permanent Water Commission — joint communiqués; juwi/Solar Reserve — Hardap plant operational data.
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Southern Transmission Network Expansion Project (P512716): Environmental and Social Review Summary (2025) &nbsp;·&nbsp; The Namibian, NamPower targets 70% renewable power by 2030 (2026) &nbsp;·&nbsp; The Namibian, Namibia in Numbers: Electricity Sources Feb '26 (2026) &nbsp;·&nbsp; The Namibian (via AllAfrica), Share of Sources of Electricity for Namibia (2026) &nbsp;·&nbsp; Observer24, New power projects boost the country's capacity to 728MW (2026) &nbsp;·&nbsp; Republikein, Electricity supply security outlook improves (2024) &nbsp;·&nbsp; Windhoek Express, ECB approves 3.8% hike, rejects NamPower's 17.44% request (2025) &nbsp;·&nbsp; The Brief, NamPower gets 3.8% tariff increase, govt steps in with N$283m subsidy (2025) &nbsp;·&nbsp; NAMPA, ECB approves 3.7 per cent NamPower bulk tariff hike (2026) &nbsp;·&nbsp; The Namibian (via AllAfrica), NamPower struggles with N$912 million debt (2026) &nbsp;·&nbsp; The Villager, Namibia and Angola endorse N$941 million power interconnector project (2026) &nbsp;·&nbsp; The Namibian, Namibia funds N$4 billion power link with Angola (2026) &nbsp;·&nbsp; Hitachi Energy, Zambezi Link: Caprivi Link HVDC interconnector (project page, accessed 2026) &nbsp;·&nbsp; The Namibian, Namibia scraps energy monopoly (2020) &nbsp;·&nbsp; The Brief, ECB issues export licences totalling 1.2GW to IPPs (2023) &nbsp;·&nbsp; Engineering News, Diaz Wind Farm, Namibia (2025) &nbsp;·&nbsp; pv magazine, Namibia starts building 100 MW solar project (2025) &nbsp;·&nbsp; Windhoek Express, Namibia's electrification push needs N$30bn (2026) &nbsp;·&nbsp; The Namibian, Hyphen delay raises questions on promises made (2026) &nbsp;·&nbsp; gasworld, 3GW Namibian green hydrogen and ammonia plant secures $10m African bank loan (2026) &nbsp;·&nbsp; Engineering News, TotalEnergies, BWEnergy set to decide on Namibia projects late next year, govt official says (2025) &nbsp;·&nbsp; Government of South Africa, The inauguration of the Aries-Kokerboom power line between South Africa and Namibia (1999)
 </div>
 </div>
+
 <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
+
 <script>
-const L1=['Hydro','Solar','Coal','Wind'];
-const C1=['#0F7B72','#F59F00','#5A6474','#1A7A4A'];
-const GW1=[0.332,0.065,0.120,0.020];
-const L2=['Hydro','Solar','Coal','Wind'];
-const C2=['#0F7B72','#F59F00','#5A6474','#1A7A4A'];
-const D2=[70,27,2,1];
-const TWh2=[1.320,0.510,0.030,0.020];
-const leg1=document.getElementById('leg1');
-L1.forEach((l,i)=>{leg1.innerHTML+=`<span><span class="lsq" style="background:${C1[i]}"></span>${l}</span>`});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
 const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
-new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:GW1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${(c.parsed*1000).toFixed(0)} MW`}}}}});
-new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:TWh2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(2)} TWh (${D2[c.dataIndex]}%)`}}}}});
-const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
-const gen=[1.58,1.48,1.77,1.41,1.38,2.00,1.51,1.32,1.89];
-const dem=[4.0,4.0,4.1,4.1,3.9,3.7,3.8,3.9,4.18];
-const gc='rgba(0,0,0,.06)';const tc='#3d3d3a';
-new Chart(document.getElementById('cDemand'),{type:'line',data:{labels:yrs,datasets:[{label:'Domestic generation',data:gen,borderColor:'#0F7B72',backgroundColor:'rgba(15,123,114,.10)',fill:true,tension:0.35,pointRadius:3,pointBackgroundColor:'#0F7B72',borderWidth:2},{label:'Total demand',data:dem,borderColor:'#2E75B6',backgroundColor:'transparent',fill:false,tension:0.35,pointRadius:3,pointBackgroundColor:'#2E75B6',borderWidth:1.5,borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} TWh`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}},beginAtZero:false}}}});
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/NAM.json)
+legend('leg1',['Hydro','Solar','Coal','Oil &amp; other fossil','Wind'],['#1E9AF5','#FFD700','#808890','#7A7068','#44DAEC']);
+const L1=['Hydro','Solar','Coal','Oil & other fossil','Wind'];
+const C1=['#1E9AF5','#FFD700','#808890','#7A7068','#44DAEC'];
+const D1=[350,240,120,70,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Solar','Coal','Wind'];
+const C2=['#1E9AF5','#FFD700','#808890','#44DAEC'];
+const D2=[1000,580,40,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[1500,1360,1590,1140,950,1500,970,780,1320,1000];
+const solar=[40,60,110,230,360,410,480,500,510,580];
+const wind=[0,0,0,20,20,20,20,20,20,20];
+const coal=[10,50,70,20,40,60,40,20,30,40];
+const oil=[30,10,0,0,10,10,0,0,10,0];
+const dem=[4170,4450,4580,4630,4420,4190,3950,4070,4180,4040];
+legend('leg3',['Hydro','Solar','Wind','Coal','Oil &amp; other fossil','Demand'],['#1E9AF5','#FFD700','#44DAEC','#808890','#7A7068','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: projects in NamPower's 2026-2030 plan, MW (The Namibian, October 2026)
+const L4=['Diaz wind (Q4 2026)','Rosh Pinah solar (Q1 2027)','Omburu solar II (2029)','Baynes hydro (2032/33)','Mega wind (longer term)','Omburu battery','Lithops battery'];
+const D4=[44,100,80,440,300,51,45];
+const C4=['#44DAEC','#FFD700','#FFD700','#1E9AF5','#44DAEC','#8A94A6','#8A94A6'];
+legend('leg4',['Wind','Solar','Hydro','Battery storage'],['#44DAEC','#FFD700','#1E9AF5','#8A94A6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:L4,datasets:[{label:'MW',data:D4,backgroundColor:C4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString('en-GB')} MW`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

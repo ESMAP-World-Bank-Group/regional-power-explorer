@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Azerbaijan Electricity Sector — Briefing Note</title>
+<title>Azerbaijan Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,8 +26,7 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
@@ -48,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -72,288 +66,264 @@
 
 <div class="doc-header">
   <div class="label">Sector Briefing Note</div>
-  <div class="doc-title">The Azerbaijani<br>electricity sector</div>
-  <div class="doc-sub">Structure, actors and key dynamics · June 2026</div>
+  <div class="doc-title">The Azerbaijani electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~8 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-  <div class="kpi"><div class="kpi-val">~26 TWh</div><div class="kpi-lbl">Annual generation (2024)</div></div>
-  <div class="kpi"><div class="kpi-val">COP29</div><div class="kpi-lbl">Host — Baku, Nov 2024</div></div>
-  <div class="kpi"><div class="kpi-val">7 GW</div><div class="kpi-lbl">RE target by 2030</div></div>
+  <div class="kpi"><div class="kpi-val">28.7 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">86.6%</div><div class="kpi-lbl">Gas-fired share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">2.2 GW</div><div class="kpi-lbl">Renewable capacity incl. hydro (2026)</div></div>
+  <div class="kpi"><div class="kpi-val">1.1 TWh</div><div class="kpi-lbl">Electricity exports (2025)</div></div>
 </div>
 
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+
 <div class="body">
 
 <h2>1. Energy context</h2>
-<p>Azerbaijan is a South Caucasus oil and gas state of 10 million people bordering Russia, Georgia, Armenia, Iran and the Caspian Sea. Hydrocarbon revenues dominate the economy — oil and gas account for roughly 90% of export earnings — and cheap domestic gas has historically suppressed incentives to develop alternative energy sources. The electricity sector reflects this: ~85% of generation comes from gas-fired plants, with the remainder from Soviet-era hydropower cascades on the Kura River.</p>
-<p>The country hosted COP29 in Baku in November 2024, creating significant international pressure to accelerate the renewable energy transition. Azerbaijan has responded with a 7 GW RE target by 2030 and ambitions to export green electricity to Europe via the Black Sea Energy corridor — a potential long-term shift in the country's energy geopolitical role.</p>
+<p>Azerbaijan, a country of about 10 million people on the Caspian Sea, depends on oil and gas exports, and gas fuels almost all of its thermal power plants. GDP grew by 1.4% in 2025, as hydrocarbon output fell by 1.6% and the rest of the economy grew by 2.7%. Azerenerji, the state generation and transmission company, has renewed its fleet with gas-fired plants, most recently the 1,880 MW 8 November combined-cycle plant at Mingachevir, opened in June 2025. Since 2023 foreign developers have built the first large solar and wind plants under agreements with the Ministry of Energy. The official target is a renewable share of at least 30% of installed capacity by 2030.</p>
 
 <h2>2. The electricity system</h2>
-<h3>2.1 Generation mix</h3>
-<div class="chart-legend" id="leg1"></div>
-<div class="chart-grid-2">
-  <div>
-    <div class="chart-title">Installed capacity (~2024)</div>
-    <div class="chart-wrap" style="height:185px">
-      <canvas id="c1"></canvas>
-      <div class="chart-center"><div class="chart-center-val">~8 GW</div><div class="chart-center-lbl">total</div></div>
-    </div>
-  </div>
-  <div>
-    <div class="chart-title">Generation mix (2024 est.)</div>
-    <div class="chart-wrap" style="height:185px">
-      <canvas id="c2"></canvas>
-      <div class="chart-center"><div class="chart-center-val">~26</div><div class="chart-center-lbl">TWh/year</div></div>
-    </div>
-  </div>
-</div>
-<p class="fig-caption">Fig. 1–2 — Installed capacity and generation mix. Sources: Azerenergy JSC, IEA, IRENA — estimates 2024.</p>
 
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div><div class="chart-grid-2">
+  <div><div class="chart-title">Installed capacity (2024)</div><div class="chart-wrap" style="height:185px"><canvas id="c1"></canvas><div class="chart-center"><div class="chart-center-val">6.1</div><div class="chart-center-lbl">GW total</div></div></div></div>
+  <div><div class="chart-title">Generation (2024)</div><div class="chart-wrap" style="height:185px"><canvas id="c2"></canvas><div class="chart-center"><div class="chart-center-val">28.4</div><div class="chart-center-lbl">TWh</div></div></div></div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: State Statistical Committee, Tables 5.3 and 5.4 (2024), as shown in this explorer.</p>
+<p>Official statistics give 7.1 GW for 2024 and 8.6 GW for 2025; the chart leaves out old Soviet-era steam units and estimates CHP and industrial plants at 1.2 GW.</p>
 <ul>
-  <li><strong>Gas thermal (~6 500 MW):</strong> Mingachevir GRES (2 400 MW), Shirvan TPP, Baku TPPs, ISKAR, Azerbaijan GRES. Mostly ageing Soviet-era steam turbines. Fuel supplied by SOCAR at subsidised regulated prices.</li>
-  <li><strong>Large hydro (~1 100 MW):</strong> Mingachevir HPP (360 MW) and Shamkir HPP (380 MW) on the Kura River cascade, plus Varvara and Yenikend. Sarsang HPP (170 MW, Karabakh) now under Azerbaijani control post-2023.</li>
-  <li><strong>Solar PV (~550 MW):</strong> Garadagh Solar IPP (230 MW, Masdar, commissioned 2023) + Sumgayit (~100 MW) + smaller rooftop/distributed installations. First large-scale private RE investment.</li>
-  <li><strong>Wind (~90 MW):</strong> Khizi-Absheron Wind Farm Phase 1 (240 MW, ACWA Power) in advanced commissioning 2024–2025. Limited deployment to date despite strong Caspian wind resources.</li>
+  <li>Gas (76.7% of capacity and 86.5% of generation in 2024): the largest plants are at Mingachevir, where the 8 November plant reuses two older steam turbines, followed by Janub (780 MW), Sumgayit (525 MW), Shimal-1 and Shimal-2 (400 MW each) and Gobu (385 MW). SOCAR and other industrial autoproducers generated 2.0 TWh in 2025.</li>
+  <li>Hydro (17.5% and 10.6%): the largest plants are on the Kura at Mingachevir, Shamkir and Yenikend. In areas that came under Azerbaijani control in 2020 and 2023, 38 hydro plants (307 MW) are in operation.</li>
+  <li>Solar (4.2% and 2.0%): Masdar's 230 MW Garadagh plant, opened in October 2023, and the 100 MW Gobustan plant, opened in September 2026.</li>
+  <li>Wind (1.1% and 0.2%): ACWA Power's 240 MW Khizi-Absheron farm, connected in 2025 and formally opened in January 2026, raised wind capacity to 304 MW.</li>
+  <li>Waste: Baku's municipal waste incineration plant (32 MW) produced 0.8% of generation in 2024.</li>
 </ul>
 
-<h3>2.2 Demand and end-use</h3>
-<div class="chart-grid-2">
-  <div>
-    <div class="chart-title">End-use by sector (approx.)</div>
-    <div class="chart-wrap" style="height:165px">
-      <canvas id="c3"></canvas>
-      <div class="chart-center"><div class="chart-center-val">~24</div><div class="chart-center-lbl">TWh domestic</div></div>
-    </div>
-  </div>
-  <div class="stat-note">
-    <div class="stat-item"><strong>~26 TWh generated</strong>~24 TWh domestic use<br>Small net export surplus</div>
-    <div class="stat-item"><strong>Tariffs heavily subsidised</strong>Residential: ~3–5 US¢/kWh<br>Industrial: ~4–6 US¢/kWh</div>
-    <div class="stat-item"><strong>Electricity access: ~100%</strong>Full electrification reached<br>except parts of Karabakh</div>
-    <div class="stat-item" style="font-size:11px;color:var(--light)">Sources: Azerenergy, World Bank, IEA 2023–2024</div>
-  </div>
-</div>
-<p class="fig-caption">Fig. 3 — Electricity end-use by sector.</p>
-
-<div class="callout"><strong>RE capacity gap:</strong> With fewer than 700 MW of installed renewables at end-2024, Azerbaijan must add over 6 300 MW in under six years to meet its 7 GW COP29 target — roughly 1 GW per year. This would be a ten-fold acceleration from the current commissioning pace.</div>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div><div class="chart-title">Generation by source and final consumption, 2015–2024 (GWh)</div><div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div><p class="fig-caption">Fig. 3. Generation by source (bars) and final consumption (line), 2015–2024. Source: State Statistical Committee, Table 5.4 and electricity balance (2015–2024), as shown in this explorer. Final consumption excludes losses and the energy sector's own use.</p>
+<p>Final consumption grew by about 2% a year from 2015 to 21.5 TWh in 2025. Commercial and public services used 34% of it in 2025, households 33%, industry and construction 21% and agriculture 10%. The energy sector's own use took a further 3.9 TWh and grid losses 2.3 TWh, or 8.2% of supply. The whole population has access to electricity.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> households pay 8.4 qəpik/kWh (4.9 US cents) for the first 200 kWh a month, 10 qəpik up to 300 kWh and 15 qəpik (8.8 cents) above, plus a fixed AZN 1 a month since January 2026. Azerenerji's regulated wholesale price is 6.2 qəpik/kWh.</div>
 
 <h3>2.3 Grid and interconnections</h3>
-<p>Azerbaijan operates an <strong>island grid</strong> — synchronised neither to the ENTSO-E continental European system nor to the Russian/CIS IPS. This reflects both geography and energy geopolitics. Cross-border flows occur via asynchronous links or lower-voltage AC ties.</p>
-
+<p>Azerenerji operates the transmission grid, from 500 kV down to 110 kV, and dispatches the system. The mainland is linked to Georgia, the Russian Federation and Iran, while the Nakhchivan exclave has a separate grid.</p>
 <table>
-  <tr><th>Country</th><th>Capacity</th><th>Status</th><th>Notes</th></tr>
-  <tr><td><strong>Georgia</strong></td><td>~300 MW</td><td>Active</td><td>Primary bilateral corridor; key route for future Green Energy Corridor flows</td></tr>
-  <tr><td><strong>Russia</strong></td><td>~200 MW</td><td>Limited</td><td>Northern HV connection; politically and commercially sensitive; reduced utilisation</td></tr>
-  <tr><td><strong>Iran</strong></td><td>~330 MW</td><td>Active</td><td>Multiple 220 kV links; regular trade; key supply for Nakhchivan exclave</td></tr>
-  <tr><td><strong>Türkiye (via Nakhchivan)</strong></td><td>~400 MW</td><td>Under development</td><td>400 kV line connecting isolated exclave to Turkish grid; reduces Iran dependency</td></tr>
+<tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+<tr><td><strong>Samukh–Gardabani (Georgia)</strong></td><td>500 kV, in service since 2016</td><td>650 MW; exports to Georgia and transit to Türkiye</td></tr>
+<tr><td><strong>Agstafa–Gardabani (Georgia)</strong></td><td>330 kV, in service</td><td>Second link to Georgia</td></tr>
+<tr><td><strong>Khachmaz–Derbent, Yalama (Russian Federation)</strong></td><td>330 kV and 110 kV, in service</td><td>About 350 MW in total</td></tr>
+<tr><td><strong>Mugan, Imishli, Astara, Araz, Julfa (Iran)</strong></td><td>330, 230, 110 and 132 kV, in service</td><td>About 600 MW over five lines</td></tr>
+<tr><td><strong>Iğdır–Nakhchivan, Sadarak (Türkiye)</strong></td><td>Two 154 kV lines and a 34.5 kV line; not operating in 2026</td><td>75 MW for imports and 40 MW for exports under a 2025 TEİAŞ–Azerenerji agreement</td></tr>
+<tr><td><strong>Nakhchivan–Türkiye; Jabrayil–Nakhchivan</strong></td><td>400 kV double circuit (67 km) and 330 kV, planned</td><td>Would link Nakhchivan to Türkiye and to the main grid</td></tr>
+<tr><td><strong>Caspian–Black Sea–Europe (Romania)</strong></td><td>Three ±525 kV HVDC links via Georgia and a Black Sea cable, planned</td><td>1,300 MW each; first by 2032</td></tr>
 </table>
 
-<h3>2.4 The Nakhchivan exclave</h3>
-<p>Nakhchivan is an Azerbaijani autonomous republic geographically isolated from mainland Azerbaijan by Armenian territory. It currently relies on electricity imports from Iran and Türkiye. A 400 kV interconnection line between Nakhchivan and Türkiye is under development and will reduce its dependence on Iranian supply — a strategic energy security priority for Azerbaijan.</p>
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div><div class="chart-title">Exports by destination and total imports, 2019–2025 (GWh)</div><div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div><p class="fig-caption">Fig. 4. Exports by destination and total imports, 2019–2025. Source: State Statistical Committee, Caliber.az, Galt &amp; Taggart and APA.az (2019–2025), as shown in this explorer. Official totals are 3,246 GWh of exports in 2023 and 1,148 GWh in 2025; partner figures may count power sent to Türkiye through Georgia twice.</p>
+<div class="trade-box">
+<div class="trade-item"><div class="trade-flag"></div><div class="trade-content"><div class="trade-title">Georgia and Türkiye <span class="trade-badge">Main market</span></div><p class="trade-body">Türkiye has no direct link with mainland Azerbaijan, so power sold there crosses Georgia over the 500 kV line and the 700 MW Georgia–Türkiye link. Türkiye has imported just over 13 TWh through Georgia since 2021, the largest share from Azerbaijan. Exports fell from 3.2 TWh in 2023 to 1.1 TWh in 2025.</p></div></div><div class="trade-divider"></div>
+<div class="trade-item"><div class="trade-flag"></div><div class="trade-content"><div class="trade-title">Iran and the Russian Federation <span class="trade-badge trade-badge-grey">Two-way</span></div><p class="trade-body">Lines to Iran and the Russian Federation carry small flows in both directions. Imports were 177 GWh in 2025, under 1% of supply, mostly from the Russian Federation and Iran.</p></div></div><div class="trade-divider"></div>
+<div class="trade-item"><div class="trade-flag"></div><div class="trade-content"><div class="trade-title">Nakhchivan <span class="trade-badge trade-badge-grey">Exclave</span></div><p class="trade-body">Nakhchivan Energy, an Azerenerji subsidiary, runs the exclave's grid, which has no link with the rest of Azerbaijan. A 2025 agreement with TEİAŞ is to bring the lines from Iğdır in Türkiye into use, and Azerenerji plans a 400 kV line to Türkiye. Lines are being built up to the Armenian border from Jabrayil and from Nakhchivan, and a link between them would cross Armenia.</p></div></div>
+</div>
 
 <h2>3. Sector organisation and actors</h2>
 
 <h3>3.1 Market structure</h3>
-<p>Azerbaijan operates a <strong>single-buyer model</strong> with no competitive wholesale electricity market. <strong>Azerenergy JSC</strong> is the state vertically integrated utility controlling generation and transmission. Distribution is managed by <strong>Azərişıq</strong>. Tariffs are set by the <strong>Tariff Council</strong> (a government body) — there is no independent energy regulator. Residential prices (~3–5 US¢/kWh) are heavily subsidised, suppressing efficiency signals and weakening the investment case for RE alternatives.</p>
+<p>Azerenerji, a state-owned joint-stock company, owns most power plants and the transmission grid, dispatches the system, buys the output of private plants and sells power to Azerishiq, which distributes and supplies it to consumers. In 2025 Azerenerji's plants generated 25.6 TWh and other producers, mainly industrial autoproducers and the new solar and wind plants, 3.0 TWh. The Law on Electric Power of 2023, in force since January 2024, opens the market in three stages, with a market operator inside the transmission system operator from July 2025 and an independent one from July 2028; tariffs remain regulated. AERA issues licences and market rules, and the Tariff (Price) Council approves tariffs. In November 2020 the state's shares in Azerenerji, Azerishiq and SOCAR were placed under Azerbaijan Investment Holding (AIH).</p>
 
 <h3>3.2 Key actors</h3>
 <table>
-  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
-  <tr><td><strong>Tariff Council</strong></td><td>Sets all electricity tariffs and regulates the sector</td><td>Government body</td></tr>
-  <tr><td><strong>Azerenergy JSC</strong></td><td>Vertically integrated utility — generation + transmission + dispatch</td><td>100% state</td></tr>
-  <tr><td><strong>Azərişıq</strong></td><td>National distribution company (formerly BES + regional DSOs)</td><td>100% state</td></tr>
-  <tr><td><strong>SOCAR</strong></td><td>State oil company — exclusive gas supplier to thermal plants at regulated price</td><td>State</td></tr>
-  <tr><td><strong>Masdar (Garadagh)</strong></td><td>230 MW Solar IPP — first private RE BOO project, PPA with Azerenergy</td><td>Masdar (UAE)</td></tr>
-  <tr><td><strong>ACWA Power consortium</strong></td><td>Khizi-Absheron Wind Farm (240 MW) — under commissioning</td><td>ACWA Power (Saudi Arabia)</td></tr>
+<tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+<tr><td><strong>Ministry of Energy</strong></td><td>Energy policy; agreements with renewable energy investors</td><td>Government</td></tr>
+<tr><td><strong>Azerbaijan Energy Regulatory Agency (AERA)</strong></td><td>Licences and market rules</td><td>State agency under the Ministry of Energy</td></tr>
+<tr><td><strong>Tariff (Price) Council</strong></td><td>Approves regulated tariffs</td><td>Government body</td></tr>
+<tr><td><strong>Azerbaijan Investment Holding (AIH)</strong></td><td>Manages the state's shares in Azerenerji, Azerishiq and SOCAR (since 2020)</td><td>State</td></tr>
+<tr><td><strong>Azerenerji</strong></td><td>Most generation (25.6 TWh in 2025), transmission and dispatch; buys from private plants; trade</td><td>State-owned joint-stock company</td></tr>
+<tr><td><strong>Azerishiq</strong></td><td>Distribution and supply to consumers</td><td>State-owned joint-stock company</td></tr>
+<tr><td><strong>Nakhchivan Energy</strong></td><td>Generation and supply in Nakhchivan</td><td>Azerenerji subsidiary</td></tr>
+<tr><td><strong>SOCAR and SOCAR Green</strong></td><td>Gas supply to power plants; own plants; solar projects with Masdar</td><td>State-owned</td></tr>
+<tr><td><strong>Masdar</strong></td><td>Garadagh solar (230 MW); Bilasuvar and Neftchala solar (760 MW) with SOCAR Green</td><td>State-owned, UAE</td></tr>
+<tr><td><strong>ACWA Power</strong></td><td>Khizi-Absheron wind farm (240 MW)</td><td>Listed company, Saudi Arabia</td></tr>
+<tr><td><strong>Universal International Holdings</strong></td><td>Gobustan solar plant (100 MW)</td><td>Company, China</td></tr>
+<tr><td><strong>bp</strong></td><td>Shafag solar plant, Jabrayil</td><td>Listed company, United Kingdom</td></tr>
+<tr><td><strong>GECO Power</strong></td><td>Developer of the Caspian–Black Sea–Europe corridor</td><td>Joint venture of Azerbaijan, Georgia, Romania and Hungary</td></tr>
 </table>
 
 <h3>3.3 Actor map</h3>
 <div class="actor-map-wrap">
-  <svg width="100%" viewBox="0 0 900 480" role="img">
-    <title>Azerbaijan electricity sector actor map</title>
-    <defs>
-      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </marker>
-    </defs>
-    <style>
-      .n-title{font-family:'Open Sans',sans-serif;font-size:12.5px;font-weight:600;fill:#fff}
-      .n-sub{font-family:'Open Sans',sans-serif;font-size:10.5px;fill:rgba(255,255,255,.7)}
-      .arr{stroke:#5A6474;stroke-width:1.4;fill:none;marker-end:url(#ar)}
-      .arr-dash{stroke:#5A6474;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}
-      .lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#8A94A6}
-    </style>
-
-    <!-- Tariff Council -->
-    <rect x="370" y="20" width="160" height="52" fill="#5B3FA0" rx="8"/>
-    <text class="n-title" x="450" y="42" text-anchor="middle" dominant-baseline="central">Tariff Council</text>
-    <text class="n-sub" x="450" y="60" text-anchor="middle" dominant-baseline="central">Tariffs · regulation</text>
-
-    <!-- SOCAR -->
-    <rect x="20" y="120" width="140" height="52" fill="#3D2B1F" rx="8"/>
-    <text class="n-title" x="90" y="141" text-anchor="middle" dominant-baseline="central">SOCAR</text>
-    <text class="n-sub" x="90" y="159" text-anchor="middle" dominant-baseline="central">Gas supply (subsidised)</text>
-
-    <!-- Azerenergy -->
-    <rect x="200" y="110" width="160" height="72" fill="#1B3A5C" rx="8"/>
-    <text class="n-title" x="280" y="134" text-anchor="middle" dominant-baseline="central">Azerenergy JSC</text>
-    <text class="n-sub" x="280" y="152" text-anchor="middle" dominant-baseline="central">Generation + TSO</text>
-    <text class="n-sub" x="280" y="168" text-anchor="middle" dominant-baseline="central">Vertically integrated</text>
-
-    <!-- Azərişıq -->
-    <rect x="420" y="120" width="140" height="52" fill="#2E75B6" rx="8"/>
-    <text class="n-title" x="490" y="141" text-anchor="middle" dominant-baseline="central">Azərişıq</text>
-    <text class="n-sub" x="490" y="159" text-anchor="middle" dominant-baseline="central">Distribution (DSO)</text>
-
-    <!-- Consumers -->
-    <rect x="620" y="120" width="140" height="52" fill="#1B3A5C" rx="8"/>
-    <text class="n-title" x="690" y="137" text-anchor="middle" dominant-baseline="central">Consumers</text>
-    <text class="n-sub" x="690" y="153" text-anchor="middle" dominant-baseline="central">~3.5M connections</text>
-    <text class="n-sub" x="690" y="168" text-anchor="middle" dominant-baseline="central">Subsidised tariffs</text>
-
-    <!-- Arrows top row -->
-    <line x1="160" y1="146" x2="198" y2="146" class="arr"/>
-    <text class="lbl" x="179" y="139" text-anchor="middle">gas</text>
-    <line x1="360" y1="146" x2="418" y2="146" class="arr"/>
-    <text class="lbl" x="389" y="139" text-anchor="middle">bulk power</text>
-    <line x1="560" y1="146" x2="618" y2="146" class="arr"/>
-    <text class="lbl" x="589" y="139" text-anchor="middle">retail</text>
-    <path d="M450 72 L450 90 L280 90 L280 110" class="arr-dash"/>
-    <text class="lbl" x="370" y="85" text-anchor="middle">sets tariffs</text>
-    <path d="M450 72 L450 90 L490 90 L490 120" class="arr-dash"/>
-
-    <!-- Generator sub-boxes -->
-    <rect x="20" y="260" width="120" height="76" fill="#9A7040" rx="6"/>
-    <text class="n-title" x="80" y="282" text-anchor="middle" dominant-baseline="central">Gas Fleet</text>
-    <text class="n-sub" x="80" y="300" text-anchor="middle" dominant-baseline="central">Mingachevir 2400</text>
-    <text class="n-sub" x="80" y="316" text-anchor="middle" dominant-baseline="central">Shirvan · Baku TPPs</text>
-
-    <rect x="155" y="260" width="120" height="76" fill="#1E9AF5" rx="6"/>
-    <text class="n-title" x="215" y="282" text-anchor="middle" dominant-baseline="central">Hydro</text>
-    <text class="n-sub" x="215" y="300" text-anchor="middle" dominant-baseline="central">Mingachevir 360</text>
-    <text class="n-sub" x="215" y="316" text-anchor="middle" dominant-baseline="central">Shamkir 380 MW</text>
-
-    <rect x="290" y="260" width="120" height="76" fill="#FFD700" rx="6"/>
-    <text class="n-title" x="350" y="282" text-anchor="middle" dominant-baseline="central" fill="#1B3A5C">Solar IPPs</text>
-    <text class="n-sub" x="350" y="300" text-anchor="middle" dominant-baseline="central" fill="rgba(27,58,92,.8)">Garadagh 230 MW</text>
-    <text class="n-sub" x="350" y="316" text-anchor="middle" dominant-baseline="central" fill="rgba(27,58,92,.7)">Masdar (UAE)</text>
-
-    <rect x="425" y="260" width="120" height="76" fill="#44DAEC" rx="6"/>
-    <text class="n-title" x="485" y="282" text-anchor="middle" dominant-baseline="central" fill="#1B3A5C">Wind IPP</text>
-    <text class="n-sub" x="485" y="300" text-anchor="middle" dominant-baseline="central" fill="rgba(27,58,92,.8)">Khizi-Absheron</text>
-    <text class="n-sub" x="485" y="316" text-anchor="middle" dominant-baseline="central" fill="rgba(27,58,92,.7)">240 MW · ACWA Power</text>
-
-    <!-- Generator → Azerenergy arrows -->
-    <line x1="80" y1="260" x2="235" y2="182" class="arr"/>
-    <line x1="215" y1="260" x2="265" y2="182" class="arr"/>
-    <line x1="350" y1="260" x2="300" y2="182" class="arr-dash"/>
-    <text class="lbl" x="358" y="248" text-anchor="start">PPA</text>
-    <line x1="485" y1="260" x2="310" y2="182" class="arr-dash"/>
-    <text class="lbl" x="444" y="248" text-anchor="start">PPA</text>
-
-    <!-- Green Energy Corridor box -->
-    <rect x="600" y="260" width="160" height="76" fill="#0F7B72" rx="8"/>
-    <text class="n-title" x="680" y="282" text-anchor="middle" dominant-baseline="central">Green Energy</text>
-    <text class="n-title" x="680" y="300" text-anchor="middle" dominant-baseline="central">Corridor</text>
-    <text class="n-sub" x="680" y="318" text-anchor="middle" dominant-baseline="central">Georgia → Black Sea → EU</text>
-    <line x1="490" y1="296" x2="598" y2="296" class="arr-dash"/>
-    <text class="lbl" x="544" y="289" text-anchor="middle">future exports</text>
-
-    <!-- Legend -->
-    <rect x="20" y="400" width="10" height="10" rx="2" fill="#5B3FA0"/>
-    <text class="lbl" x="34" y="409">Regulator</text>
-    <rect x="110" y="400" width="10" height="10" rx="2" fill="#1B3A5C"/>
-    <text class="lbl" x="124" y="409">State utility</text>
-    <rect x="210" y="400" width="10" height="10" rx="2" fill="#2E75B6"/>
-    <text class="lbl" x="224" y="409">Distribution</text>
-    <rect x="310" y="400" width="10" height="10" rx="2" fill="#9A7040"/>
-    <text class="lbl" x="324" y="409">Gas generation</text>
-    <rect x="430" y="400" width="10" height="10" rx="2" fill="#FFD700"/>
-    <text class="lbl" x="444" y="409">RE IPPs</text>
-    <line x1="510" y1="405" x2="532" y2="405" stroke="#5A6474" stroke-width="1.4" marker-end="url(#ar)"/>
-    <text class="lbl" x="538" y="409">power flow</text>
-    <line x1="620" y1="405" x2="642" y2="405" stroke="#5A6474" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
-    <text class="lbl" x="648" y="409">regulatory / PPA</text>
-  </svg>
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Azerbaijani electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+<!-- Row 1: policy, ownership, regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · IPP agreements</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">AIH</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Holds state shares</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">AERA</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Licences · market rules</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">Tariff Council</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">Approves tariffs</text>
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">agreements</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">state shares</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">licenses</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">tariffs</text>
+<!-- Row 2: power and money chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Azerenerji, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">autoproducers</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Azerenerji</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Buys IPP output</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">exports · imports</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Azerenerji grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">500 kV to 110 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Azerishiq</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">and supply</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">21.5 TWh final use</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">in 2025</text>
+<!-- Row 3: generators in detail, neighbours, planned links, exclave -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Azerenerji</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">25.6 TWh</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">in 2025</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Foreign IPPs</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Masdar, ACWA,</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">Universal</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">SOCAR</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">gas supply,</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">own plants</text>
+<rect x="370" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">Neighbouring grids</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">Russian Federation, Iran,</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">Georgia, Türkiye via Georgia</text>
+<path d="M420 240 L420 215 L310 215 L310 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="365" y="208" text-anchor="middle">exports / imports</text>
+<rect x="585" y="240" width="130" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="258" text-anchor="middle" dominant-baseline="central">GECO Power</text>
+<text class="ns" x="650" y="274" text-anchor="middle" dominant-baseline="central">Black Sea link</text>
+<text class="ns" x="650" y="290" text-anchor="middle" dominant-baseline="central">first by 2032</text>
+<path d="M650 240 L650 222 L490 222 L490 192" class="arr"/>
+<text class="lbl" x="570" y="216" text-anchor="middle">planned link</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Nakhchivan Energy</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Azerenerji subsidiary</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">separate exclave grid</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+<text class="lbl" x="826" y="220">supplies</text>
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / buyer</text>
+<rect x="325" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="339" y="349">Generation</text>
+<rect x="415" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="429" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
 </div>
-<p class="fig-caption">Fig. 4 — Actor map of the Azerbaijani electricity sector.</p>
+<p class="fig-caption">Fig. 5. Actor map of the Azerbaijani electricity sector. Output figures for 2025 from the Ministry of Energy and the State Statistical Committee.</p>
 
 <h2>4. Key issues and dynamics</h2>
 
-<h3>4.1 COP29 and the 7 GW renewable target</h3>
-<ul>
-  <li>Azerbaijan hosted COP29 in Baku (November 2024), announcing a 7 GW RE target by 2030 — implying 30% of electricity from renewables.</li>
-  <li>Installed RE at end-2024: ~700 MW. Gap: ~6 300 MW in six years (~1 GW/year required — a ten-fold acceleration).</li>
-  <li>The Garadagh Solar (230 MW) and Khizi-Absheron Wind (240 MW) IPPs validated the private investment model but are far below the needed pace.</li>
-  <li>Delivering the target requires: rapid IPP procurement rounds, cost-reflective tariff reform, grid reinforcement, and SOCAR gas pricing adjustment.</li>
-</ul>
+<h3>4.1 Gas for power and for export</h3>
+<p>Azerbaijan produced 51.5 bcm of gas in 2025 and exported 25.2 bcm, including 12.8 bcm to Europe, 9.6 bcm to Türkiye and 2.3 bcm to Georgia. Gas burnt in power plants is gas not exported, and new plants are presented in terms of the gas they save. The 8 November plant is expected to save about 1 bcm a year and the Gobustan solar plant about 45 million m³.</p>
 
-<h3>4.2 Green Energy Corridor to Europe</h3>
-<ul>
-  <li>December 2022 MoU: Azerbaijan, Georgia, Hungary, Romania and the EU signed an agreement to develop the Black Sea Energy (BSE) submarine cable (~1 170 km, 1 GW, expandable to 4 GW).</li>
-  <li>Azerbaijan's ambition: supply 1–4 GW of new solar and wind (Absheron Peninsula) to the EU via this corridor, monetising RE in European carbon-priced markets.</li>
-  <li>This would extend Azerbaijan's energy geopolitical role beyond oil and gas into the post-fossil era.</li>
-  <li>Realistic commissioning date: 2030–2032 at the earliest. Key hurdles: Georgian wheeling capacity, cable financing (~€2.5–3 bn), EU offtake frameworks.</li>
-</ul>
+<h3>4.2 Solar and wind from foreign developers</h3>
+<p>Foreign developers build the new solar and wind plants and sell the output to Azerenerji under power purchase agreements; the Gobustan plant, built by Universal International Holdings of China, was the first project awarded through an auction. Masdar and SOCAR Green are building the 445 MW Bilasuvar solar plant, due in early 2027, and closed financing for the 315 MW Neftchala plant with AIIB, EBRD and ADB in September 2026. Three solar plants of 340 MW in total, including bp's Shafag, are under construction in Jabrayil district.</p>
 
-<h3>4.3 Azerenergy reform and IPP framework</h3>
-<ul>
-  <li>The single-buyer, state-monopoly model is structurally incompatible with the investment volumes required for 7 GW of RE.</li>
-  <li>The nascent IPP framework (Garadagh, Khizi-Absheron) needs to be systematised: transparent tendering, bankable PPAs, independent grid codes, and dispute resolution.</li>
-  <li>SOCAR gas pricing reform is a prerequisite — subsidised fuel artificially suppresses RE competitiveness.</li>
-</ul>
+<h3>4.3 Export corridors to Europe</h3>
+<p>Azerbaijan, Georgia, Romania and Hungary agreed in December 2022 to build the Caspian–Black Sea–Europe Green Energy Corridor, now developed by their joint venture GECO Power. The feasibility study by CESI, approved in July 2026, proposes three ±525 kV HVDC links of 1,300 MW each through Georgia and under the Black Sea to Constanța in Romania, the first by 2032 and the others by 2036 and 2040. Azerbaijan, Kazakhstan and Uzbekistan signed an agreement in November 2024 on a power link from Central Asia across the Caspian, and Azerbaijan, Georgia, Türkiye and Bulgaria signed a memorandum on a route through Türkiye in April 2025.</p>
 
-<h3>4.4 Karabakh electricity infrastructure</h3>
-<ul>
-  <li>Following Azerbaijan's 2023 restoration of control over Karabakh, rebuilding electricity infrastructure is an immediate priority.</li>
-  <li>Sarsang HPP (170 MW) — previously under Armenian management — is being rehabilitated.</li>
-  <li>Total investment estimated at ~$1 bn for transmission lines, substations and distribution networks in formerly occupied territories.</li>
-  <li>Karabakh's solar and wind resources are among the best in the country — a medium-term RE development opportunity.</li>
-</ul>
-
-<div class="callout">Azerbaijan's island grid — not synchronised to ENTSO-E or Russian IPS — is both a constraint and an opportunity. It complicates large-scale RE export, but gives Azerbaijan flexibility to design a modern clean grid architecture from scratch, without inheriting legacy synchronous system requirements.</div>
-
-<h2>5. Five things to take away</h2>
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>COP29 created a credibility test: Azerbaijan announced a 7 GW RE target while hosting the global climate conference. Delivering on this while maintaining cheap gas-based electricity for domestic consumers is the central tension in sector policy.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>The Green Energy Corridor is Azerbaijan's most important long-term energy opportunity — exporting clean electricity to Europe would diversify revenues beyond oil and gas and extend the country's energy geopolitical relevance into the post-fossil era.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>The Azerenergy monopoly model is the main barrier to RE scale-up. Moving to competitive IPP procurement with bankable PPAs, transparent grid codes and cost-reflective tariffs is a structural prerequisite.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>Karabakh electricity restoration (~$1 bn) is the near-term priority — it must be completed before large-scale RE development can proceed in the region, which holds some of Azerbaijan's best solar and wind resources.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>Azerbaijan's island grid is both constraint and opportunity — it requires significant investment to interconnect at scale, but offers flexibility to design a modern clean-energy system without inheriting legacy Soviet synchronous architecture.</div></div>
+<div class="pt"><div class="pt-n">1</div><div>Gas-fired plants produced 86.6% of the 28.7 TWh generated in 2025, the year Azerenerji opened the 1,880 MW 8 November combined-cycle plant.</div></div>
+<div class="pt"><div class="pt-n">2</div><div>Azerenerji generates most power, runs the grid and buys from private producers, Azerishiq distributes and supplies, and the 2023 electricity law opens the market in stages until 2028.</div></div>
+<div class="pt"><div class="pt-n">3</div><div>Foreign-built solar and wind plants reached 570 MW in 2026, and about 1.1 GW more solar is under construction or financed, against a target of 30% renewable capacity by 2030.</div></div>
+<div class="pt"><div class="pt-n">4</div><div>Exports, mostly to Georgia and through Georgia to Türkiye, fell from 3.2 TWh in 2023 to 1.1 TWh in 2025.</div></div>
+<div class="pt"><div class="pt-n">5</div><div>Three 1,300 MW HVDC links to Romania are planned for 2032–2040, and a 400 kV line is planned to connect the Nakhchivan exclave, which has its own grid, to Türkiye.</div></div>
 </div>
 
-<div class="sources">
-  <strong>Sources</strong><br>
-  Azerenergy JSC Annual Reports · SOCAR corporate publications · IEA Azerbaijan Energy Profile (2023) · World Bank Azerbaijan Energy Sector Review · IRENA Azerbaijan Renewable Energy Roadmap · COP29 Presidency official documents · European Commission — Azerbaijan Energy Partnership and Black Sea Energy MoU (December 2022) · EBRD Garadagh Solar project documentation · ACWA Power Khizi-Absheron Wind Farm disclosures · Oxford Institute for Energy Studies
+<div class="sources"><strong>Sources</strong><br>
+State Statistical Committee of Azerbaijan, Energy statistics and electricity balance (2026) &nbsp;·&nbsp; Ministry of Energy of Azerbaijan, Electricity production in 2025 (2026) &nbsp;·&nbsp; Ministry of Energy of Azerbaijan, Use of renewable energy sources in Azerbaijan (2026) &nbsp;·&nbsp; Ministry of Energy of Azerbaijan, Development of the electricity sector after independence (2026) &nbsp;·&nbsp; Azerbaijan Energy Regulatory Agency, Domestic electricity tariffs (2025) &nbsp;·&nbsp; Azerbaijan Energy Regulatory Agency, Electricity market transformation (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Azerbaijan: 2026 Article IV consultation (2026) &nbsp;·&nbsp; President of the Republic of Azerbaijan, Inauguration of the 8 November Power Plant (2025) &nbsp;·&nbsp; Ember, Türkiye generated $500 million in exports through interconnections in 20 months (2026) &nbsp;·&nbsp; Trend, Preliminary schedule of the Caspian-Black Sea-Europe Green Energy Corridor (2026) &nbsp;·&nbsp; Trend, Azerbaijan plans strategic substation to connect Nakhchivan (2025) &nbsp;·&nbsp; Trend, Gobustan solar power plant (2026) &nbsp;·&nbsp; Trend, Masdar and SOCAR Green reach financial close for Neftchala (2026) &nbsp;·&nbsp; APA, Opening of the 240 MW Khizi-Absheron wind power plant (2026) &nbsp;·&nbsp; Masdar, Financial close for 760 MW of solar projects in Azerbaijan (2024) &nbsp;·&nbsp; Interfax, Bilasuvar solar plant construction accelerated (2026) &nbsp;·&nbsp; Caliber.az, Export focus of Azerbaijan's power system (2025) &nbsp;·&nbsp; Report.az, Azerbaijan sets fixed tariffs for electricity and natural gas (2025) &nbsp;·&nbsp; Azertag, Azerbaijan extracted 51.5 billion cubic metres of natural gas in 2025 (2026) &nbsp;·&nbsp; Turan, Distressed companies holding (2020)
 </div>
 
 </div>
-
 <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
-
 </div>
-
 <script>
-const L1 = ['Gas','Hydro','Solar PV','Wind'];
-const C1 = ['#9A7040','#1E9AF5','#FFD700','#44DAEC'];
-const leg1 = document.getElementById('leg1');
-L1.forEach((l,i) => { leg1.innerHTML += `<span><span class="lsq" style="background:${C1[i]}"></span>${l}</span>`; });
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
 
-const base = {responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
-const ttMW = {plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed} GW`}}}};
-const ttTWh = {plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(1)} TWh`}}}};
-const pct = {plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}}};
+// Fig. 1-2: installed capacity (MW) and generation (GWh) by source, 2024, explorer data
+const L1=['Gas','Hydro','Solar','Wind','Waste-to-energy'];
+const C1=['#9A7040','#1E9AF5','#FFD700','#44DAEC','#8A9098'];
+legend('leg1',L1,C1);
+const D1=[4661,1062,258,64,33];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[24564,3008,556,51,233];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
 
-new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:[6.5,1.1,0.55,0.09],backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,0.3)',hoverOffset:5}]},options:{...base,...ttMW}});
-new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:[22,3.5,0.4,0.1],backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,0.3)',hoverOffset:5}]},options:{...base,...ttTWh}});
+// Fig. 3: generation by source (bars) and final consumption (line), GWh, explorer data
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[22860,22761,22345,23177,24163,24426,26271,27094,27184,24564];
+const hydro=[1638,1959,1746,1768,1565,1070,1277,1596,1763,3008];
+const solar=[5,35,37,39,44,47,55,61,81,556];
+const wind=[5,23,22,83,105,96,91,83,55,51];
+const waste=[182,175,170,162,196,201,193,205,223,233];
+const dem=[17619,17618,17085,17812,18666,19019,20386,20259,20158,21392];
+legend('leg3',['Gas','Hydro','Solar','Wind','Waste-to-energy','Final consumption'],['#9A7040','#1E9AF5','#FFD700','#44DAEC','#8A9098','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Waste-to-energy',data:waste,backgroundColor:'#8A9098',stack:'gen'},
+  {label:'Final consumption',data:dem,type:'line',stack:'dem',order:-1,borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 
-const L3=['Industry','Residential','Services'];
-const C3=['#1D9E75','#2E75B6','#EF9F27'];
-new Chart(document.getElementById('c3'),{type:'doughnut',data:{labels:L3,datasets:[{data:[40,45,15],backgroundColor:C3,borderWidth:1.5,borderColor:'rgba(255,255,255,0.3)',hoverOffset:5}]},options:{...base,...pct}});
+// Fig. 4: exports by destination (stacked) and total imports, GWh, explorer trade data
+const tyrs=['2019','2020','2021','2022','2023','2024','2025'];
+legend('leg4',['Exports to Türkiye','Exports to Georgia','Exports to Iran','Exports to Russia','Imports'],['#1B3A5C','#2E75B6','#0F7B72','#B7770D','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Exports to Türkiye',data:[550,430,770,1900,2100,1040,594],backgroundColor:'#1B3A5C',stack:'exp'},
+  {label:'Exports to Georgia',data:[1000,590,670,700,2070,300,180],backgroundColor:'#2E75B6',stack:'exp'},
+  {label:'Exports to Iran',data:[100,80,100,280,330,130,50],backgroundColor:'#0F7B72',stack:'exp'},
+  {label:'Exports to Russia',data:[120,50,60,117,5,5,5],backgroundColor:'#B7770D',stack:'exp'},
+  {label:'Imports',data:[120,105,120,125,217,210,199],backgroundColor:'#B0B8C4',stack:'imp'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 </script>
 </body>
 </html>

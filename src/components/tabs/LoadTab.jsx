@@ -2,7 +2,7 @@ import { dataPath } from '../../utils/paths';
 import { fetchData } from '../../utils/dataCache';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { getT } from '../../constants';
-import ChartCaption, { getSourceMeta } from '../ChartCaption';
+import ChartCaption from '../ChartCaption';
 import {
   downloadBlob, GRANULARITIES, GRANULARITY_LABEL, AXIS_TITLE,
   dayOf, hourTimestampLabel, fmtValue, getPeriods, periodOptionLabel,
@@ -10,12 +10,13 @@ import {
 } from './chartHelpers';
 import { KpiCard, SeriesChart, ChartTooltip } from './MarketChartComponents';
 
-// Useful external electricity-demand data sources
+// Useful external electricity-demand data sources; the last field marks a
+// source that covers ENTSO-E countries only.
 const DEMAND_LINKS = [
   ['Ember', 'https://ember-energy.org/data/', 'Electricity demand & generation by country, yearly'],
   ['Our World in Data', 'https://ourworldindata.org/electricity-mix', 'Electricity consumption, totals & per capita'],
-  ['ENTSO-E Transparency', 'https://transparency.entsoe.eu', 'Hourly actual load & forecasts — Europe'],
-  ['IEA — Electricity', 'https://www.iea.org/data-and-statistics', 'Global electricity statistics & demand'],
+  ['ENTSO-E Transparency', 'https://transparency.entsoe.eu', 'Hourly actual load & forecasts, Europe', true],
+  ['IEA Electricity', 'https://www.iea.org/data-and-statistics', 'Global electricity statistics & demand'],
 ];
 
 const ISO3_TO_ISO2 = {
@@ -44,38 +45,16 @@ const ISO3_TO_ISO2 = {
   PHL:'PH', SGP:'SG', THA:'TH', VNM:'VN',
 };
 
-const ENTSOE_ISO3 = new Set(['ROU','BGR','TUR','ALB','BIH','MKD','MNE','SRB','KOS',
-  'GEO','ARM','AZE','MAR','DZA','TUN','EGY']);
+// ENTSO-E countries: the 'entsoe' region of regions.json, plus Kosovo. They get
+// the typical European weekday shape and the Transparency Platform link.
+const ENTSOE_ISO3 = new Set([
+  'ALB','AUT','BEL','BIH','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU',
+  'GRC','HUN','ISL','IRL','ITA','LVA','LTU','LUX','MDA','MNE','NLD','MKD','NOR',
+  'POL','PRT','ROU','SRB','SVK','SVN','ESP','SWE','CHE','TUR','UKR','GBR','KOS',
+]);
 
 const PROFILE_EUROPEAN = [42,38,35,33,32,33,38,56,75,82,85,86,87,87,85,83,84,88,93,96,91,78,65,52];
 
-
-const _REL_STYLE = {
-  high:   { color: '#1A9060', label: 'Official'  },
-  medium: { color: '#B87820', label: 'Estimated' },
-  low:    { color: '#B84040', label: 'Partial'   },
-};
-
-function SourceBadge({ source, t }) {
-  const { short, rel, note } = getSourceMeta(source);
-  const rs = rel ? _REL_STYLE[rel] : null;
-  return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-      <span style={{ fontSize: '0.46rem', color: t.lblMuted, fontStyle: 'italic' }}>{short}</span>
-      {rs && (
-        <span title={note || rs.label} style={{
-          display: 'inline-flex', alignItems: 'center', gap: 2,
-          fontSize: '0.38rem', padding: '1px 4px', borderRadius: 3,
-          background: `${rs.color}18`, color: rs.color,
-          fontWeight: 700, letterSpacing: '0.3px', cursor: 'default',
-        }}>
-          <span style={{ fontSize: '0.45rem', lineHeight: 1 }}>●</span>
-          {rs.label}
-        </span>
-      )}
-    </span>
-  );
-}
 
 function linearFit(pts) {
   const n = pts.length;
@@ -296,9 +275,8 @@ function AnnualDemand({ iso, theme }) {
       <span style={sec}>Electricity Demand</span>
 
       {loading && <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>Loading…</p>}
-      {error   && <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data available.</p>}
-      {!loading && !error && historical.length === 0 && (
-        <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data available.</p>
+      {!loading && (error || historical.length === 0) && (
+        <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data</p>
       )}
 
       {historical.length > 0 && (
@@ -321,8 +299,9 @@ function AnnualDemand({ iso, theme }) {
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
                 {peakGW != null ? `${peakEstimated ? '~' : ''}${peakGW} GW` : '—'}
               </div>
-              <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>
-                {peakEstimated ? 'est. LF = 55%' : lastYear}
+              <div style={{ fontSize: '0.42rem', color: t.lblMuted }}
+                title={peakEstimated ? 'Annual demand at a 55% load factor' : undefined}>
+                {peakEstimated ? 'Estimate' : lastYear}
               </div>
             </div>
           </div>
@@ -331,8 +310,8 @@ function AnnualDemand({ iso, theme }) {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 5 }}>
             <div style={{ display: 'flex', gap: 12 }}>
-              {legend('#3887C4', null,  `Historical (${source || ''})`)}
-              {legend('#3887C4', '4,3', 'Linear extrap.')}
+              {legend('#3887C4', null,  'Historical')}
+              {legend('#3887C4', '4,3', 'Trend')}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               {cagr != null && (
@@ -374,11 +353,9 @@ function AnnualDemand({ iso, theme }) {
               </button>
             </div>
           </div>
-          <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 3, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-            <SourceBadge source={source} t={t} />
-            <span>· {historical[0][0]}–{historical[historical.length - 1][0]}</span>
-            {peakEstimated && <span>· Peak est. LF = 55%</span>}
-          </p>
+          <div style={{ marginBottom: 14 }}>
+            <ChartCaption source={source} t={t} />
+          </div>
         </>
       )}
 
@@ -393,9 +370,7 @@ function AnnualDemand({ iso, theme }) {
             </p>
           </>
         ) : (
-          <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>
-            No load profile available for this country.
-          </p>
+          <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data</p>
         )}
       </div>
 
@@ -403,12 +378,11 @@ function AnnualDemand({ iso, theme }) {
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12, marginTop: 14 }}>
         <span style={sec}>Explore further</span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {DEMAND_LINKS.map(([name, href, desc]) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }}>
+          {DEMAND_LINKS.filter(([, , , entsoeOnly]) => hasEntsoe || !entsoeOnly).map(([name, href, desc]) => (
+            <a key={href} href={href} title={desc} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }}>
               <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'rgba(74,143,204,0.9)' }}>
                 {name} <span aria-hidden="true" style={{ fontWeight: 400 }}>↗</span>
               </span>
-              <span style={{ display: 'block', fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.4, marginTop: 1 }}>{desc}</span>
             </a>
           ))}
         </div>
@@ -517,7 +491,7 @@ function RealTimeConsumption({ iso, theme, marketData }) {
     downloadBlob([header, ...rows].join('\n'), `realtime_consumption_${granularity}_${exportScope}_${iso}.csv`, 'text/csv');
   };
 
-  if (!block) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No real-time consumption data available for this country.</p>;
+  if (!block) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No data</p>;
 
   const kpi1Label = `Average · ${rangeLabel(granularity, periodStart, periodEnd)}`;
 
@@ -577,7 +551,7 @@ function RealTimeConsumption({ iso, theme, marketData }) {
       <ChartCaption
         source={marketData.source}
         t={t}
-        extra="Hourly consumption as published by EPİAŞ, about 2 hours behind. Recent values may be revised. This is a separate, real-time EPİAŞ measure — not the same series as the annual TEİAŞ demand shown under Annual Demand."
+        extra="Hourly consumption published by EPİAŞ about 2 hours behind; recent values may be revised. Not the same series as the annual TEİAŞ demand."
       />
 
       {/* CSV download */}

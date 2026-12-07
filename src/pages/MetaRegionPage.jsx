@@ -155,8 +155,7 @@ export default function MetaRegionPage({ region }) {
           Small Island<br />Developing States
         </div>
         <div style={{ fontSize: '0.63rem', color: t.lblMuted, lineHeight: 1.55, marginBottom: 10 }}>
-          {region.countries.length} island states across 3 ocean basins.
-          No physical grid interconnection — each basin is explored separately.
+          {region.countries.length} island states in 3 ocean basins.
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
           {subregions.map(sub => (
@@ -192,10 +191,7 @@ export default function MetaRegionPage({ region }) {
           <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
           <path d="M13 13l6 6"/>
         </svg>
-        <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>Click a cluster</div>
-          <div style={{ fontSize: '0.55rem', color: t.muted, lineHeight: 1.3 }}>to explore the sub-region</div>
-        </div>
+        <div style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>Click a cluster</div>
       </div>
     </div>
   );

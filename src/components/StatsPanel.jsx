@@ -3,6 +3,7 @@ import { fetchData } from '../utils/dataCache';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FUEL_COLORS, getT } from '../constants';
+import ChartCaption from './ChartCaption';
 
 const num = v => (Number.isFinite(v) ? v : 0);
 
@@ -23,7 +24,7 @@ function matchFuelColor(name) {
   return '#9AA6B2';
 }
 
-export default function StatsPanel({ region, theme, source = 'osm', tariffs, fleetAge, access }) {
+export default function StatsPanel({ region, theme, fleetAge, access }) {
   const navigate = useNavigate();
   const t = getT(theme);
 
@@ -55,7 +56,7 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
               const v = num(arr[yi]);
               if (v > 0) fuels[f] = v;
             }
-            byYear[y] = { fuels, unit: g.unit };
+            byYear[y] = { fuels, unit: g.unit, source: g.source };
           });
           entry[key] = byYear;
         }
@@ -87,14 +88,18 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
     const yr = (year != null && yearsSet.has(year)) ? year : defaultYear;
 
     const rows = region.countries.map(c => {
-      const fuels = byCountry[c.iso]?.[view]?.[yr]?.fuels || {};
+      const at = byCountry[c.iso]?.[view]?.[yr];
+      const fuels = at?.fuels || {};
       const total = Object.values(fuels).reduce((s, v) => s + v, 0);
-      return { iso: c.iso, name: c.name, fuels, total };
+      return { iso: c.iso, name: c.name, fuels, total, source: at?.source };
     }).filter(r => r.total > 0).sort((a, b) => b.total - a.total);
+    // Members with nothing for this year are named on hover, not silently dropped.
+    const missing = region.countries.map(c => c.iso).filter(iso => !rows.some(r => r.iso === iso));
+    const sources = [...new Set(rows.map(r => r.source).filter(Boolean))];
 
     const unit = view === 'capacity' ? 'GW' : 'TWh';        // MW→GW, GWh→TWh (÷1000)
     const maxTotal = Math.max(...rows.map(r => r.total), 1);
-    return { years, yr, rows, unit, maxTotal };
+    return { years, yr, rows, unit, maxTotal, missing, sources };
   })();
 
   const toggleBtn = (v, lbl) => (
@@ -110,15 +115,11 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
   // Per-country rows for fleet age / access (ordering + lookups, from props)
   const countryData = region.countries.map(c => ({
     iso: c.iso, name: c.name,
-    tariff: tariffs?.countries?.[c.iso]?.res ?? null,
     age:    fleetAge?.countries?.[c.iso]?.avg_years ?? null,
     oldest: fleetAge?.countries?.[c.iso]?.oldest_year ?? null,
   }));
   const ageEntries = countryData.filter(c => c.age != null).sort((a, b) => b.age - a.age);
   const maxAge     = Math.max(...ageEntries.map(c => c.age), 1);
-  // The tariff file covers only part of the world, so the attribution below has to
-  // key on this region's own coverage, not on the file being loaded.
-  const hasTariff  = countryData.some(c => c.tariff != null);
 
   return (
     <div>
@@ -146,7 +147,7 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
       {snapshot.loading ? (
         <p style={{ fontSize: '0.7rem', color: t.muted, fontStyle: 'italic' }}>Loading…</p>
       ) : !snapshot.rows?.length ? (
-        <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>No {view} data available for this region.</p>
+        <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>No data</p>
       ) : (
         <>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
@@ -168,10 +169,10 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 16, lineHeight: 1.5 }}>
-            {view === 'capacity' ? 'Installed capacity' : 'Annual generation'} by country, {snapshot.yr} · source: Ember / ENTSO-E (supply data).
-            {' '}Differs from the map &amp; Overview donut, which use plant databases (GPPD/GEM/OSM) — different methods, so totals don't match.
-          </p>
+          <div style={{ marginBottom: 16 }}>
+            <ChartCaption sources={snapshot.sources} missing={snapshot.missing} t={t}
+              extra="Country supply statistics, not the plant databases behind the map and Overview, so totals differ." />
+          </div>
         </>
       )}
 
@@ -196,15 +197,9 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
             ))}
           </div>
           <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 6, fontStyle: 'italic' }}>
-            WRI GPPD v1.3 · ref. year {fleetAge.reference_year}
+            GPPD {fleetAge.reference_year}
           </p>
         </div>
-      )}
-
-      {source === 'osm' && ageEntries.length === 0 && (
-        <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 8 }}>
-          Fleet age available with GPPD source
-        </p>
       )}
 
       {/* ── Electricity access ───────────────── */}
@@ -233,18 +228,12 @@ export default function StatsPanel({ region, theme, source = 'osm', tariffs, fle
               })}
             </div>
             <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 6, fontStyle: 'italic' }}>
-              World Bank / SE4All · {access.year}
+              WDI {access.year}
             </p>
           </div>
         );
       })()}
 
-      {/* ── Footer attributions ──────────────── */}
-      {hasTariff && (
-        <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 2 }}>
-          Tariff (res. USD/MWh) · {tariffs.year} · {tariffs.source}
-        </p>
-      )}
     </div>
   );
 }

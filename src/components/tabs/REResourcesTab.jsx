@@ -7,23 +7,22 @@ const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct
 
 // Useful external RE-resource tools (sites we rely on / recommend)
 const RE_LINKS = [
-  ['Renewables.ninja', 'https://renewables.ninja', 'Hourly solar PV & wind output simulation, point-based'],
-  ['Global Solar Atlas', 'https://globalsolaratlas.info', 'Solar resource & PV potential maps — ESMAP / World Bank'],
-  ['Global Wind Atlas', 'https://globalwindatlas.info', 'Wind resource at several hub heights — DTU / World Bank'],
-  ['NASA POWER', 'https://power.larc.nasa.gov', 'Solar & meteorological data, global API'],
-  ['PVGIS', 'https://re.jrc.ec.europa.eu/pvg_tools/en/', 'PV performance & radiation — EU JRC'],
+  ['Renewables.ninja', 'https://renewables.ninja', 'Hourly solar PV and wind output'],
+  ['Global Solar Atlas', 'https://globalsolaratlas.info', 'Solar resource maps, ESMAP / World Bank'],
+  ['Global Wind Atlas', 'https://globalwindatlas.info', 'Wind resource maps, DTU / World Bank'],
+  ['NASA POWER', 'https://power.larc.nasa.gov', 'Solar and weather data API'],
+  ['PVGIS', 'https://re.jrc.ec.europa.eu/pvg_tools/en/', 'PV performance, EU JRC'],
 ];
 
-function LinkList({ items, t }) {
+function LinkList({ items }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       {items.map(([name, href, desc]) => (
-        <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+        <a key={href} href={href} title={desc} target="_blank" rel="noopener noreferrer"
           style={{ textDecoration: 'none', display: 'block' }}>
           <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'rgba(74,143,204,0.9)' }}>
             {name} <span aria-hidden="true" style={{ fontWeight: 400 }}>↗</span>
           </span>
-          <span style={{ display: 'block', fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.4, marginTop: 1 }}>{desc}</span>
         </a>
       ))}
     </div>
@@ -163,14 +162,14 @@ export default function REResourcesTab({ iso, theme }) {
   return (
     <div>
       {re === undefined && <p style={note}>Loading resource data…</p>}
-      {re === null && <p style={note}>No resource figures are published for this country.</p>}
+      {re === null && <p style={note}>No data</p>}
 
       {re && (
         <>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
-            <p style={{ ...caption, margin: 0 }}>
-              Country averages over the whole territory, weighted by area — not limited to land
-              where a plant could be built. &ldquo;Best 10%&rdquo; is the value the best tenth of the country reaches.
+            <p style={{ ...caption, margin: 0 }}
+              title="Area-weighted over the whole territory, not only buildable land. Best 10%: value reached by the best tenth of the country.">
+              Country averages
             </p>
             <button
               title="Download RE data CSV"
@@ -205,7 +204,7 @@ export default function REResourcesTab({ iso, theme }) {
               </p>
             </>
           ) : (
-            <p style={note}>Global Solar Atlas publishes no statistics for this country (it stops at 60°N).</p>
+            <p style={note} title="Global Solar Atlas stops at 60°N">No data</p>
           )}
           {monthly?.ghiDaily && (
             <>
@@ -213,9 +212,9 @@ export default function REResourcesTab({ iso, theme }) {
               <LineChart data={monthly.ghiDaily} color="#FFD43B" yUnit="kWh/m²/d" t={t} />
             </>
           )}
-          <p style={{ ...caption, marginBottom: 14 }}>
-            {link('https://globalsolaratlas.info', 'Global Solar Atlas')} (ESMAP / World Bank)
-            {solar && ` country statistics, ${solar.updated}`}
+          <p style={{ ...caption, marginBottom: 14 }}
+            title={`Global Solar Atlas (ESMAP / World Bank)${solar ? `, country statistics ${solar.updated}` : ''}`}>
+            {link('https://globalsolaratlas.info', 'Global Solar Atlas')}
           </p>
 
           {/* ── Wind ──────────────────────────────── */}
@@ -231,7 +230,7 @@ export default function REResourcesTab({ iso, theme }) {
                 ]} />
               </>
             ) : (
-              <p style={note}>No Global Wind Atlas figures for this country.</p>
+              <p style={note}>No data</p>
             )}
             {monthly?.windSpeed100m && (
               <>
@@ -239,10 +238,14 @@ export default function REResourcesTab({ iso, theme }) {
                 <LineChart data={monthly.windSpeed100m} color="#90AAC4" yUnit="m/s" t={t} />
               </>
             )}
-            <p style={caption}>
-              {link('https://globalwindatlas.info', 'Global Wind Atlas')} v4 (DTU / World Bank)
-              {wind && ' · CF is modelled for one turbine type everywhere; real fleets usually run lower'}
-              {monthly && <> · monthly shape from {link('https://power.larc.nasa.gov', 'NASA POWER')} at {monthly.points} {monthly.points === 1 ? 'point' : 'points'}, scaled to the annual averages</>}
+            <p style={caption}
+              title={[
+                'Global Wind Atlas v4 (DTU / World Bank)',
+                wind && 'CF modelled for one turbine type; real fleets usually run lower',
+                monthly && `Monthly shape: NASA POWER, ${monthly.points} ${monthly.points === 1 ? 'point' : 'points'}, scaled to the annual averages`,
+              ].filter(Boolean).join('. ')}>
+              {link('https://globalwindatlas.info', 'Global Wind Atlas')}
+              {monthly && <> · {link('https://power.larc.nasa.gov', 'NASA POWER')}</>}
             </p>
           </div>
         </>
@@ -251,7 +254,7 @@ export default function REResourcesTab({ iso, theme }) {
       {/* ── Explore further — tools we use ────── */}
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12, marginTop: 14 }}>
         <span style={sec}>Explore further</span>
-        <LinkList items={RE_LINKS} t={t} />
+        <LinkList items={RE_LINKS} />
       </div>
     </div>
   );

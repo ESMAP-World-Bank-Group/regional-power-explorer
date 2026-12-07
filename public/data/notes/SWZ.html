@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eswatini Electricity Sector — Briefing Note</title>
+<title>Eswatini Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
@@ -32,18 +32,27 @@
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
-  .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
   .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
-  .trade-item{display:flex;gap:17px;padding:18px 20px}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
   .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
   .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
   .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
@@ -54,106 +63,299 @@
 </head>
 <body>
 <div class="page">
+
 <div class="doc-header">
-  <div class="label">Sector Briefing Note · Southern African Power Pool</div>
-  <div class="doc-title">Eswatini electricity<br>sector</div>
-  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; June 2026</div>
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Eswatini electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
+
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~230 MW</div><div class="kpi-lbl">Installed capacity (2024 est.)</div></div>
-  <div class="kpi"><div class="kpi-val">0.87 TWh</div><div class="kpi-lbl">Domestic generation (2023)</div></div>
-  <div class="kpi"><div class="kpi-val">~68%</div><div class="kpi-lbl">Electrification rate</div></div>
-  <div class="kpi"><div class="kpi-val">~50% imports</div><div class="kpi-lbl">Share from Eskom (South Africa)</div></div>
+  <div class="kpi"><div class="kpi-val">210 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">63%</div><div class="kpi-lbl">Net imports, share of demand (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">89.3%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">245 MW</div><div class="kpi-lbl">Peak demand, EEC (FY 2024/25)</div></div>
 </div>
+
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
 <h2>1. Energy context</h2>
-<p>Eswatini (formerly Swaziland) is a small landlocked constitutional monarchy (1.2 million population, 17,364 km²) enclosed within South Africa and Mozambique. Its electricity sector reflects its geographic situation: EEC (Eswatini Electricity Company) imports approximately 50% of total consumption from Eskom (South Africa), with the remainder generated domestically from a mix of hydro, sugarcane bagasse bioenergy, and some coal and solar. Eswatini's most distinctive energy characteristic is its substantial sugarcane bioenergy sector: the sugar industry — anchored by Royal Swazi Sugar Corporation, Illovo Sugar, and RCL Foods — generates significant electricity from bagasse (sugar cane waste), making Eswatini one of SAPP's few members with a meaningful industrial bioenergy base.</p>
-<p>Like Botswana, Lesotho, and Namibia, Eswatini is heavily exposed to Eskom's load shedding crisis: ZAF Stage 6 load shedding flows directly into Eswatini supply curtailments. The EEC has been investing in solar IPPs and demand-side management to reduce this exposure, but the structural dependency on South African imports is difficult to eliminate quickly in a country with limited land for large-scale renewables and a small electricity market (~1.7 TWh total demand).</p>
+<p>Eswatini is a landlocked kingdom of about 1.2 million people between South Africa and Mozambique. It belongs to the Southern African Customs Union, and the lilangeni is pegged at par to the South African rand. The country produces no oil or gas and imports its petroleum products, mainly from South Africa. The sugar mills in the lowveld burn bagasse to produce much of the electricity generated in the country. Most electricity is imported: in FY2024/25 (April–March), Eskom supplied 64% of the energy distributed by the state utility, Eswatini Electricity Company (EEC), and EEC's own plants 20%. Three laws of 2007, the Electricity Act, the Energy Regulatory Act and the Electricity Company Act, set the structure of the sector.</p>
 
 <h2>2. The electricity system</h2>
 <h3>2.1 Generation mix</h3>
 <div class="chart-legend" id="leg1"></div>
 <div class="chart-grid-2">
   <div>
-    <div class="chart-title">Domestic installed capacity (~230 MW)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c1"></canvas>
-      <div class="chart-center"><div class="chart-center-val">230</div><div class="chart-center-lbl">MW</div></div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">210</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
   <div>
-    <div class="chart-title">Domestic generation (2023, ~0.87 TWh)</div>
-    <div class="chart-wrap" style="height:185px"><canvas id="c2"></canvas>
-      <div class="chart-center"><div class="chart-center-val">0.87</div><div class="chart-center-lbl">TWh</div></div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">610</div><div class="chart-center-lbl">GWh</div></div>
     </div>
   </div>
 </div>
-<p class="fig-caption">Fig. 1–2 — Eswatini domestic capacity and 2023 generation. Total demand ~1.7 TWh (remaining ~0.8 TWh imported from South Africa/Mozambique). Sources: EEC; ESERA; Ember 2024; IEA SWZ Profile; IRENA.</p>
-
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's figures include the power the sugar mills generate for their own use. EEC reports 70.1 MW of its own capacity and 281 GWh of output in FY2024/25, which it calls its second-worst year in five because of drought.</p>
 <ul>
-  <li><strong>Hydro (~45% of domestic generation):</strong> Maguga Dam (24 MW, on Komati River, shared infrastructure with South Africa) and Mnjoli Dam (20 MW, Mbuluzi River), plus smaller run-of-river stations. Total hydro capacity ~65 MW. Hydro output is seasonal and drought-sensitive.</li>
-  <li><strong>Sugarcane bioenergy / bagasse (~24% of domestic generation):</strong> The sugar mills at Simunye (Big Bend) and Mhlume operate co-generation plants burning bagasse during the crushing season (April–November). The Simunye Power Station (45 MW) and Mhlume sugar mill generate electricity from the sugar processing co-product. Bagasse power is seasonal: high output during crushing season, near-zero in off-season. This creates seasonal system management challenges for EEC (importing more from Eskom in the off-season, exporting back in peak crushing season).</li>
-  <li><strong>Coal (~2% of domestic generation):</strong> Small coal-fired generating sets. Eswatini's coal resources are limited; coal generation is a residual category from older plant.</li>
-  <li><strong>Solar (~3% and growing):</strong> Rooftop solar and small IPP projects (commercial/industrial self-generation) are growing. EEC has developed a net metering framework, and commercial rooftop solar is the fastest-growing segment.</li>
+  <li>Hydro (29% of capacity, 57% of generation in 2024): EEC's plants at Maguga, Edwaleni, Ezulwini and Maguduza. Maguga gave 35.6% of EEC's output in FY2024/25 and Edwaleni 23.2%.</li>
+  <li>Bioenergy (52% of capacity, 34% of generation): bagasse-fired plants at the Royal Eswatini Sugar Corporation (RES) mills at Simunye and Mhlume and the Ubombo Sugar mill at Big Bend. Ubombo Sugar sold 65.9 GWh to EEC in FY2024/25.</li>
+  <li>Solar (14% of capacity, 5% of generation): EEC's 10 MW Lavumisa plant, in service since December 2020, gave 8% of EEC's output in FY2024/25.</li>
 </ul>
 
-<h3>2.2 Historical generation trend</h3>
-<div class="chart-wrap" style="height:180px"><canvas id="cDemand"></canvas></div>
-<p class="fig-caption">Fig. 3 — Eswatini domestic generation (TWh), 2015–2023. Gradual upward trend, primarily from bagasse expansion and hydro variability. Sources: EEC; Ember; IEA.</p>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>EEC sent out 1,366 GWh in FY2024/25 and sold 1,181 GWh to 298,918 customers, so losses were 13.5%, up from 13.2% a year earlier. Its peak load rose from 201 MW in FY2010/11 to a record 252.5 MW in FY2023/24. Access in 2024 was 92.1% in urban areas and 88.3% in rural areas.</p>
+<div class="callout"><strong>Tariffs (2026/27):</strong> ESERA approved an average increase of 13.61% from 1 April 2026, against EEC's request of 20.67%. A E200 million government subsidy brought the average down to 11.74%, and the rise for low-use households was capped at 6%.</div>
 
-<h2>3. Sector organisation</h2>
+<h3>2.3 Grid and interconnections</h3>
+<p>EEC's network had 142 km of 400 kV, 467 km of 132 kV and 1,012 km of 66 kV lines in 2025. The 400 kV line from Camden in South Africa through Edwaleni II to Maputo belongs to MOTRACO, set up in 1998 by EEC, Eskom and EDM, which each hold a third, to supply the Mozal aluminium smelter near Maputo.</p>
+<table>
+  <tr><th>Line</th><th>Voltage and status</th><th>Use</th></tr>
+  <tr><td><strong>Camden (South Africa)–Edwaleni II</strong></td><td>400 kV, in service. MOTRACO</td><td>Main route for imports from Eskom</td></tr>
+  <tr><td><strong>Edwaleni II–Maputo (Mozambique)</strong></td><td>400 kV, in service. MOTRACO</td><td>Supply to Mozal, EEC purchases from EDM</td></tr>
+  <tr><td><strong>Edwaleni II–Stonehenge</strong></td><td>132 kV, 52 km, commissioned 2025</td><td>Supply security in central Eswatini</td></tr>
+  <tr><td><strong>Nhlangano–Lavumisa</strong></td><td>132 kV, 83 km, commissioned 2025 (NRAP)</td><td>Supply and new connections in the south</td></tr>
+  <tr><td><strong>Maliyaduma–Sihhoye</strong></td><td>132 kV, 55 km, designed, to be funded by ASCENT</td><td>North-east grid reinforcement</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity imports by partner, 2019–2023 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Electricity imports by partner, 2019–2023. Source: UN Comtrade+, HS 2716 Electrical energy (2026), as shown in this explorer. No flows are recorded for 2015–2018 and no exports. Totals are above the net imports implied by Ember data (900–1,040 GWh a year) in 2019–2021 and below them in 2022–2023.</p>
 <div class="trade-box">
   <div class="trade-item">
+    <div class="trade-flag"></div>
     <div class="trade-content">
-      <div class="trade-title">EEC — Eswatini Electricity Company <span class="trade-badge">State Utility</span></div>
-      <p class="trade-body">EEC (formerly SEC — Swaziland Electricity Company) is the state-owned vertically-integrated utility responsible for bulk power supply, transmission, and distribution in Eswatini. It manages the Eskom bilateral import arrangement (the largest single source of Eswatini's electricity), the domestic hydro and bioenergy portfolio, and the growing solar IPP PPA portfolio. EEC is relatively stable financially by SAPP standards — Eswatini's tariff regime allows closer-to-cost-recovery pricing than many regional peers — but it faces the same structural challenge as Botswana and Namibia: over-reliance on an Eskom import that is increasingly unreliable.</p>
+      <div class="trade-title">South Africa <span class="trade-badge">Main supplier</span></div>
+      <p class="trade-body">EEC buys most of its power from Eskom's transmission subsidiary, NTCSA, under a long-term contract that has been renewed for ten years. In FY2024/25 NTCSA raised its prices by 13.24%, and the drought forced EEC to buy more at winter peak hours, when NTCSA's prices are highest.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Mozambique <span class="trade-badge trade-badge-grey">Bilateral</span></div>
+      <p class="trade-body">EEC buys from EDM over the MOTRACO line, but cut its contracted demand from 20 MW to 5 MW in FY2024/25 after EDM raised its prices. EEC's share of MOTRACO dividends was E89 million that year. South32 planned to put the Mozal smelter on care and maintenance in March 2026 after talks on a new power contract failed.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">SAPP markets and Botswana <span class="trade-badge trade-badge-grey">Short-term</span></div>
+      <p class="trade-body">EEC buys on the markets of the Southern African Power Pool (SAPP). Its purchases fell from 139.6 GWh in FY2023/24 to 49.4 GWh in FY2024/25, as the regional drought raised prices and cut volumes. A bilateral deal with Botswana Power Corporation (BPC) supplied 46.7 GWh from May to December 2024.</p>
     </div>
   </div>
 </div>
 
-<h2>4. Key issues and challenges</h2>
-<ul>
-  <li><strong>Eskom dependency — mirroring South Africa's crisis:</strong> Eswatini's electricity supply is directly coupled to Eskom's operational performance. Every Stage 6+ load shedding event in South Africa means reduced volumes from Eswatini's largest supplier, with no short-term alternative of equivalent scale. EEC has been investing in solar IPPs and battery storage to provide some buffer, but the fundamental exposure to Eskom remains a structural constraint for the next several years until domestic renewable capacity is substantially expanded.</li>
-  <li><strong>Bagasse seasonality — an opportunity and a grid management challenge:</strong> The sugarcane bioenergy sector provides relatively cheap and renewable electricity during crushing season — but goes to zero in the off-season. This creates a pronounced seasonal import pattern: Eswatini is nearly self-sufficient (or even a net exporter) in April–November, then switches to heavy Eskom imports in December–March. Managing this swing with grid stability requires EEC to coordinate with SAPP's regional market mechanisms and potentially invest in storage to smooth the seasonal transition.</li>
-  <li><strong>Solar expansion potential:</strong> Eswatini's highlands have good solar insolation (5–5.5 kWh/m²/day). The country's small size and high existing electrification (~68%) mean that a focused utility-scale solar programme of 100–200 MW could substantially reduce import dependence. Several solar IPP projects are in the EEC procurement pipeline. Rooftop commercial solar is growing through private investment. The main constraint is EEC's offtake capacity (its small demand base limits how much IPP capacity it can absorb) and the absence of large-scale storage.</li>
-</ul>
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EEC is a state-owned, vertically integrated utility: it generates, transmits and distributes power, imports most of the country's supply and buys the output of independent power producers (IPPs). The Ministry of Natural Resources and Energy (MNRE) sets energy policy. The Eswatini Energy Regulatory Authority (ESERA), created by the 2007 Energy Regulatory Act, licenses operators, sets tariffs and runs the tenders for IPPs.</p>
 
-<h2>5. Five key takeaways</h2>
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MNRE</strong></td><td>Energy policy</td><td>Government</td></tr>
+  <tr><td><strong>ESERA</strong></td><td>Licences, tariffs, IPP tenders</td><td>Statutory authority (2007 act)</td></tr>
+  <tr><td><strong>EEC</strong></td><td>Hydro and solar plants (70.1 MW), grid, distribution, imports, single buyer</td><td>State-owned company</td></tr>
+  <tr><td><strong>Sugar mills (RES, Ubombo Sugar)</strong></td><td>Bagasse plants, mainly for own use. Ubombo sells to EEC</td><td>Corporate</td></tr>
+  <tr><td><strong>IPPs</strong></td><td>Tsamela solar (20 MW), Lower Maguduza hydro (13 MW), under construction</td><td>Private</td></tr>
+  <tr><td><strong>MOTRACO</strong></td><td>400 kV Camden–Edwaleni II–Maputo line</td><td>EEC, Eskom and EDM, a third each</td></tr>
+  <tr><td><strong>Eskom (NTCSA)</strong></td><td>Main supplier, 64% of EEC's energy (FY2024/25)</td><td>South African state</td></tr>
+  <tr><td><strong>EDM</strong></td><td>Supplier over the MOTRACO line</td><td>Mozambican state</td></tr>
+  <tr><td><strong>SAPP, BPC</strong></td><td>Market and bilateral purchases</td><td>Regional pool, Botswana state utility</td></tr>
+  <tr><td><strong>World Bank</strong></td><td>Finance for NRAP and ASCENT Eswatini</td><td>Multilateral lender</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Eswatini electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: regulation, policy, 400 kV lines, finance -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">ESERA</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">MNRE: energy policy</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">MOTRACO</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">EEC, Eskom, EDM: 1/3 each</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">World Bank</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">NRAP · ASCENT</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="66" y="100">IPP tenders</text>
+<path d="M150 70 L150 98 L215 98 L215 118" class="arrd"/>
+<text class="lbl" x="182" y="91" text-anchor="middle">tariffs</text>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="297" y="100">owns EEC</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">400 kV line</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">access loans</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EEC, sugar mills,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EEC single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Imports · PPAs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EEC grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">400/132/66 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EEC distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Losses 13.5%</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">FY 2024/25</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">298,918 (EEC)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">FY 2024/25</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">EEC plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">70.1 MW</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">hydro and solar</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Sugar mills</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">RES, Ubombo</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">bagasse</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">Tsamela solar,</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">Lower Maguduza</text>
+
+<!-- ROW 3: import suppliers -->
+<path d="M455 240 L455 216 M625 240 L625 216" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<path d="M805 240 L805 216 L300 216 L300 192" class="arr"/>
+<text class="lbl" x="345" y="209" text-anchor="middle">imports</text>
+<rect x="370" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="455" y="258" text-anchor="middle" dominant-baseline="central">Eskom / NTCSA</text>
+<text class="ns" x="455" y="274" text-anchor="middle" dominant-baseline="central">South Africa</text>
+<text class="ns" x="455" y="290" text-anchor="middle" dominant-baseline="central">64% of EEC supply</text>
+<rect x="560" y="240" width="130" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="625" y="258" text-anchor="middle" dominant-baseline="central">EDM</text>
+<text class="ns" x="625" y="274" text-anchor="middle" dominant-baseline="central">Mozambique</text>
+<text class="ns" x="625" y="290" text-anchor="middle" dominant-baseline="central">about 4%</text>
+<rect x="710" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="805" y="258" text-anchor="middle" dominant-baseline="central">SAPP · BPC</text>
+<text class="ns" x="805" y="274" text-anchor="middle" dominant-baseline="central">Market, Botswana</text>
+<text class="ns" x="805" y="290" text-anchor="middle" dominant-baseline="central">about 7%</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Eswatini electricity sector. Shares of EEC's supply, losses and customers from EEC, FY2024/25.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Import costs and EEC's finances</h3>
+<p>Power purchases, including wheeling charges, cost EEC about E2 billion in FY2024/25. With NTCSA's prices up 13.24% and EEC's tariff up 9.08%, EEC made a net loss of E80.4 million, after a profit of E101 million the year before, and its cash fell from E131 million to E28 million. EEC load-shed early in the year to keep imports within contracted volumes, and later ran a winter load-management campaign.</p>
+
+<h3>4.2 New domestic supply</h3>
+<p>Construction of the 20 MW Tsamela solar plant at Motshane, the first IPP from ESERA's solar tender, began in 2025. It has a 25-year PPA with EEC and is expected to produce 47.8 GWh a year from July 2027. The 13 MW Lower Maguduza hydro IPP reached financial close in December 2024 and is due in the first quarter of 2027. In January 2026 EEC signed a PPA with Ubombo Sugar for 40 MW from a new E1.5 billion biomass plant, expected to supply about 141 GWh a year. Other projects have stalled: the award for a 10 MW extension of Maguga was halted because of EEC's finances, drilling at seven geothermal sites identified with Kenya's KenGen awaits funding, and the proposed 300 MW Lubhuku coal plant has no mining right.</p>
+
+<h3>4.3 Rural electrification</h3>
+<p>The government aims for universal access by 2030. The World Bank's Network Reinforcement and Access Project (NRAP), approved in 2019, financed the Nhlangano–Lavumisa line and four substations in the south, finished in 2025 after delays, and a target of 8,000 household connections; 6,367 households had been connected by mid-2025, 1,059 of them with ready boards. The follow-on ASCENT Eswatini project, about US$100 million approved in 2025, targets 50,000 new connections by 2030 with more off-grid solar, and will fund the Maliyaduma–Sihhoye line. EEC connected over 13,000 new customers in FY2024/25.</p>
+
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>Eswatini's most distinctive electricity sector feature is its sugarcane bioenergy base — the sugar industry generates meaningful renewable electricity from bagasse, making Eswatini a rare SAPP example of agricultural-industrial energy integration. This is a model for other sugar-producing SAPP members (Malawi, Zambia, Zimbabwe) that generate bagasse but do not systematically convert it to power.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>Like Botswana, Lesotho, and Namibia, Eswatini is a passive casualty of Eskom's load shedding crisis — importing from a supplier whose output is determined by South Africa's political economy of coal plant maintenance and Eskom debt, which Eswatini has no leverage to influence.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>The bagasse seasonal swing (high domestic generation April–November, near-zero December–March) is Eswatini's most distinctive grid management challenge — it creates a bi-annual import surge in the crushing off-season that is predictable but commercially expensive and requires active SAPP market management rather than simple bilateral contracts.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>EEC's financial stability (relative to most SAPP peers) and Eswatini's rule of law make it a credible PPA counterparty for private solar developers — a comparative advantage over Zimbabwe, Malawi, and other SAPP members where utility credit risk blocks IPP investment.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>Eswatini's absolute electricity demand (~1.7 TWh/year) is small enough that a relatively modest renewable programme (100–150 MW solar) could meaningfully reduce its Eskom dependency — making it one of the few SAPP members where energy independence is achievable through achievable near-term investment rather than requiring decade-scale infrastructure transformation.</div></div>
+  <div class="pt"><div class="pt-n">1</div><div>Net imports met about 63% of demand in 2024, and Eskom's subsidiary NTCSA supplied 64% of EEC's energy in FY2024/25.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Domestic capacity of 210 MW in 2024 was split between EEC's hydro and solar plants and the sugar mills' bagasse plants, which mainly serve their own use.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>NTCSA's 13.24% price rise outpaced EEC's 9.08% tariff increase, and EEC made a net loss of E80.4 million in FY2024/25.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>About 73 MW of solar, hydro and biomass capacity is under construction or contracted, while the Maguga extension, geothermal drilling and the Lubhuku coal plant have stalled.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Access reached 89.3% in 2024, and the World Bank-financed ASCENT project targets 50,000 new connections towards universal access by 2030.</div></div>
 </div>
 
-<div class="sources">
-  <strong>Sources:</strong> EEC Eswatini Annual Report 2023; ESERA (Eswatini Energy Regulatory Authority) — Annual Report 2023; Ember Electricity Data 2024; IEA Eswatini Energy Profile; IRENA Eswatini Country Profile 2024; Royal Swazi Sugar Corporation / Illovo — annual reports (bioenergy data); World Bank Eswatini Energy Sector notes; SAPP Pool Statistics 2023; Times of Swaziland / Swazi Observer — electricity coverage 2023–2024.
+<div class="sources"><strong>Sources</strong><br>
+Eswatini Electricity Company, Integrated Annual Report 2025 (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; UN Comtrade+, HS 2716 Electrical energy (2026) &nbsp;·&nbsp; World Bank, Eswatini Network Reinforcement and Access Project (2019) &nbsp;·&nbsp; World Bank, World Bank expands support to electrify rural Eswatini, reaching 200,000 people (2025) &nbsp;·&nbsp; Eswatini Observer, E200m electricity cushion minimal relief (2026) &nbsp;·&nbsp; Independent News Eswatini, Load shedding ends as EEC secures power deal (2025) &nbsp;·&nbsp; pv magazine, Eswatini starts 20 MW solar project (2025) &nbsp;·&nbsp; SolarQuarter, Eswatini strengthens energy security with 40 MW biomass power PPA between Ubombo Sugar Limited and EEC (2026) &nbsp;·&nbsp; Daily Maverick, South32 to mothball Mozambique smelter in March as power talks collapse (2025)
 </div>
 </div>
+
 <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
+
 <script>
-const L1=['Hydro','Bioenergy','Solar','Coal'];
-const C1=['#0F7B72','#8A94A6','#F59F00','#5A6474'];
-const GW1=[0.065,0.090,0.025,0.020];
-const L2=['Hydro','Bioenergy','Coal','Solar'];
-const C2=['#0F7B72','#8A94A6','#5A6474','#F59F00'];
-const D2=[46,24,2,3];
-const TWh2=[0.400,0.210,0.020,0.030];
-const leg1=document.getElementById('leg1');
-L1.forEach((l,i)=>{leg1.innerHTML+=`<span><span class="lsq" style="background:${C1[i]}"></span>${l}</span>`});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
 const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
-new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:GW1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${(c.parsed*1000).toFixed(0)} MW`}}}}});
-new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:TWh2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toFixed(2)} TWh (${D2[c.dataIndex]}%)`}}}}});
-const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
-const gen=[0.62,0.57,0.63,0.69,0.71,0.73,0.71,0.75,0.87];
-const gc='rgba(0,0,0,.06)';const tc='#3d3d3a';
-new Chart(document.getElementById('cDemand'),{type:'line',data:{labels:yrs,datasets:[{data:gen,borderColor:'#8A94A6',backgroundColor:'rgba(138,148,166,.10)',fill:true,tension:0.35,pointRadius:3,pointBackgroundColor:'#8A94A6',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y.toFixed(2)} TWh`}}},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{size:10}},beginAtZero:false}}}});
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/SWZ.json)
+legend('leg1',['Hydro','Bioenergy','Solar','Coal','Oil &amp; other fossil'],['#1E9AF5','#52C860','#FFD700','#808890','#7A7068']);
+const L1=['Bioenergy','Hydro','Solar','Oil & other fossil'];
+const C1=['#52C860','#1E9AF5','#FFD700','#7A7068'];
+const D1=[110,60,30,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Bioenergy','Solar','Coal'];
+const C2=['#1E9AF5','#52C860','#FFD700','#808890'];
+const D2=[350,210,30,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[120,120,210,270,230,230,260,300,400,350];
+const bio=[240,210,200,200,220,240,200,200,210,210];
+const solar=[0,0,0,0,0,0,30,30,30,30];
+const coal=[20,30,20,20,40,20,20,20,20,20];
+const dem=[1460,1420,1450,1430,1530,1400,1410,1470,1700,1650];
+legend('leg3',['Hydro','Bioenergy','Solar','Coal','Demand'],['#1E9AF5','#52C860','#FFD700','#808890','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: UN Comtrade+ HS 2716 imports by partner, 2019-2023, GWh (public/data/trade/SWZ.json); no flows recorded for 2015-2018, no exports
+const ty=['2019','2020','2021','2022','2023'];
+legend('leg4',['South Africa','Mozambique','Zimbabwe'],['#2E75B6','#C0392B','#B7770D']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'South Africa',data:[1157.8,1208.7,1814.3,300.2,609.3],backgroundColor:'#2E75B6',stack:'tr'},
+  {label:'Mozambique',data:[28.9,67.5,224.7,40.5,107.1],backgroundColor:'#C0392B',stack:'tr'},
+  {label:'Zimbabwe',data:[53.8,173.5,89.3,27.2,45.4],backgroundColor:'#B7770D',stack:'tr'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 </script>
 </body>
 </html>

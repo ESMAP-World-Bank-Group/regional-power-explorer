@@ -269,10 +269,17 @@ export const PANEL_WIDTH_MAX = 747;
 
 export const PLANT_STATUSES = ['operating', 'construction', 'planned'];
 
+// Short caption for each plant database (the source selector's values).
+export const PLANT_SOURCE_LABEL = { gem: 'GEM 2026', gppd: 'GPPD 2021', osm: 'OSM' };
+
+// A region page opens on the ~400 largest plants it shows (planned ones start
+// hidden). tools/prepare_region_summary.py mirrors this as MAX_MARKERS.
+export const REGION_MAX_PLANTS = 400;
+
 // Adaptive default min-MW: keeps the map readable by showing at most ~maxMarkers
 // of the largest plants, but returns 0 when there are fewer (so small countries
 // like Madagascar show ALL their plants instead of being hidden by a flat 100 MW).
-export function adaptiveMinMw(features, maxMarkers = 150) {
+export function adaptiveMinMw(features, maxMarkers = REGION_MAX_PLANTS) {
   const mws = (features || [])
     .map(f => f?.properties?.mw || 0)
     .filter(v => v > 0)
@@ -282,6 +289,10 @@ export function adaptiveMinMw(features, maxMarkers = 150) {
   const step = kth >= 200 ? 25 : kth >= 50 ? 10 : 5;   // floor to a tidy value
   return Math.max(0, Math.floor(kth / step) * step);
 }
+
+// A country page fits one country to the screen, so it carries more markers
+// than a region page: 500 brings India's GEM floor from 575 to 300 MW.
+export const COUNTRY_MAX_PLANTS = 500;
 
 // Per-country colors for preferred-zoning overlays — blues, greens, yellows (no orange/violet)
 export const COUNTRY_ZONE_COLORS = {
@@ -313,7 +324,7 @@ export function fuelColorExpr() {
 // Region and country pages open with plant circles at this scale, where 1
 // is the size plantRadiusExpr draws on its own; the layer panel slider
 // takes it from there.
-export const PLANT_CIRCLE_SCALE = 0.6;
+export const PLANT_CIRCLE_SCALE = 0.8;
 
 export function plantRadiusExpr(scale = 1) {
   return [

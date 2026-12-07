@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cameroon Electricity Sector — Briefing Note</title>
+<title>Cameroon Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,140 +64,313 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Cameroon</div>
-    <div class="doc-sub">CAPP member · ENEO private concession · Nachtigal 420 MW commissioned 2024 · Dual-grid country · Vast untapped hydro potential</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Cameroonian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~1 400 MW</div><div class="kpi-lbl">Installed capacity (post-Nachtigal)</div></div>
-    <div class="kpi"><div class="kpi-val">~74%</div><div class="kpi-lbl">Hydro share (ENEO fleet)</div></div>
-    <div class="kpi"><div class="kpi-val">420 MW</div><div class="kpi-lbl">Nachtigal HPP (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">~67%</div><div class="kpi-lbl">National electrification rate</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.87 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">7.3 TWh</div><div class="kpi-lbl">Electricity generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">72.0%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">420 MW</div><div class="kpi-lbl">Nachtigal hydropower plant (2024–25)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Cameroon has the largest and most developed electricity system in Central Africa, anchored by a cascade of hydropower plants on the Sanaga River. In 2024, the commissioning of the <strong>Nachtigal hydroelectric plant (420 MW)</strong> — a public-private partnership with EDF and IFC as co-investors — increased national installed capacity by approximately 30%, marking the country's most significant generation addition in decades. ENEO, the private utility operating the main grid concession, previously held ~968 MW; post-Nachtigal, national capacity approaches ~1,400 MW across all operators.</p>
+<h2>1. Energy context</h2>
+<p>Cameroon had about 28 million people in 2022 and is the largest economy in the CEMAC monetary union, with oil, gas, minerals and forests; most of its hydropower potential lies in the Sanaga river basin. The state opened generation to competition in 1998 and in 2001 sold 56% of the national utility SONEL to AES under a 20-year concession; Actis became the majority shareholder in 2014 and renamed the company Eneo, which the state bought back in 2026 and renamed SOCADEL. Under the 2011 Electricity Law, transmission and dispatch passed to the state-owned SONATREL (created 2015, operating since 2019) and the Sanaga reservoirs to the Electricity Development Corporation (EDC). All seven units of the 420 MW Nachtigal plant have run since March 2025, and new lines are to join the southern and northern grids and reach Chad.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024, post-Nachtigal)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas (Kribi)</span>
-          <span><span class="lsq" style="background:#C85020"></span>HFO / Diesel</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1 400 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ENEO Annual Report; Nachtigal Hydro Power Company data</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Song Loulou HPP: 396 MW</strong>Sanaga River; ENEO-operated; primary baseload workhorse of the Southern Interconnected Grid (SIG)</div>
-        <div class="stat-item"><strong>Nachtigal HPP: 420 MW</strong>Commissioned June 2024; full output March 2025; PPP with EDF (40%), IFC, state. On the Sanaga; will supply ~30% of SIG demand</div>
-        <div class="stat-item"><strong>Edea HPP: 264 MW</strong>Oldest major plant; Sanaga River; partially rehabilitated</div>
-        <div class="stat-item"><strong>Kribi Gas Plant: 216 MW</strong>First large gas-fired plant; uses domestic Cameroonian gas from SNH pipeline; flexible peaker/backup</div>
-        <div class="stat-item"><strong>Northern Grid: ~150 MW diesel/HFO</strong>Maroua, Garoua, Ngaoundéré — largely isolated thermal plants. Maroua and Guider solar parks doubled to 64 MW solar + 38 MWh storage (June 2024)</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.87</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h3>Key generation assets</h3>
-    <table>
-      <thead><tr><th>Asset</th><th>Type</th><th>Capacity (MW)</th><th>Operator</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Nachtigal HPP</strong></td><td>Hydro (run-of-river)</td><td>420</td><td>Nachtigal Hydro Power Co. (EDF 40%, state, IFC)</td></tr>
-        <tr><td><strong>Song Loulou HPP</strong></td><td>Hydro</td><td>396</td><td>ENEO</td></tr>
-        <tr><td><strong>Edea HPP</strong></td><td>Hydro</td><td>264</td><td>ENEO</td></tr>
-        <tr><td><strong>Kribi Gas Plant</strong></td><td>Gas (open cycle)</td><td>216</td><td>KPS / Globeleq</td></tr>
-        <tr><td><strong>Dibamba HFO</strong></td><td>Heavy fuel oil</td><td>88</td><td>AES / Globeleq</td></tr>
-        <tr><td><strong>Maroua + Guider Solar</strong></td><td>Solar + BESS</td><td>64 (solar) + 38 MWh</td><td>Scatec / ENEO</td></tr>
-        <tr><td><strong>Lom Pangar HPP</strong></td><td>Hydro (re-regulation dam)</td><td>30 (dam) + reservoir</td><td>EDC (state)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Market Structure &amp; Regulation</h2>
-    <p>Cameroon's electricity sector is organised around a concession model: the state owns assets via <strong>AES Sonel</strong> (now ENEO's predecessor structure) but operations were privatised. The sector features multiple state entities alongside the private concession holder.</p>
-    <ul>
-      <li><strong>ENEO (Energy of Cameroon):</strong> Private concessionaire (~51% Actis Energy, ~44% state, ~5% other); operates the Southern Interconnected Grid (SIG) — the main grid serving Douala, Yaoundé, and the south. Holds 968 MW of own capacity excluding Nachtigal.</li>
-      <li><strong>EDC (Electricity Development Corporation):</strong> State entity owning and developing new generation assets (including Lom Pangar dam and the Nachtigal stake); passes infrastructure to ENEO or PPP vehicles for operation.</li>
-      <li><strong>ARSEL (Agency for Electricity Sector Regulation):</strong> Regulator; sets tariffs and monitors the concession.</li>
-      <li><strong>SONATREL:</strong> State-owned transmission company (unbundled from ENEO in 2015); manages the high-voltage grid and is responsible for expanding the transmission backbone.</li>
-      <li><strong>Northern Grid:</strong> Largely separate system serving the north; managed through ENEO but structurally isolated; relies on diesel/HFO with growing solar injection.</li>
-    </ul>
-
-    <div class="callout">
-      The Nachtigal commissioning in 2024 is the most consequential event in Cameroon's electricity sector in decades. Adding 420 MW in a single project — nearly 30% of prior capacity — relieves the chronic power shortages that have constrained Cameroon's industrial base, including the Alucam aluminium smelter (one of the largest single electricity consumers in sub-Saharan Africa).
-    </div>
-
-    <h2>The Two-Grid Challenge</h2>
-    <p>Cameroon operates two structurally separate electricity grids that reflect the country's geography and development disparities:</p>
-    <ul>
-      <li><strong>Southern Interconnected Grid (SIG):</strong> Covers Douala, Yaoundé, and the southern/coastal regions; anchored by the Sanaga hydro cascade; supplies ~85% of national consumption; benefits from Nachtigal addition.</li>
-      <li><strong>Northern Interconnected Grid (NIG):</strong> Covers the Far North, North, and Adamawa regions; relies almost entirely on diesel and heavy fuel oil; high generation costs (~$0.40–0.50/kWh); growing solar additions at Maroua and Guider are beginning to change the economics of this grid.</li>
-    </ul>
-    <p>There is no transmission link connecting the two grids. The 1,800+ km distance and challenging terrain make interconnection extremely expensive. The northern grid's isolation means energy poverty and high costs for some of the country's most vulnerable populations.</p>
-
-    <h2>Untapped Hydro Potential</h2>
-    <p>Cameroon is often called the "water tower of Africa." Its rivers — the Sanaga, Nyong, Wouri, Benue, and others — represent one of the continent's largest undeveloped hydropower resources, estimated at <strong>12,000–23,000 MW of technically exploitable potential</strong>, of which less than 10% has been developed. Key projects in the pipeline include:</p>
-    <ul>
-      <li><strong>Grand Eweng HPP:</strong> ~600 MW; Sanaga River; downstream of Nachtigal; advanced feasibility.</li>
-      <li><strong>Song Mbengue:</strong> ~950 MW; lower Sanaga; largest single hydro project identified.</li>
-      <li><strong>Mentchum HPP:</strong> ~200 MW; northwest Cameroon; important for northwest electrification.</li>
-      <li><strong>Regional export potential:</strong> Cameroon's surplus hydro could, in theory, power interconnections to the Congo Basin and CAPP pool — making it the region's potential hydro hub if transmission infrastructure is built.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Nachtigal (2024) fundamentally changes Cameroon's power balance.</strong> The 420 MW addition is the biggest single capacity jump in the country's history. It ends years of rationing for industrial customers, revitalises the Alucam aluminium concession, and creates the surplus capacity needed to attract new industrial investment.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Cameroon has the largest untapped hydro potential in Central Africa.</strong> With 12–23 GW technically exploitable and less than 10% developed, the country could supply power to the entire CAPP pool and beyond. The barrier is not resource availability — it is transmission infrastructure, project finance, and political will to develop cross-border grids.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The northern grid remains a persistent equity and cost crisis.</strong> North Cameroon relies on diesel generation at $0.40–0.50/kWh — 5–8× the cost of Sanaga hydro. The 2024 Maroua/Guider solar doubling is a meaningful step but addresses only a fraction of northern demand. Northern electrification requires sustained investment in solar mini-grids and eventual grid extension.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>ENEO's concession model is a template for the region — but it has limits.</strong> Privatising operations while the state retains asset ownership has improved operational performance, but ENEO faces chronic tension between politically suppressed retail tariffs and the need for investment-grade returns. Tariff reform is the sector's most sensitive and most deferred governance challenge.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Alucam's energy demand is a strategic anchor for Cameroonian hydro policy.</strong> The aluminium smelter is one of the largest industrial electricity consumers in sub-Saharan Africa; its power purchase agreement with ENEO/EDC historically underpinned the economics of major hydro projects. Nachtigal was partly sized around Alucam's long-term demand — making the smelter's future a key variable in whether subsequent hydro projects proceed.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ENEO Cameroon — Annual Reports and generation statistics ·
-      EDC (Electricity Development Corporation) — Nachtigal project documents ·
-      Nachtigal Hydro Power Company — commissioning announcements ·
-      ARSEL — regulatory data ·
-      Business in Cameroon — Power Sector 2018–2025 review ·
-      Enerdata — Cameroon Energy Market Report ·
-      IEA — Cameroon Energy Profile ·
-      ScienceDirect — Power generation expansion pathways, Cameroon ·
-      Africa Energy Portal — Cameroon
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Eneo counted 1,742 MW in September 2025, 963 MW of it in its own plants, below Ember's figure for 2024.</p>
+<ul>
+  <li>Hydro (75% of capacity, 72% of generation in 2024): Eneo's Songloulou (384 MW) and Edéa (276 MW) on the Sanaga and Lagdo (72 MW) in the north; NHPC's Nachtigal (420 MW); EDC's Memve'ele plant on the Ntem; and the Lom Pangar dam, which regulates the Sanaga.</li>
+  <li>Gas (12%, 22%): Globeleq's Kribi plant (216 MW, 2013), 13 dual-fuel engines burning gas from the offshore Sanaga South field, sold to Eneo under a 20-year contract.</li>
+  <li>Oil and diesel (8%, 5%): Globeleq's Dibamba heavy fuel oil plant near Douala (88 MW, 2009), Eneo's thermal plants such as Limbe, and about 40 Eneo generator sets (157 MW in all), plus rented Aggreko units.</li>
+  <li>Solar (5%, 0.6%): plants at Maroua and Guider on the northern grid, which Eneo says improved supply there in 2024.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Ember repeats 5,230 GWh of hydro for 2020–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Eneo reported demand growth of 5.9% in 2024, against 0.5% in Ember's series. The Kribi and Dibamba plants were partly shut from March 2024 and fully from mid-September over unpaid bills; Eneo rationed supply, mostly to industry, and put unserved energy at 159 GWh on the southern grid and 13 GWh on the northern grid. Only 48.7 MW of the 174 MW of new industrial load planned for 2024 was connected, because the transmission works it needed were not built.</p>
+<div class="callout"><strong>Tariffs:</strong> frozen from 2012 to 2022, when the average tariff was US$0.14/kWh against a cost of service of US$0.17/kWh. Medium-voltage tariffs are to rise by 5–10% a year from December 2022 until cost recovery in 2026; low-voltage tariffs stay subsidised.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The grid grew as three separate systems, the southern (RIS), eastern (RIE) and northern (RIN) grids, and isolated thermal plants of about 42 MW in all supply smaller networks (2022).</p>
+<table>
+  <tr><th>Link</th><th>Infrastructure</th><th>Status and notes</th></tr>
+  <tr><td><strong>South–East (RIS–RIE)</strong></td><td>225 kV line</td><td>In service since late 2022</td></tr>
+  <tr><td><strong>Nachtigal–Yaoundé</strong></td><td>Nyom 2 substation, 225 kV Nyom 2–Oyomabang and 90 kV Nyom 2–Ngousso lines</td><td>Substation and 225 kV line in service since late 2023 and early 2024; 90 kV line 88% built (November 2024)</td></tr>
+  <tr><td><strong>Nyom 2–Nkol Nkoumou–Edéa</strong></td><td>400 kV line, Larsen &amp; Toubro, US$57.9m</td><td>Over 80% built (November 2024); energisation put back to November 2026</td></tr>
+  <tr><td><strong>Edéa–Missolé (Douala)</strong></td><td>225 kV double circuit, 60 km, US$46m (IDA)</td><td>Contract signed August 2024; works not started in October 2024 (corridor access, compensation decrees)</td></tr>
+  <tr><td><strong>South–North (RIS–RIN)</strong></td><td>225 kV, Nachtigal to Hourou Oussoua (near Ngaoundéré), 514 km, four substations</td><td>Works contracts signed February 2024; IDA US$295m, IsDB €122.73m; single national grid expected by 2027</td></tr>
+  <tr><td><strong>Garoua–Maroua</strong></td><td>225 kV line and substations, two contracts, US$53m</td><td>Line 69% and substations 32% built (November 2024)</td></tr>
+  <tr><td><strong>Cameroon–Chad</strong></td><td>805 km of high-voltage lines, including 225 kV Hourou Oussoua–Garoua (250 km) and Maroua–Kousseri–border (196 km)</td><td>Tenders for 420 km of 225 kV lines launched August 2026; 100 MW export now aimed for 2030. AfDB US$265.5m, IDA grant US$49m, Cameroon US$13.5m</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Chad <span class="trade-badge">Planned</span></div>
+      <p class="trade-body">The World Bank approved the Cameroon–Chad Power Interconnection Project in June 2020, with AfDB co-financing, to carry power from Cameroon's southern grid to N'Djamena; it targets 438 GWh of trade by the end of 2028. Term sheets for a power purchase agreement and a transmission services agreement were signed in March 2024, but in October 2024 no seller or source for the exported power had been named. The World Bank's 2023 programme document says the project will also enable exports to Nigeria.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Central African Power Pool <span class="trade-badge trade-badge-grey">Regional</span></div>
+      <p class="trade-body">Cameroon belongs to the Central African Power Pool (PEAC), whose secretary general sits on the Chad project's joint technical steering committee. The state had difficulty raising the project's US$80 million of counterpart funds for environmental and social costs; in October 2024 the World Bank said a regional programme being prepared with PEAC would cover the gap, probably with US$70 million.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>SOCADEL, the former Eneo, distributes and sells electricity, owns the older hydro and thermal plants and buys the output of independent power producers (IPPs) under power purchase agreements. SONATREL signed transmission services agreements with Eneo and large eligible customers, mainly cement makers, in June 2022 and with NHPC in June 2024; Eneo provided about 90% of its yearly turnover of about XAF 62 billion. ARSEL sets each regulated company's maximum allowed revenue every year, and the state pays the gap between that revenue and tariff income as compensation.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MINEE</strong></td><td>Energy policy, access programmes</td><td>Government</td></tr>
+  <tr><td><strong>MINFI</strong></td><td>Tariff compensation, state budget</td><td>Government</td></tr>
+  <tr><td><strong>ARSEL</strong></td><td>Regulator: allowed revenue, tariffs</td><td>Public agency</td></tr>
+  <tr><td><strong>SONATREL</strong></td><td>Transmission, dispatch</td><td>State-owned (created 2015)</td></tr>
+  <tr><td><strong>SOCADEL (Eneo until May 2026)</strong></td><td>Distribution, retail, 963 MW of own plants, buys IPP output</td><td>State-owned since 2026 (Actis 51% before)</td></tr>
+  <tr><td><strong>EDC</strong></td><td>Sanaga reservoirs, Lom Pangar dam, Memve'ele plant</td><td>State-owned</td></tr>
+  <tr><td><strong>NHPC</strong></td><td>Nachtigal (420 MW), sells to Eneo</td><td>Shareholders include EDF and STOA (equity insured by MIGA)</td></tr>
+  <tr><td><strong>Globeleq (KPDC, DPDC)</strong></td><td>Kribi (216 MW), Dibamba (88 MW)</td><td>Globeleq 56%, state 44%</td></tr>
+  <tr><td><strong>Release, Aggreko</strong></td><td>Solar (Release) and rented thermal units (Aggreko) supplying Eneo</td><td>Private</td></tr>
+  <tr><td><strong>AER</strong></td><td>Rural electrification, PERACE</td><td>State agency</td></tr>
+  <tr><td><strong>World Bank, AfDB, IsDB</strong></td><td>Lines, reform programmes, Nachtigal guarantee</td><td>Multilateral</td></tr>
+  <tr><td><strong>PEAC</strong></td><td>Central African Power Pool, on the Chad project steering committee</td><td>Regional body</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Cameroonian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, power pool, finance -->
+<rect x="20"  y="18" width="165" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="102.5" y="34" text-anchor="middle" dominant-baseline="central">ARSEL</text>
+<text class="ns" x="102.5" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="210" y="18" width="185" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="302.5" y="34" text-anchor="middle" dominant-baseline="central">MINEE</text>
+<text class="ns" x="302.5" y="54" text-anchor="middle" dominant-baseline="central">Energy ministry · policy</text>
+<rect x="420" y="18" width="265" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="552.5" y="34" text-anchor="middle" dominant-baseline="central">PEAC</text>
+<text class="ns" x="552.5" y="54" text-anchor="middle" dominant-baseline="central">Central African Power Pool</text>
+<rect x="710" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="805" y="34" text-anchor="middle" dominant-baseline="central">MINFI</text>
+<text class="ns" x="805" y="54" text-anchor="middle" dominant-baseline="central">Finance · state budget</text>
+
+<!-- mandate and money arrows -->
+<path d="M100 70 L100 94 L230 94 L230 118" class="arrd"/>
+<text class="lbl" x="165" y="88" text-anchor="middle">allowed revenue</text>
+<line x1="300" y1="70" x2="300" y2="118" class="arrd"/>
+<text class="lbl" x="306" y="100">concession</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<text class="lbl" x="476" y="100">regional trade</text>
+<path d="M760 70 L760 96 L640 96 L640 118" class="arr"/>
+<text class="lbl" x="700" y="90" text-anchor="middle">tariff compensation</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">SOCADEL, IPPs, EDC</text>
+<line x1="170" y1="155" x2="191" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="265.5" y="145" text-anchor="middle" dominant-baseline="central">Single buyer</text>
+<text class="ns" x="265.5" y="163" text-anchor="middle" dominant-baseline="central">SOCADEL · PPAs</text>
+<text class="ns" x="265.5" y="178" text-anchor="middle" dominant-baseline="central">State-owned (2026)</text>
+<line x1="338" y1="155" x2="372" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="446.5" y="145" text-anchor="middle" dominant-baseline="central">SONATREL</text>
+<text class="ns" x="446.5" y="163" text-anchor="middle" dominant-baseline="central">Grid and dispatch</text>
+<text class="ns" x="446.5" y="178" text-anchor="middle" dominant-baseline="central">State-owned</text>
+<line x1="519" y1="155" x2="554" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="628.5" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="628.5" y="163" text-anchor="middle" dominant-baseline="central">SOCADEL · retail</text>
+<text class="ns" x="628.5" y="178" text-anchor="middle" dominant-baseline="central">26% losses (2024)</text>
+<line x1="701" y1="155" x2="736" y2="155" class="arr"/>
+<rect x="738" y="120" width="160" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="818" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="818" y="163" text-anchor="middle" dominant-baseline="central">2.28m customers (2025)</text>
+<text class="ns" x="818" y="178" text-anchor="middle" dominant-baseline="central">72% access (2024)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M79 226 L457 226 M79 226 L79 238 M205 226 L205 238 M331 226 L331 238 M457 226 L457 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="118" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="79"  y="258" text-anchor="middle" dominant-baseline="central">SOCADEL plants</text>
+<text class="ns" x="79"  y="274" text-anchor="middle" dominant-baseline="central">Songloulou, Edéa</text>
+<text class="ns" x="79"  y="290" text-anchor="middle" dominant-baseline="central">Lagdo, thermal</text>
+<rect x="146" y="240" width="118" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="205" y="258" text-anchor="middle" dominant-baseline="central">Globeleq</text>
+<text class="ns" x="205" y="274" text-anchor="middle" dominant-baseline="central">Kribi gas 216 MW</text>
+<text class="ns" x="205" y="290" text-anchor="middle" dominant-baseline="central">Dibamba 88 MW</text>
+<rect x="272" y="240" width="118" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="331" y="258" text-anchor="middle" dominant-baseline="central">NHPC</text>
+<text class="ns" x="331" y="274" text-anchor="middle" dominant-baseline="central">Nachtigal hydro</text>
+<text class="ns" x="331" y="290" text-anchor="middle" dominant-baseline="central">420 MW (2024–25)</text>
+<rect x="398" y="240" width="118" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="457" y="258" text-anchor="middle" dominant-baseline="central">EDC</text>
+<text class="ns" x="457" y="274" text-anchor="middle" dominant-baseline="central">Memve'ele hydro</text>
+<text class="ns" x="457" y="290" text-anchor="middle" dominant-baseline="central">Lom Pangar dam</text>
+
+<!-- ROW 3: financiers and rural access -->
+<rect x="546" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="636" y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="636" y="274" text-anchor="middle" dominant-baseline="central">World Bank, AfDB, IsDB</text>
+<text class="ns" x="636" y="290" text-anchor="middle" dominant-baseline="central">IFC, MIGA, EIB, AFD</text>
+<path d="M600 240 L600 214 L447 214 L447 192" class="arrd"/>
+<text class="lbl" x="524" y="209" text-anchor="middle">loans, grants</text>
+<rect x="746" y="240" width="152" height="72" rx="8" fill="#1A7A4A"/>
+<text class="nt" x="822" y="258" text-anchor="middle" dominant-baseline="central">Rural access</text>
+<text class="ns" x="822" y="274" text-anchor="middle" dominant-baseline="central">AER (rural agency)</text>
+<text class="ns" x="822" y="290" text-anchor="middle" dominant-baseline="central">PERACE (IDA)</text>
+<line x1="822" y1="240" x2="822" y2="192" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministries / financiers</text>
+<rect x="180" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="194" y="349">Regulator</text>
+<rect x="260" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="274" y="349">Grid / power pool</text>
+<rect x="386" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="400" y="349">Single buyer / consumers</text>
+<rect x="552" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="566" y="349">Generation</text>
+<rect x="636" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="650" y="349">Distribution</text>
+<rect x="732" y="340" width="10" height="10" rx="2" fill="#1A7A4A"/><text class="lbl" x="746" y="349">Rural access</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Cameroonian electricity sector. Sources: Eneo (2025), World Bank (2023, 2024).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Nachtigal and its transmission lines</h3>
+<p>Nachtigal cost US$1.4 billion; its 14 lenders include IFC, the EIB, the AfDB and four local banks, and the IBRD gave a US$300 million partial risk guarantee. Financial close came in December 2018. The first of its seven 60 MW units was commissioned in June 2024 and the last in March 2025, but in October 2026 the 400 kV line from Nyom 2 to Edéa, needed to carry its full output towards Douala, was still not finished (see 2.3). Under its power purchase agreement, SOCADEL (formerly Eneo) owes NHPC capacity charges of at least XAF 10 billion a month, whether or not the lines are finished, and the World Bank estimated that the state would be liable for about US$2.6 million per unit per month if the lines were late.</p>
+
+<h3>4.2 Tariffs, arrears and Eneo's ownership</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Cross arrears in the electricity sector, end of year (US$ million)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Arrears owed to and by Eneo, end of year, 2019–2022 (2022 under reconciliation). Source: World Bank, Program Appraisal Document P178136 (2023), from Eneo and MINFI data.</p>
+<p>Tariff compensation took 1.7% of the 2022 state budget, against 17.0% for fuel subsidies. Sales to the administration and state companies, including the Alucam aluminium smelter and Camwater, made up about 20% of Eneo's monthly billing in 2022, and only about 30% of the amounts billed each month were paid on time. Eneo took 6.5 months on average to collect payments and in turn paid KPDC, DPDC, EDC, fuel suppliers and SONATREL late. In December 2021 the state put XAF 182 billion (US$296 million) into the sector to clear arrears and prepay part of the 2022 compensation, but by August 2022 Eneo again claimed XAF 168 billion, of which XAF 42 billion was uncontested. The state agreed in November 2025 to buy Actis's 51% stake for XAF 78 billion, paid in February 2026, and a decree of 4 May 2026 turned Eneo into SOCADEL. Globeleq restarted Kribi and Dibamba in February 2025 after a payment of about US$135 million, but withdrew both from the southern grid on 1 June 2026 after a tax dispute and new arrears; in August 2026 the state was negotiating to buy Globeleq's 56% stake in them.</p>
+
+<h3>4.3 Northern grid and access</h3>
+<p>The northern grid relies on the Lagdo hydro plant, whose 2024 output was 19% above forecast, and on thermal plants when hydrology is low; the sector's fuel costs averaged XAF 80 billion (US$130 million) a year in 2021–2022, double the 2020 level. The Far North, which the line to Chad is to cross, has faced attacks by Boko Haram.</p>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Access to electricity, % of population (2024)</div>
+    <div class="chart-wrap" style="height:180px"><canvas id="cAccess"></canvas></div>
+  </div>
+  <div class="stat-note">
+    <div class="stat-item"><strong>90% by 2030</strong>national access target (NDS-30)</div>
+    <div class="stat-item"><strong>283,000 households</strong>connected under PERACE by June 2025 (Eneo), against an initial target of 163,000</div>
+    <div class="stat-item"><strong>6.8 million people</strong>to connect by 2030 under Mission 300, 1.8 million of them through ongoing projects (2024)</div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 6. Access to electricity, 2024. Source: World Bank World Development Indicators (2024), which count off-grid solar, as shown in this explorer. Side figures: World Bank (2023, 2024), Eneo (2025).</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower gave 72% of generation in 2024, and all seven units of the 420 MW Nachtigal plant have run since March 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The southern and eastern grids were joined in late 2022, and the 514 km RIS–RIN line is to join the north by about 2027.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Nachtigal's capacity charges of at least XAF 10 billion a month are due whether or not its lines are finished, and the 400 kV line to Edéa was still unfinished in October 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Arrears and disputes between the state, Eneo and its suppliers shut the Kribi and Dibamba plants in 2024 and again in 2026; the state took over Eneo in 2026 and renamed it SOCADEL.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Access was 72.0% in 2024 and 42.7% in rural areas, against a national target of 90% by 2030.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Eneo Cameroon, Highlights 2024–2025 (2025) &nbsp;·&nbsp; Eneo Cameroon, Our production sites (website, 2026) &nbsp;·&nbsp; World Bank, Cameroon Power Sector Reform Program (P178136): Program Appraisal Document (2023) &nbsp;·&nbsp; World Bank, Cameroon energy portfolio implementation support mission: Aide-mémoire, October 2024 (2024) &nbsp;·&nbsp; World Bank, Cameroon–Chad Power Interconnection Project (P168185): Restructuring Paper (2024) &nbsp;·&nbsp; World Bank, Cameroon–Chad Power Interconnection Project (P168185): Implementation Status and Results Report (2024) &nbsp;·&nbsp; World Bank, Electricity Transmission and Reform Project (P152755): Restructuring Paper (2024) &nbsp;·&nbsp; Globeleq, Kribi Power Plant (2026) &nbsp;·&nbsp; Globeleq, Dibamba Power Plant (2026) &nbsp;·&nbsp; EDF Cameroun, Nachtigal hydroelectric power plant (2025) &nbsp;·&nbsp; Financial Afrik, Globeleq relance ses centrales thermiques (2025) &nbsp;·&nbsp; Cameroun24, Le Cameroun rachète Eneo à Actis (2026) &nbsp;·&nbsp; Africanews, Cameroon approves renationalisation of main electricity provider (2026) &nbsp;·&nbsp; Cameroun24, 304 MW retirés du réseau (2026) &nbsp;·&nbsp; Financial Afrik, L'État veut racheter les 56% de Globeleq à Kribi et Dibamba (2026) &nbsp;·&nbsp; Africtelegraph, Le Cameroun lance les appels d'offres pour exporter 100 MW au Tchad (2026) &nbsp;·&nbsp; Cameroun24, Nachtigal produit, Douala attend (2026) &nbsp;·&nbsp; Cameroun24, Interconnexion Cameroun-Tchad, un calendrier repoussé à 2030 (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (Sanaga cascade + Nachtigal)', 'Gas (Kribi)', 'HFO/Diesel', 'Solar'],
-    datasets: [{ data: [1150, 216, 88, 64], backgroundColor: ['#1E9AF5','#9A7040','#C85020','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/CMR.json)
+legend('leg1',['Hydro','Gas','Oil &amp; other fossil','Solar','Bioenergy'],['#1E9AF5','#9A7040','#7A7068','#FFD700','#52C860']);
+const L1=['Hydro','Gas','Oil & other fossil','Solar'];
+const C1=['#1E9AF5','#9A7040','#7A7068','#FFD700'];
+const D1=[1410,220,150,90];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Gas','Oil & other fossil','Solar','Bioenergy'];
+const C2=['#1E9AF5','#9A7040','#7A7068','#FFD700','#52C860'];
+const D2=[5230,1600,350,40,40];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by source and demand, 2015-2024 (GWh)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[4320,4330,5040,4970,5030,5230,5230,5230,5230,5230];
+const gas=[1490,1590,1770,2300,2170,2680,2290,1990,1590,1600];
+const oil=[2100,1140,1180,1210,1020,830,830,870,340,350];
+const solar=[10,10,20,20,20,20,20,20,20,40];
+const bio=[40,40,40,40,40,40,40,40,40,40];
+const dem=[7980,7160,8110,8590,8330,8860,8410,8150,7280,7320];
+legend('leg3',['Hydro','Gas','Oil &amp; other fossil','Solar','Bioenergy','Demand'],['#1E9AF5','#9A7040','#7A7068','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: cross arrears, US$ million (World Bank PAD P178136, Table 3)
+legend('leg4',['State to Eneo','State companies to Eneo','Eneo to state companies','Eneo to private firms'],['#1B3A5C','#2E75B6','#B7770D','#D9A441']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:['2019','2020','2021','2022'],datasets:[
+  {label:'State to Eneo',data:[189.2,204.7,204.5,101.0],backgroundColor:'#1B3A5C',stack:'to'},
+  {label:'State companies to Eneo',data:[96.5,112.5,122.0,54.2],backgroundColor:'#2E75B6',stack:'to'},
+  {label:'Eneo to state companies',data:[206.5,242.5,154.0,134.0],backgroundColor:'#B7770D',stack:'by'},
+  {label:'Eneo to private firms',data:[147.3,201.2,182.3,131.7],backgroundColor:'#D9A441',stack:'by'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: US$${c.parsed.y.toLocaleString('en-GB')}m`}}},scales:axes('US$ million')}});
+
+// Fig. 6: access (public/data/access.json, WDI 2024)
+new Chart(document.getElementById('cAccess'),{type:'bar',data:{labels:['National','Urban','Rural'],datasets:[{data:[72.0,95.6,42.7],backgroundColor:['#1B3A5C','#2E75B6','#B7770D'],borderWidth:0,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:0,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}}}}});
 </script>
 </body>
 </html>

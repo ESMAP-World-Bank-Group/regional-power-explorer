@@ -13,7 +13,7 @@ const ZONE_COLORS = ['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc948'
 const DEFAULT_SOURCE = {
   method:     'k-means clustering of OSM substations weighted by voltage and nearby population.',
   boundaries: 'Zone boundaries are Voronoi polygons clipped to the country border.',
-  limits:     'Transfer limits are rough proxies from OSM line voltage — validate against TSO data.',
+  limits:     'Transfer limits are rough proxies from OSM line voltage; check them against TSO data.',
 };
 
 
@@ -177,14 +177,7 @@ export default function ZoningTab({ iso, theme, regionId, nZones, onSelectZones 
   if (!available.length) return (
     <div style={{ padding: '12px 0' }}>
       <p style={{ fontSize: '0.6rem', color: t.muted, lineHeight: 1.6, margin: 0 }}>
-        No clustering data for {iso}.
-      </p>
-      <p style={{ fontSize: '0.52rem', color: t.lblMuted, fontStyle: 'italic', marginTop: 6 }}>
-        Run <code style={{ backgroundColor: 'rgba(128,160,192,0.1)', padding: '1px 4px', borderRadius: 2 }}>
-          run_zoning_study.py
-        </code> then <code style={{ backgroundColor: 'rgba(128,160,192,0.1)', padding: '1px 4px', borderRadius: 2 }}>
-          export_zones_to_explorer.py
-        </code>
+        No data
       </p>
     </div>
   );
@@ -283,17 +276,19 @@ export default function ZoningTab({ iso, theme, regionId, nZones, onSelectZones 
       )}
 
       {/* Methodology note — per-run when sources.json knows this one */}
-      {zonesGJ && (
-        <p style={{
-          fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.6,
-          margin: '10px 0 0', fontStyle: 'italic',
-        }}>
-          {(() => {
-            const s = sources?.[`${iso}_${nZones}z`] || sources?.default || DEFAULT_SOURCE;
-            return [s.method, s.boundaries, s.limits].filter(Boolean).join(' ');
-          })()}
-        </p>
-      )}
+      {zonesGJ && (() => {
+        const s = sources?.[`${iso}_${nZones}z`] || sources?.default || DEFAULT_SOURCE;
+        // Short label on screen, the full method on hover.
+        const label = s.short || (/EPM model/i.test(s.method || '') ? 'EPM model zones' : 'OSM clustering');
+        return (
+          <p title={[s.method, s.boundaries, s.limits].filter(Boolean).join(' ')} style={{
+            fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.6,
+            margin: '10px 0 0', fontStyle: 'italic',
+          }}>
+            {label}
+          </p>
+        );
+      })()}
     </div>
   );
 }

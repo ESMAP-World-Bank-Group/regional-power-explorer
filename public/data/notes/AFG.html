@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Afghanistan Electricity Sector — Briefing Note</title>
+<title>Afghanistan Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,114 +63,293 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Afghanistan</div>
-    <div class="doc-sub">DABS state utility · ~250 MW domestic generation · ~800 MW imported · 1,500 MW demand · CASA-1000 transit · Taliban governance · Solar nascent</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~250 MW</div><div class="kpi-lbl">Domestic generation</div></div>
-    <div class="kpi"><div class="kpi-val">~800 MW</div><div class="kpi-lbl">Imported (4 countries)</div></div>
-    <div class="kpi"><div class="kpi-val">~1,500 MW</div><div class="kpi-lbl">Total demand</div></div>
-    <div class="kpi"><div class="kpi-val">~30%</div><div class="kpi-lbl">National electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Afghan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">810 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">6.8 TWh</div><div class="kpi-lbl">Electricity demand (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">85%</div><div class="kpi-lbl">Net imports, share of demand (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">87.8%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Electricity Supply Overview</h2>
-    <p>Afghanistan generates approximately <strong>250 MW domestically</strong> against a national demand of ~1,500 MW — meeting less than 17% of demand from its own generation. The remainder — roughly <strong>800 MW</strong> — is imported from <strong>Uzbekistan, Tajikistan, Turkmenistan, and Iran</strong> under bilateral energy agreements. This profound import dependency is both a reflection of decades of conflict-destroyed infrastructure and the current Taliban government's limited capacity to develop domestic generation. National electrification stands at approximately <strong>30%</strong> — among the lowest in Asia.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity supply sources (est. 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B3A5C"></span>Uzbekistan import</span>
-          <span><span class="lsq" style="background:#2E75B6"></span>Tajikistan import</span>
-          <span><span class="lsq" style="background:#5B9BD5"></span>Turkmenistan + Iran import</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Domestic hydro</span>
-          <span><span class="lsq" style="background:#C85020"></span>Domestic diesel/thermal</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (nascent)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1,050 MW</div>
-            <div class="chart-center-lbl">total supply</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Times of Central Asia; Norton Rose Fulbright Afghanistan Power Sector Guide Nov 2025; REGlobal</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Uzbekistan: largest supplier</strong>Agreements renewed through 2026; supplying 11 provinces including Kabul; Kabul capacity being increased to 1,500 MW under new 2025 agreements</div>
-        <div class="stat-item"><strong>Naglu HPP: ~100 MW</strong>Kabul River; Afghanistan's largest domestic hydro plant; ageing, rehabilitation needed; operated by DABS</div>
-        <div class="stat-item"><strong>Kajaki HPP: ~50 MW</strong>Helmand River; historically important; turbine upgrades partially completed; security constraints limit operation</div>
-        <div class="stat-item"><strong>CASA-1000</strong>Central Asia–South Asia electricity transmission project; 1,300 MW HVDC line from Kyrgyzstan + Tajikistan hydro → Afghanistan → Pakistan; construction ongoing; Afghanistan as transit country for 300 MW domestic offtake</div>
-        <div class="stat-item"><strong>New solar: 40 MW (Balkh + Nangarhar)</strong>Turkish companies; 2025 construction launch; first significant domestic solar capacity; DABS signed 228 MW total new generation agreements</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Afghanistan's technical potential is estimated at 222 GW of solar, 67 GW of wind and 23 GW of hydropower, but most of its electricity is imported from Uzbekistan, Tajikistan, Turkmenistan and Iran. Da Afghanistan Breshna Sherkat (DABS), the state utility spun off from the Ministry of Energy and Water (MEW), cut energy losses from 54% to 26% in the seven years to 2015. The Taliban have been the de facto authorities since August 2021, and the ADB has since suspended all funding except humanitarian assistance. External assistance to Afghanistan fell from $3.21 billion in 2024 to $2.68 billion in 2025. Since December 2024 work on CASA-1000 has resumed, and DABS has signed contracts for new solar and coal plants.</p>
 
-    <h2>DABS &amp; Governance Under the Taliban</h2>
-    <p>The <strong>Da Afghanistan Breshna Sherkat (DABS)</strong> is Afghanistan's national utility, responsible for generation, transmission, and distribution. Operating under Taliban governance since August 2021, the sector has experienced both continuity (import agreements with Central Asian states maintained and expanded) and constraint (Western sanctions limiting technology imports and financing):</p>
-    <ul>
-      <li>DABS has signed agreements for 1,070 MW of new domestic generation projects, with 70% funded by foreign investors — primarily Turkish, Chinese, and Gulf-linked entities operating outside Western sanctions frameworks.</li>
-      <li>Kabul receives power principally from Uzbekistan; supply quality has improved under expanded agreements despite political isolation from Western donors.</li>
-      <li>Electricity tariff collection and payment to importing countries has been a persistent challenge; barter or commodity-linked payment arrangements have been used to maintain imports.</li>
-      <li>Norton Rose Fulbright's November 2025 Afghanistan Power Sector Guide describes a sector where investment opportunities exist but operate in an extremely high-risk environment lacking Western legal frameworks.</li>
-    </ul>
-
-    <div class="callout">
-      Afghanistan's electricity sector is shaped by a fundamental contradiction: the country has exceptional renewable energy resources — among the highest solar irradiance in Asia, significant wind potential, and several large river systems — yet generates only 250 MW domestically in a country of 40+ million. The barriers are not technical or economic but political: four decades of conflict, Taliban governance that excludes most Western finance, and governance so fragile that even functioning plants like Kajaki operate below capacity due to security constraints.
-    </div>
-
-    <h2>CASA-1000 — A Regional Game-Changer in Progress</h2>
-    <p>The <strong>Central Asia–South Asia Electricity Transmission and Trade project (CASA-1000)</strong> is the most significant energy infrastructure investment in Afghanistan's recent history:</p>
-    <ul>
-      <li>A 1,300 km HVDC transmission line carrying Kyrgyz and Tajik summer hydro surplus south through Afghanistan to Pakistan — where demand for cheap, reliable power is acute.</li>
-      <li>Afghanistan benefits both as a transit country (earning transit fees) and as a direct consumer (300 MW domestic offtake at Kabul and Peshawar-adjacent substations).</li>
-      <li>Construction was underway before the August 2021 Taliban takeover; the project has continued under revised arrangements given its strategic importance to all parties.</li>
-      <li>When operational, CASA-1000 would reduce Afghanistan's import bill, provide a reliable additional supply source, and create a precedent for regional electricity trade that bypasses the bilateral fragility of current import arrangements.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Afghanistan's electricity sector is in a stable-but-fragile import dependency — not a development trajectory.</strong> Renewing Uzbek supply agreements each year and adding 40 MW of Turkish solar is a subsistence strategy, not a development path. Transformative change — building the 10+ GW of solar and wind that Afghanistan's geography permits — requires governance stability and financing access that the current Taliban government cannot provide.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>CASA-1000 is the single most important energy project for Afghanistan's near-term supply security.</strong> Adding 300 MW of reliable Central Asian hydro via HVDC at competitive prices would reduce Kabul's blackouts, lower generation costs, and reduce the political vulnerability of bilateral import agreements with individual states. Its completion — despite the political complexity — would be a rare piece of good news for Afghan energy consumers.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Afghanistan's solar potential is extraordinary and largely untapped.</strong> GHI of 5.5–6.5 kWh/m²/day across much of the country — comparable to the best solar sites in the Middle East — combined with near-zero competing land use makes utility-scale solar exceptionally cost-effective. The 40 MW Turkish project barely scratches this surface. If governance conditions improve, Afghanistan could plausibly reach 5–10 GW of solar within a decade.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Electrification at 30% reflects decades of conflict more than resource constraints.</strong> Afghanistan's rural population cannot be grid-electrified in the near term regardless of governance — the distances and terrain are too extreme. Off-grid solar home systems and mini-grids — the same technology that transformed rural Bangladesh and parts of Sub-Saharan Africa — are the realistic pathway for rural electrification. Donor programmes that survived the Taliban takeover (some UN and NGO programmes) have continued this work at small scale.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Central Asian neighbours (Uzbekistan, Tajikistan) have stronger incentives to maintain electricity supply to Afghanistan than most geopolitical analyses acknowledge.</strong> Afghanistan pays (or barters) for electricity imports; Central Asian states earn hard currency or equivalent. The economic relationship is real and bilateral. This pragmatic energy trade has survived the Taliban takeover and multiple diplomatic crises — suggesting it functions as a floor of engagement that outlasts political turbulence.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Times of Central Asia — Afghanistan generates 250 MW, imports 800 MW ·
-      The Diplomat — Uzbekistan agrees to continue supplying Afghanistan (Nov 2025) ·
-      Norton Rose Fulbright — Afghanistan Power Sector Guide (November 2025) ·
-      REGlobal — Afghanistan Power Sector Update: outlook remains uncertain ·
-      Energy Central — Afghanistan's Renewable Energy Outlook ·
-      Times of Central Asia — Afghanistan extends electricity import agreement with Uzbekistan ·
-      Moore Global Afghanistan — Power Sector Overview ·
-      Tahlilroz — Electricity in Afghanistan: beacon of hope or continuation of dependence?
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">0.81</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">0.99</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<ul>
+  <li>Hydro (58% of capacity, 76% of generation in 2024): Naghlu (about 100 MW), Mahipar (66 MW) and Sarobi (22 MW) on the Kabul river, Kajaki on the Helmand and Salma (42 MW) in Herat. Since 2021 DABS has added a third turbine at Salma, with Indian support, and a second phase at Kajaki, with a Turkish company.</li>
+  <li>Solar (7% of capacity, 11% of generation): the first utility-scale plant, 15 MW, is in Kandahar. Work began on a 40 MW plant in Logar in August 2025 and on a 34 MW plant in Kabul in January 2026.</li>
+  <li>Oil and other fossil (30% of capacity, 10% of generation): the 105 MW diesel plant at Tarakhil in Kabul, completed in 2010, is rarely run because of fuel shortages and a fuel cost far above the tariff.</li>
+  <li>Gas (5% of capacity) and coal (3% of generation): the country's first gas-fired plant, fed from a field at Sheberghan in Jawzjan, was opened with USAID and World Bank support and has a potential 40 MW.</li>
+</ul>
+<p>NSIA reports domestic generation of 1,531 GWh in FY2024/25 (from 21 March 2024), 58% more than a year earlier, including 1,198 GWh of hydro. Ember's 990 GWh for 2024 is lower mainly because it shows hydro unchanged from 2023 at 750 GWh, while NSIA reports a 77% rise.</p>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and net imports, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Domestic generation by source and net imports (demand minus generation), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Returns from Iran and Pakistan (2.7 million people in 2025) raised population growth to an estimated 6.5% in FY2025/26. The World Bank access rate of 87.8% (2024) includes off-grid solar, while DABS put access at 40% of the population in July 2025 and the OSCE puts grid connection at about a third. Many connected households, particularly in Kabul, have blackouts of up to 15 hours a day.</p>
+<div class="callout"><strong>Tariffs:</strong> official electricity tariffs appear unchanged since 2016, but Kabul residents report price increases since August 2021.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>In 2015 the World Bank described four separate grids: the North East Power System (NEPS), linking Kabul, Mazar-e-Sharif and Jalalabad to Uzbekistan and Tajikistan; the South East Power System (SEPS) around Kandahar and Kajaki; a Herat system fed from Iran and Turkmenistan; and a 110 kV north-western system fed from Turkmenistan. Kandahar province, home to nearly 1.5 million people, is not connected to the central grid.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Cost and use</th></tr>
+  <tr><td><strong>Uzbekistan–NEPS (TUTAP)</strong></td><td>220 kV, in service since 2009</td><td>Built for $95 million</td></tr>
+  <tr><td><strong>Tajikistan–NEPS (TUTAP)</strong></td><td>220 kV, in service since 2011</td><td>Built for $57 million. Supplies parts of Kabul and eastern and southern provinces (DABS, 2025)</td></tr>
+  <tr><td><strong>Kerki–Sheberghan (Turkmenistan, TUTAP)</strong></td><td>500 kV, opened 2021, run at 220 kV</td><td>Full use awaits the 305 km Sheberghan–Pul-e-Khumri section</td></tr>
+  <tr><td><strong>Mary–Serhetabat–Herat (Turkmenistan)</strong></td><td>260 km of 220 kV to the border, finished August 2021; 110 kV Serhetabat–Herat line upgraded in early 2021</td><td>First phase of the TAP line, built by Çalık Holding</td></tr>
+  <tr><td><strong>Iran–Herat</strong></td><td>132 kV, in service (World Bank, 2015)</td><td>Supplies the Herat system</td></tr>
+  <tr><td><strong>Surkhan–Pul-e-Khumri (Uzbekistan)</strong></td><td>500 kV, 260 km, agreed 2017. Uzbek section built, 200 km in Afghanistan unfinished</td><td>ADB grant of $120 million (October 2020); ten-year PPA at 5 US cents/kWh</td></tr>
+  <tr><td><strong>CASA-1000</strong></td><td>500 kV HVDC from Tajikistan through Afghanistan to Pakistan</td><td>1,300 MW of surplus summer hydropower from the Kyrgyz Republic and Tajikistan</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-title">Share of electricity imports by supplier, 2021 (%)</div>
+<div class="chart-wrap" style="height:160px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Share of electricity imports by supplier, 2021. Source: OSCE, The Effects of the Crisis in Afghanistan on Central Asia's Energy Sector (2024), from NSIA's Afghanistan Trade Statistics Yearbook 2021.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Uzbekistan <span class="trade-badge">NEPS since 2009</span></div>
+      <p class="trade-body">Uzbekistan supplied 1.82 billion kWh in 2023 under a ten-year contract signed with DABS in 2019 for up to 6 billion kWh a year. Afghanistan paid Uzbekistan $86.9 million in May 2024 to settle two years of debt.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Tajikistan <span class="trade-badge">NEPS since 2011</span></div>
+      <p class="trade-body">In 2022 Afghanistan reduced its debt to Tajikistan, which stood at $28 million on the latest figures, and in early 2023 DABS and Barqi Tojik extended their supply agreement. The value of Tajik power sales to Afghanistan rose from $56 million in 2021 to $110 million in 2023.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Turkmenistan <span class="trade-badge trade-badge-grey">Herat and the north</span></div>
+      <p class="trade-body">Turkmenistan supplies Herat and the northern provinces under an agreement extended in December 2024 to the end of 2025. Turkmen officials told the OSCE that payment delays after 2021 were temporary and that all outstanding bills had been settled.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>DABS is a state-owned, vertically integrated utility. In 2015 the Ministry of Finance held 45% of its shares and MEW 35%. DABS said in June 2023 that it had bought $299 million of imported electricity over the past year and $22.3 million from private domestic plants.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy and Water (MEW)</strong></td><td>Policy and planning, talks with neighbouring countries</td><td>Ministry under the de facto authorities</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Largest DABS shareholder</td><td>Ministry under the de facto authorities</td></tr>
+  <tr><td><strong>Da Afghanistan Breshna Sherkat (DABS)</strong></td><td>Imports, generation, transmission, distribution and retail</td><td>State-owned company</td></tr>
+  <tr><td><strong>Azizi Energy and other private generators</strong></td><td>Solar and coal projects under contract</td><td>Private, Afghan</td></tr>
+  <tr><td><strong>Uzenergosotish (Uzbekistan)</strong></td><td>Supplier to NEPS</td><td>State-owned</td></tr>
+  <tr><td><strong>Barqi Tojik (Tajikistan)</strong></td><td>Supplier to NEPS</td><td>State-owned</td></tr>
+  <tr><td><strong>Turkmen and Iranian utilities</strong></td><td>Suppliers to Herat and the north</td><td>State-owned</td></tr>
+  <tr><td><strong>Çalık Holding</strong></td><td>TAP line: $1.6 billion agreement with MEW (November 2018)</td><td>Private, Türkiye</td></tr>
+  <tr><td><strong>World Bank</strong></td><td>Finances the Afghan section of CASA-1000</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Afghan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, ownership and finance -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">MEW</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · import talks</text>
+<rect x="210" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="295" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="295" y="54" text-anchor="middle" dominant-baseline="central">45% of DABS (2015)</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#6B7280"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">World Bank</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">CASA-1000, ring-fenced</text>
+
+<!-- mandate, ownership and finance arrows (dashed) -->
+<path d="M105 70 L105 96 L250 96 L250 118" class="arrd"/>
+<text class="lbl" x="178" y="90" text-anchor="middle">mandate</text>
+<line x1="295" y1="70" x2="295" y2="118" class="arrd"/>
+<text class="lbl" x="302" y="100">owner</text>
+<path d="M900 44 L912 44 L912 276 L902 276" class="arrd"/>
+<text class="lbl" x="906" y="225" text-anchor="end">finances</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Domestic plants</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Hydro, diesel,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">solar, gas, coal</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">DABS</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Buys imports and</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">private output</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">DABS grids</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">NEPS, SEPS,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Herat systems</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">DABS distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Retail and billing</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">40% have access</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">DABS 2025</text>
+
+<!-- ROW 3: generators, suppliers and transit -->
+<path d="M95 190 L95 226 M95 226 L260 226 M95 226 L95 238 M260 226 L260 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">DABS plants</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Naghlu, Mahipar,</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">Kajaki, Salma</text>
+<rect x="185" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="260" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="260" y="274" text-anchor="middle" dominant-baseline="central">Azizi Energy: 845 MW</text>
+<text class="ns" x="260" y="290" text-anchor="middle" dominant-baseline="central">signed in 2026</text>
+<rect x="360" y="240" width="200" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="460" y="258" text-anchor="middle" dominant-baseline="central">Neighbouring utilities</text>
+<text class="ns" x="460" y="274" text-anchor="middle" dominant-baseline="central">Uzbekistan, Tajikistan,</text>
+<text class="ns" x="460" y="290" text-anchor="middle" dominant-baseline="central">Turkmenistan, Iran</text>
+<path d="M440 240 L440 215 L300 215 L300 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="370" y="208" text-anchor="middle">imports / payments</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">CASA-1000</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">500 kV HVDC transit</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Due end-2027</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry</text>
+<rect x="110" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="124" y="349">Utility / consumers</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid</text>
+<rect x="310" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="324" y="349">Generation and supply</text>
+<rect x="465" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="479" y="349">Distribution</text>
+<rect x="575" y="340" width="10" height="10" rx="2" fill="#6B7280"/><text class="lbl" x="589" y="349">Financier</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Afghan electricity sector. Sources: World Bank (2015, 2026), OSCE (2024), Pajhwok (2025), KabulNow (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Import payments and prices</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Average price of imported electricity by supplier, 2018–2021 (US cents/kWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Average wholesale price of imported electricity by supplier, 2018–2021, based on trade data. Source: OSCE, The Effects of the Crisis in Afghanistan on Central Asia's Energy Sector (2024).</p>
+<p>DABS put the import share at 80% in July 2025. In their first months the de facto authorities replaced the DABS leadership and did not pay for imports: DABS owed $90 million within a month and $100 million by May 2022, mostly to Uzbekistan and Tajikistan, which kept supplying. In February 2024 DABS said it had paid $627 million of import bills left by the former government; Amanullah Ghalib, a former DABS director, put those arrears at $40–50 million at most.</p>
+
+<h3>4.2 CASA-1000 and regional projects</h3>
+<p>CASA-1000 was approved in 2014 at a cost of $1.2 billion. Work on the Afghan section stopped in August 2021 with about 18% of towers erected. In the year after it resumed in December 2024, 310 towers (23%) and 18.16 km of stringing (3.4%) were completed, and the World Bank expects completion by the end of 2027. The Kyrgyz Republic, Tajikistan and Pakistan have largely finished their facilities. Contractors are paid directly into offshore accounts, and in operation any use of funds held in Abu Dhabi will need approval. Afghanistan would earn a transit fee of about 1.25 US cents/kWh. DABS and Çalık Holding disagree over the TAP line's purchase tariff and ownership. Afghan work on the TAPI gas pipeline began in September 2024, and officials reported 64 km laid by May 2026.</p>
+
+<h3>4.3 New generation contracts</h3>
+<p>DABS said in January 2026 that contracts for 1,250 MW of domestic generation had been signed in the past year. On 11 February 2026 contracts were signed with Azizi Energy for 330 MW of solar in Kabul, Parwan and Ghazni provinces, 350 MW of coal in Baghlan and a 165 MW plant in Takhar, at a cost of about $463 million. They follow an August 2025 memorandum between MEW and Azizi Energy for up to 10,000 MW over seven to ten years, at an estimated $10 billion.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Imports from Uzbekistan, Tajikistan, Turkmenistan and Iran met about 85% of electricity demand in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Domestic generation is mostly hydropower, and NSIA's 1,531 GWh for FY2024/25 is well above Ember's 990 GWh for 2024.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The grid is split into separate systems supplied by different neighbours, and Kandahar province is not connected to the central grid.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Neighbours kept supplying after August 2021 despite arrears of up to $100 million, and the size of the debts DABS has since paid is disputed.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Work on the Afghan section of CASA-1000 resumed in December 2024, and contracts for 845 MW of private generation were signed with Azizi Energy in February 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Updated Q&amp;A on CASA-1000 Resumption in Afghanistan (2026) &nbsp;·&nbsp; World Bank, Naghlu Hydropower Rehabilitation Project: Project Appraisal Document (2015) &nbsp;·&nbsp; UNDP, Afghanistan Socioeconomic Review 2024–2025 (2026) &nbsp;·&nbsp; OSCE, The Effects of the Crisis in Afghanistan on Central Asia's Energy Sector: A Risk Assessment (2024) &nbsp;·&nbsp; VOA, Under sanctions, Taliban pay debts, seek more electricity from neighbors (2024) &nbsp;·&nbsp; Kun.uz, Afghanistan clears two-year electricity supply debt to Uzbekistan (2024) &nbsp;·&nbsp; KabulNow, Afghanistan imported $299 million worth of electricity in past year (2023) &nbsp;·&nbsp; KabulNow, Taliban sign 845MW power generation deal with private firm (2026) &nbsp;·&nbsp; Pajhwok Afghan News, Omar: 40pc of Afghanistan's population enjoy electricity (2025) &nbsp;·&nbsp; Pajhwok Afghan News, Power deal with Turkmenistan extended for another year (2024) &nbsp;·&nbsp; Pajhwok Afghan News, Afghanistan begins practical work on TAPI gas pipeline (2024) &nbsp;·&nbsp; Pajhwok Afghan News, 64km of TAPI pipeline laid in Afghanistan, officials say (2026) &nbsp;·&nbsp; Jamestown Foundation, Uzbekistan Strengthens Energy Partnership With Afghanistan (2025) &nbsp;·&nbsp; pv magazine, Afghanistan starts building 40 MW of solar (2025) &nbsp;·&nbsp; Amu TV, Work begins on 34-MW solar power project in Kabul (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Uzbekistan import', 'Tajikistan import', 'Turkmenistan + Iran import', 'Domestic hydro', 'Domestic diesel/thermal', 'Solar (nascent)'],
-    datasets: [{ data: [400, 200, 200, 130, 100, 20], backgroundColor: ['#1B3A5C','#2E75B6','#5B9BD5','#1E9AF5','#C85020','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/AFG.json)
+legend('leg1',['Hydro','Oil &amp; other fossil','Solar','Gas','Coal'],['#1E9AF5','#7A7068','#FFD700','#9A7040','#808890']);
+const L1=['Hydro','Oil & other fossil','Solar','Gas'];
+const C1=['#1E9AF5','#7A7068','#FFD700','#9A7040'];
+const D1=[470,240,60,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Solar','Oil & other fossil','Coal'];
+const C2=['#1E9AF5','#FFD700','#7A7068','#808890'];
+const D2=[750,110,100,30];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and net imports (demand minus generation), 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[1000,1020,1050,930,1220,990,850,740,750,750];
+const solar=[30,40,40,40,60,70,80,90,90,110];
+const oil=[50,60,60,80,100,100,100,100,100,100];
+const coal=[100,90,110,120,80,20,30,30,30,30];
+const dem=[4960,5540,5870,6160,6370,6330,6760,6840,7190,6820];
+const net=dem.map((d,i)=>d-hydro[i]-solar[i]-oil[i]-coal[i]);
+legend('leg3',['Hydro','Solar','Oil &amp; other fossil','Coal','Net imports'],['#1E9AF5','#FFD700','#7A7068','#808890','#B0B8C4']);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Net imports',data:net,backgroundColor:'#B0B8C4',stack:'gen'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: OSCE (2024), from NSIA Afghanistan Trade Statistics Yearbook 2021, % of imports
+const sup=['Uzbekistan','Tajikistan','Turkmenistan','Iran'];
+const shr=[40.5,24.0,20.5,15.0];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:sup,datasets:[{label:'Share of imports',data:shr,backgroundColor:'#2E75B6'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x.toLocaleString('en-GB')}%`}}},scales:{y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},x:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false},title:{display:true,text:'% of imports',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: OSCE (2024), Table 1, average wholesale prices of imported power from trade data, US cents/kWh
+const py=['2018','2019','2020','2021'];
+const pn=['Iran','Uzbekistan','Tajikistan','Turkmenistan'];
+const pd=[[6.2,5.6,5.5,5.9],[5.2,4.4,4.4,5.0],[3.4,3.7,3.7,4.4],[3.3,3.5,3.5,3.7]];
+const pc=['#1B3A5C','#2E75B6','#0F7B72','#B7770D'];
+legend('leg5',pn,pc);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:py,datasets:pn.map((n,i)=>({label:n,data:pd[i],backgroundColor:pc[i]}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} US cents/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'US cents/kWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

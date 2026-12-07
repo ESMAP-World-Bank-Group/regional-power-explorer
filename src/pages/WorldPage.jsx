@@ -219,7 +219,7 @@ export default function WorldPage() {
         const swatch = r => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${r.color};margin-right:5px"></span>${r.name}`;
         const subtitle = rs.length > 1
           ? rs.map(swatch).join('<br>') + '<br><span style="opacity:0.65">Click to choose</span>'
-          : swatch(rs[0]) + ' <span style="opacity:0.65">· click to explore</span>';
+          : swatch(rs[0]);
         popup.setLngLat(e.lngLat)
           .setHTML(`<b>${nameHtml(countryName)}</b><br>${subtitle}`)
           .addTo(map);
@@ -425,13 +425,8 @@ export default function WorldPage() {
           <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
           <path d="M13 13l6 6"/>
         </svg>
-        <div>
-          <div style={{ fontSize: isMobile ? '0.72rem' : '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>
-            {isMobile ? 'Tap a country or region' : 'Click a country or region'}
-          </div>
-          <div style={{ fontSize: isMobile ? '0.65rem' : '0.55rem', color: t.muted, lineHeight: 1.3 }}>
-            to explore the power grid
-          </div>
+        <div style={{ fontSize: isMobile ? '0.72rem' : '0.62rem', fontWeight: 600, color: t.lbl, lineHeight: 1.2 }}>
+          {isMobile ? 'Tap a country or region' : 'Click a country or region'}
         </div>
       </div>
 
@@ -439,7 +434,7 @@ export default function WorldPage() {
       <ExportControl
         mapRef={mapRef} ready={mapReady} t={t} compact={isMobile}
         style={{ top: isMobile ? 62 : 52, right: 12 }}
-        title="Regional Power Explorer — power pools and regions"
+        title="Regional Power Explorer: power pools and regions"
         fileName="regional-power-explorer-world"
         legend={() => regionGroups(regions, legend).flatMap(g => g.regions)
           .filter(r => r.status === 'available' && r.type !== 'meta')

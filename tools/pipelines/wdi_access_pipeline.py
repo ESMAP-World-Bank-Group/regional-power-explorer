@@ -124,6 +124,21 @@ def main() -> int:
             vals = series[key].get(iso)
             if vals:
                 entry[key] = round(vals[max(vals)], 1)
+        # The national rate is a population-weighted mean of the urban and rural
+        # rates, so it lies between them. WDI sometimes publishes a broken point
+        # (Chad's 2024 rural rate reads 100%, against 0.4% in 2023 and 13.4%
+        # nationally): drop whichever of the two jumped most from its previous year.
+        if "urban" in entry and "rural" in entry:
+            u, r, tot = entry["urban"], entry["rural"], entry["total"]
+            if not min(u, r) - 1 <= tot <= max(u, r) + 1:
+                def jump(key):
+                    vals = series[key][iso]
+                    ys = sorted(vals)
+                    return abs(vals[ys[-1]] - vals[ys[-2]]) if len(ys) > 1 else 0.0
+                bad = max(("urban", "rural"), key=jump)
+                print(f"  {iso}: total {tot} is not between urban {u} and rural {r}; "
+                      f"{bad} dropped")
+                del entry[bad]
         entry["year"] = year
         countries[iso] = entry
         years_used.append(year)

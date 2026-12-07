@@ -6,7 +6,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { track } from '../analytics';
 import maplibregl from 'maplibre-gl';
 import { useTheme } from '../App';
-import { getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, LINE_ATTR_LABELS, lineAttrText, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON, plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, adaptiveMinMw, defaultNZones, PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX, BRIEFS_ENABLED } from '../constants';
+import { getT, FUEL_COLORS, VOLTAGE_BRACKETS, kvFilterWithFloor, bracketFor, LINE_ATTR_LABELS, lineAttrText, linePopupHTML, visibleLineFeatures, linesToCSV, linesToDownloadGeoJSON, plantRadiusExpr, lcRadiusExpr, PLANT_CIRCLE_SCALE, adaptiveMinMw, COUNTRY_MAX_PLANTS, defaultNZones, PANEL_WIDTH_MIN, PANEL_WIDTH_DEFAULT, PANEL_WIDTH_MAX, BRIEFS_ENABLED } from '../constants';
 import LayerPanel from '../components/LayerPanel';
 import MapChat from '../chat/LazyMapChat';
 import ExportControl from '../components/ExportControl';
@@ -162,6 +162,9 @@ export default function CountryPage() {
   const [mapReady,        setMapReady]        = useState(false);
   const countryFeatureRef  = useRef(null);
   const adaptiveMinRef     = useRef(0);   // adaptive default min-MW for this country
+  // The default min-MW follows the plant source on screen until someone sets it.
+  const minMwTouchedRef    = useRef(false);
+  const statusOffRef       = useRef(new Set(['planned']));   // mirrors statusOff for that default
   const [isMobile,        setIsMobile]        = useState(() => window.innerWidth < 700);
   const [layerPanelOpen,  setLayerPanelOpen]  = useState(false);
   const [sheetHeight,     setSheetHeight]     = useState(96);
@@ -246,7 +249,9 @@ export default function CountryPage() {
         }
       }
     });
-    setFuelsOff(new Set()); setStatusOff(new Set()); setKvsOff(new Set());
+    // Planned plants start hidden, as the plant layers' first filter has them.
+    setFuelsOff(new Set()); setStatusOff(new Set(['planned'])); setKvsOff(new Set());
+    statusOffRef.current = new Set(['planned']); minMwTouchedRef.current = false;
     setLinesOn(true); setPlantsOn(true); setSubsOn(false); setMinMw(100); setCircleScale(PLANT_CIRCLE_SCALE);
     setLcCircleScale(1.0);
     setPlantSource('gem'); setGppdAvailable(null); setGemAvailable(null);
@@ -664,8 +669,9 @@ export default function CountryPage() {
         const filteredPlants = inCountry(plantsGJ, f => pointInFeature(f.geometry.coordinates, countryFeature));
         setFilteredPlantsData(filteredPlants);
         // Adaptive default min-MW: show all of a small country (e.g. Madagascar),
-        // cap big ones to the ~150 largest. Replaces the flat 100 MW default.
-        const adaptMin = adaptiveMinMw(filteredPlants.features, 150);
+        // cap big ones to the ~300 largest. Replaces the flat 100 MW default.
+        // The source swap below sets it again from the source shown (GEM by default).
+        const adaptMin = adaptiveMinMw(filteredPlants.features, COUNTRY_MAX_PLANTS);
         adaptiveMinRef.current = adaptMin;
         setMinMw(adaptMin);
         map.getSource('plants')?.setData(filteredPlants);
@@ -700,7 +706,7 @@ export default function CountryPage() {
             const name = p.name ? `<b>${p.name}</b><br>` : '';
             popup
               .setLngLat(e.features[0].geometry.coordinates)
-              .setHTML(`${name}<span style="opacity:.75">${fuel} · ${p.mw} MW</span>`)
+              .setHTML(`${name}<span style="opacity:.75">${fuel} · ${p.mw} MW${p.units > 1 ? ` · ${p.units} units` : ''}</span>`)
               .addTo(map);
           });
           map.on('mouseleave', `plants-${fuel}`, () => {
@@ -819,6 +825,7 @@ export default function CountryPage() {
         if (!map.getLayer(`plants-${fuel}`)) continue;
         map.setFilter(`plants-${fuel}`, buildPlantFilter(fuel, minMw, next));
       }
+      statusOffRef.current = next;
       return next;
     });
   }, [minMw, iso]);
@@ -872,6 +879,7 @@ export default function CountryPage() {
   const handleMinMw = useCallback(mw => {
     const map = mapRef.current;
     if (!map) return;
+    minMwTouchedRef.current = true;
     setMinMw(mw);
     setStatusOff(prev => {
       for (const fuel of Object.keys(FUEL_COLORS)) {
@@ -1016,6 +1024,17 @@ export default function CountryPage() {
         setFilteredPlantsData(filtered);
         const fuels = new Set(filtered.features.map(f => f.properties.fuel).filter(f => FUEL_COLORS[f]));
         setPresentFuels(fuels);
+        // Default min-MW from the plants now on screen, not OSM's: GEM opens
+        // by default, and OSM's ~300th plant can sit far from GEM's.
+        if (!minMwTouchedRef.current) {
+          const off = statusOffRef.current;
+          const mw = adaptiveMinMw(filtered.features.filter(f => !off.has(f.properties.status)), COUNTRY_MAX_PLANTS);
+          adaptiveMinRef.current = mw;
+          setMinMw(mw);
+          for (const fuel of Object.keys(FUEL_COLORS)) {
+            if (map.getLayer(`plants-${fuel}`)) map.setFilter(`plants-${fuel}`, buildPlantFilter(fuel, mw, off));
+          }
+        }
       })
       .catch(() => {
         if (plantSource === 'gppd') { setGppdAvailable(false); setPlantSource('osm'); }
@@ -1068,7 +1087,7 @@ export default function CountryPage() {
     track('data_download', { type: 'plants', format, source: plantSource, iso });
     const suffix = plantSource === 'gppd' ? '_gppd' : plantSource === 'gem' ? '_gem' : '';
     if (format === 'csv') {
-      const header = 'name,fuel,mw,country,status,lat,lon,source';
+      const header = 'name,fuel,mw,country,status,lat,lon,source,units';
       const rows = filteredPlantsData.features.map(f => {
         const p = f.properties;
         const [lon, lat] = f.geometry.coordinates;
@@ -1076,7 +1095,7 @@ export default function CountryPage() {
           `"${(p.name || '').replace(/"/g, '""')}"`,
           p.fuel || '', p.mw || '', p.country || '',
           p.status || 'operating', lat.toFixed(5), lon.toFixed(5),
-          plantSource,
+          plantSource, p.units || 1,
         ].join(',');
       });
       downloadBlob([header, ...rows].join('\n'), `plants_${iso}${suffix}.csv`, 'text/csv');
@@ -1227,7 +1246,6 @@ export default function CountryPage() {
             boxShadow: '0 1px 6px rgba(0,0,0,.2)',
           }}>
             <div style={{ fontSize: '0.72rem', fontWeight: 600, color: t.lbl }}>Tap a plant or line</div>
-            <div style={{ fontSize: '0.65rem', color: t.muted, marginTop: 2 }}>to explore its data</div>
           </div>
         )}
 
@@ -1368,6 +1386,7 @@ export default function CountryPage() {
                     </span>
                   } t={t} />
                   {p.mw > 0 && <Row label="Capacity" value={`${p.mw} MW`} t={t} />}
+                  {p.units > 1 && <Row label="Units" value={p.units} t={t} />}
                   {p.country && <Row label="Country" value={p.country} t={t} />}
                   {p.status && p.status !== 'operating' && (
                     <Row label="Status" value={p.status} t={t} />
@@ -1506,13 +1525,12 @@ export default function CountryPage() {
               <span style={{ fontSize: '0.62rem', color: '#5A6474' }}><span style={isItalicName(country?.name) ? { fontStyle: 'italic' } : undefined}>{country?.name}</span> · {iso}</span>
             </div>
             <p style={{ fontSize: '0.66rem', color: '#5A6474', lineHeight: 1.5, margin: '0 0 12px' }}>
-              Propose a correction to this briefing note. Tip: highlight text in the note before clicking to pre-fill the passage.
+              Tip: select text in the note first to pre-fill it.
             </p>
 
             {editStatus === 'sent' ? (
               <div style={{ fontSize: '0.78rem', color: '#1f8a4c', padding: '14px 0' }}>
-                Your email app should now be open with the suggestion ready to send. If it isn't,
-                write to {CONTACT_EMAIL}.
+                Opened in your email app. Otherwise, write to {CONTACT_EMAIL}.
                 <div style={{ marginTop: 14 }}>
                   <button type="button" onClick={() => setEditOpen(false)} style={EDIT_BTN_PRIMARY}>Close</button>
                 </div>
@@ -1521,7 +1539,7 @@ export default function CountryPage() {
               <>
                 <label style={EDIT_LBL}>Passage concerned <span style={{ color: '#9aa3af', fontWeight: 400 }}>(optional)</span></label>
                 <textarea value={editForm.passage} onChange={e => setEditForm(f => ({ ...f, passage: e.target.value }))}
-                  rows={2} placeholder="The original text to fix (auto-filled if you selected it)" style={EDIT_INP} />
+                  rows={2} placeholder="Text to fix" style={EDIT_INP} />
 
                 <label style={EDIT_LBL}>Suggested correction *</label>
                 <textarea value={editForm.suggestion} onChange={e => setEditForm(f => ({ ...f, suggestion: e.target.value }))}
@@ -1716,9 +1734,6 @@ export default function CountryPage() {
                     </button>
                   ))}
                 </div>
-                <p style={{ fontSize: '0.47rem', color: t.lblMuted, marginTop: 6, fontStyle: 'italic' }}>
-                  Source: {plantSource.toUpperCase()} · {country.name} only
-                </p>
               </div>
             </>
           )}

@@ -108,6 +108,29 @@ const fmt = v =>
   : v >= 1000 ? `${(v / 1000).toFixed(0)}k`
   : v.toFixed(1);
 
+// Fuel-years with no value. They draw as zero, so the caption marks the chart
+// "Incomplete". Nulls before a fuel's first value are not gaps: the fuel was
+// not there yet (wind before a country's first wind farm).
+function fuelGaps(section) {
+  const out = [];
+  for (const [fuel, vals] of Object.entries(section.fuels)) {
+    const first = vals.findIndex(v => v != null);
+    const years = section.years.filter((_, i) => first >= 0 && i > first && vals[i] == null);
+    if (years.length) out.push(`${fuel} ${yearRuns(years)}`);
+  }
+  return out;
+}
+
+// [2020, 2021, 2022, 2025] → "2020-2022, 2025"
+function yearRuns(years) {
+  const runs = [];
+  for (const y of years) {
+    const last = runs[runs.length - 1];
+    if (last && y === last[1] + 1) last[1] = y; else runs.push([y, y]);
+  }
+  return runs.map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`)).join(', ');
+}
+
 // ── Supply stacked bar chart ─────────────────────────────────────────────────
 function StackedBarChart({ section, demandKey, hiddenFuels, hoveredYi, onColHover, t }) {
   const W = 300, H = 185, pL = 40, pR = 6, pT = 8, pB = 28;
@@ -315,7 +338,6 @@ function ChartWithLegend({ chartRef, chart, legendItems, tooltip }) {
         {tooltip}
       </div>
       <div style={{ flexShrink: 0, width: 72, display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 10 }}>
-        <span style={{ fontSize: '0.5rem', color: '#8A94A6', userSelect: 'none', lineHeight: 1, marginBottom: 1 }}>click to filter</span>
         {legendItems}
       </div>
     </div>
@@ -409,33 +431,36 @@ export default function SupplyTab({ iso, theme }) {
   // ── Supply section ──────────────────────────────────────────────────────────
   const supplySection = (() => {
     if (supplyLoading) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8 }}>Loading…</p>;
-    if (!supplyData)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No supply data available.</p>;
+    if (!supplyData)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No data</p>;
 
     const section     = view === 'generation' ? supplyData.generation : supplyData.capacity;
     const demandKey   = view === 'generation' ? 'demand' : 'peak_demand';
     const demandLabel = view === 'generation' ? 'Demand (grid)' : 'Peak demand';
 
+    const toggle = (
+      <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
+        {[['generation', 'Generation'], ['capacity', 'Capacity']].map(([v, lbl]) => (
+          <button key={v} onClick={() => { setView(v); setHiddenFuels(new Set()); setSupplyTip(null); }} style={{
+            fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
+            padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+            border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
+            backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
+            color: view === v ? t.lbl : t.lblMuted,
+          }}>{lbl}</button>
+        ))}
+      </div>
+    );
+
     if (!section) return (
       <>
-        <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
-          {[['generation', 'Generation'], ['capacity', 'Capacity']].map(([v, lbl]) => (
-            <button key={v} onClick={() => { setView(v); setHiddenFuels(new Set()); setSupplyTip(null); }} style={{
-              fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-              padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
-              border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
-              backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
-              color: view === v ? t.lbl : t.lblMuted,
-            }}>{lbl}</button>
-          ))}
-        </div>
-        <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic', marginTop: 8 }}>
-          Capacity data not available for this country.
-        </p>
+        {toggle}
+        <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic', marginTop: 8 }}>No data</p>
       </>
     );
 
     const allFuels    = Object.keys(section.fuels);
     const hasDemand   = (section[demandKey] || []).some(v => v != null);
+    const gaps        = fuelGaps(section);
 
     const hoverHandler = makeHoverHandler(setSupplyTip, supplyRef);
     const tip = supplyTip;
@@ -453,18 +478,7 @@ export default function SupplyTab({ iso, theme }) {
 
     return (
       <>
-        {/* toggle */}
-        <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
-          {[['generation', 'Generation'], ['capacity', 'Capacity']].map(([v, lbl]) => (
-            <button key={v} onClick={() => { setView(v); setHiddenFuels(new Set()); setSupplyTip(null); }} style={{
-              fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-              padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
-              border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
-              backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
-              color: view === v ? t.lbl : t.lblMuted,
-            }}>{lbl}</button>
-          ))}
-        </div>
+        {toggle}
 
         <ChartWithLegend
           chartRef={supplyRef}
@@ -501,7 +515,7 @@ export default function SupplyTab({ iso, theme }) {
           ))}
         />
 
-        <ChartCaption source={section.source} t={t} />
+        <ChartCaption source={section.source} missing={gaps} t={t} />
       </>
     );
   })();
@@ -509,27 +523,24 @@ export default function SupplyTab({ iso, theme }) {
   // ── Trade section ───────────────────────────────────────────────────────────
   const tradeSection = (() => {
     if (tradeLoading) return <p style={{ fontSize: '0.7rem', color: t.lblMuted }}>Loading…</p>;
-    if (!tradeData)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>No cross-border trade data loaded yet for this country.</p>;
+    if (!tradeData)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>No data</p>;
 
     // Explicit "no chart" states (isolated grids, jointly-reported zones, …)
     if (tradeData.status) {
       const badge = tradeData.status === 'none'   ? 'No interconnection'
                   : tradeData.status === 'merged' ? 'Reported jointly'
                   : 'Not available';
+      // The full explanation stays in the data (the chat assistant reads it);
+      // on screen the badge is enough, with the note on hover.
+      const statusTip = [tradeData.note, tradeData.source].filter(Boolean).join('\n');
       return (
-        <div style={{ fontSize: '0.62rem', lineHeight: 1.55, color: t.lblMuted }}>
+        <div title={statusTip} style={{ fontSize: '0.62rem', lineHeight: 1.55, color: t.lblMuted }}>
           <span style={{
             display: 'inline-block', fontSize: '0.42rem', fontWeight: 700,
             letterSpacing: '0.5px', textTransform: 'uppercase', padding: '2px 6px',
             borderRadius: 3, marginBottom: 6,
             background: t.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)', color: t.lblMuted,
           }}>{badge}</span>
-          <p style={{ margin: 0 }}>{tradeData.note}</p>
-          {tradeData.source && (
-            <p style={{ margin: '5px 0 0', fontSize: '0.5rem', fontStyle: 'italic', opacity: 0.8 }}>
-              Source: {tradeData.source}
-            </p>
-          )}
         </div>
       );
     }

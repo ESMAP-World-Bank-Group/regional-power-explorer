@@ -102,7 +102,7 @@ export default function MapChat({ mapRef, ready, controller, theme }) {
         onExpandChange: open => { if (open) track('chat_open'); },
         chat: {
           title: 'Power Explorer Assistant',
-          greeting: 'Ask about capacity, generation, trade, access, tariffs, or tell me how to change the map.',
+          greeting: 'Ask about the data or the map.',
           placeholder: 'Ask about the power system…',
           systemPrompt: SYSTEM_PROMPT,
           defaultProvider: AI_PROVIDER,

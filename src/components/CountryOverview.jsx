@@ -1,4 +1,5 @@
-import { FUEL_COLORS, FUEL_LABELS, getT } from '../constants';
+import { FUEL_COLORS, FUEL_LABELS, PLANT_SOURCE_LABEL, getT } from '../constants';
+import { RelFlag } from './ChartCaption';
 
 const RE_FUELS = new Set(['solar', 'wind', 'hydro', 'geothermal', 'biomass', 'biogas', 'wood']);
 
@@ -40,6 +41,7 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
   const tariffData  = tariffs?.countries?.[iso];
   const ageData     = fleetAge?.countries?.[iso];
   const accessData  = access?.countries?.[iso];
+  const accessGaps  = accessData ? ['Urban', 'Rural'].filter(k => accessData[k.toLowerCase()] == null) : [];
 
   return (
     <div>
@@ -91,12 +93,15 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
               </div>
             ))}
           </div>
+          <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
+            {PLANT_SOURCE_LABEL[source] || source}
+          </p>
         </div>
       )}
 
       {totalMW === 0 && (
         <p style={{ fontSize: '0.65rem', color: t.muted, fontStyle: 'italic', marginBottom: 12 }}>
-          No capacity data for this country.
+          No capacity data
         </p>
       )}
 
@@ -135,8 +140,8 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
                 ) : null
               ))}
             </div>
-            <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-              {tariffs.year} · {tariffs.source}
+            <p title={tariffs.source} style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
+              Indicative, {tariffs.year}
             </p>
           </div>
         );
@@ -147,7 +152,8 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
         <div style={{ marginBottom: 16 }}>
           <span style={sec}>Electricity Access</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            {[['Total', accessData.total], ['Urban', accessData.urban], ['Rural', accessData.rural]].map(([label, val]) => (
+            {[['Total', accessData.total], ['Urban', accessData.urban], ['Rural', accessData.rural]]
+              .filter(([, val]) => val != null).map(([label, val]) => (
               <div key={label}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                   <span style={{ fontSize: '0.6rem', color: t.lblRow }}>{label}</span>
@@ -162,8 +168,10 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-            World Bank / SE4All · {access.year}
+          <p title={accessGaps.length ? `No data: ${accessGaps.join(', ')}` : undefined}
+            style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
+            WDI {accessData.year ?? access.year}
+            {accessGaps.length > 0 && <RelFlag rel="low" />}
           </p>
         </div>
       )}
@@ -183,19 +191,10 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
             </div>
           </div>
           <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-            WRI GPPD v1.3 · ref. year {fleetAge.reference_year}
+            GPPD {fleetAge.reference_year}
           </p>
         </div>
-      ) : (
-        <p style={{ fontSize: '0.5rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 8 }}>
-          Fleet age available with GPPD source
-        </p>
-      )}
-
-      {/* ── Source attribution ────────────────── */}
-      <p style={{ fontSize: '0.52rem', color: t.lblMuted, marginTop: 4, fontStyle: 'italic' }}>
-        Capacity: {source === 'gppd' ? 'WRI GPPD v1.3' : 'OpenStreetMap'} · may be incomplete
-      </p>
+      ) : null}
     </div>
   );
 }

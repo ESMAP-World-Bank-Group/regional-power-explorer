@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gabon Electricity Sector — Briefing Note</title>
+<title>Gabon Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,118 +64,311 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Gabon</div>
-    <div class="doc-sub">CAPP member · SEEG state monopoly · Gas-dominant mix · 5–6 GW untapped hydro potential · Ayémé Plaine solar 2024</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Gabonese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~450 MW</div><div class="kpi-lbl">Installed capacity (SEEG)</div></div>
-    <div class="kpi"><div class="kpi-val">2.8 TWh</div><div class="kpi-lbl">Annual generation</div></div>
-    <div class="kpi"><div class="kpi-val">~60%</div><div class="kpi-lbl">Gas share</div></div>
-    <div class="kpi"><div class="kpi-val">5–6 GW</div><div class="kpi-lbl">Estimated hydro potential</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.0 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">2.6 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">95.1%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">65%</div><div class="kpi-lbl">Gas and oil share of generation (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Gabon's electricity system is modest in size relative to the country's hydrocarbon wealth: SEEG, the state monopoly, operates approximately <strong>450 MW</strong> of installed capacity producing ~2.8 TWh annually. Gas-fired plants — burning associated and non-associated gas from Gabon's offshore fields — account for about 60% of generation, with the Owendo and Port Gentil plants as the main assets. Hydro provides the remaining 40%, concentrated on the Ogooué River basin. Despite sitting on an estimated 5–6 GW of hydro potential, Gabon has developed less than 10% of it.</p>
+<h2>1. Energy context</h2>
+<p>Gabon had about 2.4 million people in 2022, 91% of them in towns. Oil output peaked in the late 1990s. The Société d'Énergie et d'Eau du Gabon (SEEG), created in 1950, supplies electricity and water. Vivendi (now Veolia) ran it from 1997 under a 20-year concession with a 51% stake; the state ended the concession in February 2018 and took over management.</p>
+<p>The IMF listed energy supply interruptions among the shocks of 2023. The military took power on 30 August 2023, and the presidential election of 12 April 2025 ended the transition. Since early 2025 the authorities have hired a powership, ordered gas turbines and adopted bills to split SEEG.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Gas thermal</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~480 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: SEEG, Enerdata, AfDB Kinguélé Aval project documents</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Owendo Gas Plant: 151 MW</strong>Natural gas; serves Libreville and surroundings; SEEG flagship thermal asset</div>
-        <div class="stat-item"><strong>Port Gentil CCGT: ~105 MW</strong>Combined cycle; serves the economic capital; gas from offshore fields via pipeline</div>
-        <div class="stat-item"><strong>Tchimbélé HPP: 74 MW</strong>Ogooué River; SEEG-owned; key hydro baseload</div>
-        <div class="stat-item"><strong>Kinguélé HPP: 57 MW (+ Kinguélé Aval ~35 MW new)</strong>Ogooué; AfDB-financed Kinguélé Aval expansion adds ~35 MW of new capacity</div>
-        <div class="stat-item"><strong>Petit Poubara HPP: 160 MW</strong>Ogooué; SEEG; largest single hydro plant; key dry-season buffer</div>
-        <div class="stat-item"><strong>Ayémé Plaine Solar: 30 MW (phase 1)</strong>Commissioned October 2024 by Solen Renewables; part of 120 MW total project; first utility-scale solar in Gabon</div>
-      </div>
+<h2>2. The electricity system</h2>
+
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.0</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>Market Structure &amp; Regulation</h2>
-    <p>Gabon's electricity sector is organised as a vertically integrated state monopoly. SEEG — Société d'Energie et d'Eau du Gabon — handles generation, transmission, distribution, and water supply under a concession from the state. The sector has faced persistent under-investment relative to Gabon's high per-capita income from oil revenues.</p>
-
-    <ul>
-      <li><strong>SEEG (100% state-owned):</strong> Operates all electricity and water services; monopoly concession; chronic under-investment in generation and grid despite Gabon's oil wealth. The company's dual electricity-and-water mandate has diluted focus on each.</li>
-      <li><strong>ANARE-G (Agence Nationale de Régulation du Secteur de l'Eau et de l'Électricité):</strong> Regulatory agency; sets tariffs and supervises SEEG's concession; technically independent but limited in practice.</li>
-      <li><strong>Ministry of Energy:</strong> Sets policy; key role in approving IPP entry and PPP structures for new projects.</li>
-      <li><strong>IPP entry:</strong> The Ayémé Plaine solar project (Solen Renewables) represents the first significant private generation entry into Gabon's historically monopolistic sector. More IPP frameworks are under development.</li>
-    </ul>
-
-    <div class="callout">
-      Gabon is one of Central Africa's wealthiest countries per capita — yet SEEG's 450 MW capacity and chronic supply shortages reflect a longstanding failure to invest oil revenues into the power sector. Libreville and Port Gentil suffer regular load-shedding despite the country's hydro and gas riches. The political economy of oil-funded state spending has consistently crowded out the patient infrastructure investment that the power sector requires.
-    </div>
-
-    <h2>The Hydro Gap — 5–6 GW Potential, &lt;10% Developed</h2>
-    <p>Gabon's hydropower potential — estimated at 5,000–6,000 MW — is among the highest per-capita in Africa, yet less than 400 MW has been developed. The Ogooué River and its tributaries represent an extraordinary resource that a country of 2.3 million people has barely tapped. Constraints include:</p>
-    <ul>
-      <li><strong>Financing:</strong> Large-scale hydro requires patient concessional or multilateral finance; Gabon's middle-income status limits access to IDA-terms World Bank lending; commercial finance requires off-take guarantees that SEEG cannot easily provide given its financial position.</li>
-      <li><strong>Grid capacity:</strong> Even if new hydro is built, the transmission grid cannot absorb it without reinforcement — and SEEG has not invested adequately in transmission.</li>
-      <li><strong>Governance:</strong> SEEG's monopoly and weak regulatory framework have not created the conditions for large PPP hydro investment. The Ayémé Plaine solar IPP is an early test of whether the country can attract private generation at scale.</li>
-      <li><strong>Kinguélé Aval (AfDB):</strong> A ~35 MW addition to the existing Kinguélé site, financed by the African Development Bank; represents the incremental, de-risked approach that has been more achievable than new large hydro.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Gabon's electricity sector vastly underperforms its resource endowment.</strong> With 5–6 GW of hydro potential, offshore gas, and high per-capita income, Gabon should have one of Central Africa's most reliable grids. Instead, it has 450 MW, regular load-shedding in its capital, and a utility whose finances are strained. This is a governance and investment prioritisation failure, not a resource constraint.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The 2023 coup and transition government create uncertainty about energy reform trajectory.</strong> The military takeover of August 2023 removed the Bongo family's 56-year rule. The transitional government has signalled commitment to economic reform, but the energy sector's institutional direction — particularly SEEG's future ownership structure and IPP policy — remains unclear.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Ayémé Plaine solar (2024) is a sector-opening moment.</strong> The first utility-scale IPP solar project breaking SEEG's effective generation monopoly is significant beyond its 30 MW capacity. If it operates successfully and the regulatory framework holds, it opens the door to a pipeline of RE projects that Gabon's grid urgently needs.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Gas monetisation and power are inseparable in Gabon's energy future.</strong> Associated gas currently flared from offshore production could fuel additional gas plants; better utilisation of this resource for domestic power generation is both economically rational and environmentally preferable to flaring. The Port Gentil CCGT model could be replicated with minimal fuel cost if gas gathering infrastructure is extended.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Gabon's hydro could power Central Africa if transmission ever materialises.</strong> As a CAPP member, Gabon sits at the centre of the Congo Basin hydro corridor. If cross-border transmission infrastructure — connecting Cameroon, Gabon, Congo-Brazzaville and DRC — were ever built, Gabon's undeveloped hydro would be among the first assets to be commercially viable. This remains a long-horizon aspiration, but it is worth tracking as regional integration discussions evolve.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      SEEG (Société d'Energie et d'Eau du Gabon) — capacity and generation data ·
-      Enerdata — Gabon Energy Market Report ·
-      AfDB — Kinguélé Aval Hydropower Project Summary Note ·
-      Africa Energy Portal — Gabon ·
-      The Africa Report — Gabon energy crisis analysis ·
-      EBSCO Research — Gabon's energy production ·
-      U.S. Commercial Service — Gabon Power Africa Guide ·
-      Mordor Intelligence — Gabon Power Market Report ·
-      Solen Renewables — Ayémé Plaine solar commissioning announcement (2024)
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">2.6</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
 </div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<ul>
+  <li><strong>Gas (49% of capacity, 44% of generation in 2024):</strong> five new gas turbines were moved to the Akournam plant for Greater Libreville in September 2026, and others are being installed at Port-Gentil (section 4.1). A 50 MW gas plant opened at Mayumba in January 2026.</li>
+  <li><strong>Oil and other fossil (19% and 20%):</strong> diesel plants in towns without a transmission link, such as Makokou. The powership burned liquid fuel from February 2025 and gas from September 2025.</li>
+  <li><strong>Hydro (31% and 35%):</strong> Kinguélé and Tchimbélé on the Mbé, the Poubara plants near Franceville, Bongolo on the Louétsi and Médouneu. Bongolo, flooded on 27 November 2023, has been returning to service since May 2026 after a repair of about FCFA 11 billion paid by SEEG.</li>
+  <li><strong>Solar (1% of capacity in 2024):</strong> a plant at Ayémé near Ntoum opened in November 2024, and a 30 MW plant built by Solen opened at Ayémé-Maritime in September 2026.</li>
+</ul>
+
+<h3>2.2 Demand and supply</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source and demand, 2015–2024. Ember counts demand as generation plus net imports. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's demand exceeds generation by 0.34–0.58 TWh a year, recorded as net imports, although Gabon's first cross-border line, to Equatorial Guinea, opened in February 2025. For 2016 SEEG gives 452 MW installed, 2,329 GWh produced and 316,168 customers in 57 localities, against Ember's 750 MW and 2.19 TWh.</p>
+<div class="callout"><strong>Tariffs.</strong> SEEG's schedule of January 2020, the latest on its website, charges FCFA 52.40/kWh on the social tariff up to 120 kWh a month and FCFA 111.18–129.58/kWh for general low-voltage use (3–15 kW), plus a levy of FCFA 5.93/kWh and 10% VAT. High-voltage rates differ by network.</div>
+
+<h3>2.3 Networks</h3>
+<p>SEEG runs separate networks rather than one national grid, with 5,123 km of lines in 2016.</p>
+<table>
+  <tr><th>Network</th><th>Voltage</th><th>Supply and status</th></tr>
+  <tr><td><strong>Libreville</strong></td><td>225 and 90 kV</td><td>Kinguélé and Tchimbélé hydro, Akournam thermal plant, the powership; cuts on 3–8 January 2026 to connect Kinguélé Aval to the 225 kV line</td></tr>
+  <tr><td><strong>Port-Gentil</strong></td><td>Not stated; own high-voltage tariff</td><td>37 MW from the Société du Patrimoine; 50 MW of SEEG gas turbines and 40 MW under another contract in progress, for up to 125 MW (minister, September 2026)</td></tr>
+  <tr><td><strong>Haut-Ogooué (Franceville)</strong></td><td>63 kV</td><td>Poubara plants: 31.9 MW from 5 of 6 units, plus 8–11 MW from Grand Poubara; peak load 43.5 MW (February 2026)</td></tr>
+  <tr><td><strong>South (Louétsi network)</strong></td><td>63 kV</td><td>Bongolo, 5 MW, returning to service from May 2026; Mayumba gas plant, 50 MW (January 2026), for Mayumba, Tchibanga and Mouila</td></tr>
+  <tr><td><strong>North (Woleu-Ntem)</strong></td><td>Not stated</td><td>Bitam supplied over a 20 kV line from Ebebiyin, Equatorial Guinea, since February 2025; cuts in the province in February 2026</td></tr>
+  <tr><td><strong>Other towns</strong></td><td>Low voltage from a local plant</td><td>For example Makokou; cut schedule revised in October 2026</td></tr>
+</table>
+<p class="fig-caption">Sources: SEEG (2016 data; 2025–2026), AGP (2025–2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Equatorial Guinea <span class="trade-badge">In service</span></div>
+      <p class="trade-body">SEEG buys power from SEGESA, Equatorial Guinea's utility, over a 20 kV line to Bitam in service since February 2025. An agreement signed in Malabo in March 2025 provides for up to 10 MW in three phases, from Bitam (3 MW) to Oyem, Medzeng and Médouneu. By the end of January 2026 SEEG had paid FCFA 257 million of FCFA 505 million billed; the import ceiling then rose from 2 to 5 MW, against 8 MW in the contract.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Central African Power Pool <span class="trade-badge trade-badge-grey">Regional</span></div>
+      <p class="trade-body">SEEG attended the 26th management committee of the pool (PEAC) in March 2025. A PIDA sheet lists a second link with Equatorial Guinea, a 300 MW, 394.5 km line from Mongomo to Oyem and Makokou costed at €226 million, 80% of it debt, with its feasibility study completed in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Cameroon <span class="trade-badge trade-badge-grey">Study</span></div>
+      <p class="trade-body">A PIDA sheet of June 2025 lists a 225 kV line of 200–250 km from Ebolowa or Mengong in Cameroon to Mekambo or Oyem, at identification stage. It gives no cost and envisages power purchase agreements between SONATREL and SEEG.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+
+<h3>3.1 Market structure</h3>
+<p>SEEG generates, transmits, distributes and sells electricity, and buys from Karpowership, other private producers and, since 2025, SEGESA. The Ministry of Universal Access to Water and Energy sets policy and supervises SEEG. The regulator, ARSEE, signed a cooperation agreement with France's energy regulator in January 2026; Northon Joseph Messan took office as its executive secretary in June 2026.</p>
+<p>Bills adopted by the Council of Ministers in June 2026 would create Électricité du Gabon, for electricity from generation to distribution, and La Gabonaise des Eaux, both mixed-economy companies acting on behalf of the State. On 15 October 2026 the President asked the government to speed up the separation of SEEG's activities, with specialised operators for generation, transmission, distribution and sales.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Universal Access to Water and Energy</strong></td><td>Policy; supervises SEEG</td><td>Government</td></tr>
+  <tr><td><strong>ARSEE</strong></td><td>Autorité de régulation du secteur de l'eau potable et de l'énergie électrique: water and power regulator</td><td>Public authority</td></tr>
+  <tr><td><strong>SEEG</strong></td><td>Generation, transmission, distribution and sales of power; water supply</td><td>State-appointed management since 2018; shareholders not published</td></tr>
+  <tr><td><strong>Électricité du Gabon</strong> (planned)</td><td>Electricity from generation to distribution</td><td>Mixed-economy company (bill of June 2026)</td></tr>
+  <tr><td><strong>Karpowership</strong></td><td>Floating plant at Libreville, five-year contract</td><td>Private (Türkiye)</td></tr>
+  <tr><td><strong>AKSA Enerji</strong></td><td>Seven turbines (2026); 1 GW agreement (2025)</td><td>Private (Türkiye)</td></tr>
+  <tr><td><strong>SESS</strong></td><td>Two turbines (2026); Owendo plant</td><td>Not stated</td></tr>
+  <tr><td><strong>Société du Patrimoine</strong></td><td>37 MW at Port-Gentil (2026)</td><td>Not stated</td></tr>
+  <tr><td><strong>Meridiam, FGIS</strong></td><td>Kinguélé Aval developers</td><td>Private investor (France); Gabonese sovereign fund</td></tr>
+  <tr><td><strong>Gabon Power Company</strong></td><td>Booué project, with EDF</td><td>In the FGIS portfolio</td></tr>
+  <tr><td><strong>SEGESA</strong></td><td>Sells power to SEEG at Bitam</td><td>State utility of Equatorial Guinea</td></tr>
+  <tr><td><strong>Aggreko</strong></td><td>Rented generation in Libreville (2024)</td><td>Private (United Kingdom)</td></tr>
+  <tr><td><strong>World Bank</strong></td><td>PASBMIR (closed 2023), PASBAP (in preparation)</td><td>Multilateral lender</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Gabonese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Council of Ministers</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Ministry</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Water and energy</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">ARSEE</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Water and power regulator</text>
+<rect x="575" y="18" width="180" height="52" rx="8" fill="#8A94A6"/>
+<text class="nt" x="665" y="34" text-anchor="middle" dominant-baseline="central">Électricité du Gabon</text>
+<text class="ns" x="665" y="54" text-anchor="middle" dominant-baseline="central">Planned for 2027</text>
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">new plants</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="263" y="100" text-anchor="end">supervises</text>
+<path d="M460 70 L460 96 L310 96 L310 118" class="arrd"/>
+<text class="lbl" x="385" y="90" text-anchor="middle">regulates</text>
+<path d="M665 70 L665 108 L340 108 L340 118" class="arrd"/>
+<text class="lbl" x="560" y="100" text-anchor="middle">planned successor</text>
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generation</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">SEEG and private</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">1.0 GW (2024)</text>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">SEEG</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Power and water,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">buys from IPPs</text>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">SEEG networks</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">225, 90 and 63 kV,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">separate grids</text>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">SEEG distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">30, 20 and 5.5 kV</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">and low voltage</text>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Access 95.1% (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">rural 51.3%</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<path d="M95 190 L95 226 M73 226 L301 226 M73 226 L73 238 M187 226 L187 238 M301 226 L301 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="73"  y="258" text-anchor="middle" dominant-baseline="central">SEEG plants</text>
+<text class="ns" x="73"  y="274" text-anchor="middle" dominant-baseline="central">Hydro, gas,</text>
+<text class="ns" x="73"  y="290" text-anchor="middle" dominant-baseline="central">diesel</text>
+<rect x="134" y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="187" y="258" text-anchor="middle" dominant-baseline="central">Karpowership</text>
+<text class="ns" x="187" y="274" text-anchor="middle" dominant-baseline="central">110–150 MW</text>
+<text class="ns" x="187" y="290" text-anchor="middle" dominant-baseline="central">since 2025</text>
+<rect x="248" y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="301" y="258" text-anchor="middle" dominant-baseline="central">Port-Gentil</text>
+<text class="ns" x="301" y="274" text-anchor="middle" dominant-baseline="central">Société du</text>
+<text class="ns" x="301" y="290" text-anchor="middle" dominant-baseline="central">Patrimoine 37 MW</text>
+<rect x="370" y="240" width="190" height="76" rx="6" fill="#8A94A6"/>
+<text class="nt" x="465" y="256" text-anchor="middle" dominant-baseline="central">Planned plants</text>
+<text class="ns" x="465" y="273" text-anchor="middle" dominant-baseline="central">Turbines 255 MW (2026)</text>
+<text class="ns" x="465" y="288" text-anchor="middle" dominant-baseline="central">Kinguélé Aval 35 MW</text>
+<text class="ns" x="465" y="303" text-anchor="middle" dominant-baseline="central">Booué 400 MW (GPC, EDF)</text>
+<path d="M420 240 L420 215 L130 215 L130 192" class="arrd"/>
+<text class="lbl" x="275" y="210" text-anchor="middle">additions</text>
+<rect x="580" y="240" width="150" height="72" rx="6" fill="#4A5568"/>
+<text class="nt" x="655" y="258" text-anchor="middle" dominant-baseline="central">Equatorial Guinea</text>
+<text class="ns" x="655" y="274" text-anchor="middle" dominant-baseline="central">SEGESA, 20 kV line</text>
+<text class="ns" x="655" y="290" text-anchor="middle" dominant-baseline="central">to Bitam since 2025</text>
+<line x1="640" y1="240" x2="640" y2="192" class="arr"/>
+<text class="lbl" x="647" y="222">imports</text>
+<rect x="750" y="240" width="150" height="72" rx="6" fill="#C0392B"/>
+<text class="nt" x="825" y="258" text-anchor="middle" dominant-baseline="central">Isolated towns</text>
+<text class="ns" x="825" y="274" text-anchor="middle" dominant-baseline="central">Local plants,</text>
+<text class="ns" x="825" y="290" text-anchor="middle" dominant-baseline="central">e.g. Makokou</text>
+<line x1="825" y1="240" x2="825" y2="192" class="arr"/>
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / partner</text>
+<rect x="170" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="184" y="349">Regulator</text>
+<rect x="252" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="266" y="349">Buyer / consumers</text>
+<rect x="382" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="396" y="349">Grid</text>
+<rect x="434" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="448" y="349">Generation</text>
+<rect x="522" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="536" y="349">Distribution</text>
+<rect x="622" y="340" width="10" height="10" rx="2" fill="#8A94A6"/><text class="lbl" x="636" y="349">Planned</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">mandate / planned</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Gabonese electricity sector, 2026. Karpowership capacity: 150 MW (Karpowership, 2025), 110 MW (AGP, March 2026). Sources: SEEG, AGP, Council of Ministers (2025–2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+
+<h3>4.1 Supply shortfalls and new plants</h3>
+<p>The loss of Bongolo led to load-shedding in Lambaréné, Mouila, Ndendé, Lébamba and Tchibanga, and Woleu-Ntem and Libreville had cuts in February 2026. In March 2026 Karpowership threatened to suspend supply over about FCFA 15 billion of arrears; about FCFA 7 billion was paid and supply continued. Aggreko had threatened a 30% cut in Libreville over arrears in 2024.</p>
+<p>At the end of 2025 new gas plants and Kinguélé Aval were expected to add 475 MW, and the President asked the energy minister to make investment in transmission lines a priority. In October 2026 the Council of Ministers reported the turbines a quarter late and arranged interim supply at Port-Gentil and in Greater Libreville. Kinguélé Aval was connected to the grid in November 2026, with its 35 MW expected in December.</p>
+<table>
+  <tr><th>Project</th><th>Size</th><th>Sponsor or supplier</th><th>Status</th></tr>
+  <tr><td><strong>Powership, Libreville</strong></td><td>70 MW, then 150 MW from September 2025 (110 MW per AGP, March 2026)</td><td>Karpowership; five-year contract with SEEG</td><td>In service since February 2025; about 25% of demand (company, 2025)</td></tr>
+  <tr><td><strong>Nine dual-fuel turbines at Akournam, Port-Gentil and Lambaréné</strong></td><td>255 MW</td><td>AKSA (7), SESS (2)</td><td>Due mid-November 2026, a quarter late (October 2026)</td></tr>
+  <tr><td><strong>Owendo gas plant</strong></td><td>220 MW, in a 300 MW programme with Port-Gentil and Lambaréné (40 MW each)</td><td>SESS; Afreximbank, about FCFA 130 billion</td><td>Foundation stone 15 September 2025; three-year build</td></tr>
+  <tr><td><strong>Gas plant, site not stated</strong></td><td>1 GW</td><td>AKSA</td><td>Agreement signed August 2025</td></tr>
+  <tr><td><strong>Kinguélé Aval hydro</strong></td><td>35 MW, 205 GWh a year</td><td>Meridiam, FGIS; Sinohydro builds; US$118 million</td><td>Connected to the grid November 2026; 35 MW expected December 2026</td></tr>
+  <tr><td><strong>Booué hydro</strong></td><td>400 MW</td><td>Gabon Power Company, EDF</td><td>Site mission 3 February 2026</td></tr>
+  <tr><td><strong>Mayumba gas plant</strong></td><td>50 MW</td><td>Independent producer, not named</td><td>Opened January 2026</td></tr>
+  <tr><td><strong>Ayémé-Maritime solar</strong></td><td>30 MW</td><td>Solen</td><td>Opened September 2026</td></tr>
+</table>
+<p class="fig-caption">Sources: Karpowership (2025), Council of Ministers via AGP (October 2026), AGP (2025–2026), Meridiam, GabonReview (2026), Ecomatin (February 2026).</p>
+
+<h3>4.2 Splitting SEEG</h3>
+<p>In April 2025 SEEG's provisional administrator presented an emergency plan for 2025–2028 that relies on public-private partnerships. The provisional administration ended on 28 May 2025, and a management board took office on 3 June. Shareholders approved the accounts for 2019–2023 on 22 December 2025. On 3 March 2026, after renewed load-shedding in Libreville, the President criticised opaque management, a lack of rigour and fraud at SEEG. The government aims for Électricité du Gabon and La Gabonaise des Eaux to replace SEEG on 1 January 2027; SEEG's past liabilities are put at over FCFA 329 billion.</p>
+
+<h3>4.3 Rural access</h3>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Access to electricity, % of population (2024)</div>
+    <div class="chart-wrap" style="height:180px"><canvas id="cAccess"></canvas></div>
+  </div>
+  <div class="stat-note">
+    <div class="stat-item"><strong>US$60 million</strong>PASBMIR (World Bank, 2015–2023) in peri-urban and rural Ngounié, Estuaire, Woleu-Ntem and Haut-Ogooué</div>
+    <div class="stat-item"><strong>12,784 households</strong>connected by July 2023, with 160 km of high-voltage and 140 km of low-voltage lines</div>
+    <div class="stat-item"><strong>US$150 million</strong>PASBAP (World Bank), access to basic services, in preparation (2026)</div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 5. Access to electricity, 2024. Source: World Bank World Development Indicators (2024), as shown in this explorer. Side figures: World Bank project pages (2023, 2026).</p>
+<p>The IMF notes that access is limited in the rural areas where the mining and wood industries are located. Off the main networks, towns rely on local plants; at Makokou, SEEG staff were detained over fuel theft in March 2026 and the cut schedule was revised in October.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas and oil produced 65% of Gabon's 2.6 TWh in 2024 and hydro 35%, from about 1.0 GW of capacity.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>A Karpowership plant of 110–150 MW has supplied Libreville since February 2025, and arrears of about FCFA 15 billion led to a suspension threat in March 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Bills adopted in June 2026 would split SEEG into Électricité du Gabon and La Gabonaise des Eaux from 1 January 2027.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Access was 95.1% nationally but 51.3% in rural areas in 2024.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Nine dual-fuel turbines (255 MW) were due in mid-November 2026, a quarter late, and Kinguélé Aval (35 MW) was connected to the grid in November.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Gabon overview (2026) &nbsp;·&nbsp; World Bank, Implementation Completion Report 30976, Privatization and Regulatory Capacity Building TA Project (2005) &nbsp;·&nbsp; World Bank, project pages P144135 and P179643 (2023, 2026) &nbsp;·&nbsp; IMF, Gabon: 2024 Article IV Consultation, Country Report 24/144 (2024) &nbsp;·&nbsp; SEEG, Gestion de l'électricité and La SEEG web pages (2016 data, read 2026) &nbsp;·&nbsp; SEEG, Barème des prix de l'énergie électrique et de l'eau potable (2020) &nbsp;·&nbsp; SEEG, press releases on Bongolo, the Equatorial Guinea interconnection, the PEAC, the management board and the 2019–2023 accounts (2025–2026) &nbsp;·&nbsp; Karpowership, Gabon (2025) &nbsp;·&nbsp; Meridiam, Kinguélé Aval (2026) &nbsp;·&nbsp; AUDA-NEPAD, PIDA project sheets: Gabon–Equatorial Guinea and Cameroon–Gabon interconnections (2025) &nbsp;·&nbsp; Gouvernement de la République gabonaise, Communiqué final du Conseil des ministres du 15 octobre 2026 (2026) &nbsp;·&nbsp; Agence Gabonaise de Presse (AGP), articles on SEEG, Karpowership, the Council of Ministers, new plants, ARSEE and load-shedding (2024–2026) &nbsp;·&nbsp; Ecomatin, Importation d'électricité: le Gabon règle plus de 270 millions FCFA à la Guinée équatoriale (2026) &nbsp;·&nbsp; GabonReview, Kinguélé Aval : le raccordement achevé, 35 MW attendus sur le réseau électrique en décembre (2026) &nbsp;·&nbsp; GabonReview, Réforme de la SEEG : le Sénat examine la création d'EDG et de la GDE (2026) &nbsp;·&nbsp; GabonReview, Fin de la SEEG : naissance de La Gabonaise des Eaux et d'Électricité du Gabon (2026)
+</div>
+
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Gas thermal', 'Hydro', 'Solar'],
-    datasets: [{ data: [290, 331, 30], backgroundColor: ['#9A7040','#1E9AF5','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+legend('leg1',['Gas','Oil &amp; other fossil','Hydro','Solar','Bioenergy'],['#9A7040','#7A7068','#1E9AF5','#FFD700','#52C860']);
+const L1=['Gas','Oil & other fossil','Hydro','Solar'],D1=[500,190,320,10],C1=['#9A7040','#7A7068','#1E9AF5','#FFD700'];
+const L2=['Gas','Oil & other fossil','Hydro','Bioenergy'],D2=[1150,530,910,10],C2=['#9A7040','#7A7068','#1E9AF5','#52C860'];
+const T1=D1.reduce((a,b)=>a+b,0),T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[980,1150,1110,1080,1100,1100,1110,1120,1140,1150];
+const oil=[220,210,190,390,420,400,470,540,530,530];
+const hydro=[910,820,930,1300,1310,1420,1370,1520,910,910];
+const bio=[10,10,10,10,10,10,10,10,10,10];
+const dem=[2460,2540,2700,3290,3370,3470,3490,3730,3170,3180];
+legend('leg3',['Gas','Oil &amp; other fossil','Hydro','Bioenergy','Demand'],['#9A7040','#7A7068','#1E9AF5','#52C860','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+new Chart(document.getElementById('cAccess'),{type:'bar',data:{labels:['National','Urban','Rural'],datasets:[{data:[95.1,99.0,51.3],backgroundColor:['#1B3A5C','#2E75B6','#B7770D'],borderWidth:0,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:0,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}}}}});
 </script>
 </body>
 </html>
