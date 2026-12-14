@@ -69,7 +69,7 @@ export default function WorldPage() {
     cnt.textContent = sub.countries.length;
 
     const unit = document.createElement('div');
-    unit.style.cssText = 'font-size:8px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;font-family:inherit;';
+    unit.style.cssText = 'font-size:8px;color:rgba(255,255,255,.75);margin-top:2px;font-family:inherit;';
     unit.textContent = 'countries';
 
     circle.appendChild(cnt);
@@ -304,8 +304,8 @@ export default function WorldPage() {
             boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
             minWidth: 160,
           }}>
-            <div style={{ fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-              color: t.lblMuted, textTransform: 'uppercase', marginBottom: 8 }}>
+            <div style={{ fontSize: '0.64rem', fontWeight: 600,
+              color: t.lblMuted, marginBottom: 8 }}>
               <span style={isItalicName(disambig.name) ? { fontStyle: 'italic' } : undefined}>
                 {disambig.name}
               </span>{disambig.name ? ' · ' : ''}Choose region
@@ -349,8 +349,8 @@ export default function WorldPage() {
           borderRadius: 8, padding: '12px 14px',
           display: 'flex', flexDirection: 'column', gap: 7,
         }}>
-          <div style={{ fontSize: '0.52rem', letterSpacing: '2px', fontWeight: 700,
-            color: t.lblMuted, textTransform: 'uppercase', marginBottom: 2 }}>
+          <div style={{ fontSize: '0.64rem', fontWeight: 600,
+            color: t.lblMuted, marginBottom: 2 }}>
             Regional initiatives
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 7,
@@ -358,8 +358,8 @@ export default function WorldPage() {
           {legendGroups.map((g, gi) => (
             <div key={g.label || 'other'} style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
               {g.label && (
-                <div style={{ fontSize: '0.46rem', letterSpacing: '1.5px', fontWeight: 700,
-                  color: t.lblMuted, textTransform: 'uppercase', marginTop: gi ? 5 : 0 }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 600,
+                  color: t.lblMuted, marginTop: gi ? 5 : 0 }}>
                   {g.label}
                 </div>
               )}

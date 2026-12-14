@@ -32,8 +32,8 @@ const EDIT_BTN_GHOST = { background: 'none', color: '#5A6474', border: '1px soli
 // centered lines at 7 tabs (e.g. Turkey, with Market + Brief both present);
 // every other label stays on one line at this size.
 const TAB_GAP_PX = 2;
-const TAB_FONT_SIZE = '0.58rem';
-const TAB_LETTER_SPACING = '1px';
+const TAB_FONT_SIZE = '0.66rem';
+const TAB_LETTER_SPACING = '0';
 
 function buildPlantFilter(fuel, mw, statusOff) {
   const clauses = [
@@ -1228,7 +1228,7 @@ export default function CountryPage() {
               <polyline points="2 17 12 22 22 17"/>
               <polyline points="2 12 12 17 22 12"/>
             </svg>
-            <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.3px' }}>Legend & Filter</span>
+            <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.3px' }}>Legend & filter</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(74,143,204,1)" strokeWidth="2.8" strokeLinecap="round">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
@@ -1258,9 +1258,8 @@ export default function CountryPage() {
             boxShadow: '0 2px 10px rgba(0,0,0,0.18)',
           }}>
             <span style={{
-              fontSize: '0.44rem', letterSpacing: '2px', fontWeight: 700,
-              color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 6,
-            }}>Zones</span>
+              fontSize: '0.62rem', fontWeight: 600,
+              color: t.lblMuted, display: 'block', marginBottom: 6 }}>Zones</span>
             <div style={{ display: 'flex', gap: 3, marginBottom: 6 }}>
               {[['plain', 'Plain'], ['admin', 'Admin'], ['modeling', 'Clustering']].map(([mode, label]) => {
                 const active = zoneMode === mode;
@@ -1629,7 +1628,6 @@ export default function CountryPage() {
             }}>
               {iso}
             </span>
-            <div style={{ height: 3, width: 24, borderRadius: 2, backgroundColor: region.color }} />
           </div>
 
           {/* ── Tab buttons ── */}
@@ -1637,16 +1635,16 @@ export default function CountryPage() {
             {[
               { id: 'overview', label: 'Overview' },
               { id: 'load',     label: 'Load' },
-              { id: 'supply',   label: 'Supply & Trade' },
+              { id: 'supply',   label: 'Supply & trade' },
               ...(marketAvailable ? [{ id: 'market', label: 'Market' }] : []),
-              { id: 're',       label: 'RE' },
+              { id: 're',       label: 'Resources' },
               { id: 'zoning',   label: 'Zones' },
             ].map(({ id, label }) => {
               const active = activeTab === id;
               return (
                 <button key={id} onClick={() => { setActiveTab(id); track('tab_change', { tab: id, iso }); }} style={{
                   flex: 1, fontSize: TAB_FONT_SIZE, letterSpacing: TAB_LETTER_SPACING, lineHeight: 1.15,
-                  textTransform: 'uppercase', fontFamily: 'inherit', textAlign: 'center',
+                  fontFamily: 'inherit', textAlign: 'center',
                   padding: '4px 0', borderRadius: '3px 3px 0 0',
                   cursor: 'pointer',
                   border: `1px solid ${active ? t.panelBorder : 'rgba(128,160,192,0.18)'}`,
@@ -1654,8 +1652,7 @@ export default function CountryPage() {
                   backgroundColor: active ? t.panel : 'transparent',
                   color: active ? t.lbl : t.lblMuted,
                   fontWeight: active ? 700 : 400,
-                  position: 'relative', zIndex: active ? 2 : 1,
-                }}>
+                  position: 'relative', zIndex: active ? 2 : 1 }}>
                   {label}
                 </button>
               );
@@ -1666,7 +1663,7 @@ export default function CountryPage() {
                 title="Open sector briefing note"
                 style={{
                   flex: 1, fontSize: TAB_FONT_SIZE, letterSpacing: TAB_LETTER_SPACING,
-                  textTransform: 'uppercase', fontFamily: 'inherit',
+                  fontFamily: 'inherit',
                   padding: '4px 0', borderRadius: '3px 3px 0 0',
                   cursor: 'pointer',
                   border: `1px solid ${noteOpen ? t.panelBorder : 'rgba(128,160,192,0.18)'}`,
@@ -1675,8 +1672,7 @@ export default function CountryPage() {
                   color: noteOpen ? '#2E75B6' : t.lblMuted,
                   fontWeight: noteOpen ? 700 : 400,
                   position: 'relative', zIndex: noteOpen ? 2 : 1,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3,
-                }}
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3 }}
               >
                 <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -1708,8 +1704,8 @@ export default function CountryPage() {
               />
               {/* Export */}
               <div style={{ marginTop: 16, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-                <span style={{ fontSize: '0.47rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 7 }}>
-                  Export Data
+                <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 7 }}>
+                  Export data
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
                   {[

@@ -9,7 +9,7 @@ function KpiCard({ label, value, accent, t }) {
       padding: '7px 10px', borderRadius: 5,
       backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}`,
     }}>
-      <div style={{ fontSize: '0.45rem', color: t.lblMuted, letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: 3 }}>
+      <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 3 }}>
         {label}
       </div>
       <div style={{ fontSize: '0.9rem', fontWeight: 700, color: accent || t.lbl, lineHeight: 1 }}>
@@ -19,16 +19,11 @@ function KpiCard({ label, value, accent, t }) {
   );
 }
 
-function accessColor(val) {
-  return val < 30 ? '#B83838' : val < 75 ? '#D4A820' : '#4A9E6A';
-}
-
 export default function CountryOverview({ iso, capacity, fleetAge, tariffs, access, theme, source = 'osm' }) {
   const t = getT(theme);
   const sec = {
-    fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', marginBottom: 7, display: 'block',
-  };
+    fontSize: '0.64rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 7, display: 'block' };
 
   // Capacity for this country
   const fd = capacity?.countries?.[iso] || {};
@@ -53,16 +48,14 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
           t={t}
         />
         <KpiCard
-          label="RE Share"
+          label="RE share"
           value={reShare !== null ? `${reShare}%` : '—'}
-          accent="#3887C4"
           t={t}
         />
         {accessData && (
           <KpiCard
-            label="Elec. Access"
+            label="Electricity access"
             value={`${accessData.total}%`}
-            accent={accessColor(accessData.total)}
             t={t}
           />
         )}
@@ -71,7 +64,7 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
       {/* ── Fuel mix ─────────────────────────── */}
       {fuelEntries.length > 0 && (
         <div style={{ marginBottom: 16 }}>
-          <span style={sec}>Installed Capacity by Fuel</span>
+          <span style={sec}>Installed capacity by fuel</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {fuelEntries.map(([fuel, mw]) => (
               <div key={fuel}>
@@ -113,7 +106,7 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
         const scale = maxVal > 0 ? maxVal * 1.25 : 300;
         return (
           <div style={{ marginBottom: 16 }}>
-            <span style={sec}>Electricity Tariff</span>
+            <span style={sec}>Electricity tariffs</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
               {[
                 ['Residential', tariffData.res],
@@ -124,15 +117,15 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
                   <div key={label}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                       <span style={{ fontSize: '0.6rem', color: t.lblRow }}>{label}</span>
-                      <span style={{ fontSize: '0.6rem', fontWeight: 700, color: '#5A9FD4' }}>
-                        ${Math.round(val * 1000)} USD/MWh
+                      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: t.lbl, fontVariantNumeric: 'tabular-nums' }}>
+                        {Math.round(val * 1000)} USD/MWh
                       </span>
                     </div>
                     <div style={{ height: 5, borderRadius: 2, backgroundColor: 'rgba(128,160,192,0.1)', overflow: 'hidden' }}>
                       <div style={{
                         width: `${Math.min(100, (val * 1000 / scale) * 100)}%`,
                         height: '100%',
-                        backgroundColor: label === 'Average' ? '#3887C4' : '#5A9FD4',
+                        backgroundColor: '#5A9FD4',
                         opacity: 0.8, borderRadius: 2,
                       }} />
                     </div>
@@ -150,19 +143,19 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
       {/* ── Electricity access ───────────────── */}
       {accessData && (
         <div style={{ marginBottom: 16 }}>
-          <span style={sec}>Electricity Access</span>
+          <span style={sec}>Electricity access</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {[['Total', accessData.total], ['Urban', accessData.urban], ['Rural', accessData.rural]]
               .filter(([, val]) => val != null).map(([label, val]) => (
               <div key={label}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                   <span style={{ fontSize: '0.6rem', color: t.lblRow }}>{label}</span>
-                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: accessColor(val) }}>{val}%</span>
+                  <span style={{ fontSize: '0.6rem', fontWeight: 600, color: t.lbl, fontVariantNumeric: 'tabular-nums' }}>{val}%</span>
                 </div>
                 <div style={{ height: 5, borderRadius: 2, backgroundColor: 'rgba(128,160,192,0.1)', overflow: 'hidden' }}>
                   <div style={{
                     width: `${val}%`, height: '100%',
-                    backgroundColor: accessColor(val), opacity: 0.8, borderRadius: 2,
+                    backgroundColor: '#3887C4', opacity: 0.8, borderRadius: 2,
                   }} />
                 </div>
               </div>
@@ -179,14 +172,14 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
       {/* ── Fleet age ────────────────────────── */}
       {ageData ? (
         <div style={{ marginBottom: 8 }}>
-          <span style={sec}>Fleet Age · MW-weighted</span>
+          <span style={sec}>Fleet age (MW-weighted)</span>
           <div style={{ display: 'flex', gap: 6 }}>
             <div style={{ flex: 1, padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-              <div style={{ fontSize: '0.44rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 3 }}>Avg Age</div>
-              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: t.lbl }}>{ageData.avg_years.toFixed(0)} yrs</div>
+              <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 3 }}>Average age</div>
+              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: t.lbl }}>{ageData.avg_years.toFixed(0)} years</div>
             </div>
             <div style={{ flex: 1, padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-              <div style={{ fontSize: '0.44rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 3 }}>Oldest Plant</div>
+              <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 3 }}>Oldest plant</div>
               <div style={{ fontSize: '0.9rem', fontWeight: 700, color: t.lbl }}>{ageData.oldest_year}</div>
             </div>
           </div>

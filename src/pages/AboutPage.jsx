@@ -8,10 +8,10 @@ import { getT } from '../constants';
 
 const SOURCES = [
   {
-    category: 'Electricity Demand',
+    category: 'Electricity demand',
     rows: [
       {
-        layer:   'Annual demand · demand trend · peak demand',
+        layer:   'Annual demand, demand trend, peak demand',
         source:  'Country supply data files (national sources, Ember, OWID)',
         abbr:    'National / Ember / WDI',
         version: 'Per country',
@@ -25,10 +25,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'Generation & Trade Statistics',
+    category: 'Generation and trade statistics',
     rows: [
       {
-        layer:   'Generation mix · installed capacity · demand',
+        layer:   'Generation mix, installed capacity, demand',
         source:  'Ember Yearly Electricity Data',
         abbr:    'Ember',
         version: 'Yearly release',
@@ -39,7 +39,7 @@ const SOURCES = [
         url:     'https://ember-energy.org/data/yearly-electricity-data/',
       },
       {
-        layer:   'Cross-border flows · fuel detail for the AI assistant',
+        layer:   'Cross-border flows, fuel detail for the AI assistant',
         source:  'ENTSO-E Transparency Platform',
         abbr:    'ENTSO-E',
         version: 'A11 / A75 / A68',
@@ -50,7 +50,7 @@ const SOURCES = [
         url:     'https://transparency.entsoe.eu',
       },
       {
-        layer:   'Generation mix · installed capacity · electricity trade (Turkiye)',
+        layer:   'Generation mix, installed capacity, electricity trade (Turkiye)',
         source:  'Turkish Electricity Transmission Company',
         abbr:    'TEİAŞ',
         version: '—',
@@ -61,7 +61,7 @@ const SOURCES = [
         url:     'https://www.teias.gov.tr',
       },
       {
-        layer:   'Generation mix · installed capacity · electricity trade (Azerbaijan)',
+        layer:   'Generation mix, installed capacity, electricity trade (Azerbaijan)',
         source:  'State Statistical Committee of Azerbaijan',
         abbr:    'SSC Azerbaijan',
         version: '—',
@@ -72,8 +72,8 @@ const SOURCES = [
         url:     'https://stat.gov.az',
       },
       {
-        layer:   'Generation mix · installed capacity · electricity trade (Georgia)',
-        source:  'ESCO Georgia · GNERC',
+        layer:   'Generation mix, installed capacity, electricity trade (Georgia)',
+        source:  'ESCO Georgia, GNERC',
         abbr:    'ESCO / GNERC',
         version: '—',
         updated: '2024–2025',
@@ -85,10 +85,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'Power Plants',
+    category: 'Power plants',
     rows: [
       {
-        layer:   'Plants · capacity',
+        layer:   'Plants, capacity',
         source:  'OpenStreetMap',
         abbr:    'OSM',
         version: '—',
@@ -99,7 +99,7 @@ const SOURCES = [
         url:     'https://www.openstreetmap.org',
       },
       {
-        layer:   'Plants · capacity · fleet age',
+        layer:   'Plants, capacity, fleet age',
         source:  'WRI Global Power Plant Database',
         abbr:    'GPPD v1.3',
         version: 'v1.3',
@@ -110,7 +110,7 @@ const SOURCES = [
         url:     'https://datasets.wri.org/dataset/globalpowerplantdatabase',
       },
       {
-        layer:   'Plants · status (operating / construction / planned)',
+        layer:   'Plants, status (operating / construction / planned)',
         source:  'Global Energy Monitor, Global Integrated Power Tracker',
         abbr:    'GEM',
         version: '2026 release',
@@ -123,10 +123,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'Grid Infrastructure',
+    category: 'Grid infrastructure',
     rows: [
       {
-        layer:   'Transmission lines · substations',
+        layer:   'Transmission lines, substations',
         source:  'OpenStreetMap',
         abbr:    'OSM',
         version: '—',
@@ -139,10 +139,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'Electricity Access',
+    category: 'Electricity access',
     rows: [
       {
-        layer:   'Access rates (total · urban · rural)',
+        layer:   'Access rates (total, urban, rural)',
         source:  'World Bank / SE4All',
         abbr:    'WB / SE4All',
         version: '—',
@@ -155,10 +155,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'Electricity Tariffs',
+    category: 'Electricity tariffs',
     rows: [
       {
-        layer:   'Residential · industrial tariffs',
+        layer:   'Residential, industrial tariffs',
         source:  'Various (IRENA, national utilities, ESMAP)',
         abbr:    'Mixed',
         version: '—',
@@ -171,10 +171,10 @@ const SOURCES = [
     ],
   },
   {
-    category: 'RE Resources',
+    category: 'Renewable resources',
     rows: [
       {
-        layer:   'Solar GHI · DNI · PVOUT · PV capacity factor',
+        layer:   'Solar GHI, DNI, PVOUT, PV capacity factor',
         source:  'Global Solar Atlas',
         abbr:    'Solar Atlas',
         version: 'Country statistics',
@@ -186,7 +186,7 @@ const SOURCES = [
         url:     'https://globalsolaratlas.info',
       },
       {
-        layer:   'Wind speed · power density · capacity factor at 100 m',
+        layer:   'Wind speed, power density, capacity factor at 100 m',
         source:  'Global Wind Atlas (DTU / ESMAP)',
         abbr:    'Wind Atlas',
         version: 'v4',
@@ -304,10 +304,8 @@ function Formula({ t, label, eq, note }) {
     }}>
       {label && (
         <span style={{
-          display: 'inline-block', fontSize: '0.5rem', letterSpacing: '1.5px',
-          fontWeight: 700, textTransform: 'uppercase', color: 'rgba(74,143,204,0.85)',
-          marginBottom: 12,
-        }}>{label}</span>
+          display: 'inline-block', fontSize: '0.64rem', fontWeight: 600, color: 'rgba(74,143,204,0.85)',
+          marginBottom: 12 }}>{label}</span>
       )}
       <div style={{
         fontFamily: "'DM Mono', monospace", fontSize: '0.74rem',
@@ -346,12 +344,10 @@ export default function AboutPage() {
   }, [location]);
 
   const th = {
-    fontSize: '0.5rem', letterSpacing: '1.5px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase',
-    padding: '6px 10px', textAlign: 'left',
+    fontSize: '0.64rem', fontWeight: 600,
+    color: t.lblMuted, padding: '6px 10px', textAlign: 'left',
     borderBottom: `1px solid ${t.panelBorder}`,
-    whiteSpace: 'nowrap',
-  };
+    whiteSpace: 'nowrap' };
 
   const td = {
     fontSize: '0.62rem', color: t.muted,
@@ -361,10 +357,8 @@ export default function AboutPage() {
   };
 
   const sec = {
-    fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase',
-    marginBottom: 10, marginTop: 28, display: 'block',
-  };
+    fontSize: '0.64rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 10, marginTop: 28, display: 'block' };
 
   return (
     <div style={{
@@ -376,12 +370,12 @@ export default function AboutPage() {
         {/* Header */}
         <div style={{ marginBottom: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-            <Link to="/" style={{ fontSize: '0.65rem', color: t.muted, letterSpacing: '1px' }}>
+            <Link to="/" style={{ fontSize: '0.65rem', color: t.muted }}>
               ← Back to map
             </Link>
           </div>
           <h1 style={{ fontSize: '1.4rem', fontWeight: 700, color: t.text, marginBottom: 8 }}>
-            Data Sources
+            Data sources
           </h1>
           <p style={{ fontSize: '0.75rem', color: t.muted, maxWidth: 620, lineHeight: 1.65 }}>
             Open data from many sources. All figures are indicative.
@@ -394,10 +388,11 @@ export default function AboutPage() {
               fontSize: '0.6rem', color: t.muted,
             }}>
               <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#40C057', flexShrink: 0, display: 'inline-block' }} />
-              Data last refreshed:&nbsp;<strong style={{ color: t.lbl }}>
-                {new Date(meta.lastUpdated + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
-              </strong>
-              &nbsp;·&nbsp;Target: semi-annual
+              <span>
+                Data last refreshed <strong style={{ color: t.lbl }}>
+                  {new Date(meta.lastUpdated + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+                </strong>, updated twice a year
+              </span>
             </div>
           )}
         </div>
@@ -507,7 +502,7 @@ export default function AboutPage() {
                 from two World Bank WDI indicators:
               </li>
             </ol>
-            <Formula t={t} label="National demand · WDI fallback"
+            <Formula t={t} label="National demand: WDI fallback"
               eq="E_national [TWh] = kWh_capita × Population / 1 000 000 000"
               note={[
                 'kWh_capita = WDI indicator EG.USE.ELEC.KH.PC',
@@ -518,7 +513,7 @@ export default function AboutPage() {
               <strong style={{ color: t.lbl }}>Demand projection.</strong> With 3 or more years of data, a
               linear (OLS) trend is extended 11 years as a dashed line. A mechanical trend, not a forecast.
             </p>
-            <Formula t={t} label="Demand projection · linear trend"
+            <Formula t={t} label="Demand projection: linear trend"
               eq="E(t) = m·t + b     (OLS fit on historical series)"
               note={[
                 'm, b  estimated by minimising Σ(E_obs − E_fit)²',
@@ -529,7 +524,7 @@ export default function AboutPage() {
               <strong style={{ color: t.lbl }}>Peak demand.</strong> When missing, estimated from annual
               demand with an assumed load factor (LF) and shown with a ~ prefix.
             </p>
-            <Formula t={t} label="Peak demand · load factor"
+            <Formula t={t} label="Peak demand: load factor"
               eq="P_peak [GW] = E_annual [TWh] × 1000 / (8760 h × LF)"
               note={['LF = 0.55  (assumed; typical developing-grid range 0.40–0.75)']} />
             <p style={{ fontSize: '0.62rem', color: t.lblMuted, fontStyle: 'italic', lineHeight: 1.6 }}>
@@ -551,7 +546,7 @@ export default function AboutPage() {
               (ESMAP / World Bank) country statistics: mean, median and best 10% of all ~250 m cells, for
               GHI, DNI and PV output (PVOUT). Daily totals are shown as yearly ones:
             </p>
-            <Formula t={t} label="Solar · annual totals and PV capacity factor"
+            <Formula t={t} label="Solar: annual totals and PV capacity factor"
               eq={[
                 'GHI_annual [kWh/m²/yr] = GHI_daily × 365',
                 'PV CF [%] = PVOUT_daily [kWh/kWp] × 365 / 8760 × 100',
@@ -580,7 +575,7 @@ export default function AboutPage() {
               class 2 turbine. Rasters are read at 1–8 km, clipped to the country outline and
               weighted by cell area:
             </p>
-            <Formula t={t} label="Wind · area-weighted country average"
+            <Formula t={t} label="Wind: area-weighted country average"
               eq="mean = Σ (value × cos latitude) / Σ cos latitude   over cells inside the outline"
               note={[
                 'Best 10% = the value the windiest tenth of the country reaches or exceeds.',
@@ -625,8 +620,7 @@ export default function AboutPage() {
             fontSize: '1.05rem', fontWeight: 700, color: t.text, marginBottom: 8,
             display: 'flex', alignItems: 'center', gap: 8,
           }}>
-            <span aria-hidden="true" style={{ fontSize: '1rem' }}>⚠</span>
-            Limitations &amp; Disclaimer
+            Limitations and disclaimer
           </h2>
           <p style={{ fontSize: '0.72rem', color: t.muted, maxWidth: 640, lineHeight: 1.65, marginBottom: 18 }}>
             Third-party open data, for reference. Figures are indicative: check key ones against
@@ -653,7 +647,7 @@ export default function AboutPage() {
 
         {/* Footer */}
         <p style={{ fontSize: '0.55rem', color: t.lblMuted, marginTop: 32, lineHeight: 1.7 }}>
-          Regional Power Explorer · Pilot · Indicative data · partly AI-generated · unofficial ·{' '}
+          Regional Power Explorer. Pilot with indicative data, partly AI-generated, unofficial.{' '}
           Data licences: OSM (ODbL), GPPD (CC BY 4.0), GEM (CC BY 4.0), Global Solar Atlas (CC BY 4.0), Global Wind Atlas (CC BY 4.0), NASA POWER (free use, credit requested), World Bank Official Boundaries (CC BY 4.0)
         </p>
       </div>

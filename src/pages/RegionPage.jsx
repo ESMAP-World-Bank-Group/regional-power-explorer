@@ -1297,7 +1297,7 @@ export default function RegionPage() {
       <div style={{ position: 'relative', flex: 1 }}>
         <div ref={containerRef}
           style={{ width: '100%', height: 'calc(100vh - 46px)', backgroundColor: t.bg }} />
-        <div style={{ position: 'absolute', top: 10, left: 10, zIndex: 200, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ position: 'absolute', top: isMobile ? 10 : 50, left: 12, zIndex: 200, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
           {isMobile && (
             <button onClick={() => setLayerPanelOpen(o => !o)} style={{
               display: 'flex', alignItems: 'center', gap: 7,
@@ -1312,7 +1312,7 @@ export default function RegionPage() {
                 <polyline points="2 17 12 22 22 17"/>
                 <polyline points="2 12 12 17 22 12"/>
               </svg>
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.3px' }}>Legend & Filter</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.3px' }}>Legend & filter</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(74,143,204,1)" strokeWidth="2.8" strokeLinecap="round">
                 <polyline points="6 9 12 15 18 9"/>
               </svg>
@@ -1329,7 +1329,7 @@ export default function RegionPage() {
                 }}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
-                  fontSize: '0.58rem', letterSpacing: '0.5px', fontFamily: 'inherit',
+                  fontSize: '0.62rem', fontFamily: 'inherit',
                   padding: '5px 10px', borderRadius: 6, cursor: 'pointer',
                   border: `1px solid ${mapMode === 'zones' ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
                   backgroundColor: mapMode === 'zones' ? 'rgba(74,143,204,0.14)' : t.panel,
@@ -1343,7 +1343,7 @@ export default function RegionPage() {
                   backgroundColor: mapMode === 'zones' ? 'rgba(74,143,204,0.8)' : t.panelBorder,
                   display: 'inline-block', transition: 'background 0.15s',
                 }} />
-                Potential Zonings
+                Potential zones
               </button>
 
               {/* Config selector — only when zone mode is active and multiple configs exist */}
@@ -1374,7 +1374,7 @@ export default function RegionPage() {
               ].map(({ label, on, color, dash }) => (
                 <button key={label} data-corridor={label} onClick={onCorridorToggle} style={{
                   display: 'flex', alignItems: 'center', gap: 5,
-                  fontSize: '0.58rem', letterSpacing: '0.5px', fontFamily: 'inherit',
+                  fontSize: '0.62rem', fontFamily: 'inherit',
                   padding: '5px 9px', borderRadius: 6, cursor: 'pointer',
                   border: `1px solid ${on ? color + '99' : t.panelBorder}`,
                   backgroundColor: on ? color + '22' : t.panel,
@@ -1558,22 +1558,19 @@ export default function RegionPage() {
         <p style={{ fontSize: '0.8rem', color: t.muted, marginBottom: 16 }}>
           {region.countries.length} countries
         </p>
-        <div style={{ height: 3, borderRadius: 2, backgroundColor: region.color, width: 36, marginBottom: 20 }} />
 
         {/* Tabs */}
         <div style={{ display: 'flex', gap: 2, marginBottom: 14 }}>
-          {['Overview', 'Countries', 'Supply & Trade'].map(tab => {
+          {['Overview', 'Countries', 'Supply & trade'].map(tab => {
             const active = activeTab === tab.toLowerCase();
             return (
               <button key={tab} onClick={() => { setActiveTab(tab.toLowerCase()); track('tab_change', { tab: tab.toLowerCase(), region: regionId }); }} style={{
-                flex: 1, fontSize: '0.58rem', letterSpacing: '1px',
-                textTransform: 'uppercase', fontFamily: 'inherit',
+                flex: 1, fontSize: '0.66rem', fontFamily: 'inherit',
                 padding: '4px 0', borderRadius: 4, cursor: 'pointer',
                 border: `1px solid ${active ? t.lbl : t.panelBorder}`,
                 backgroundColor: active ? 'rgba(128,160,192,0.12)' : 'transparent',
                 color: active ? t.lbl : t.lblMuted,
-                fontWeight: active ? 700 : 400,
-              }}>{tab}</button>
+                fontWeight: active ? 700 : 400 }}>{tab}</button>
             );
           })}
         </div>
@@ -1584,8 +1581,8 @@ export default function RegionPage() {
 
         {/* Export section */}
         <div style={{ marginTop: 20, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-          <span style={{ fontSize: '0.47rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 7 }}>
-            Export Data
+          <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 7 }}>
+            Export data
           </span>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
             {[

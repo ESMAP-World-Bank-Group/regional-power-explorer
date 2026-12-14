@@ -97,9 +97,7 @@ export default function LayerPanel({
   const [linesDropOpen,  setLinesDropOpen]  = useState(false);
 
   const sec = {
-    fontSize: '0.52rem', letterSpacing: '2.5px',
-    fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase',
-  };
+    fontSize: '0.64rem', fontWeight: 600, color: t.lblMuted };
 
   const inputStyle = {
     width: 52, fontSize: '0.68rem',
@@ -123,7 +121,7 @@ export default function LayerPanel({
 
   const SOURCES = [
     { id: 'osm',  label: 'OSM',      avail: true },
-    { id: 'gppd', label: 'WRI GPPD', avail: gppdAvailable },
+    { id: 'gppd', label: 'GPPD', avail: gppdAvailable },
     { id: 'gem',  label: 'GEM',      avail: gemAvailable  },
   ];
 
@@ -239,15 +237,13 @@ export default function LayerPanel({
               return (
                 <button key={id} onClick={() => !unavail && onSourceChange(id)}
                   style={{
-                    flex: 1, fontSize: '0.45rem', letterSpacing: '0.5px',
-                    textTransform: 'uppercase', fontFamily: 'inherit',
+                    flex: 1, fontSize: '0.62rem', fontFamily: 'inherit',
                     padding: '2px 0', borderRadius: 3,
                     cursor: unavail ? 'default' : 'pointer',
                     border: `1px ${unavail ? 'dashed' : 'solid'} ${active ? 'rgba(128,160,192,0.6)' : 'rgba(128,160,192,0.18)'}`,
                     backgroundColor: active ? 'rgba(128,160,192,0.15)' : 'transparent',
                     color: active ? t.lbl : t.lblMuted,
-                    opacity: unavail ? 0.4 : checking ? 0.6 : 1,
-                  }}>
+                    opacity: unavail ? 0.4 : checking ? 0.6 : 1 }}>
                   {label}
                 </button>
               );
@@ -256,7 +252,7 @@ export default function LayerPanel({
           {(() => {
             const rel = sourceReliability(regionId, plantSource, iso);
             return rel ? (
-              <p title={rel.label} style={{ fontSize: '0.44rem', color: t.lblMuted, fontStyle: 'italic', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 3, lineHeight: 1.3 }}>
+              <p title={rel.label} style={{ fontSize: '0.56rem', color: t.lblMuted, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 3, lineHeight: 1.3 }}>
                 <span style={{ color: rel.color, fontSize: '0.5rem', lineHeight: 1, flexShrink: 0 }}>●</span>
                 <span>~{rel.pct}% of capacity</span>
               </p>
@@ -267,7 +263,7 @@ export default function LayerPanel({
 
       {/* Status filter — only when handler provided (RegionPage) */}
       {onToggleStatus && <div style={{ marginBottom: 6 }}>
-        <span style={{ ...sec, fontSize: '0.44rem', display: 'block', marginBottom: 4 }}>Status</span>
+        <span style={{ ...sec, display: 'block', marginBottom: 4 }}>Status</span>
         {STATUS_CONFIG.map(({ key, label, symbol: Symbol }) => {
           const off = statusOff?.has(key);
           return (
@@ -421,7 +417,7 @@ export default function LayerPanel({
                 display: 'inline-block', width: 7, height: 7, borderRadius: '50%',
                 backgroundColor: '#1a237e', marginRight: 6, flexShrink: 0, opacity: 0.75,
               }} />
-              <span style={sec}>Load Centers</span>
+              <span style={sec}>Load centers</span>
             </span>
           </div>
           <div style={{ display: 'flex', gap: 2, opacity: loadCentersOn ? 1 : 0.4 }}>

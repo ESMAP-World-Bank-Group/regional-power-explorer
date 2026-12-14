@@ -68,9 +68,8 @@ export default function StatsPanel({ region, theme, fleetAge, access }) {
   }, [region]);
 
   const sec = {
-    fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', marginBottom: 7, display: 'block',
-  };
+    fontSize: '0.64rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 7, display: 'block' };
 
   // ── Snapshot bar chart (one bar per country, selected year & view) ──────────
   const snapshot = (() => {
@@ -104,12 +103,10 @@ export default function StatsPanel({ region, theme, fleetAge, access }) {
 
   const toggleBtn = (v, lbl) => (
     <button key={v} onClick={() => setView(v)} style={{
-      fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-      padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+      fontSize: '0.62rem', padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
       border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
       backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
-      color: view === v ? t.lbl : t.lblMuted,
-    }}>{lbl}</button>
+      color: view === v ? t.lbl : t.lblMuted }}>{lbl}</button>
   );
 
   // Per-country rows for fleet age / access (ordering + lookups, from props)
@@ -179,15 +176,15 @@ export default function StatsPanel({ region, theme, fleetAge, access }) {
       {/* ── Fleet age ────────────────────────── */}
       {ageEntries.length > 0 && (
         <div style={{ marginBottom: 10 }}>
-          <span style={sec}>Fleet Age · MW-weighted avg</span>
+          <span style={sec}>Fleet age (MW-weighted average)</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {ageEntries.map(c => (
               <div key={c.iso}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                   <span style={{ fontSize: '0.6rem', color: t.lblRow }}>{c.iso}</span>
                   <span style={{ fontSize: '0.6rem', color: t.muted, fontVariantNumeric: 'tabular-nums' }}>
-                    {c.age.toFixed(0)} yrs
-                    {c.oldest && <span style={{ opacity: 0.6 }}> · oldest {c.oldest}</span>}
+                    {c.age.toFixed(0)} years
+                    {c.oldest && <span style={{ opacity: 0.6 }}>, oldest {c.oldest}</span>}
                   </span>
                 </div>
                 <div style={{ height: 4, borderRadius: 2, backgroundColor: 'rgba(128,160,192,0.1)', overflow: 'hidden' }}>
@@ -209,16 +206,16 @@ export default function StatsPanel({ region, theme, fleetAge, access }) {
         if (!withAccess.length) return null;
         return (
           <div style={{ marginBottom: 10 }}>
-            <span style={sec}>Electricity Access · Total %</span>
+            <span style={sec}>Electricity access (% of population)</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {withAccess.map(c => {
                 const val = access.countries[c.iso].total;
-                const color = val < 30 ? '#B83838' : val < 75 ? '#D4A820' : '#4A9E6A';
+                const color = '#3887C4';
                 return (
                   <div key={c.iso}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                       <span style={{ fontSize: '0.6rem', color: t.lblRow }}>{c.iso}</span>
-                      <span style={{ fontSize: '0.6rem', fontWeight: 700, color }}>{val}%</span>
+                      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: t.lbl, fontVariantNumeric: 'tabular-nums' }}>{val}%</span>
                     </div>
                     <div style={{ height: 4, borderRadius: 2, backgroundColor: 'rgba(128,160,192,0.1)', overflow: 'hidden' }}>
                       <div style={{ width: `${val}%`, height: '100%', backgroundColor: color, opacity: 0.75, borderRadius: 2 }} />

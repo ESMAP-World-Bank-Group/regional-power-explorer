@@ -39,7 +39,7 @@ export default function ContactPage() {
 
         {/* Back */}
         <div style={{ marginBottom: 28 }}>
-          <Link to="/" style={{ fontSize: '0.65rem', color: t.muted, letterSpacing: '1px' }}>
+          <Link to="/" style={{ fontSize: '0.65rem', color: t.muted }}>
             ← Back to map
           </Link>
         </div>
@@ -67,10 +67,9 @@ export default function ContactPage() {
           background: t.isDark ? 'rgba(252,196,25,0.045)' : 'rgba(252,196,25,0.05)',
           fontSize: '0.68rem', color: t.muted, lineHeight: 1.6,
         }}>
-          <span aria-hidden="true" style={{ marginRight: 6 }}>⚠</span>
           Open data, not always up to date.{' '}
           <Link to="/about#limitations" style={{ color: 'rgba(74,143,204,0.88)', textDecoration: 'none', fontWeight: 600 }}>
-            See Limitations &amp; Disclaimer
+            See limitations and disclaimer
           </Link>
         </div>
 
@@ -116,7 +115,7 @@ export default function ContactPage() {
                     padding: '7px 18px', borderRadius: 5, border: '1px solid rgba(74,143,204,0.4)',
                     backgroundColor: 'rgba(74,143,204,0.14)',
                     color: !req.trim() ? t.muted : 'rgba(74,143,204,0.95)',
-                    fontSize: '0.65rem', fontWeight: 700,
+                    fontSize: '0.65rem', fontWeight: 600, fontFamily: 'inherit',
                     cursor: !req.trim() ? 'default' : 'pointer',
                   }}
                 >
@@ -131,7 +130,7 @@ export default function ContactPage() {
 
         {/* Feedback form */}
         <div>
-          <div style={{ fontSize: '0.44rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', marginBottom: 14 }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, marginBottom: 14 }}>
             Questions or feedback
           </div>
           {status === 'sent' ? (
@@ -163,7 +162,7 @@ export default function ContactPage() {
                 onBlur={e => e.target.style.borderColor = t.panelBorder}
               />
               <div style={{ fontSize: '0.58rem', color: t.lblMuted, marginTop: 6 }}>
-                Or write directly: Maelle Baronnet ·{' '}
+                Or write directly to Maelle Baronnet,{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`}
                   style={{ color: 'rgba(74,143,204,0.7)', textDecoration: 'none' }}
                   onMouseOver={e => e.currentTarget.style.textDecoration = 'underline'}
@@ -180,7 +179,7 @@ export default function ContactPage() {
                   border: '1px solid rgba(74,143,204,0.35)',
                   backgroundColor: 'rgba(74,143,204,0.12)',
                   color: !msg.trim() ? t.muted : 'rgba(74,143,204,0.9)',
-                  fontSize: '0.65rem', fontWeight: 600, cursor: !msg.trim() ? 'default' : 'pointer',
+                  fontSize: '0.65rem', fontWeight: 600, fontFamily: 'inherit', cursor: !msg.trim() ? 'default' : 'pointer',
                   transition: 'opacity 0.15s',
                 }}
               >

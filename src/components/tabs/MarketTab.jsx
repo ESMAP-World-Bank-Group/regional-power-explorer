@@ -105,19 +105,16 @@ export default function MarketTab({ iso, theme }) {
   // reads as a tab set even with just one entry, and more (e.g.
   // "Consumption") can be added to SUB_TABS without restyling.
   const subTabBtnStyle = active => ({
-    fontSize: '0.56rem', letterSpacing: '0.5px', textTransform: 'uppercase', fontWeight: active ? 700 : 400,
+    fontSize: '0.66rem', fontWeight: active ? 700 : 400,
     padding: '0 2px 7px', cursor: 'pointer', fontFamily: 'inherit',
     background: 'none', border: 'none', borderBottom: `2px solid ${active ? 'rgba(74,143,204,0.9)' : 'transparent'}`,
-    color: active ? t.lbl : t.lblMuted,
-  });
+    color: active ? t.lbl : t.lblMuted });
 
   const toggleBtnStyle = active => ({
-    fontSize: '0.55rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-    padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+    fontSize: '0.64rem', padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
     border: `1px solid ${active ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
     backgroundColor: active ? 'rgba(74,143,204,0.1)' : 'transparent',
-    color: active ? t.lbl : t.lblMuted,
-  });
+    color: active ? t.lbl : t.lblMuted });
 
   const selectStyle = {
     flex: 1, fontSize: '0.6rem', padding: '3px 6px', borderRadius: 4, fontFamily: 'inherit',
@@ -173,7 +170,7 @@ export default function MarketTab({ iso, theme }) {
     downloadBlob([header, ...rows].join('\n'), `market_${dataKey}_${granularity}_${exportScope}_${iso}.csv`, 'text/csv');
   };
 
-  const kpi1Label = `Average · ${rangeLabel(granularity, periodStart, periodEnd)}`;
+  const kpi1Label = `Average, ${rangeLabel(granularity, periodStart, periodEnd)}`;
 
   return (
     <div>
@@ -216,7 +213,7 @@ export default function MarketTab({ iso, theme }) {
 
           {/* Range nav — From/To, each constrained by the other's current value */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
-            <span style={{ fontSize: '0.5rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '0.5px' }}>From</span>
+            <span style={{ fontSize: '0.64rem', color: t.lblMuted }}>From</span>
             <select
               value={periodStart ?? ''}
               onChange={e => { setPeriodStart(e.target.value); setTip(null); }}
@@ -226,7 +223,7 @@ export default function MarketTab({ iso, theme }) {
                 <option key={p} value={p}>{periodOptionLabel(granularity, p)}</option>
               ))}
             </select>
-            <span style={{ fontSize: '0.5rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '0.5px' }}>To</span>
+            <span style={{ fontSize: '0.64rem', color: t.lblMuted }}>To</span>
             <select
               value={periodEnd ?? ''}
               onChange={e => { setPeriodEnd(e.target.value); setTip(null); }}
@@ -241,8 +238,8 @@ export default function MarketTab({ iso, theme }) {
           {/* KPI cards */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 14 }}>
             <KpiCard label={kpi1Label} value={fmtValue(stats?.avg)} unit={unit}
-              sub={stats ? `Min ${fmtValue(stats.min)} · Max ${fmtValue(stats.max)}` : 'No data'} t={t} />
-            <KpiCard label="Latest Price" value={fmtValue(latestHourly?.value)} unit={unit}
+              sub={stats ? `Min ${fmtValue(stats.min)}, max ${fmtValue(stats.max)}` : 'No data'} t={t} />
+            <KpiCard label="Latest price" value={fmtValue(latestHourly?.value)} unit={unit}
               sub={latestHourly ? hourTimestampLabel(latestHourly.ts) : 'No data'} t={t} />
           </div>
 
@@ -276,17 +273,17 @@ export default function MarketTab({ iso, theme }) {
 
           {/* CSV download */}
           <div style={{ marginTop: 16, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-            <span style={{ fontSize: '0.47rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 7 }}>
-              Export Data
+            <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 7 }}>
+              Export data
             </span>
             <div style={{ display: 'flex', gap: 4, marginBottom: 7 }}>
-              <button onClick={() => setExportScope('selected')} style={toggleBtnStyle(exportScope === 'selected')}>Selected Range</button>
-              <button onClick={() => setExportScope('full')} style={toggleBtnStyle(exportScope === 'full')}>Full Range</button>
+              <button onClick={() => setExportScope('selected')} style={toggleBtnStyle(exportScope === 'selected')}>Selected range</button>
+              <button onClick={() => setExportScope('full')} style={toggleBtnStyle(exportScope === 'full')}>Full range</button>
             </div>
             <p style={{ fontSize: '0.46rem', color: t.lblMuted, margin: '0 0 7px' }}>
               {exportScope === 'full' && periods.length
-                ? `Full range · ${periodOptionLabel(granularity, periods[0])} – ${periodOptionLabel(granularity, periods[periods.length - 1])}`
-                : `Selected range · ${rangeLabel(granularity, periodStart, periodEnd)}`}
+                ? `Full range, ${periodOptionLabel(granularity, periods[0])} to ${periodOptionLabel(granularity, periods[periods.length - 1])}`
+                : `Selected range, ${rangeLabel(granularity, periodStart, periodEnd)}`}
             </p>
             <button style={dlBtnStyle} onClick={handleDownload}>{series.toUpperCase()} {GRANULARITY_LABEL[granularity]} CSV</button>
           </div>

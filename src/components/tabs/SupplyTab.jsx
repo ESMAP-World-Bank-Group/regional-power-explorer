@@ -441,12 +441,10 @@ export default function SupplyTab({ iso, theme }) {
       <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
         {[['generation', 'Generation'], ['capacity', 'Capacity']].map(([v, lbl]) => (
           <button key={v} onClick={() => { setView(v); setHiddenFuels(new Set()); setSupplyTip(null); }} style={{
-            fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-            padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+            fontSize: '0.62rem', padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
             border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
             backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
-            color: view === v ? t.lbl : t.lblMuted,
-          }}>{lbl}</button>
+            color: view === v ? t.lbl : t.lblMuted }}>{lbl}</button>
         ))}
       </div>
     );
@@ -536,11 +534,10 @@ export default function SupplyTab({ iso, theme }) {
       return (
         <div title={statusTip} style={{ fontSize: '0.62rem', lineHeight: 1.55, color: t.lblMuted }}>
           <span style={{
-            display: 'inline-block', fontSize: '0.42rem', fontWeight: 700,
-            letterSpacing: '0.5px', textTransform: 'uppercase', padding: '2px 6px',
+            display: 'inline-block', fontSize: '0.62rem', fontWeight: 600,
+            padding: '2px 6px',
             borderRadius: 3, marginBottom: 6,
-            background: t.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)', color: t.lblMuted,
-          }}>{badge}</span>
+            background: t.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)', color: t.lblMuted }}>{badge}</span>
         </div>
       );
     }
@@ -663,16 +660,16 @@ export default function SupplyTab({ iso, theme }) {
       {supplySection}
 
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, marginTop: 16, paddingTop: 12 }}>
-        <span style={{ fontSize: '0.45rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 8 }}>
-          Cross-border Flows
+        <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 8 }}>
+          Cross-border flows
         </span>
         {tradeSection}
       </div>
 
       {(supplyData?.generation || tradeData) && (
         <div style={{ marginTop: 16, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-          <span style={{ fontSize: '0.47rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 7 }}>
-            Export Data
+          <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 7 }}>
+            Export data
           </span>
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {supplyData?.generation && (

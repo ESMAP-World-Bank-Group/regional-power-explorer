@@ -168,9 +168,8 @@ export default function ZoningTab({ iso, theme, regionId, nZones, onSelectZones 
   const available = index?.[iso] || [];
 
   const sec = {
-    fontSize: '0.45rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 5,
-  };
+    fontSize: '0.62rem', fontWeight: 600,
+    color: t.lblMuted, display: 'block', marginBottom: 5 };
 
   if (!index) return <div style={{ fontSize: '0.6rem', color: t.muted }}>Loading…</div>;
 

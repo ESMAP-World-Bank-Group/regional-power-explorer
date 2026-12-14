@@ -127,12 +127,10 @@ export default function Navbar() {
     borderRadius: 5, padding: '3px 10px',
     cursor: 'pointer',
     color: active ? t.lbl : t.lblMuted,
-    fontSize: '0.68rem', letterSpacing: '1px',
-    textTransform: 'uppercase', fontFamily: 'inherit',
+    fontSize: '0.68rem', fontFamily: 'inherit',
     textDecoration: 'none',
     display: 'inline-flex', alignItems: 'center',
-    transition: 'border-color 0.2s, color 0.2s',
-  });
+    transition: 'border-color 0.2s, color 0.2s' });
 
   return (
     <div style={{
@@ -146,12 +144,9 @@ export default function Navbar() {
       {/* Left: logo + breadcrumb */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
         <Link to="/" style={{
-          fontSize: '0.7rem', fontWeight: 700, letterSpacing: '2px',
-          color: t.muted, textTransform: 'uppercase',
-          display: 'flex', alignItems: 'center', gap: 8,
+          fontSize: '0.78rem', fontWeight: 600, color: t.lbl, display: 'flex', alignItems: 'center', gap: 8,
           fontFamily: "'Open Sans', system-ui, sans-serif",
-          flexShrink: 0,
-        }}>
+          flexShrink: 0 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             <circle cx="12" cy="12" r="10"/>
@@ -161,17 +156,14 @@ export default function Navbar() {
           </svg>
           {isMobile
             ? <span style={{ fontWeight: 400 }}>Explorer</span>
-            : <>Regional Power <span style={{ fontWeight: 400 }}>Explorer</span></>
+            : <>Regional Power Explorer</>
           }
         </Link>
         {!isMobile && (
           <span style={{
-            fontSize: '0.48rem', fontWeight: 700, letterSpacing: '1.5px',
-            color: 'rgba(74,143,204,0.7)', textTransform: 'uppercase',
-            border: '1px solid rgba(74,143,204,0.3)', borderRadius: 3,
-            padding: '1px 5px', lineHeight: 1,
-          }}>
-            Beta
+            fontSize: '0.62rem', fontWeight: 600, color: 'rgba(74,143,204,0.7)', border: '1px solid rgba(74,143,204,0.3)', borderRadius: 3,
+            padding: '1px 5px', lineHeight: 1 }}>
+            Pilot
           </span>
         )}
         {crumb && (
@@ -260,7 +252,7 @@ export default function Navbar() {
               }}>
                 {epmAvailable ? (
                   <span style={{ color: t.lbl, fontWeight: 600, display: 'block' }}>
-                    EPM View · Capacity Expansion Results
+                    EPM View: capacity expansion results
                   </span>
                 ) : (
                   <>
@@ -277,7 +269,7 @@ export default function Navbar() {
         {/* Data Sources — desktop only */}
         {!isMobile && (
           <Link to="/about" style={navBtn(location.pathname === '/about')}>
-            Data Sources
+            Data sources
           </Link>
         )}
 

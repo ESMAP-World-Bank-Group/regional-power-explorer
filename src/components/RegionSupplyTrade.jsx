@@ -334,10 +334,8 @@ function legendBtn(key, color, label, hidden, onToggle, t, dashed) {
 
 function SideLegend({ t, onAll, onNone, children }) {
   const mini = {
-    fontSize: '0.42rem', letterSpacing: '0.3px', textTransform: 'uppercase',
-    padding: '1px 5px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
-    border: `1px solid ${t.panelBorder}`, background: 'transparent', color: t.lblMuted,
-  };
+    fontSize: '0.62rem', padding: '1px 5px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+    border: `1px solid ${t.panelBorder}`, background: 'transparent', color: t.lblMuted };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {(onAll || onNone) && (
@@ -352,9 +350,8 @@ function SideLegend({ t, onAll, onNone, children }) {
 }
 
 const secStyle = t => ({
-  fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-  color: t.lblMuted, textTransform: 'uppercase', marginBottom: 7, display: 'block',
-});
+  fontSize: '0.64rem', fontWeight: 600,
+  color: t.lblMuted, marginBottom: 7, display: 'block' });
 const tipRow = (t, color, label, val) => (
   <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 1 }}>
     {color && <span style={{ width: 6, height: 6, borderRadius: 1, background: color, flexShrink: 0 }} />}
@@ -436,12 +433,10 @@ export default function RegionSupplyTrade({ region, theme }) {
 
   const toggleBtn = (v, lbl) => (
     <button key={v} onClick={() => { setView(v); setHiddenFuels(new Set()); }} style={{
-      fontSize: '0.47rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-      padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+      fontSize: '0.62rem', padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
       border: `1px solid ${view === v ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
       backgroundColor: view === v ? 'rgba(74,143,204,0.1)' : 'transparent',
-      color: view === v ? t.lbl : t.lblMuted,
-    }}>{lbl}</button>
+      color: view === v ? t.lbl : t.lblMuted }}>{lbl}</button>
   );
 
   // supply tooltip

@@ -114,7 +114,7 @@ export default function MetaRegionPage({ region }) {
         }
         .meta-cluster-unit {
           font-size: 8px; color: rgba(255,255,255,0.7);
-          text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px;
+          margin-top: 1px;
         }
         .meta-cluster-label {
           position: absolute; bottom: -18px; left: 50%;
@@ -147,9 +147,9 @@ export default function MetaRegionPage({ region }) {
         }}>
           ← All regions
         </Link>
-        <div style={{ fontSize: '0.45rem', letterSpacing: '2px', fontWeight: 700,
-          color: t.lblMuted, textTransform: 'uppercase', marginBottom: 3 }}>
-          UN Grouping
+        <div style={{ fontSize: '0.62rem', fontWeight: 600,
+          color: t.lblMuted, marginBottom: 3 }}>
+          UN grouping
         </div>
         <div style={{ fontSize: '1rem', fontWeight: 700, color: t.text, marginBottom: 6, lineHeight: 1.15 }}>
           Small Island<br />Developing States
@@ -171,7 +171,7 @@ export default function MetaRegionPage({ region }) {
               onMouseLeave={e => e.currentTarget.style.backgroundColor = `${clusterColor}12`}
             >
               <span>{sub.name.replace(' SIDS', '')}</span>
-              <span style={{ color: t.lblMuted, fontSize: '0.58rem' }}>{sub.countries.length} countries →</span>
+              <span style={{ color: t.lblMuted, fontSize: '0.58rem' }}>{sub.countries.length} countries</span>
             </button>
           ))}
         </div>

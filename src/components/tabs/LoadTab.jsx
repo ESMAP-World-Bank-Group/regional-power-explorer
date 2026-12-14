@@ -255,9 +255,8 @@ function AnnualDemand({ iso, theme }) {
   const hasEntsoe = ENTSOE_ISO3.has(iso);
 
   const sec = {
-    fontSize: '0.45rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', marginBottom: 6, display: 'block',
-  };
+    fontSize: '0.62rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 6, display: 'block' };
 
   const legend = (color, dash, label) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -272,7 +271,7 @@ function AnnualDemand({ iso, theme }) {
   return (
     <div>
       {/* ── Total demand ─────────────────────── */}
-      <span style={sec}>Electricity Demand</span>
+      <span style={sec}>Electricity demand</span>
 
       {loading && <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>Loading…</p>}
       {!loading && (error || historical.length === 0) && (
@@ -284,8 +283,8 @@ function AnnualDemand({ iso, theme }) {
           {/* KPI row */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, marginBottom: 8 }}>
             <div style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-              <div style={{ fontSize: '0.42rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 2 }}>
-                Annual Demand
+              <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
+                Annual demand
               </div>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
                 {lastTWh != null ? `${fmtTWh(lastTWh)} TWh` : '—'}
@@ -293,8 +292,8 @@ function AnnualDemand({ iso, theme }) {
               <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{lastYear}</div>
             </div>
             <div style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-              <div style={{ fontSize: '0.42rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 2 }}>
-                Peak Demand
+              <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
+                Peak demand
               </div>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
                 {peakGW != null ? `${peakEstimated ? '~' : ''}${peakGW} GW` : '—'}
@@ -361,12 +360,12 @@ function AnnualDemand({ iso, theme }) {
 
       {/* ── Daily load profile ────────────────── */}
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 10 }}>
-        <span style={sec}>Daily Load Profile</span>
+        <span style={sec}>Daily load profile</span>
         {hasEntsoe ? (
           <>
             <ProfileChart profile={PROFILE_EUROPEAN} color="#74C0FC" t={t} />
             <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic', lineHeight: 1.5 }}>
-              Typical weekday · ENTSO-E shape
+              Typical weekday, ENTSO-E shape
             </p>
           </>
         ) : (
@@ -436,12 +435,10 @@ function RealTimeConsumption({ iso, theme, marketData }) {
   }, [block]);
 
   const toggleBtnStyle = active => ({
-    fontSize: '0.55rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-    padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
+    fontSize: '0.64rem', padding: '3px 8px', borderRadius: 3, cursor: 'pointer', fontFamily: 'inherit',
     border: `1px solid ${active ? 'rgba(74,143,204,0.6)' : t.panelBorder}`,
     backgroundColor: active ? 'rgba(74,143,204,0.1)' : 'transparent',
-    color: active ? t.lbl : t.lblMuted,
-  });
+    color: active ? t.lbl : t.lblMuted });
 
   const selectStyle = {
     flex: 1, fontSize: '0.6rem', padding: '3px 6px', borderRadius: 4, fontFamily: 'inherit',
@@ -493,7 +490,7 @@ function RealTimeConsumption({ iso, theme, marketData }) {
 
   if (!block) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No data</p>;
 
-  const kpi1Label = `Average · ${rangeLabel(granularity, periodStart, periodEnd)}`;
+  const kpi1Label = `Average, ${rangeLabel(granularity, periodStart, periodEnd)}`;
 
   return (
     <div>
@@ -507,7 +504,7 @@ function RealTimeConsumption({ iso, theme, marketData }) {
 
       {/* Range nav — From/To, each constrained by the other's current value */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
-        <span style={{ fontSize: '0.5rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '0.5px' }}>From</span>
+        <span style={{ fontSize: '0.64rem', color: t.lblMuted }}>From</span>
         <select
           value={periodStart ?? ''}
           onChange={e => { setPeriodStart(e.target.value); setTip(null); }}
@@ -517,7 +514,7 @@ function RealTimeConsumption({ iso, theme, marketData }) {
             <option key={p} value={p}>{periodOptionLabel(granularity, p)}</option>
           ))}
         </select>
-        <span style={{ fontSize: '0.5rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '0.5px' }}>To</span>
+        <span style={{ fontSize: '0.64rem', color: t.lblMuted }}>To</span>
         <select
           value={periodEnd ?? ''}
           onChange={e => { setPeriodEnd(e.target.value); setTip(null); }}
@@ -532,8 +529,8 @@ function RealTimeConsumption({ iso, theme, marketData }) {
       {/* KPI cards */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 14 }}>
         <KpiCard label={kpi1Label} value={fmtValue(stats?.avg)} unit={unit}
-          sub={stats ? `Min ${fmtValue(stats.min)} · Max ${fmtValue(stats.max)}` : 'No data'} t={t} />
-        <KpiCard label="Latest Consumption" value={fmtValue(latestHourly?.value)} unit={unit}
+          sub={stats ? `Min ${fmtValue(stats.min)}, max ${fmtValue(stats.max)}` : 'No data'} t={t} />
+        <KpiCard label="Latest consumption" value={fmtValue(latestHourly?.value)} unit={unit}
           sub={latestHourly ? hourTimestampLabel(latestHourly.ts) : 'No data'} t={t} />
       </div>
 
@@ -556,19 +553,19 @@ function RealTimeConsumption({ iso, theme, marketData }) {
 
       {/* CSV download */}
       <div style={{ marginTop: 16, borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-        <span style={{ fontSize: '0.47rem', letterSpacing: '2px', fontWeight: 700, color: t.lblMuted, textTransform: 'uppercase', display: 'block', marginBottom: 7 }}>
-          Export Data
+        <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.lblMuted, display: 'block', marginBottom: 7 }}>
+          Export data
         </span>
         <div style={{ display: 'flex', gap: 4, marginBottom: 7 }}>
-          <button onClick={() => setExportScope('selected')} style={toggleBtnStyle(exportScope === 'selected')}>Selected Range</button>
-          <button onClick={() => setExportScope('full')} style={toggleBtnStyle(exportScope === 'full')}>Full Range</button>
+          <button onClick={() => setExportScope('selected')} style={toggleBtnStyle(exportScope === 'selected')}>Selected range</button>
+          <button onClick={() => setExportScope('full')} style={toggleBtnStyle(exportScope === 'full')}>Full range</button>
         </div>
         <p style={{ fontSize: '0.46rem', color: t.lblMuted, margin: '0 0 7px' }}>
           {exportScope === 'full' && periods.length
-            ? `Full range · ${periodOptionLabel(granularity, periods[0])} – ${periodOptionLabel(granularity, periods[periods.length - 1])}`
-            : `Selected range · ${rangeLabel(granularity, periodStart, periodEnd)}`}
+            ? `Full range, ${periodOptionLabel(granularity, periods[0])} to ${periodOptionLabel(granularity, periods[periods.length - 1])}`
+            : `Selected range, ${rangeLabel(granularity, periodStart, periodEnd)}`}
         </p>
-        <button style={dlBtnStyle} onClick={handleDownload}>Real-Time Consumption {GRANULARITY_LABEL[granularity]} CSV</button>
+        <button style={dlBtnStyle} onClick={handleDownload}>Real-time consumption, {GRANULARITY_LABEL[granularity]} CSV</button>
       </div>
     </div>
   );
@@ -596,11 +593,10 @@ export default function LoadTab({ iso, theme }) {
   const hasRtCons = !!Object.keys(marketData?.rt_cons?.hourly || {}).length;
 
   const subTabBtnStyle = active => ({
-    fontSize: '0.56rem', letterSpacing: '0.5px', textTransform: 'uppercase', fontWeight: active ? 700 : 400,
+    fontSize: '0.66rem', fontWeight: active ? 700 : 400,
     padding: '0 2px 7px', cursor: 'pointer', fontFamily: 'inherit',
     background: 'none', border: 'none', borderBottom: `2px solid ${active ? 'rgba(74,143,204,0.9)' : 'transparent'}`,
-    color: active ? t.lbl : t.lblMuted,
-  });
+    color: active ? t.lbl : t.lblMuted });
 
   return (
     <div>

@@ -10,7 +10,7 @@ import { niceTicks, fmtValue, WHISKER_COLOR } from './chartHelpers';
 export function KpiCard({ label, value, unit, sub, t }) {
   return (
     <div style={{ padding: '8px 10px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-      <div style={{ fontSize: '0.5rem', color: t.lblMuted, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: 4 }}>
+      <div style={{ fontSize: '0.64rem', color: t.lblMuted, marginBottom: 4 }}>
         {label}
       </div>
       <div style={{ fontSize: '1.08rem', fontWeight: 700, color: t.lbl, lineHeight: 1 }}>

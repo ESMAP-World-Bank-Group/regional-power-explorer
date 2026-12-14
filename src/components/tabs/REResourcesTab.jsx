@@ -97,7 +97,7 @@ function Cards({ items, t }) {
           padding: '6px 8px', borderRadius: 5,
           backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}`,
         }}>
-          <div style={{ fontSize: '0.42rem', color: t.lblMuted, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 2 }}>{label}</div>
+          <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>{label}</div>
           <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>{value ?? '—'}</div>
           <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{unit}</div>
         </div>
@@ -148,9 +148,8 @@ export default function REResourcesTab({ iso, theme }) {
   }, [iso]);
 
   const sec = {
-    fontSize: '0.45rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', marginBottom: 6, display: 'block',
-  };
+    fontSize: '0.62rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 6, display: 'block' };
   const note = { fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' };
   const caption = { fontSize: '0.44rem', color: t.lblMuted, fontStyle: 'italic', margin: '3px 0 0', lineHeight: 1.5 };
   const link = (href, text) => (
@@ -190,7 +189,7 @@ export default function REResourcesTab({ iso, theme }) {
           </div>
 
           {/* ── Solar ─────────────────────────────── */}
-          <span style={sec}>Solar Resource</span>
+          <span style={sec}>Solar resource</span>
           {solar ? (
             <>
               <Cards t={t} items={[
@@ -200,7 +199,7 @@ export default function REResourcesTab({ iso, theme }) {
                 { label: 'PV CF', value: `${solar.pvCapacityFactorPct}%`, unit: 'capacity factor' },
               ]} />
               <p style={{ ...caption, marginBottom: 10 }}>
-                Best 10%: PVOUT ≥ {solar.pvout.p90} kWh/kWp/yr · median {solar.pvout.median}
+                Best 10%: PVOUT ≥ {solar.pvout.p90} kWh/kWp/yr, median {solar.pvout.median}
               </p>
             </>
           ) : (
@@ -219,7 +218,7 @@ export default function REResourcesTab({ iso, theme }) {
 
           {/* ── Wind ──────────────────────────────── */}
           <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 12 }}>
-            <span style={sec}>Wind Resource</span>
+            <span style={sec}>Wind resource</span>
             {wind ? (
               <>
                 <Cards t={t} items={[
@@ -234,7 +233,7 @@ export default function REResourcesTab({ iso, theme }) {
             )}
             {monthly?.windSpeed100m && (
               <>
-                <span style={{ ...sec, marginBottom: 4, marginTop: 4 }}>Monthly Wind Speed @ 100m</span>
+                <span style={{ ...sec, marginBottom: 4, marginTop: 4 }}>Monthly wind speed at 100 m</span>
                 <LineChart data={monthly.windSpeed100m} color="#90AAC4" yUnit="m/s" t={t} />
               </>
             )}
@@ -245,7 +244,7 @@ export default function REResourcesTab({ iso, theme }) {
                 monthly && `Monthly shape: NASA POWER, ${monthly.points} ${monthly.points === 1 ? 'point' : 'points'}, scaled to the annual averages`,
               ].filter(Boolean).join('. ')}>
               {link('https://globalwindatlas.info', 'Global Wind Atlas')}
-              {monthly && <> · {link('https://power.larc.nasa.gov', 'NASA POWER')}</>}
+              {monthly && <>, {link('https://power.larc.nasa.gov', 'NASA POWER')}</>}
             </p>
           </div>
         </>

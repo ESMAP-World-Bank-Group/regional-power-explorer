@@ -25,7 +25,7 @@ function KpiCard({ label, value, accent, title, t }) {
       padding: '7px 10px', borderRadius: 5,
       backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}`,
     }}>
-      <div style={{ fontSize: '0.45rem', color: t.lblMuted, letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: 3 }}>
+      <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 3 }}>
         {label}
       </div>
       <div style={{ fontSize: '0.95rem', fontWeight: 700, color: accent || t.lbl, lineHeight: 1 }}>
@@ -38,9 +38,8 @@ function KpiCard({ label, value, accent, title, t }) {
 export default function CapacityChart({ capacity, region, theme, source = 'osm', tariffs, access, plantCount, tradeSnapshot }) {
   const t = getT(theme);
   const sec = {
-    fontSize: '0.5rem', letterSpacing: '2px', fontWeight: 700,
-    color: t.lblMuted, textTransform: 'uppercase', marginBottom: 7, display: 'block',
-  };
+    fontSize: '0.64rem', fontWeight: 600,
+    color: t.lblMuted, marginBottom: 7, display: 'block' };
 
   if (!capacity) return (
     <p style={{ fontSize: '0.7rem', color: t.muted, fontStyle: 'italic' }}>Loading…</p>
@@ -96,36 +95,33 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
     <div>
       {/* ── KPI cards ─────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 16 }}>
-        <KpiCard label="Total Capacity" value={`${(totalMW / 1000).toFixed(1)} GW`} t={t} />
-        <KpiCard label="RE Share"       value={reShare !== null ? `${reShare}%` : '—'} accent="#3887C4" t={t} />
-        <KpiCard label="Countries"      value={region.countries.length} t={t} />
-        {plantCount != null && <KpiCard label="Plants"        value={plantCount} t={t} />}
-        <KpiCard label="Fuel Types"     value={fuelsWithData.length} t={t} />
+        <KpiCard label="Total capacity" value={`${(totalMW / 1000).toFixed(1)} GW`} t={t} />
+        <KpiCard label="RE share"       value={reShare !== null ? `${reShare}%` : '—'} t={t} />
+        {plantCount != null && <KpiCard label="Plants"        value={plantCount.toLocaleString('en-US')} t={t} />}
       </div>
 
       {/* ── Cross-border integration snapshot (R1) ─────────────── */}
       {tradeSnapshot && (tradeSnapshot.withData > 0 || tradeSnapshot.isolated > 0) && (
         <div style={{ marginBottom: 16 }}>
-          <span style={sec}>Cross-border Integration</span>
+          <span style={sec}>Cross-border trade</span>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
             {tradeSnapshot.withData > 0 && (
-              <KpiCard label="With Trade Data" value={`${tradeSnapshot.withData}/${tradeSnapshot.total}`} t={t} />
+              <KpiCard label="With trade data" value={`${tradeSnapshot.withData}/${tradeSnapshot.total}`} t={t} />
             )}
             {tradeSnapshot.tradedGwh > 0 && (
               <KpiCard
-                label={`Electricity Traded${tradeSnapshot.tradeYear ? ` · ${tradeSnapshot.tradeYear}` : ''}`}
+                label={`Electricity traded${tradeSnapshot.tradeYear ? ` (${tradeSnapshot.tradeYear})` : ''}`}
                 value={tradeSnapshot.tradedGwh >= 1000
                   ? `${(tradeSnapshot.tradedGwh / 1000).toFixed(1)} TWh`
                   : `${Math.round(tradeSnapshot.tradedGwh)} GWh`}
-                accent="#3887C4"
                 title="Cross-border imports of member countries"
                 t={t}
               />
             )}
-            {tradeSnapshot.withData > 0 && <KpiCard label="Net Exporters" value={tradeSnapshot.netExp} accent="#2D7A45" t={t} />}
-            {tradeSnapshot.withData > 0 && <KpiCard label="Net Importers" value={tradeSnapshot.netImp} accent="#B8720A" t={t} />}
+            {tradeSnapshot.withData > 0 && <KpiCard label="Net exporters" value={tradeSnapshot.netExp} t={t} />}
+            {tradeSnapshot.withData > 0 && <KpiCard label="Net importers" value={tradeSnapshot.netImp} t={t} />}
             {tradeSnapshot.isolated > 0 && (
-              <KpiCard label="Not Interconnected" value={`${tradeSnapshot.isolated}/${tradeSnapshot.total}`} t={t} />
+              <KpiCard label="Not interconnected" value={`${tradeSnapshot.isolated}/${tradeSnapshot.total}`} t={t} />
             )}
           </div>
         </div>
@@ -134,7 +130,7 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
       {/* ── RE share bar ──────────────────────── */}
       {reShare !== null && (
         <div style={{ marginBottom: 16 }}>
-          <span style={sec}>RE Share · Installed Capacity</span>
+          <span style={sec}>Renewable share of capacity</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{
               flex: 1, height: 7, borderRadius: 3,
@@ -142,10 +138,10 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
             }}>
               <div style={{
                 width: `${reShare}%`, height: '100%',
-                background: 'linear-gradient(90deg, #1E9AF5, #52C860)', borderRadius: 3,
+                backgroundColor: '#3887C4', borderRadius: 3,
               }} />
             </div>
-            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#3887C4', minWidth: 38, textAlign: 'right' }}>
+            <span style={{ fontSize: '1rem', fontWeight: 700, color: t.lbl, minWidth: 38, textAlign: 'right' }}>
               {reShare}%
             </span>
           </div>
@@ -158,7 +154,7 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
       {/* ── Capacity donut ────────────────────── */}
       {totalMW > 0 ? (
         <div style={{ marginBottom: 16 }}>
-          <span style={sec}>Capacity Mix</span>
+          <span style={sec}>Capacity mix</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <svg width={88} height={88} viewBox="0 0 88 88" style={{ flexShrink: 0 }}>
               {arcs.map(({ fuel, start, end }) => (
@@ -203,28 +199,18 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
       {/* ── Tariff range ──────────────────────── */}
       {tMin !== null && tMax !== null && (
         <div style={{ marginBottom: 8 }}>
-          <span style={sec}>Electricity Tariffs · Residential</span>
-          <div style={{
-            height: 6, borderRadius: 3,
-            background: 'linear-gradient(90deg, #52C860, #D4A820, #B83838)',
-            marginBottom: 6,
-          }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <span>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4A9E6A' }}>
-                ${Math.round(tMin * 1000)}
+          <span style={sec}>Residential tariffs</span>
+          {[['Lowest', tMinIso, tMin], ['Highest', tMaxIso, tMax]].map(([lbl, iso, v]) => (
+            <div key={lbl} style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 3 }}>
+              <span style={{ fontSize: '0.6rem', color: t.lblMuted, width: 52 }}>{lbl}</span>
+              <span style={{ fontSize: '0.6rem', color: t.lblRow, flex: 1 }}>{iso}</span>
+              <span style={{ fontSize: '0.68rem', fontWeight: 600, color: t.lbl, fontVariantNumeric: 'tabular-nums' }}>
+                {Math.round(v * 1000)} USD/MWh
               </span>
-              <span style={{ fontSize: '0.5rem', color: t.lblMuted, marginLeft: 3 }}>{tMinIso}</span>
-            </span>
-            <span>
-              <span style={{ fontSize: '0.5rem', color: t.lblMuted, marginRight: 3 }}>{tMaxIso}</span>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#B83838' }}>
-                ${Math.round(tMax * 1000)}
-              </span>
-            </span>
-          </div>
+            </div>
+          ))}
           <p title={tariffs.source} style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-            USD/MWh, {tariffs.year}
+            Indicative, {tariffs.year}
           </p>
         </div>
       )}
@@ -233,19 +219,19 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
       {aMin !== null && (() => {
         const vals = region.countries.map(c => access.countries?.[c.iso]?.total).filter(v => v != null);
         const avg = Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
-        const color = avg < 30 ? '#B83838' : avg < 75 ? '#D4A820' : '#4A9E6A';
+        const color = '#3887C4';
         return (
           <div style={{ marginBottom: 8 }}>
-            <span style={sec}>Electricity Access · Regional Avg</span>
+            <span style={sec}>Electricity access, regional average</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <div style={{ flex: 1, height: 7, borderRadius: 3, backgroundColor: 'rgba(128,160,192,0.12)', overflow: 'hidden' }}>
                 <div style={{ width: `${avg}%`, height: '100%', backgroundColor: color, borderRadius: 3, opacity: 0.85 }} />
               </div>
-              <span style={{ fontSize: '1rem', fontWeight: 700, color, minWidth: 38, textAlign: 'right' }}>{avg}%</span>
+              <span style={{ fontSize: '1rem', fontWeight: 700, color: t.lbl, minWidth: 38, textAlign: 'right' }}>{avg}%</span>
             </div>
             <div style={{ marginTop: 4 }}>
               <span style={{ fontSize: '0.55rem', color: t.lblMuted }}>
-                Lowest: {aMinIso} {aMin}%
+                Lowest: {aMinIso}, {aMin}%
               </span>
             </div>
             <p style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 4, fontStyle: 'italic' }}>
