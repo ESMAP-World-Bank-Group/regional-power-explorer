@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brazil Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Brazil Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,103 +63,312 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Brazil</div>
-    <div class="doc-sub">~200 GW installed &middot; hydro ~55% of capacity &middot; Itaipu 14,000 MW &middot; Belo Monte 11,233 MW &middot; ONS/CCEE/ANEEL &middot; free market opening to all consumers</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~200 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~83%</div><div class="kpi-lbl">Renewable generation</div></div>
-    <div class="kpi"><div class="kpi-val">~708 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">99.8%</div><div class="kpi-lbl">Electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Brazilian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">261 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">751 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">87%</div><div class="kpi-lbl">Renewables share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">20%</div><div class="kpi-lbl">Wind and solar output curtailed (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Brazil runs the largest and most institutionally developed power system in the southern hemisphere. Roughly <strong>200 GW</strong> of installed capacity serve a continental system operated as a single synchronised machine by the <strong>Operador Nacional do Sistema El&eacute;trico (ONS)</strong>, tied together by one of the longest high-voltage transmission networks in the world, including &plusmn;800 kV HVDC links carrying Amazonian hydropower more than 2,000 km to the load centres of the southeast.</p>
-    <p>The defining shift of the last decade is compositional rather than one of scale. Hydropower, long above 80% of generation, has fallen to roughly 55&ndash;60% as wind and solar have grown explosively, concentrated in the Northeast and South. Brazil now generates about <strong>83% of its electricity from renewables</strong>, a share few large economies approach, and gas and coal function largely as dry-season and reliability backstops rather than baseload.</p>
-    <p>That success has produced its own problem. Wind and solar were built faster than the transmission to evacuate them, and since 2023 the Northeast has seen recurrent <strong>curtailment</strong> of renewable output, with generators disputing compensation for constrained-off energy. Transmission auctions have responded with record volumes, but the lag between generation and grid remains the system's binding constraint.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (utility + DG)</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Oil</span>
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~200 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ANEEL/SIGA; ONS; EPE Plano Decenal; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Itaipu: 14,000 MW</strong>Binational with Paraguay on the Paran&aacute;; 20 units, half owned by each country; the construction debt was retired in 2023, and Annex C of the 1973 Treaty has been under renegotiation since, with the tariff and the terms of Paraguay's surplus sales the central issues</div>
-        <div class="stat-item"><strong>Belo Monte: 11,233 MW</strong>Xingu River, Par&aacute;; nominally Brazil's second-largest plant, but a run-of-river design whose firm output is far below nameplate; the subject of prolonged litigation over hydrological flow and indigenous rights</div>
-        <div class="stat-item"><strong>Northeast renewable cluster</strong>Bahia, Rio Grande do Norte, Piau&iacute; and Cear&aacute; host the bulk of Brazil's wind and utility solar; the region regularly generates more than it can export, and curtailment there is now a standing commercial dispute</div>
-        <div class="stat-item"><strong>Distributed generation: >30 GW</strong>Rooftop and small-scale solar grew under net metering faster than any other segment; Law 14.300/2022 set a transition schedule for the grid charges these systems had been exempt from</div>
-        <div class="stat-item"><strong>Angra 1 &amp; 2: ~2,000 MW</strong>Brazil's only nuclear plants, at Angra dos Reis; Angra 3 has been suspended and restarted repeatedly since the 1980s and its completion remains an open decision</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Brazil is the largest economy in Latin America, with about 213 million people in 2025. It produces oil and gas offshore, but most of its electricity comes from large hydropower plants linked into one national grid, the National Interconnected System (SIN). After the 2001 drought and rationing, the 2004 sector model introduced auctions of long-term contracts for new plants. Since 2015 wind farms, mostly in the Northeast, and solar plants, two thirds of them on rooftops and other small sites, have added about 92 GW. Law 15.269 of November 2025 opens the market to all consumers by 2028.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>MME and EPE:</strong> The Ministry of Mines and Energy sets policy; the Empresa de Pesquisa Energ&eacute;tica does the planning, publishing the ten-year expansion plan (PDE) that frames auction volumes.</li>
-      <li><strong>ANEEL:</strong> The regulator, responsible for tariffs, concessions, quality standards and the auction rules for both generation and transmission.</li>
-      <li><strong>ONS:</strong> Dispatches the national interconnected system (SIN) centrally on a cost-based merit order computed by hydrothermal optimisation models, not by generator bids. This is the structural feature that most distinguishes Brazil from the bid-based markets of Chile or Colombia.</li>
-      <li><strong>CCEE:</strong> Clears and settles contracts, and runs the short-term market at the PLD settlement price.</li>
-      <li><strong>Regulated (ACR) and free (ACL) markets:</strong> Captive consumers buy from distributors through regulated auctions; large consumers buy bilaterally in the free market. Eligibility has been progressively lowered and, from 2026, all high-voltage consumers may migrate, with an extension to low-voltage consumers under debate.</li>
-      <li><strong>Interconnections:</strong> Converter stations at Garabi and Uruguaiana link Brazil to Argentina, Rivera and Melo to Uruguay, and Itaipu's 50 Hz half to Paraguay. Brazil's grid is 60 Hz, and its neighbours 50 Hz, so every link is a back-to-back or HVDC conversion rather than a synchronous tie.</li>
-    </ul>
-
-    <div class="callout">
-      Brazil is the anomaly among large power systems: it decarbonised first and is industrialising second. Its challenge is not how to add renewables but how to absorb them, through transmission, storage and flexible demand, while managing a hydro fleet whose reservoir levels increasingly behave like a national fiscal variable. The 2021 water crisis, which forced emergency thermal dispatch and a surcharge on every bill, showed how quickly a dry year converts into an inflation problem.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Curtailment is now the central commercial risk for renewable developers.</strong> Constrained-off energy in the Northeast has moved from an operational footnote to a material revenue loss, and the allocation of that cost between generators, consumers and the transmission planner is unresolved. Investors are pricing it, which raises the cost of the next wave of capacity.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The end of hydro dominance changes how the system must be operated.</strong> Centralised hydrothermal optimisation was designed for a fleet whose storage could absorb variability. As the hydro share falls and the variable share rises, the system needs fast reserves, storage and demand response, none of which the current market design remunerates well. Capacity and reserve auctions are being reworked to fill that gap.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Full market opening is the largest regulatory change since the 2004 model.</strong> Extending free-market access to every consumer raises questions the sector has avoided: who bears legacy contract costs, how the subsidies embedded in the CDE account are recovered, and what a distributor is for once it no longer buys energy for most of its customers.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Itaipu's Annex C renegotiation is a regional, not bilateral, question.</strong> With the construction debt retired, the tariff can fall sharply, and what Paraguay may do with its unused half determines whether roughly 7 GW of firm, low-cost hydro stays inside Brazil or becomes tradable in the Southern Cone. Few single decisions matter more to regional integration.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Brazil's clean grid is becoming an industrial policy instrument.</strong> Green hydrogen, low-carbon steel and data centre investment are all being marketed on the back of an 83% renewable grid. Whether that translates into industrial capacity depends on delivered cost to the consumer, which Brazilian industry consistently reports as high despite cheap generation, because of taxes, sectoral charges and transmission tariffs.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ANEEL &mdash; Sistema de Informa&ccedil;&otilde;es de Gera&ccedil;&atilde;o (SIGA) &middot; ONS &mdash; Boletim Mensal de Gera&ccedil;&atilde;o &middot; EPE &mdash; Plano Decenal de Expans&atilde;o de Energia &middot; CCEE &mdash; InfoMercado &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">261</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">751</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>ANEEL counted 259.5 GW at the end of 2025, including 43.6 GW of distributed generation (MMGD). Capacities below are ANEEL's and shares are Ember's.</p>
+<ul>
+  <li>Hydro (42% of capacity, 52% of generation): Itaipu (14,000 MW, shared with Paraguay), Belo Monte (11,233 MW) and Tucuruí (8,370 MW).</li>
+  <li>Wind (13%, 16%): 34.7 GW, mostly in the Northeast.</li>
+  <li>Solar (25%, 12%): 43.3 GW of distributed generation under net metering and 20.1 GW of utility-scale plants.</li>
+  <li>Fossil (12%, 11%): 19.5 GW of gas, run mostly when reservoirs are low, 7.6 GW of oil and diesel, partly in isolated Amazon systems, and 4.0 GW of coal in the South and at Northeast ports.</li>
+  <li>Bioenergy (7%, 7%): mostly sugarcane bagasse.</li>
+  <li>Nuclear (0.8%, 2.1%): Angra 1 (640 MW) and Angra 2 (1,350 MW).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Consumption, excluding losses, was 562 TWh in the 12 months to November 2025: industry took 35%, households 32% and commerce 18%. Load reached a record 108,172 MW on 25 November 2026. Access to electricity was 99.8% in 2024, and 99.2% in rural areas.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> ANEEL sets each distributor's tariff yearly, and state ICMS and federal PIS/Cofins add on average 18.0% and 4.9%. A monthly tariff flag adds a surcharge when more thermal generation is needed.</div>
+<div class="chart-title">Average residential tariff before taxes, December of each year (R$/MWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Average residential (B1) tariff before taxes, 2015–2025, and ANEEL's estimate for 2026 (dashed). Source: ANEEL, infoTARIFA no. 3 (2026).</p>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The SIN had 195,229 km of lines at 230 kV and above at the end of 2025, including HVDC lines from the Madeira river plants and Belo Monte to the Southeast. Roraima, the last isolated state, joined it on 1 January 2026 through the 500 kV Manaus–Boa Vista line. Brazil's grid runs at 60 Hz and those of Argentina, Uruguay, Paraguay and Bolivia at 50 Hz, so links to them use frequency converters.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Itaipu (Paraguay)</strong></td><td>Binational plant (1984). ±600 kV HVDC to São Paulo for the 50 Hz units</td><td>14,000 MW. Paraguay used 36% of 2025 output</td></tr>
+  <tr><td><strong>Acaray (Paraguay)</strong></td><td>Frequency converter, 1970s</td><td>Supply to the Foz do Iguaçu area</td></tr>
+  <tr><td><strong>Garabi I and II (Argentina)</strong></td><td>500 kV, back-to-back converters, 2000 and 2002</td><td>2,100–2,200 MW. Most exports</td></tr>
+  <tr><td><strong>Uruguaiana–Paso de los Libres (Argentina)</strong></td><td>Converter, 1994</td><td>50 MW</td></tr>
+  <tr><td><strong>Livramento–Rivera (Uruguay)</strong></td><td>Converter, 2001</td><td>70 MW</td></tr>
+  <tr><td><strong>Candiota–Melo (Uruguay)</strong></td><td>500 kV line, back-to-back converter, 2016</td><td>500 MW</td></tr>
+  <tr><td><strong>Boa Vista–Guri (Venezuela)</strong></td><td>230 kV, 2001. Imports resumed February 2025</td><td>200 MW. Supply to Roraima</td></tr>
+  <tr><td><strong>Corumbá–Germán Busch (Bolivia)</strong></td><td>Agreement of March 2026. Converter on the Brazilian side</td><td>420 MW, planned</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Paraguay (Itaipu) <span class="trade-badge">Binational plant</span></div>
+      <p class="trade-body">Itaipu produced 72.9 TWh in 2025. Paraguay used 36% and Brazil the rest, about 7% of Brazil's consumption. A May 2024 agreement set the tariff at US$19.28 per kW a month for 2024–2026 and a cost-based tariff, discussed at US$10–12, from 2027. Talks on Annex C of the 1973 treaty stopped in April 2025 over an espionage case, resumed in December 2025 and had not set the 2027 tariff by 4 December 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Argentina and Uruguay <span class="trade-badge trade-badge-grey">Exports</span></div>
+      <p class="trade-body">MME ordinances allow exports from thermal plants not needed by the SIN and from surplus hydro, and imports from both countries. Exports averaged 368 MW in 2025, almost all thermal and 342 MW of it to Argentina, and imports were close to zero.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Venezuela and Bolivia <span class="trade-badge trade-badge-grey">Roraima, planned</span></div>
+      <p class="trade-body">A 230 kV line from Venezuela's Guri plant has supplied Roraima, with interruptions, since 2001, and commercial imports for Boa Vista resumed on 14 February 2025. On 16 March 2026 Brazil and Bolivia agreed on a 420 MW link between Corumbá and Germán Busch province, each country paying for its own side.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Electricity exports by destination, 2025 (average MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 5. Monthly electricity exports to Argentina and Uruguay, 2025. Source: MME, Boletim Mensal de Monitoramento do Sistema Elétrico, December 2025, with ONS data (2026).</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Under the 2004 model, distributors buy energy for captive consumers through long-term auctions (the regulated market, ACR), and larger consumers sign bilateral contracts in the free market (ACL), which took 42% of consumption in 2025. ONS dispatches plants on costs computed by optimisation models rather than on bids, and CCEE settles contract differences at the PLD, an hourly price from the same models. Axia Energia, the former Eletrobras, privatised in 2022 and renamed in 2025, owns 17% of capacity and 37% of transmission lines. All high-voltage consumers have been able to choose their supplier since January 2024, and Law 15.269 extends this to low-voltage businesses by November 2027 and households by November 2028.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MME, CNPE</strong></td><td>Energy policy, concessions, auction guidelines</td><td>Government</td></tr>
+  <tr><td><strong>EPE</strong></td><td>Planning (ten-year plan, PDE), auction studies</td><td>State company under MME</td></tr>
+  <tr><td><strong>ANEEL</strong></td><td>Tariffs, concessions, auctions, quality rules</td><td>Federal regulatory agency</td></tr>
+  <tr><td><strong>ONS</strong></td><td>System operator, central dispatch</td><td>Non-profit association of sector agents</td></tr>
+  <tr><td><strong>CCEE</strong></td><td>Contract registry, PLD, settlement, auctions</td><td>Non-profit association of sector agents</td></tr>
+  <tr><td><strong>Axia Energia</strong></td><td>44.4 GW of generation, 73,800 km of lines</td><td>Listed, privatised in 2022</td></tr>
+  <tr><td><strong>Itaipu Binacional</strong></td><td>14,000 MW on the Paraná river</td><td>ENBPar 50%, ANDE (Paraguay) 50%</td></tr>
+  <tr><td><strong>ENBPar, Eletronuclear</strong></td><td>Brazilian half of Itaipu, Angra nuclear plants</td><td>State-owned</td></tr>
+  <tr><td><strong>Petrobras</strong></td><td>Gas supply, gas-fired plants</td><td>State-controlled, listed</td></tr>
+  <tr><td><strong>Private generators</strong></td><td>Wind, solar, hydro and thermal plants</td><td>Private</td></tr>
+  <tr><td><strong>Transmission companies</strong></td><td>Axia, Taesa, ISA Energia, State Grid, Alupar and others</td><td>Private and mixed</td></tr>
+  <tr><td><strong>Distributors</strong></td><td>Captive supply by concession area (Enel, Neoenergia, Equatorial, CPFL, Energisa, Cemig and others)</td><td>Mostly private</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Brazilian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, planning and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">MME · CNPE</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · concessions</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">EPE</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Planning · PDE</text>
+<rect x="390" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="475" y="34" text-anchor="middle" dominant-baseline="central">ANEEL</text>
+<text class="ns" x="475" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · concessions</text>
+<line x1="190" y1="44" x2="213" y2="44" class="arrd"/>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">concessions</text>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="297" y="100">auction plans</text>
+<line x1="440" y1="70" x2="440" y2="118" class="arrd"/>
+<text class="lbl" x="447" y="100">regulates</text>
+<path d="M540 70 L540 96 L612 96 L612 118" class="arrd"/>
+<text class="lbl" x="576" y="89" text-anchor="middle">tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Axia, Itaipu, IPPs</text>
+<line x1="170" y1="155" x2="191" y2="155" class="arr"/>
+<rect x="193" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="145" text-anchor="middle" dominant-baseline="central">CCEE</text>
+<text class="ns" x="268" y="163" text-anchor="middle" dominant-baseline="central">ACR auctions · ACL</text>
+<text class="ns" x="268" y="178" text-anchor="middle" dominant-baseline="central">PLD settlement</text>
+<line x1="343" y1="155" x2="364" y2="155" class="arr"/>
+<rect x="366" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="145" text-anchor="middle" dominant-baseline="central">ONS · transmission</text>
+<text class="ns" x="441" y="163" text-anchor="middle" dominant-baseline="central">Central dispatch</text>
+<text class="ns" x="441" y="178" text-anchor="middle" dominant-baseline="central">195,229 km (2025)</text>
+<line x1="516" y1="155" x2="537" y2="155" class="arr"/>
+<rect x="539" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="145" text-anchor="middle" dominant-baseline="central">Distributors</text>
+<text class="ns" x="614" y="163" text-anchor="middle" dominant-baseline="central">Captive supply (ACR)</text>
+<line x1="689" y1="155" x2="710" y2="155" class="arr"/>
+<rect x="712" y="120" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="163" text-anchor="middle" dominant-baseline="central">95.6 million units</text>
+<text class="ns" x="806" y="178" text-anchor="middle" dominant-baseline="central">ACL 42% of use (2025)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M75 226 L306 226 M75 226 L75 238 M193 226 L193 238 M306 226 L306 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">Axia Energia</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">44.4 GW</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">ex-Eletrobras</text>
+<rect x="138" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="193" y="258" text-anchor="middle" dominant-baseline="central">Itaipu</text>
+<text class="ns" x="193" y="274" text-anchor="middle" dominant-baseline="central">14,000 MW</text>
+<text class="ns" x="193" y="290" text-anchor="middle" dominant-baseline="central">ENBPar / ANDE</text>
+<rect x="256" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="306" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="306" y="274" text-anchor="middle" dominant-baseline="central">wind, solar,</text>
+<text class="ns" x="306" y="290" text-anchor="middle" dominant-baseline="central">gas, biomass</text>
+
+<!-- ROW 3: neighbours and distributed solar -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Argentina, Uruguay</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Exports 368 MW avg</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">2025, mostly thermal</text>
+<line x1="445" y1="192" x2="445" y2="238" class="arr"/>
+<rect x="539" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="614" y="258" text-anchor="middle" dominant-baseline="central">Distributed solar</text>
+<text class="ns" x="614" y="274" text-anchor="middle" dominant-baseline="central">43.3 GW (MMGD)</text>
+<text class="ns" x="614" y="290" text-anchor="middle" dominant-baseline="central">net metering</text>
+<line x1="614" y1="240" x2="614" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency / neighbours</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="239" y="349">Regulator</text>
+<rect x="310" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="324" y="349">Grid / market</text>
+<rect x="415" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="429" y="349">Generation</text>
+<rect x="505" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="519" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">mandate / regulation</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 6. Actor map of the Brazilian electricity sector. Capacity from ANEEL (December 2025) and B3 (2025); free-market share from CCEE (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Curtailment of wind and solar</h3>
+<p>ONS cut about 20% of available wind and solar output in 2025, an average of 4,021 MW, and Volt Robotics put the lost revenue at R$6.5 billion. Cuts peaked from August to October, mainly in Minas Gerais, Ceará and Rio Grande do Norte. Surplus energy caused 21% of cuts in 2024, 49% in 2025 and 67% from January to August 2026, and grid and reliability limits caused the rest. Ordinance MME 140/2026 compensates cuts not due to oversupply between September 2023 and November 2025, up to R$3.3 billion, for generators that drop their lawsuits. The October 2026 transmission auction awarded 1,866 km of new lines.</p>
+
+<h3>4.2 Market opening and subsidies in tariffs</h3>
+<p>Subsidies paid through electricity bills, mainly via the Energy Development Account (CDE), totalled R$52.5 billion from March 2025 to February 2026, according to ANEEL. They include grid-charge exemptions for distributed generation, which Law 14.300 of 2022 phases out for systems connected from 2023, and the social tariff, which Law 15.235 of October 2025 made free for the first 80 kWh a month of low-income households. ANEEL projected an average tariff rise of 8.0% for 2026, mainly from the CDE. In 2025 regulated-market consumption fell 5.1% and free-market consumption rose 7.3%, as 21,707 consumers migrated.</p>
+
+<h3>4.3 Firm capacity and Angra 3</h3>
+<p>The capacity reserve auction (LRCAP) of March 2026 contracted 19.5 GW in two rounds: about 16.7 GW of thermal plants, mostly gas, and 2.3 GW of extra hydro capacity on 10- to 15-year contracts, then 501 MW of oil and diesel plants. Angra 3 (1,405 MW) is about 66% built and has been paused since 2015 after about R$12 billion of spending; BNDES put the cost of finishing it at R$23.9 billion. In October 2026 the TCU gave the government 120 days to deliver studies, after which CNPE has 120 days to decide whether to finish or abandon the plant.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables produced 87% of Brazil's 751 TWh in 2025, hydro 52% and wind and solar 27%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar capacity reached 63.3 GW at the end of 2025, 43.3 GW of it distributed generation under net metering.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>About 20% of wind and solar output was curtailed in 2025, increasingly because of surplus energy rather than grid limits.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The free market took 42% of consumption in 2025, and Law 15.269 opens it to households by November 2028.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Brazil exports mostly thermal power to Argentina and Uruguay, and the 2027 Itaipu tariff with Paraguay was still unsettled in December 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; IBGE, Estimativas da população residente, 1º de julho de 2025 (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Ministério de Minas e Energia, Boletim Mensal de Monitoramento do Sistema Elétrico Brasileiro, Dezembro de 2025 (2026) &nbsp;·&nbsp; ANEEL, infoTARIFA no. 3 (2026) &nbsp;·&nbsp; CCEE, Balanço de Consumo e Geração 2025 (2026) &nbsp;·&nbsp; Presidência da República, Lei nº 15.269, de 24 de novembro de 2025 (2025) &nbsp;·&nbsp; Presidência da República, Lei nº 15.235, de 8 de outubro de 2025 (2025) &nbsp;·&nbsp; Ministério de Minas e Energia, Nota Técnica 35: diretrizes de importação de energia elétrica da Argentina e do Uruguai (2022) &nbsp;·&nbsp; ANEEL (I. S. Nazareno), Integração energética e os desafios regulatórios (2015) &nbsp;·&nbsp; Hitachi Energy, Brazil-Argentina HVDC interconnection (accessed 2026) &nbsp;·&nbsp; T&amp;D World, GE commissions HVDC solution for Brazil-Uruguay interconnection (2016) &nbsp;·&nbsp; Agência Gov, Roraima entra no sistema elétrico nacional (2025) &nbsp;·&nbsp; Cenário Energia, Brasil e Bolívia firmam acordo para interconexão elétrica de 420 MW entre Corumbá e Santa Cruz (2026) &nbsp;·&nbsp; Cenário Energia, Itaipu amplia geração em 2025 e reafirma protagonismo na segurança energética do Brasil e do Paraguai (2026) &nbsp;·&nbsp; Última Hora, Gobierno brasileño oficializa un acuerdo estructural sobre la tarifa de Itaipú (2024) &nbsp;·&nbsp; Última Hora, Las conversaciones sobre el Anexo C están oficialmente reanudadas (2025) &nbsp;·&nbsp; IstoÉ, Brasil e Paraguai marcam reunião para discutir tarifa de Itaipu após encontro de Lula (2026) &nbsp;·&nbsp; B3, Toque de campainha: Axia Energia (2025) &nbsp;·&nbsp; pv magazine, Brazil curtails 20% of solar and wind output in 2025, with losses at $1.2 billion (2026) &nbsp;·&nbsp; O Povo, Curtailment: cortes de energia renovável dariam para abastecer Fortaleza, São Paulo e Rio de Janeiro (2026) &nbsp;·&nbsp; B3, Leilão da ANEEL realizado na B3 tem cinco vencedores e investimentos contratados de R$ 8,9 bilhões (2026) &nbsp;·&nbsp; CNN Brasil, Leilão contrata 19 GW de térmicas e hidrelétricas e movimenta R$ 64,5 bi (2026) &nbsp;·&nbsp; Agência Brasil, Leilão de reserva de capacidade contrata 501 MW de termelétricas (2026) &nbsp;·&nbsp; Gazeta do Povo, TCU dá 240 dias para governo decidir futuro de Angra 3 (2026) &nbsp;·&nbsp; Cenário Energia, Carga instantânea no SIN bate terceiro recorde seguido e atinge 108.172 MW (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Wind', 'Solar PV (utility + DG)', 'Natural gas', 'Biomass', 'Coal', 'Oil', 'Nuclear'],
-    datasets: [{ data: [110000, 33000, 38000, 16000, 17000, 3000, 6000, 2000], backgroundColor: ['#1E9AF5', '#44DAEC', '#FFD700', '#9A7040', '#52C860', '#808890', '#7A7068', '#C8A8F0'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const fmt=v=>v.toLocaleString('en-GB');
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/BRA.json)
+const F=['Hydro','Solar','Wind','Gas','Bioenergy','Oil & other fossil','Coal','Nuclear'];
+const FC={'Hydro':'#1E9AF5','Solar':'#FFD700','Wind':'#44DAEC','Gas':'#9A7040','Bioenergy':'#52C860','Oil & other fossil':'#7A7068','Coal':'#808890','Nuclear':'#C8A8F0'};
+legend('leg1',F.map(f=>f.replace('&','&amp;')),F.map(f=>FC[f]));
+const L1=['Hydro','Solar','Wind','Gas','Bioenergy','Oil & other fossil','Coal','Nuclear'];
+const D1=[110270,64690,34870,19450,18360,8010,3000,1990];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:L1.map(f=>FC[f]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Wind','Solar','Bioenergy','Gas','Coal','Nuclear','Oil & other fossil'];
+const D2=[388630,117580,88640,55120,54850,17190,15870,12650];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:L2.map(f=>FC[f]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Hydro':[359740,380910,370910,388970,397880,396380,362820,427110,426000,413210,388630],
+  'Wind':[21630,33490,42370,48480,55990,57050,72290,81630,95800,108490,117580],
+  'Solar':[60,90,830,3460,6650,10750,16750,30130,50630,71320,88640],
+  'Bioenergy':[49880,51330,52910,54380,54920,58740,56010,55020,57760,58240,55120],
+  'Nuclear':[14730,15860,15740,15670,16130,14050,14700,14560,14500,15780,15870],
+  'Gas':[79490,56480,65590,54620,65960,59480,86960,42110,38590,48760,54850],
+  'Coal':[26980,25670,22850,20800,21680,17750,24240,14400,13310,16210,17190],
+  'Oil & other fossil':[28710,15060,18120,15010,14120,14560,22630,12200,11530,13710,12650]
+};
+const dem=[615640,619680,625670,636370,658290,653480,679500,690070,723230,757310,762120];
+const G=Object.keys(gen);
+legend('leg3',[...G.map(f=>f.replace('&','&amp;')),'Demand'],[...G.map(f=>FC[f]),'#1B3A5C'],[...G.map(()=>0),1]);
+const axes=(unit,stacked,min)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:min===undefined,min:min,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...G.map(f=>({label:f,data:gen[f],backgroundColor:FC[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: ANEEL average residential B1 tariff before taxes, R$/MWh, December of each year (2026 estimate)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+const tar=[463,456,478,548,557,575,622,688,731,735,786,849];
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:ty,datasets:[{label:'Tariff',data:tar,borderColor:'#2E75B6',backgroundColor:'rgba(46,117,182,.12)',fill:true,tension:0.3,pointRadius:3,pointBackgroundColor:'#2E75B6',borderWidth:2,segment:{borderDash:c=>c.p1DataIndex===11?[5,4]:undefined}}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` R$${c.parsed.y}/MWh${c.dataIndex===11?' (estimate)':''}`}}},scales:axes('R$/MWh',false,400)}});
+
+// Fig. 5: exports by destination, 2025, average MW (MME bulletin, ONS data)
+const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const arg=[357,721,117,0,16,831,1526,457,50,0,0,34];
+const ury=[43,111,3,7,30,9,89,2,0,0,0,4];
+legend('leg5',['Argentina','Uruguay'],['#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:mo,datasets:[
+  {label:'Argentina',data:arg,backgroundColor:'#2E75B6',stack:'x'},
+  {label:'Uruguay',data:ury,backgroundColor:'#B0B8C4',stack:'x'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} MW`}}},scales:axes('MW (monthly average)',true)}});
 </script>
 </body>
 </html>

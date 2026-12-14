@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiji Electricity Sector — Briefing Note</title>
+<title>Fiji Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,309 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Pacific</div>
-    <div class="doc-title">Fiji</div>
-    <div class="doc-sub">~475 MW installed · Hydro ~55% (Monasavu 80 MW, Rewa River highlands) + diesel ~33% + solar ~8% + wind ~4% · Energy Fiji Limited / FEA (state) · 100% RE 2030 target · Butoni Wind Farm (10 MW, Sigatoka) · Solar surge 2022-25 · Outer islands: ~100 served by diesel mini-grids or SHS · ~900,000 people · Pacific's most advanced electricity system after Australia/NZ</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~475 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">Monasavu</div><div class="kpi-lbl">80 MW highland hydro — Viti Levu baseload</div></div>
-    <div class="kpi"><div class="kpi-val">~67%</div><div class="kpi-lbl">RE share 2024 (hydro + solar + wind)</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Fijian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">470 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1,248 GWh</div><div class="kpi-lbl">Generation, EFL and IPPs (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">95.9%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">49%</div><div class="kpi-lbl">Hydro share of generation, EFL (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Fiji operates the Pacific's most developed electricity system outside Australia and New Zealand — a ~475 MW grid anchored by the <strong>Monasavu Hydroelectric Scheme</strong> (80 MW, upper Rewa River, Viti Levu highlands), which has provided reliable baseload since 1983. <strong>Energy Fiji Limited (EFL)</strong>, formerly the Fiji Electricity Authority (FEA), is the state utility serving the interconnected Viti Levu grid (where ~75% of Fiji's 900,000 people live), a separate grid on Vanua Levu (the northern island, served from Labasa and Savusavu), and approximately 100 outer islands through diesel mini-grids or solar home system programmes. The main Viti Levu grid has seen rapid RE growth since 2020: utility-scale solar farms at Ba (10 MW), Rakiraki (15 MW), Tavua (10 MW), and Nawailevu (10 MW) have taken solar from negligible to approximately 8% of annual generation; the Butoni Wind Farm (10 MW, Sigatoka, commissioned 2014) contributes ~4%. Combined with Monasavu and smaller run-of-river hydro stations (Wailoa complex near Suva, Nadarivatu 40 MW wind/hydro scheme), Fiji has achieved approximately 67% RE in 2024 — among the Pacific's highest for an interconnected grid. The path to 100% RE by 2030 requires primarily additional solar, battery storage, and possibly additional hydro on Vanua Levu.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Monasavu 80 MW + Wailoa + Nadarivatu)</span>
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (EFL thermal backup plants)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (Ba, Rakiraki, Tavua, Nawailevu farms)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Butoni 10 MW + Nadarivatu)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~67%</div>
-            <div class="chart-center-lbl">RE share 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EFL Annual Report 2024; Fiji Department of Energy; ADB Pacific energy data; IRENA Pacific 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Monasavu: Fiji's energy backbone since 1983</strong>The Monasavu Hydro Scheme (80 MW, Tunidau penstock, commissioned 1983) impounds the upper Rewa River at ~600 m altitude on Viti Levu's interior highlands. The reservoir (Monasavu Dam) provides ~120 GWh/year of firm hydro generation — ~25% of Fiji's total electricity. The scheme's tunnel-and-penstock design means it is not directly vulnerable to tropical cyclone damage (infrastructure is underground), making it Fiji's most resilient generation asset. The Wailoa River development (multiple smaller stations near Suva, total ~80 MW) adds additional highland hydro capacity. Together, Monasavu and Wailoa provide ~50% of Viti Levu's electricity as low-marginal-cost baseload. Nadarivatu (upper Sigatoka River, 40 MW hydro + wind complementary site) adds peak and seasonal capacity. Fiji's hydro resource is essentially fully developed on Viti Levu — future hydro expansion focuses on Vanua Levu where smaller river systems remain undeveloped.</div>
-        <div class="stat-item"><strong>Solar surge 2021-2025: a Pacific leader</strong>EFL's utility-scale solar programme has been one of the Pacific's fastest deployments: Ba Solar Farm (10 MW, ADB financed, 2021), Rakiraki Solar Farm (15 MW, IFC + EFL, 2022), Tavua Solar Farm (10 MW, 2023), Nawailevu (10 MW, 2024). Combined with significant commercial and residential rooftop solar (~15 MW cumulative, net metering active since 2014), Fiji's solar fleet reached approximately 50-55 MW by end 2024 — equivalent to ~12-13% of annual generation. EFL's next solar tenders: 30-50 MW additional utility-scale solar (Viti Levu central corridor) planned for 2025-2026 procurement. Battery storage: EFL operating 10 MW BESS at Vuda (commissioned 2023) for solar firming; additional BESS procurement underway. The solar surge is also supported by growing private industrial solar — Fiji's sugar mills (FSC), timber operations, and resort hotels have installed combined ~10+ MW.</div>
-        <div class="stat-item"><strong>Vanua Levu: Fiji's energy inequality dimension</strong>Vanua Levu (Fiji's second-largest island, ~130,000 people, centred on Labasa in the north and Savusavu in the south) has a separate electricity system served by EFL diesel generators — with dramatically lower RE share than Viti Levu (~15% vs. ~70%). The Labasa grid (~30 MW) relies primarily on HFO generation; Savusavu has a small hydro station (~3 MW) and recent solar additions. The energy inequality between Viti Levu (67% RE, reliable supply) and Vanua Levu (mostly diesel, more frequent outages) mirrors broader development disparities between the two main islands. EFL's Vanua Levu RE programme: Labasa Solar Farm (5 MW, commissioned 2024); additional 10 MW tender for 2025. Longer term: Vanua Levu river hydro potential (multiple sites assessed, 10-20 MW aggregate) could transform the northern island grid to majority RE by 2030.</div>
-        <div class="stat-item"><strong>Outer islands: the Pacific SIDS challenge within Fiji</strong>Fiji comprises 330 islands (of which ~110 are inhabited). The ~35 smaller inhabited islands not served by EFL's main grids are supplied by diesel mini-grids (Government Department of Energy) or solar home systems (GEF/World Bank Pacific Renewable Energy Supply project). Outer island electricity quality is poor: 8-12 hours/day in many communities, high cost (~FJD 1.20-1.80/kWh equivalent vs. ~FJD 0.35/kWh on Viti Levu grid). The ADB-funded "Outer Island Renewable Energy" project has installed solar + battery systems on 22 outer islands (2016-2022). Remaining islands: phased solar hybridisation programme through 2027. The outer island challenge — in scale and structure — resembles the Bahamas Family Islands and Vanuatu's outer island systems.</div>
-        <div class="stat-item"><strong>Sugar industry: FSC bagasse and Fiji's industrial energy</strong>The Fiji Sugar Corporation (FSC), with mills at Lautoka, Ba, Rarawai (Ba), and Labasa, burns bagasse for cogeneration during the crushing season (June-December) — approximately 30-40 GWh/year exported to EFL. FSC's mills are among Fiji's largest electricity consumers as well as generators. The sugar industry's long-term viability is uncertain (global sugar prices, competition, aging infrastructure) — FSC's eventual closure or consolidation would both reduce cogeneration supply and reduce industrial demand. EFL's planning scenarios account for FSC trajectory uncertainty. Tourism resorts (Denarau Island, Mamanuca/Yasawa groups) are increasing in electricity significance as sugar declines — resort solar is growing rapidly.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Fiji had 884,887 people at the 2017 census, three-quarters of them on Viti Levu, and its economy rests on tourism, remittances and sugar. It has no oil, gas or coal, and the Monasavu hydropower scheme in the Viti Levu highlands has run since 1983. The Fiji Electricity Authority (1966) became Energy Fiji Limited (EFL) in 2018, and in 2021 the government sold 44% of it to a Japanese consortium. Hydropower supplies about half of grid electricity and imported fuel oil and diesel most of the rest. In 2026 a low reservoir and disrupted oil shipments through the Strait of Hormuz raised generation costs, and the government cut its 2026 growth forecast from 3% to 1.5%.</p>
 
-    <h2>100% RE by 2030: The Remaining Gap</h2>
-    <p>Fiji's path from ~67% RE (2024) to 100% RE (2030 target) requires approximately 33 percentage points of additional clean energy on a system growing at ~3-4%/year:</p>
-    <ul>
-      <li><strong>Solar + storage:</strong> 80-100 MW additional utility-scale solar on Viti Levu, paired with 30-50 MW BESS, would add 15-18% to annual generation. The limiting factor shifts from procurement pace to grid stability management at high solar penetration — EFL is developing grid codes and curtailment management for 40%+ instantaneous solar.</li>
-      <li><strong>Vanua Levu transformation:</strong> Converting Vanua Levu to majority RE (solar + river hydro) would bring the system-wide RE share up by 3-5 percentage points — important for the national 100% target.</li>
-      <li><strong>Hydro reliability risk:</strong> Fiji's hydro is rainfall-dependent; El Niño events (2015-16, 2023-24) reduce Monasavu reservoir levels significantly, increasing diesel backup requirement. The 100% RE target in drought years is more challenging than in average rainfall years — EFL's planning assumes maintaining ~80 MW of diesel/backup capacity for drought contingency even in a 100% RE scenario.</li>
-      <li><strong>Outer islands:</strong> Full outer island solar hybridisation by 2030 is feasible with current programmes but requires sustained implementation capacity at the Department of Energy level.</li>
-    </ul>
-
-    <div class="callout">
-      Fiji is the Pacific's most credible candidate for 100% RE by 2030 among larger island states — not because the technical challenges are trivial, but because the institutional foundation (EFL's competent management, ADB financing pipeline, existing hydro baseload, growing solar fleet) is more developed than in comparable Pacific peers. The drought-year hydro risk is the primary constraint: Fiji may achieve 85-90% RE in average years and need diesel backup in La Niña drought years — a reality that should be planned for explicitly rather than obscured by a round-number target.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Fiji's Monasavu hydro scheme — providing 40 years of reliable, cyclone-resistant baseload from an underground tunnel-and-penstock design — is the Pacific's best demonstration that well-engineered hydro infrastructure in a volcanic island context can provide energy security over a multi-decade timescale that no other single RE technology can match, and its underground configuration is an engineering lesson applicable to future hydro development across Melanesia and the Pacific arc.</strong> Monasavu's underground design (the penstock runs through tunnels, not exposed pipelines) has survived multiple Category 5 cyclones without outage — a reliability record that exposed infrastructure in the Caribbean or Pacific would not have achieved. This resilience premium is an important consideration for Pacific island hydro investment: the incremental cost of underground/tunnel configurations vs. exposed pipelines is typically 15-25% but delivers decades of cyclone-proof operation.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Fiji's rapid utility-scale solar deployment (from ~0 to ~55 MW in 5 years, 2020-2025) demonstrates that Pacific island electricity systems can absorb solar at scale when grid management investment keeps pace — EFL's BESS deployment and grid code development have been critical co-investments that enabled the solar programme without compromising grid frequency stability.</strong> The pairing of solar procurement with simultaneous BESS and grid code investment — not sequential — is the key lesson. Pacific island grids are small (Viti Levu peak demand ~180 MW) and frequency instability from variable solar manifests at lower penetration levels than on larger continental grids. EFL's management of solar intermittency using BESS, demand response, and hydro flexibility demonstrates a replicable operational model for solar integration in Pacific SIDS.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The energy inequality between Viti Levu (67% RE, reliable supply, competitive tariff) and Vanua Levu (mostly diesel, unreliable supply, higher effective cost) is Fiji's most important intra-national energy equity issue and should be explicitly addressed in EFL's capital allocation and EFL's tariff cross-subsidy structure — which currently charges all Fiji customers the same tariff regardless of their island's actual generation cost, implicitly cross-subsidising Vanua Levu from Viti Levu consumers.</strong> The tariff cross-subsidy is economically rational (small system economics make Vanua Levu's true cost of service 2-3× Viti Levu's) but obscures the investment urgency: making Vanua Levu's RE transition visible in EFL's accounts — rather than absorbed in a national average tariff — would create clearer management accountability for closing the gap.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>El Niño-driven drought is Fiji's most significant medium-term energy security risk — reducing Monasavu reservoir levels by 30-50% in severe El Niño years (2015-16, 2023-24), forcing significantly increased diesel backup that spikes fuel import costs and CO₂ emissions — and EFL's 100% RE planning must explicitly dimension the drought-year diesel contingency capacity rather than treating it as an anomaly to be planned away.</strong> In the 2023-24 El Niño, Fiji's hydro generation fell to approximately 55% of Monasavu's average output for 5-6 months. Without the solar additions already installed, this deficit would have required ~40 MW of additional diesel generation for months. With full solar deployment (100+ MW by 2026), drought-year solar partially compensates for hydro deficit during dry-season months (June-October, which partially coincides with El Niño dry periods). But the coincidence of peak El Niño drought with Fiji's winter (lowest solar irradiance) creates a worst-case scenario that still requires diesel contingency.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Fiji's outer island solar hybridisation programme — now covering 22 of ~35 off-grid inhabited islands — represents the Pacific's most advanced implementation of the diesel-to-solar-hybrid transition at the community scale, and its operational O&amp;M model (EFL/Department of Energy shared maintenance, community-level technician training, centralised spare parts logistics) should be documented and shared across the Pacific as the replicable template for ADB and World Bank outer island RE programmes in PNG, Solomon Islands, Vanuatu, Kiribati, and Tuvalu.</strong> The outer island programme's key operational innovation: training community-based solar technicians (one per island, 5-day training programme) who handle routine maintenance while EFL's mobile maintenance team handles major repairs on quarterly visits. This hybrid O&amp;M model dramatically reduces the cost and response time of technical support for isolated systems — an essential element of sustainability that donor-funded solar programmes in the Pacific frequently fail to establish, resulting in systems that degrade within 3-5 years of installation.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Energy Fiji Limited (EFL) — Annual Report 2024 ·
-      Fiji Department of Energy — outer island programme ·
-      ADB — Pacific Energy Update 2025; Fiji solar project docs ·
-      IRENA — Pacific energy statistics 2025 ·
-      World Bank — Pacific Renewable Energy Supply project ·
-      UNFCCC — Fiji NDC 2022 ·
-      IFC — Rakiraki Solar Farm ·
-      SOPAC/SPC — Pacific regional energy data ·
-      Fiji Sugar Corporation — cogeneration annual report
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">470</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.15</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>EFL reports 1,219 GWh for 2024, with 524 GWh from thermal plants; Ember's hydro and oil figures for 2023 and 2024 repeat its 2022 estimates.</p>
+<ul>
+  <li>Hydro (30% of capacity, 52% of generation in 2024): Wailoa on the Monasavu scheme (80 MW), Nadarivatu (44 MW, 2012) and Wainikasou (6.6 MW) on Viti Levu, Somosomo (0.7 MW) on Taveuni.</li>
+  <li>Oil (51% of capacity, 37% of generation): EFL's fuel oil and diesel stations at Kinoya and Vuda (115 MW in 2021), diesel sets added since 2023 and diesel on the smaller grids.</li>
+  <li>Bioenergy (15% of capacity, 10% of generation): bagasse and wood-waste plants of the Fiji Sugar Corporation (FSC), Tropik Wood Industries and Nabou Green Energy, the independent power producers (IPPs) selling to EFL.</li>
+  <li>Wind and solar: the Butoni wind farm (10 MW, 2007), partly out of service after cyclones, and the Mua solar farm on Taveuni (1 MW, 2024).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>EFL had 227,607 customers at the end of 2025. It put demand at 1,114 GWh in 2025, up 2.3% after 9% in 2024 with tourism and commerce, and plans for about 5% a year. In the 2019–20 household survey, 80% of people had a grid connection, 11% a solar home system and 4.5% a diesel generator.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> One national tariff applies on all grids: 34.01 Fijian cents/kWh before VAT for households, with the government paying 48.05% of the first 100 kWh a month for those earning FJ$30,000 a year or less. A fuel surcharge of 5.91 cents/kWh has applied since 26 May 2026.</div>
+
+<h3>2.3 Island grids</h3>
+<p>EFL runs five separate grids on four islands. On Viti Levu, 147 km of 132 kV lines (2021) run out from Monasavu, and a 30 km 132 kV line from Virara to Koronubu in Ba was 98% strung at the end of 2025.</p>
+<table>
+  <tr><th>Island or grid</th><th>Main plants</th><th>Output and plans</th></tr>
+  <tr><td><strong>Viti Levu</strong></td><td>Hydro: Wailoa 80 MW, Nadarivatu 44 MW, Wainikasou 6.6 MW. Kinoya and Vuda (fuel oil, diesel). Butoni wind 10 MW. Biomass IPPs</td><td>1,093 GWh from EFL plants (2025). Kinoya 20 MW and Vuda 30 MW fuel oil plants due in 2026</td></tr>
+  <tr><td><strong>Vanua Levu</strong></td><td>EFL diesel at Labasa. FSC Labasa sugar mill (bagasse)</td><td>With Ovalau, 66 GWh from EFL plants (2025). 10 MW Seaqaqa solar with batteries planned for 2027</td></tr>
+  <tr><td><strong>Ovalau</strong></td><td>EFL diesel</td><td>4 MW Bureta agro-solar IPP (PPA 2023), batteries funded by KOICA, target end-2026</td></tr>
+  <tr><td><strong>Taveuni</strong></td><td>Somosomo hydro 0.7 MW (2017), Mua solar 1 MW with batteries (2024), diesel backup</td><td>4.4 GWh (2025): 88% hydro, 8% solar</td></tr>
+  <tr><td><strong>Smaller islands</strong></td><td>Diesel and solar systems of the Department of Energy. Solar mini-grids of the Fiji Rural Electrification Fund (FREF)</td><td>Three FREF sites for 249 households (2025–26)</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None between islands or with other countries</td><td>Vanua Levu–Taveuni link to be studied from 2026</td></tr>
+</table>
+<p class="fig-caption">Sources: EFL, Annual Reports 2024 and 2025; CIF, Fiji REI Investment Plan (2024); UNDP Pacific (2026).</p>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel and heavy fuel oil <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">EFL buys diesel and heavy fuel oil (HFO) from offshore through a local agent. In 2025 it burned 118,921 t for FJ$206.9 million, 48% of its electricity sales, after a record FJ$211 million in 2024. A 10% change in fuel prices moves the bill by FJ$20.4 million a year.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">2026 oil price rise <span class="trade-badge">2026</span></div>
+      <p class="trade-body">Mineral fuel imports were FJ$656.2 million in January to April 2026, 36.3% more than a year earlier (ANZ). In May 2026 EFL put diesel generation at 86.70 cents/kWh against an average selling price of 38.4 cents and asked for an 11-cent surcharge; the FCCC allowed 5.91 cents, which the budget pays for subsidised households (FJ$13.5 million).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Interconnection <span class="trade-badge trade-badge-grey">Studies</span></div>
+      <p class="trade-body">No cable links the islands or Fiji to another country. A Vanua Levu roadmap prepared with the World Bank from 2024 looks at submarine cables and microgrids, and EFL studies a Vanua Levu–Taveuni link from 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EFL generates, transmits, distributes and sells electricity and, under the Electricity Act 2017, is the single buyer for IPPs. The Fijian Competition and Consumer Commission (FCCC) has regulated tariffs and fuel surcharges since 2019. The government holds 51% of EFL, Sevens Pacific (Chugoku Electric Power and the Japan Bank for International Cooperation, JBIC) 44%, and the last 5% is being issued to domestic customers. A 2024 Climate Investment Funds (CIF) plan found that the 2017 Act had attracted little private generation beyond three biomass IPPs. The Department of Energy sets policy under the National Energy Policy 2023–2030 and runs rural electrification.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Department of Energy</strong></td><td>Energy policy, rural electrification, off-grid systems</td><td>Ministry of Public Works, Meteorological Services and Transport</td></tr>
+  <tr><td><strong>Government of Fiji</strong></td><td>51% of EFL, household and school subsidies, guarantees for EFL loans (2026 budget)</td><td>Government</td></tr>
+  <tr><td><strong>FCCC</strong></td><td>Regulator: tariffs, fuel surcharges</td><td>Statutory commission</td></tr>
+  <tr><td><strong>EFL</strong></td><td>Hydro and thermal plants, five grids, distribution, retail, single buyer</td><td>Government 51%, Sevens Pacific 44%, customers 5%</td></tr>
+  <tr><td><strong>Sevens Pacific</strong></td><td>Strategic shareholder since 2021, technical support from Chugoku Electric</td><td>Chugoku Electric Power, JBIC</td></tr>
+  <tr><td><strong>Biomass IPPs</strong></td><td>FSC, Tropik Wood Industries, Nabou Green Energy: 85 GWh to EFL (2025)</td><td>Companies under PPAs</td></tr>
+  <tr><td><strong>Solar developers</strong></td><td>Sunergise Dratabu (5 MW), Ovalau Agro-Solar (4 MW), Neoteric Investments (up to 100 MW)</td><td>Private</td></tr>
+  <tr><td><strong>ADB, World Bank, EIB, AIFFP, KOICA</strong></td><td>Transaction advice, studies, loans and grants for EFL's programme</td><td>Development partners</td></tr>
+  <tr><td><strong>FREF</strong></td><td>Solar mini-grids for island villages</td><td>Government fund, UNDP support</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Fijian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, regulator, policy -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Government of Fiji</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">51% owner · subsidies</text>
+<rect x="215" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="300" y="34" text-anchor="middle" dominant-baseline="central">Sevens Pacific</text>
+<text class="ns" x="300" y="54" text-anchor="middle" dominant-baseline="central">Chugoku Electric, JBIC</text>
+<rect x="410" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="495" y="34" text-anchor="middle" dominant-baseline="central">FCCC</text>
+<text class="ns" x="495" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · fuel surcharge</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">Dept. of Energy</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">Policy · rural access</text>
+
+<!-- EFL group outline -->
+<rect x="185" y="100" width="520" height="100" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="lbl" x="530" y="113">Energy Fiji Limited (EFL)</text>
+
+<!-- ownership, regulation and mandate (dashed down) -->
+<path d="M105 70 L105 88 L230 88 L230 98" class="arrd"/>
+<text class="lbl" x="168" y="82" text-anchor="middle">owns 51%</text>
+<line x1="300" y1="70" x2="300" y2="98" class="arrd"/>
+<text class="lbl" x="306" y="90">owns 44%</text>
+<line x1="495" y1="70" x2="495" y2="98" class="arrd"/>
+<text class="lbl" x="501" y="90">regulates</text>
+<line x1="810" y1="70" x2="810" y2="118" class="arrd"/>
+<text class="lbl" x="816" y="98">rural access</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EFL plants + IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EFL single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · dispatch</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EFL grids</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">5 grids · 132/33 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EFL distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">One national tariff</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">227,607 accounts</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2025)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M73 226 L291 226 M73 226 L73 238 M182 226 L182 238 M291 226 L291 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="73"  y="258" text-anchor="middle" dominant-baseline="central">Biomass IPPs</text>
+<text class="ns" x="73"  y="274" text-anchor="middle" dominant-baseline="central">FSC mills,</text>
+<text class="ns" x="73"  y="290" text-anchor="middle" dominant-baseline="central">Tropik, Nabou</text>
+<rect x="129" y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="182" y="258" text-anchor="middle" dominant-baseline="central">EFL hydro</text>
+<text class="ns" x="182" y="274" text-anchor="middle" dominant-baseline="central">Wailoa 80 MW</text>
+<text class="ns" x="182" y="290" text-anchor="middle" dominant-baseline="central">Nadarivatu 44 MW</text>
+<rect x="238" y="240" width="106" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="291" y="258" text-anchor="middle" dominant-baseline="central">EFL thermal</text>
+<text class="ns" x="291" y="274" text-anchor="middle" dominant-baseline="central">Kinoya, Vuda</text>
+<text class="ns" x="291" y="290" text-anchor="middle" dominant-baseline="central">HFO, diesel</text>
+
+<!-- ROW 3: fuel, financiers, off-grid -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Fuel imports</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">IDO, HFO from offshore</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">FJ$207m (2025)</text>
+<line x1="370" y1="276" x2="346" y2="276" class="arr"/>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">ADB, World Bank, EIB</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">AIFFP, KOICA</text>
+<line x1="620" y1="240" x2="620" y2="202" class="arrd"/>
+<text class="lbl" x="626" y="224">loans, grants</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Off-grid islands</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">DoE diesel and solar,</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">FREF mini-grids</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / partner</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="240" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="254" y="349">Grid / single buyer</text>
+<rect x="375" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="389" y="349">Generation</text>
+<rect x="460" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="474" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate / finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Fijian electricity sector. Shareholdings and fuel cost from EFL, Annual Report 2025 (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Hydropower and dry years</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">EFL system generation by source, 2016–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Generation on EFL's grids by source, 2016–2025; IPP output is mostly biomass. Source: Energy Fiji Limited, Annual Report 2025 (2026).</p>
+<p>Wailoa averages about 400 GWh a year and Nadarivatu about 100 GWh, depending on rain over the Monasavu catchment, and thermal plants cover the shortfall. After a dry 2023, EFL hired 65 MW of diesel sets from Aggreko until March 2025, at about FJ$31 million in 2024, then bought its own, and it is building fuel oil plants of 20 MW at Kinoya and 30 MW at Vuda for 2026. On 13 May 2026 the reservoir stood at 737 m, below EFL's preferred dry-season level of 740 m.</p>
+
+<h3>4.2 Tariff review and EFL finances</h3>
+<p>The FCCC refused a 31.7% increase in February 2024. In December 2025 it approved a 24.2% rise in inclining blocks, leaving households using up to 100 kWh a month unchanged, then suspended it on 30 December for consultation and deferred the decision to 31 July 2026. On 19 May 2026 EFL warned of load shedding or national rationing from 1 June unless its fuel costs were covered, and deferred it after the surcharge decision. EFL made profits of FJ$7.2 million in 2024 and FJ$22 million in 2025, and its loans rose from FJ$225.1 million to FJ$286.5 million during 2025.</p>
+
+<h3>4.3 Renewable investment programme</h3>
+<p>EFL targets 60% renewable generation by 2029 and 90% by 2035. Its programme of about FJ$2 billion includes two hydropower schemes of about 50 MW in total (Qaliwana, studied with the European Investment Bank, and Vatutokotoko on the Ba River), about 165 MW of solar with batteries and new 132 kV lines, with government loan guarantees and works from 2027. The Asian Development Bank (ADB) has advised on the solar tenders since October 2024, with CIF funds. Bids for 21 MW at Ba, Tavua and Nadi, advised by IFC, closed in April 2025, and in July 2026 EFL signed a memorandum with Neoteric Investments for up to 100 MW of solar with batteries in Ba. The World Bank's proposed Fiji Energy Transformation Project has a planned Board date of May 2027.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower gave 49% of EFL's generation in 2025 and imported fuel oil and diesel 44%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Fuel cost EFL FJ$207 million in 2025, 48% of its electricity sales, and diesel generation cost 86.70 cents/kWh in May 2026 against an average price of 38.4 cents.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The 2019 base tariff still applied in mid-2026, with an interim fuel surcharge of 5.91 cents/kWh from May.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Dry years in 2023 and 2026 led EFL to hire and buy diesel sets and to warn of rationing.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>EFL's FJ$2 billion programme of solar, batteries, hydro and lines aims at 90% renewables by 2035, with works from 2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Energy Fiji Limited, Annual Report 2025 (2026) &nbsp;·&nbsp; Energy Fiji Limited, Annual Report 2024 (2025) &nbsp;·&nbsp; Energy Fiji Limited, Energy Security and Resilience in Fiji, Asia Clean Energy Forum (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Climate Investment Funds, Renewable Energy Integration Investment Plan for Fiji (2024) &nbsp;·&nbsp; Government of Fiji, 2026–2027 Budget Address (2026) &nbsp;·&nbsp; Asian Development Bank, ADB supports renewable energy transition in Fiji through PPPs (2024) &nbsp;·&nbsp; World Bank, Fiji Energy Transformation Project (P518499), project pipeline (2026) &nbsp;·&nbsp; UNDP Pacific, Illuminating Maritime Islands in Fiji: the FREF rollout (2026) &nbsp;·&nbsp; Fijivillage, Sevens Pacific Pte Limited acquires 44 percent of EFL shares (2021) &nbsp;·&nbsp; Fijivillage, 24.2% electricity tariff increase for users consuming more than 100 units (2025) &nbsp;·&nbsp; Fijivillage, FCCC suspends tariff increase to allow for public consultation (2025) &nbsp;·&nbsp; The Fiji Times, No rush: FCCC deliberates on EFL surcharge, halts tariff rise (2026) &nbsp;·&nbsp; PINA, EFL warns Fiji facing power rationing (2026) &nbsp;·&nbsp; The Fiji Times, Power bills to rise after FCCC approves interim fuel surcharge (2026) &nbsp;·&nbsp; Fiji Sun, EFL defers planned power rationing amid fuel surcharge approval (2026) &nbsp;·&nbsp; The Fiji Times, Dam levels drop below operating threshold (2026) &nbsp;·&nbsp; The Fiji Times, $656 million fuel import bill (2026) &nbsp;·&nbsp; Fiji Sun, EFL's $2b energy programme gains momentum (2026) &nbsp;·&nbsp; The Fiji Times, EFL signs deal for solar and battery project (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (Monasavu + Wailoa + Nadarivatu)', 'Diesel / HFO (EFL thermal backup)', 'Solar PV (Ba, Rakiraki, Tavua, Nawailevu)', 'Wind (Butoni + Nadarivatu)'],
-    datasets: [{ data: [55, 33, 8, 4], backgroundColor: ['#1B6CA8','#8B4513','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/FJI.json)
+legend('leg1',['Oil &amp; other fossil','Hydro','Bioenergy','Solar','Wind'],['#7A7068','#1E9AF5','#52C860','#FFD700','#44DAEC']);
+const L1=['Oil & other fossil','Hydro','Bioenergy','Solar','Wind'];
+const C1=['#7A7068','#1E9AF5','#52C860','#FFD700','#44DAEC'];
+const D1=[240,140,70,10,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Oil & other fossil','Bioenergy','Solar'];
+const C2=['#1E9AF5','#7A7068','#52C860','#FFD700'];
+const D2=[600,420,120,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[480,430,510,450,480,400,400,420,420,420];
+const hydro=[400,490,490,560,560,560,550,600,600,600];
+const bio=[40,20,10,80,90,110,100,40,120,120];
+const solar=[0,10,10,10,10,10,10,10,10,10];
+const wind=[10,0,0,0,0,0,0,0,0,0];
+const dem=[930,950,1020,1100,1140,1080,1060,1070,1150,1150];
+legend('leg3',['Hydro','Oil &amp; other fossil','Bioenergy','Solar','Wind','Demand'],['#1E9AF5','#7A7068','#52C860','#FFD700','#44DAEC','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: EFL generation statistics, 2016-2025, GWh (EFL Annual Report 2025, p. 93)
+const fy=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const eHydro=[495.5,491.2,566.7,559.4,558.2,547.9,598.1,539.3,630.5,615.5];
+const eTherm=[424.5,491.0,423.7,449.6,350.0,327.8,409.8,505.5,523.8,546.8];
+const eIpp=[10.6,23.5,39.9,48.8,67.1,61.1,73.5,76.1,63.8,84.7];
+const eWs=[3.6,2.1,2.6,3.4,1.1,0.3,0.1,0.1,0.8,1.1];
+legend('leg4',['Hydro (EFL)','Thermal (EFL)','IPPs (mostly biomass)','Wind and solar (EFL)'],['#1E9AF5','#7A7068','#52C860','#44DAEC']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:fy,datasets:[
+  {label:'Hydro (EFL)',data:eHydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Thermal (EFL)',data:eTherm,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'IPPs',data:eIpp,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Wind and solar',data:eWs,backgroundColor:'#44DAEC',stack:'gen'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 </script>
 </body>
 </html>

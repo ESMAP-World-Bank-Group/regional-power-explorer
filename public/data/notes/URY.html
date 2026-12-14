@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uruguay Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Uruguay Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,100 +63,303 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Uruguay</div>
-    <div class="doc-sub">~5 GW installed &middot; ~90% renewable generation &middot; wind ~40% &middot; UTE state utility &middot; ADME market administrator &middot; green hydrogen ambitions</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~5 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~90%</div><div class="kpi-lbl">Renewable generation</div></div>
-    <div class="kpi"><div class="kpi-val">~13 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~100%</div><div class="kpi-lbl">Electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Uruguayan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">5.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">98%</div><div class="kpi-lbl">Renewable share of grid generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">2,507 MW</div><div class="kpi-lbl">Peak demand (7 March 2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Uruguay carried out the fastest wind build-out of any country in the Americas relative to its size. Between 2013 and 2019 it went from almost no wind capacity to roughly <strong>1,500 MW</strong>, which now supplies close to <strong>40% of annual generation</strong>. Combined with hydro and biomass, renewables typically cover around <strong>90%</strong> of the country's electricity, and in favourable months considerably more.</p>
-    <p>The transformation was achieved without a liberalised market. <strong>UTE</strong>, the state utility, remained the single buyer and contracted private wind farms through long-term PPAs awarded by tender, under a cross-party energy policy agreed in 2008 that survived successive governments. That political continuity, rather than market design, is what most distinguishes the Uruguayan case.</p>
-    <p>The system's problem is now the mirror image of scarcity. In windy, wet periods Uruguay produces more than it can use and exports to Argentina and Brazil or curtails. In drought, as in 2023, hydro collapses and the country falls back on expensive thermal generation and imports. Storage, demand growth and <strong>green hydrogen</strong> are all being pursued as ways to absorb the surplus.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Thermal (oil and diesel)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~5 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: UTE; ADME; Ministerio de Industria, Energ&iacute;a y Miner&iacute;a; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Salto Grande: 1,890 MW</strong>Binational with Argentina on the Uruguay River; Uruguay's half is 945 MW and the plant is the backbone of both the national system and the interconnection with Argentina</div>
-        <div class="stat-item"><strong>Rio Negro cascade: ~580 MW</strong>Bonete, Baygorria and Palmar; the national hydro fleet, with the only significant reservoir storage in the country and therefore the main seasonal buffer</div>
-        <div class="stat-item"><strong>Wind fleet: ~1,500 MW</strong>Built almost entirely by private developers under UTE PPAs between 2013 and 2019; capacity factors on the Uruguayan plateau are high and the fleet is geographically well spread, which smooths output</div>
-        <div class="stat-item"><strong>Melo and Rivera converters</strong>Back-to-back HVDC stations linking Uruguay's 50 Hz system to Brazil's 60 Hz grid; Melo at 500 MW is the larger and makes Brazil a genuine outlet for surplus rather than a token link</div>
-        <div class="stat-item"><strong>2023 drought</strong>The worst in decades emptied reservoirs, forced heavy thermal dispatch and imports, and produced a water supply crisis in Montevideo; it demonstrated that a renewable system without storage is still a hydrological one</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Uruguay is a high-income country of 3.4 million people between Argentina and Brazil. It produces no oil, gas or coal, and until the late 2000s its electricity came from hydropower, oil-fired plants and imports in dry years. A long-term energy policy approved in 2008 and ratified as state policy in 2010 led to tenders under which private developers built wind farms selling to the state utility UTE on long-term contracts. Wind capacity rose from 860 MW in 2015 to 1,520 MW in 2019, and renewables supplied 98% of grid generation in 2025. The open questions are how to cover dry years, how to use surplus power in wet and windy ones, and how to supply new loads such as a planned e-fuels plant in Paysandú.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>UTE:</strong> The Administraci&oacute;n Nacional de Usinas y Trasmisiones El&eacute;ctricas owns most generation, all transmission and all distribution, and is the buyer for private generators. Uruguay is a single-buyer system, not a competitive market.</li>
-      <li><strong>ADME:</strong> The Administraci&oacute;n del Mercado El&eacute;ctrico dispatches the system and administers the wholesale market that exists around UTE's contracts.</li>
-      <li><strong>URSEA:</strong> The regulator for energy and water services, responsible for tariffs and technical standards.</li>
-      <li><strong>MIEM:</strong> The Ministry of Industry, Energy and Mining sets policy, including the 2008 multi-party energy policy and the current green hydrogen roadmap.</li>
-      <li><strong>Interconnections:</strong> Salto Grande and Concepci&oacute;n del Uruguay connect to Argentina at 50 Hz; Melo and Rivera connect to Brazil through frequency converters. For its size Uruguay is unusually well interconnected, which is what makes its surplus exportable at all.</li>
-      <li><strong>Green hydrogen:</strong> Several large projects have been proposed to use surplus wind for hydrogen and e-fuels, most prominently on the Atlantic coast. None has reached financial close at scale, and their viability depends on European offtake.</li>
-    </ul>
-
-    <div class="callout">
-      Uruguay is the standing counter-example to the claim that deep renewable penetration requires a liberalised market. A state monopoly buyer, a cross-party policy agreement and competitive tenders for private wind delivered a 90% renewable grid in under a decade. The open question is what to do with the surplus, since a small domestic market limits how much value that clean energy can capture at home.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Political continuity did more for the transition than market design.</strong> The 2008 multi-party energy policy meant developers faced the same rules across three governments. In a region where energy policy is routinely reversed, that credibility is what made fifteen-year PPAs financeable at low cost.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>A 90% renewable grid is still a hydrological system.</strong> The 2023 drought showed that wind does not hedge hydro when demand peaks and reservoirs are empty. Uruguay's residual thermal fleet is expensive and rarely used, which is exactly why it is hard to justify keeping and impossible to do without.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Surplus is only valuable if it can be exported or stored.</strong> Uruguay already curtails wind in favourable conditions. The converters to Brazil and the links to Argentina give it more export capability than most small systems, but regional demand is not always there when Uruguay's wind is.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Green hydrogen is the intended answer to the surplus, and it is unproven.</strong> Converting curtailed wind into exportable molecules would solve the absorption problem and create an industry. Nothing at scale has been built, and the projects depend on offtake contracts in Europe that have repeatedly slipped.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Uruguay is a replicable template for small systems, not a unique case.</strong> Its combination of tendered private renewables under a state offtaker, strong interconnection and policy stability is directly transferable to small systems elsewhere, which is why it is cited far more often than its 13 TWh would suggest.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      UTE &mdash; Memoria Anual &middot; ADME &mdash; Informes del Mercado El&eacute;ctrico &middot; MIEM &mdash; Balance Energ&eacute;tico Nacional &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">5.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Net generation in the national grid (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">12.8</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1. Installed capacity by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Fig. 2. Net generation in the national grid by source, 2025. Source: ADME, Informe Anual 2025 (2026).</p>
+<p>Fig. 2 uses ADME's data because Ember shows 3.3 TWh of hydro in 2025 and 4.5 TWh in 2024, against 6.0 TWh and 7.2 TWh in UTE's data (its own plants plus its share of Salto Grande).</p>
+<ul>
+  <li>Hydro (1,540 MW, 47% of 2025 grid generation): Uruguay's half of the binational Salto Grande plant (1,890 MW) and UTE's Río Negro plants at Rincón del Bonete (152 MW), Baygorria (108 MW) and Constitución (333 MW).</li>
+  <li>Wind (1,520 MW, 35%): about 1,000 MW private, 157 MW owned by UTE and 347 MW co-owned by UTE.</li>
+  <li>Biomass (740 MW, 14%): mostly pulp mills, which use much of their own output. Ember's figure rose by 320 MW in 2023, the year UPM's Paso de los Toros mill started.</li>
+  <li>Solar (340 MW, 4%): mostly private, plus UTE's 26 MW Punta del Tigre plant (2024).</li>
+  <li>Thermal (1,180 MW, 1.5%): UTE's Punta del Tigre B combined cycle (532 MW), Punta del Tigre A (320 MW) and La Tablada (200 MW) gas turbines and 70 MW of engines, mostly burning gas oil. Ember counts the turbines as gas.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Ember's hydro values for 2024 and 2025 are well below UTE's and ADME's (see 2.1).</p>
+<p>ADME reports national grid demand of 12,412 GWh in 2025, up 2.2%, and a peak of 2,507 MW on 7 March 2025, 12% above 2024, which it attributes to air conditioning in a hot summer. Residential customers took 46% of UTE's domestic sales in 2025 and large customers 25%.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> UTE's average domestic price was 18.1 US cents/kWh in 2025 before tax: 22.4 cents for residential and 13.6 cents for large consumers. The Executive sets tariffs by decree on UTE's proposal; Decree 339/025 raised them by 4.0% on average from 1 January 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>UTE owns the transmission grid: 1,198 km of 500 kV and 4,899 km of 150 kV circuits at the end of 2025. It completed a 365 km northern 500 kV ring between Tacuarembó and Salto by mid-2026 and plans a third 500 kV corridor from Chamberlain to Pando (about US$272 million, 2027–2033), because the Salto Grande–Palmar and Palmar–Montevideo lines run close to their limits.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and type</th><th>Capacity</th></tr>
+  <tr><td><strong>Colonia Elía (Argentina)–San Javier</strong></td><td>500 kV AC, 24 km</td><td>2,000 MW</td></tr>
+  <tr><td><strong>Salto Grande (Argentina)–Salto Grande (Uruguay)</strong></td><td>500 kV AC, at the binational plant</td><td>1,890 MW</td></tr>
+  <tr><td><strong>Concepción del Uruguay (Argentina)–Paysandú</strong></td><td>132/150 kV AC, 70 km</td><td>100 MW</td></tr>
+  <tr><td><strong>Presidente Médici (Brazil)–Melo–San Carlos</strong></td><td>500 kV, 50/60 Hz converter at Melo</td><td>500 MW</td></tr>
+  <tr><td><strong>Livramento (Brazil)–Rivera</strong></td><td>230/150 kV, 50/60 Hz converter at Rivera</td><td>70 MW</td></tr>
+</table>
+<p class="fig-caption">All links in operation. Sources: OLADE, Electricity Integration in South America (2024); UTE en Cifras 2025 (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">UTE exports and imports by country, 2023–2025 (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Electricity exports and imports by partner country, 2023–2025. Source: UTE, UTE en Cifras 2025 (2026).</p>
+<p>Uruguay has been a net exporter every year since 2014 except 2023.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Argentina <span class="trade-badge">Main buyer</span></div>
+      <p class="trade-body">Uruguay and Argentina split Salto Grande's output about equally. Spot trade follows marginal costs: Uruguay exports when costs are higher in Argentina and imports when they are lower.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazil <span class="trade-badge trade-badge-grey">Dry-year imports</span></div>
+      <p class="trade-body">Trade grew after the 500 MW Melo converter entered service in 2016–2017. In the 2023 drought, imports from Brazil covered up to 30% of demand on some days at about US$60/MWh, when the Punta del Tigre combined cycle cost US$193.5/MWh to run. A February 2025 addendum to the two countries' 2006 interconnection memorandum aims to link the grids at 500 kV.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Law 16,832 of 1997 opened generation to private investors and created ADME, a non-state public body that runs the wholesale market and its spot price. UTE, a state-owned autonomous entity, owns transmission and distribution, runs the national dispatch centre and buys most of the power: in 2025 its plants produced 2,972 GWh, and it bought 3,799 GWh from Salto Grande, 1,017 GWh from wind farms it co-owns and 5,135 GWh from private producers. Large consumers may buy from generators under contracts registered with ADME. URSEA, created in 2002, regulates quality and safety, and MIEM's National Energy Directorate (DNE) sets policy.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MIEM (DNE)</strong></td><td>Energy policy, expansion plan, energy balance</td><td>Government</td></tr>
+  <tr><td><strong>URSEA</strong></td><td>Quality and safety regulation, tariff reports</td><td>Decentralised state service (Law 17,598 of 2002)</td></tr>
+  <tr><td><strong>ADME</strong></td><td>Wholesale market, spot price, contract register</td><td>Non-state public body (Law 16,832 of 1997)</td></tr>
+  <tr><td><strong>UTE</strong></td><td>2,218 MW of plants, transmission, dispatch, distribution, main buyer, trade. 1.71 million customers (2025)</td><td>State-owned autonomous entity</td></tr>
+  <tr><td><strong>CTM Salto Grande</strong></td><td>Binational Salto Grande plant (1,890 MW)</td><td>Argentina and Uruguay</td></tr>
+  <tr><td><strong>Private generators</strong></td><td>About 1,000 MW of wind, plus solar and pulp-mill biomass, selling to UTE</td><td>Private</td></tr>
+  <tr><td><strong>ANCAP (ALUR)</strong></td><td>Fuel imports and refining. CO<sub>2</sub> supply for the HIF project</td><td>State-owned</td></tr>
+  <tr><td><strong>HIF Global</strong></td><td>Planned e-fuels plant in Paysandú</td><td>Private</td></tr>
+  <tr><td><strong>CAMMESA, ONS</strong></td><td>System operators of Argentina and Brazil, trade counterparts</td><td>Argentine and Brazilian bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Uruguayan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MIEM (DNE)</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · plans</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Executive</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Tariff decrees</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">URSEA</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Quality · tariffs</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">policy</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns UTE</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">5.3 GW (2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">ADME</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Spot and contracts</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">UTE grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">500/150 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">UTE distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Sole distributor</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">1.71 million (2025)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Large users: contracts</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L292 226 M72 226 L72 238 M182 226 L182 238 M292 226 L292 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">UTE plants</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">2.2 GW</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">hydro, thermal</text>
+<rect x="130" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="182" y="258" text-anchor="middle" dominant-baseline="central">Salto Grande</text>
+<text class="ns" x="182" y="274" text-anchor="middle" dominant-baseline="central">CTM, binational</text>
+<text class="ns" x="182" y="290" text-anchor="middle" dominant-baseline="central">Half: 945 MW</text>
+<rect x="240" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="292" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="292" y="274" text-anchor="middle" dominant-baseline="central">Wind, biomass,</text>
+<text class="ns" x="292" y="290" text-anchor="middle" dominant-baseline="central">solar</text>
+
+<!-- ROW 3: trade partners and new load -->
+<rect x="370" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">Argentina, Brazil</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">CAMMESA · ONS</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">Exports 1.0 TWh (2025)</text>
+<path d="M420 240 L420 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="428" y="218">exports / imports</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">HIF Global</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Paysandú e-fuels</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">planned, no PPA yet</text>
+<line x1="810" y1="190" x2="810" y2="238" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / other</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Regulator</text>
+<rect x="230" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="349">Grid / market</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="349" y="349">Generation</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="439" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Uruguayan electricity sector. Plant capacity from UTE en Cifras 2025 (2026). UTE also co-owns 347 MW of wind farms.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Dry years and the 2023 drought</h3>
+<p>Hydro output depends on rainfall in the Uruguay River and Río Negro basins. In the 2023 drought, UTE's hydro plants produced 1,195 GWh and Salto Grande supplied it 2,236 GWh, against 2,925 GWh and 4,253 GWh in 2024. UTE ran its whole thermal fleet, burning 193,000 m³ of gas oil against 25,000 m³ in 2024. ADME attributes the higher spot price of 2025 to lower hydro output.</p>
+
+<div class="chart-legend" id="leg6"></div>
+<div class="chart-title">Wind and solar output not delivered (GWh) and average spot price (US$/MWh), 2015–2025</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c6"></canvas></div>
+<p class="fig-caption">Fig. 6. Wind and solar energy not delivered because of operating restrictions (bars, left axis) and average annual spot price (line, right axis), 2015–2025. Source: ADME, Informe Anual 2025 (2026).</p>
+
+<h3>4.2 Surplus, solar and storage</h3>
+<p>ADME records wind and solar output that could not be delivered because of operating restrictions (Fig. 6). MIEM's Indicative Expansion Plan 2024–2043 (February 2025) projects demand of 14,000 GWh a year by 2035, more than the current fleet can cover. It adds solar from 2025 and wind from 2030, two to one, gas turbines for peaks from 2032 in higher-demand cases, and batteries, which could delay new thermal plants by four years. UTE aims for about 500 MW of solar by 2030. It is building a 100 MW plant at Melo (due in 2028), took bids for a 30 MW plant at Fray Bentos in 2026, and in October 2026 announced a tender for three private 33 MW plants with 20-year PPAs. Its first two battery parks, at San Gregorio de Polanco and Sarandí del Yí, were announced the same month.</p>
+
+<h3>4.3 HIF Global e-fuels plant in Paysandú</h3>
+<p>In December 2025 the government and HIF Global signed a memorandum of understanding for a plant near Paysandú making up to 880,000 tonnes a year of e-methanol and other synthetic fuels from green hydrogen and CO<sub>2</sub> from ALUR's ethanol plant, with investment of over US$5.3 billion and first exports in 2029. HIF's 2025 design included 1,131 MW of its own wind and 921 MW of solar, plus power bought from UTE. At Argentina's request, the site was changed in 2026 to an industrial plot in Nuevo Paysandú. The price of UTE's supply was still open: the mayor of Paysandú cited about US$45/MWh in July 2026, the industry minister said on 21 July that no contract had been signed and that the investment decision was expected in 2027, and in October President Yamandú Orsi reported progress.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables supplied 98% of grid generation in 2025: hydro 47%, wind 35%, biomass 14% and solar 4%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>UTE owns the grid and all distribution and buys the output of Salto Grande and of private wind, solar and biomass plants, while ADME runs a wholesale market around these contracts.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Uruguay imported 1.4 TWh of electricity in the 2023 drought and exported 2.0 TWh in the wet year 2024.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>ADME recorded 254 GWh of wind and solar output not delivered in 2025, and the 2025 expansion plan adds solar, batteries and peaking gas turbines to meet demand of 14,000 GWh by 2035.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The planned HIF Global e-fuels plant in Paysandú (over US$5.3 billion) would be the largest new load, but it had no power supply contract with UTE in October 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+ADME, Informe Anual 2025 (2026) &nbsp;·&nbsp; UTE, UTE en Cifras 2025 (2026) &nbsp;·&nbsp; MIEM, Uruguay mantiene su alta renovabilidad en la generación eléctrica (2026) &nbsp;·&nbsp; MIEM, Uruguay proyecta su expansión eléctrica para las próximas dos décadas: Plan Indicativo de Expansión 2024–2043 (2025) &nbsp;·&nbsp; MIEM, Balance Energético Nacional 2024 (2025) &nbsp;·&nbsp; MIEM, Uruguay y Brasil avanzan para potenciar su red de interconexión eléctrica (2025) &nbsp;·&nbsp; URSEA, Revolución silenciosa: cómo Uruguay transformó su matriz eléctrica (2025) &nbsp;·&nbsp; Presidencia de la República, Decreto 339/025: fijación de tarifas de UTE, enero 2026 (2025) &nbsp;·&nbsp; Presidencia de la República, UTE instalará dos parques de almacenamiento de energía renovable (2026) &nbsp;·&nbsp; OLADE, Electricity Integration in South America: Technical Note (2024) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; El Observador, Tras cerrar el anillo eléctrico del norte, UTE va por un tercer corredor de 500 kV (2026) &nbsp;·&nbsp; pv magazine, Uruguay plans 99 MW solar tender with 20-year PPAs (2026) &nbsp;·&nbsp; MercoPress, Uruguay and HIF reach agreement for green hydrogen complex (2025) &nbsp;·&nbsp; Energía Estratégica, HIF Uruguay avanza con 2 GW renovables y redes de transmisión para su planta de e-fuels en Paysandú (2025) &nbsp;·&nbsp; Montevideo Portal, HIF Global entra en la recta final con predio definido y acuerdo energético encaminado (2026) &nbsp;·&nbsp; Montevideo Portal, "No hay ningún contrato": Cardona contradijo a Olivera por el proyecto de HIF (2026) &nbsp;·&nbsp; La República (El Cronista), Orsi confirma avances en negociación con HIF Global para planta de hidrógeno verde (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Wind', 'Biomass', 'Thermal (oil and diesel)', 'Solar PV'],
-    datasets: [{ data: [1538, 1500, 700, 1000, 280], backgroundColor: ['#1E9AF5', '#44DAEC', '#52C860', '#7A7068', '#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: Ember 2025 capacity, MW (public/data/supply/URY.json)
+legend('leg1',['Hydro','Wind','Gas','Bioenergy','Solar','Oil &amp; other fossil / thermal'],['#1E9AF5','#44DAEC','#9A7040','#52C860','#FFD700','#7A7068']);
+const L1=['Hydro','Wind','Gas','Bioenergy','Solar','Oil & other fossil'];
+const C1=['#1E9AF5','#44DAEC','#9A7040','#52C860','#FFD700','#7A7068'];
+const D1=[1540,1520,1110,740,340,70];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+// Fig. 2: ADME 2025 net generation in the national grid, GWh (Informe Anual 2025, Tabla 4)
+const L2=['Hydro','Wind','Bioenergy','Solar','Thermal'];
+const C2=['#1E9AF5','#44DAEC','#52C860','#FFD700','#7A7068'];
+const D2=[5960,4425,1737,489,191];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[8270,7840,7520,6560,8110,4090,5270,5690,3520,4500,3250];
+const wind=[2070,2990,3770,4730,4750,5480,4990,4780,4760,5160,4850];
+const bio=[2410,2450,2570,2550,2510,2730,2790,2520,3080,3000,2970];
+const solar=[50,150,270,410,420,460,480,500,490,560,610];
+const oil=[940,440,190,350,160,810,2450,1370,970,150,260];
+const gas=[0,0,30,10,120,0,10,0,0,0,0];
+const dem=[12420,13120,12890,13430,13060,12940,13200,13500,13970,14520,14750];
+legend('leg3',['Hydro','Wind','Bioenergy','Solar','Oil &amp; other fossil','Gas','Demand'],['#1E9AF5','#44DAEC','#52C860','#FFD700','#7A7068','#9A7040','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: UTE exports and imports by country, GWh (UTE en Cifras 2025)
+const ty=['2023','2024','2025'];
+legend('leg4',['Exports to Argentina','Exports to Brazil','Imports from Argentina','Imports from Brazil'],['#1B3A5C','#2E75B6','#8A94A6','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'Exports to Argentina',data:[229,1810,1010],backgroundColor:'#1B3A5C',stack:'exp'},
+  {label:'Exports to Brazil',data:[15,217,10],backgroundColor:'#2E75B6',stack:'exp'},
+  {label:'Imports from Argentina',data:[20,6,407],backgroundColor:'#8A94A6',stack:'imp'},
+  {label:'Imports from Brazil',data:[1378,2,223],backgroundColor:'#B0B8C4',stack:'imp'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 6: ADME energy not delivered (MWh converted to GWh) and average spot price, 2015-2025
+const ens_w=[0.7,64.5,1261.7,583.2,344.7,47.7,74.1,121.0,372.1,473.9,237.0];
+const ens_s=[0,0,23.6,36.1,19.7,0.8,3.7,8.9,21.6,18.7,16.9];
+const spot=[59.2,26.5,16.2,41.1,7.5,49.4,87.4,79.8,87.6,10.9,61.0];
+legend('leg6',['Wind not delivered','Solar not delivered','Spot price'],['#44DAEC','#FFD700','#1B3A5C'],[0,0,1]);
+new Chart(document.getElementById('c6'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Wind not delivered',data:ens_w,backgroundColor:'#44DAEC',stack:'ens',yAxisID:'y'},
+  {label:'Solar not delivered',data:ens_s,backgroundColor:'#FFD700',stack:'ens',yAxisID:'y'},
+  {label:'Spot price',data:spot,type:'line',yAxisID:'y1',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y1'?` Spot price: ${c.parsed.y} US$/MWh`:` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,position:'left',ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y1:{beginAtZero:true,position:'right',ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false},title:{display:true,text:'US$/MWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

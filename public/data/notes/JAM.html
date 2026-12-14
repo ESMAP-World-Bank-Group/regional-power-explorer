@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jamaica Electricity Sector — Briefing Note</title>
+<title>Jamaica Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,311 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Jamaica</div>
-    <div class="doc-sub">~1,050 MW installed · LNG CCGT + oil ~70% · Wind ~130 MW + Solar ~250 MW growing · JPS utility (80% Marubeni) · OUR regulator · NGAS LNG terminal (New Fortress Energy, 2019) · High consumer prices ~US$0.30-0.38/kWh · 50% RE target 2030 · ~2.8 million population</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~1,050 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~28%</div><div class="kpi-lbl">Renewable share (wind + solar + hydro, 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">~US$0.33</div><div class="kpi-lbl">Average consumer electricity tariff /kWh</div></div>
-    <div class="kpi"><div class="kpi-val">50%</div><div class="kpi-lbl">RE electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Jamaican electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">4.9 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">57%</div><div class="kpi-lbl">Gas share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">26.6%</div><div class="kpi-lbl">System losses, JPS (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">US$0.37</div><div class="kpi-lbl">Residential revenue per kWh, JPS (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Jamaica is the Caribbean's most advanced energy transition case among the larger island economies, having shifted from heavy fuel oil (HFO) monoculture to a diversified mix including LNG, wind, solar, and small hydro over the past decade. The electricity system is dominated by <strong>JPS (Jamaica Public Service Company)</strong> — 80% owned by Japan's Marubeni Corporation — which operates the grid and most generation under a regulated integrated utility model. The regulator is <strong>OUR (Office of Utilities Regulation)</strong>. LNG-fired generation entered the mix in 2016 when <strong>New Fortress Energy (NFE)</strong> commissioned the NGAS terminal in Old Harbour Bay, supplying JPS's Bogue and Old Harbour gas plants — dramatically reducing fuel costs vs. HFO. Wind (~130 MW, led by the Wigton Wind Farm complex in Manchester parish, one of the Caribbean's largest) and solar (~250 MW and growing quickly) are expanding rapidly. However, Jamaica's electricity prices remain among the Caribbean's highest (~US$0.30-0.38/kWh for households), driven by island isolation, fossil fuel import dependency, and distribution inefficiency.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>LNG / natural gas (CCGT)</span>
-          <span><span class="lsq" style="background:#8B4513"></span>Heavy fuel oil (residual)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Wigton + Content + others)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Small hydro + biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~28%</div>
-            <div class="chart-center-lbl">renewable 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: JPS Integrated Resource Plan 2023; OUR Jamaica; CARILEC; IDB/WB Jamaica energy data; IRENA Caribbean 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>JPS: Japanese-owned Caribbean utility</strong>Jamaica Public Service Company Ltd; 80% Marubeni (Japan); 19.9% Government of Jamaica; regulated integrated utility (generation + transmission + distribution); ~4,500 km distribution lines; ~670,000 customers; IRP 2023 targets 50% RE by 2030 (wind, solar, battery storage); Marubeni's ownership reflects Japanese interest in Caribbean RE pilot markets — Jamaica is a test bed for JPS's regional RE strategy.</div>
-        <div class="stat-item"><strong>New Fortress Energy LNG terminal</strong>NFE's NGAS terminal (Old Harbour, 2019) — a purpose-built Floating Storage Unit (FSU) delivering LNG to shore via pipeline to Old Harbour and Bogue gas plants. Displaced ~60% of JPS's HFO consumption at commissioning. LNG price link (Henry Hub + shipping premium) has been volatile but generally cheaper than HFO. NFE also developing downstream CNG and LNG trucking in Jamaica — positioning as Caribbean energy infrastructure company. Second LNG terminal (Montego Bay) under study for northern coast power supply.</div>
-        <div class="stat-item"><strong>Wigton Wind Farm: Caribbean landmark</strong>Wigton Wind Farm (Manchester parish, Blue Mountains foothills); Phase 1 (2004, 20.7 MW) was the Caribbean's first utility-scale wind farm; expanded to Phase 2 (18 MW) and Phase 3 (24 MW); total Wigton ~63 MW; JPS subsidiary; capacity factor ~35-40%. Additional wind projects: Content Wind (37.4 MW, NFE), Munro/Malvern wind (planned). Jamaica's NE trade winds provide consistent 7-9 m/s resource along ridge lines.</div>
-        <div class="stat-item"><strong>Solar rapid expansion</strong>Utility-scale solar auctions (JSEZA/OUR competitive procurement): Eight Rivers Energy (50 MW, 2020), Westmoreland (49 MW), and multiple <5 MW private rooftop/commercial projects. Net billing programme (2015) enabled prosumer rooftop solar. Solar capacity growing from ~30 MW (2019) to ~250 MW (2024) — the fastest RE segment. Jamaica's 1,900+ kWh/m²/year irradiance provides strong project economics at US$0.08-0.10/kWh PPA pricing.</div>
-        <div class="stat-item"><strong>High electricity prices: structural challenge</strong>Jamaica households pay US$0.30-0.38/kWh — 5-8× US mainland prices. Drivers: HFO import cost (~US$90-120/bbl equiv), island system inefficiency, 20-25% system losses (technical + commercial), and JPS's regulated return. High prices constrain economic competitiveness and push industrial users toward costly self-generation. RE expansion is the primary driver of tariff reduction — JPS's IRP projects household tariffs falling 15-25% by 2030 if 50% RE is achieved.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Jamaica is an island of about 2.8 million people whose economy rests on tourism, remittances and bauxite and alumina. It has no oil, gas or coal, and until 2016 its grid ran mainly on imported fuel oil and diesel. Liquefied natural gas (LNG) then reached the Bogue plant near Montego Bay (2016), a new plant at Old Harbour (2019) and the Jamalco alumina refinery's power plant (2020). The Jamaica Public Service Company (JPS), 80% owned by Marubeni of Japan and Korea East-West Power, holds the all-island licence until 8 July 2027, and in July 2025 the government gave notice that it intends to acquire the business when the licence ends. Hurricane Melissa, a Category 5 storm, hit the west of the island on 28 October 2025 and cut supply to about 77% of JPS customers.</p>
 
-    <h2>The 50% RE 2030 Challenge</h2>
-    <p>Jamaica's 50% RE target by 2030 requires roughly doubling renewable capacity from current levels in five years — achievable in technology and resource terms, but requiring resolved challenges in grid management and financing:</p>
-    <ul>
-      <li><strong>Battery storage for grid stability:</strong> Jamaica's isolated 60 Hz grid (unlike most Caribbean islands which run at 50 Hz — Jamaica operates at 60 Hz, US standard) has limited inertia. Adding significant variable RE requires Battery Energy Storage Systems (BESS) for frequency regulation. JPS's IRP includes 200+ MW of battery storage by 2030. First utility-scale BESS tender was issued 2024.</li>
-      <li><strong>PPA pricing and off-take:</strong> Jamaica's RE competitive procurement (RFP process managed by OUR) has successfully contracted solar at US$0.085-0.10/kWh — competitive by Caribbean standards. Wind PPAs are slightly higher (~US$0.08-0.09/kWh at Wigton-scale). The challenge is contractor bankability: smaller Caribbean developers need strong PPA terms and government payment guarantees to access international debt financing.</li>
-      <li><strong>Grid upgrade requirements:</strong> JPS's transmission grid (spanning mountainous terrain) has constrained interconnection capacity in some regions. The Blue Mountains and the parish structure create geographic distribution challenges. JPS's grid upgrade plan (~US$150M) is a prerequisite for integrating 500+ MW of additional variable RE.</li>
-      <li><strong>Tourism and bauxite demand:</strong> Jamaica's major electricity consumers — hotels (north coast), bauxite/alumina processing (southern parishes) — have distinct demand profiles. Bauxite processing is electricity-intensive (Jamalco, JISCO) and has been intermittent due to commodity market cycles. If bauxite processing operates at full capacity, it creates a large baseload demand that RE can serve; if curtailed, demand drops unpredictably.</li>
-    </ul>
-
-    <div class="callout">
-      Jamaica's energy transition is the Caribbean's most closely-watched experiment — not because it is furthest along, but because it has the clearest institutional framework (JPS IRP, OUR regulation, competitive RE procurement) and the most international private investment (Marubeni, NFE, IDB financing). If Jamaica reaches 50% RE by 2030, it validates the competitive auction + regulated utility model for island energy transitions. If it misses — due to grid integration challenges, financing gaps, or political interference — it will inform how other SIDS approach their own transitions.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Jamaica's 50% RE target by 2030 is credible but requires battery storage deployment at a pace and scale that no Caribbean nation has yet attempted — making BESS procurement and grid integration the critical path item, not solar or wind resource availability.</strong> Solar and wind resources are ample; JPS has proven it can contract RE cheaply. The binding constraint is the island grid's ability to absorb variable generation without frequency instability. Battery storage is the enabling technology. JPS's 200 MW BESS target by 2030 must be contracted, financed, and commissioned — in a small island procurement market with limited contractor competition.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>New Fortress Energy's LNG terminal was transformative for Jamaica's electricity cost — reducing fuel costs by 20-30% at commissioning — but it has also created a new form of energy dependency: US Henry Hub natural gas price exposure on a single terminal managed by a US private equity-backed company.</strong> NFE's commercial terms (capacity charges + commodity price pass-through) have been controversial; the company's financial health and contract stability matter for Jamaica's energy security. The LNG switch was the right call to reduce HFO dependence — but trading HFO dependency for single-supplier LNG dependency is a half-solution. Jamaica needs competitive LNG supply options and, ultimately, domestic RE that eliminates the import commodity risk entirely.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Jamaica's electricity prices (US$0.30-0.38/kWh) are a direct competitive disadvantage for every export-oriented sector — tourism, business process outsourcing, manufacturing — and represent a structural economic drain equivalent to an implicit tax on productive activity.</strong> A hotel consuming 500,000 kWh/year pays US$150,000-190,000 in electricity — 2-3× the equivalent cost in the Dominican Republic (which has more RE and cheaper gas). Every RE MW added to Jamaica's grid that displaces HFO reduces this competitive disadvantage. The economic case for Jamaica's energy transition is as strong as the environmental case — and should be made primarily in those terms to mobilise private investment.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Marubeni's 80% stake in JPS is the decisive variable in Jamaica's energy transition — because JPS controls the grid and all major generation decisions, meaning that Marubeni's corporate RE investment strategy determines whether Jamaica reaches 50% RE by 2030 more than any government policy.</strong> JPS's IRP is excellent on paper. Its implementation depends on Marubeni committing capital to Jamaica-specific RE projects within JPS, managing the regulatory relationship with OUR, and maintaining service quality during a complex grid transition. Marubeni's global RE track record (particularly in Southeast Asian island grids) is relevant context — the company has comparable experience, suggesting Jamaica's transition is technically manageable if the commercial framework is right.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Jamaica's Wigton Wind Farm — the Caribbean's first utility-scale wind project (2004) — produced a generation of Jamaican wind energy engineers, project developers, and regulatory experience that is now the most valuable human capital asset in the country's energy transition, and which positions Jamaica as a technical knowledge hub for Eastern Caribbean wind development.</strong> Twenty years of Wigton operation means JPS engineers understand Caribbean wind intermittency management; OUR regulators understand wind PPA structuring; Jamaican banks have wind project credit experience. This institutional knowledge cannot be purchased or shortcut. Neighbouring Caribbean nations (Barbados, Belize, smaller OECS islands) look to Jamaica's wind experience as their primary regional reference case.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      JPS — Integrated Resource Plan 2023; annual report 2024 ·
-      OUR (Office of Utilities Regulation) Jamaica — electricity market report ·
-      IRENA — Caribbean renewable energy 2025 ·
-      IDB (Inter-American Development Bank) — Jamaica energy sector ·
-      CARILEC — Caribbean Electric Utility Services Corporation data ·
-      World Bank — Jamaica energy access and efficiency data ·
-      New Fortress Energy — NGAS Jamaica project documentation
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.63</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">4.92</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>JPS puts grid capacity at 1,040.8 MW in 2025. Ember counts 890 MW of oil-fired plant, twice the 421 MW of oil-fired units listed for 2021 in the 2022 Integrated Resource Plan (IRP).</p>
+<ul>
+  <li>Gas (28% of capacity, 57% of generation; 59.9% in 2025 according to JPS): the South Jamaica Power Company (SJPC) plant at Old Harbour, the JPS unit at Bogue and the Jamalco plant.</li>
+  <li>Oil (55% of capacity, 30% of generation): three independent power producers (IPPs) owned by InterEnergy, Jamaica Energy Partners (JEP), West Kingston Power Partners and Jamaica Private Power Company (JPPC), and JPS units at Hunts Bay, Rockfort and Bogue.</li>
+  <li>Wind (6% of capacity and of generation): Wigton in Manchester and BMR in St Elizabeth.</li>
+  <li>Solar (7% of capacity, 3% of generation): Paradise Park in Westmoreland, about 80% damaged by Hurricane Melissa, and Content Solar in Clarendon.</li>
+  <li>Hydro: JPS plants of 28.7 MW in total produced 121 GWh in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">JPS net generation, sales and losses, 2021–2025</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Net generation and purchases, electricity sales (GWh) and losses as a share of net generation (%), 2021–2025. Source: JPS, Annual Report 2025 (2026).</p>
+<p>JPS served about 710,000 customers in 2025, 635,000 of them households. Peak demand was 697 MW in August 2025, and sales fell 3% after the hurricane. Fuel costs above the loss and heat-rate targets set by the Office of Utilities Regulation (OUR) are not passed on to customers. World Bank data put access at 97.7% in 2024, 99.1% urban and 95.7% rural.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> Bills combine a non-fuel base rate, adjusted yearly by the OUR, and a monthly fuel rate, both indexed to the US dollar. Tariffs rose 7% in December 2025, partly because of the cost of diesel burned during the hurricane.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>JPS owns and runs the island's single grid: 382 km of 138 kV transmission lines and 811 km of 69 kV lines.</p>
+<table>
+  <tr><th>Plant</th><th>Capacity</th><th>Fuel</th><th>Owner and status</th></tr>
+  <tr><td><strong>SJPC, Old Harbour</strong></td><td>194 MW (2019)</td><td>LNG, combined cycle</td><td>SJPC (JPS 50%); PPA to 2039</td></tr>
+  <tr><td><strong>Bogue, Montego Bay</strong></td><td>114 MW combined cycle</td><td>LNG</td><td>JPS</td></tr>
+  <tr><td><strong>Jamalco, Clarendon</strong></td><td>150 MW plant, 94 MW to the grid</td><td>LNG, heat and power</td><td>Excelerate Energy; PPA to 2040</td></tr>
+  <tr><td><strong>JPS gas turbines and diesel units</strong></td><td>171.5 MW at Hunts Bay, Rockfort and Bogue</td><td>Diesel, fuel oil</td><td>JPS; retirement set for 2026</td></tr>
+  <tr><td><strong>Dr Bird barges, Old Harbour</strong></td><td>124 MW</td><td>Heavy fuel oil</td><td>JEP (InterEnergy); interim PPA to 2 December 2026</td></tr>
+  <tr><td><strong>West Kingston</strong></td><td>66 MW</td><td>Heavy fuel oil</td><td>InterEnergy; PPA to 2032</td></tr>
+  <tr><td><strong>Rockfort, Kingston</strong></td><td>60 MW</td><td>Heavy fuel oil</td><td>JPPC (InterEnergy); PPA to 2030</td></tr>
+  <tr><td><strong>Wigton, Manchester</strong></td><td>62.7 MW in three phases</td><td>Wind</td><td>Wigton Energy (listed)</td></tr>
+  <tr><td><strong>BMR, St Elizabeth</strong></td><td>36.3 MW</td><td>Wind</td><td>InterEnergy</td></tr>
+  <tr><td><strong>Paradise Park, Westmoreland</strong></td><td>37 MW AC</td><td>Solar</td><td>InterEnergy; damaged October 2025</td></tr>
+  <tr><td><strong>Content Solar, Clarendon</strong></td><td>20 MW</td><td>Solar</td><td>IPP; PPA to 2036</td></tr>
+  <tr><td><strong>JPS hydro</strong></td><td>28.7 MW</td><td>Hydro</td><td>JPS</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>n/a</td><td>No link to another island or country</td></tr>
+</table>
+<p class="fig-caption">Capacities as listed in the 2022 IRP (units in service in 2021) and by owners. Sources: MSETT, 2022 Jamaica Integrated Resource Plan; JPS, Annual Report 2025 (2026); Jamaica Gleaner and Jamaica Observer (2025–2026).</p>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Liquefied natural gas <span class="trade-badge">Main fuel</span></div>
+      <p class="trade-body">Excelerate Energy bought New Fortress Energy's Jamaican business, two LNG terminals and the Jamalco plant, for US$1.055 billion in May 2025 and is the only LNG supplier. The floating terminal at Old Harbour leaves before hurricanes, and gas-fired plants then run on diesel. JEP plans to spend over US$150 million to convert two plants to LNG.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel costs <span class="trade-badge">Pass-through</span></div>
+      <p class="trade-body">JPS spent US$525 million on fuel in 2025, including fuel for IPPs, against revenue of US$1,076 million. The 2022 IRP put the power sector's imports at 5.97 million barrels of oil equivalent in 2022 and aimed to cut them to 3.75 million by 2030.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Interconnection <span class="trade-badge trade-badge-grey">None</span></div>
+      <p class="trade-body">Jamaica's grid has no link to another country. The 2022 IRP reported a reserve margin of 33% over the 2021 peak.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>JPS is a vertically integrated utility. It produced 27% of grid electricity in 2025, bought the rest from IPPs under long-term power purchase agreements (PPAs), and runs dispatch, transmission, distribution and retail supply under an exclusive licence granted in 2001 and extended in 2007 to July 2027. New generation has been open to competition since 2004, and the Generation Procurement Entity (GPE), re-established in January 2020, runs the tenders. The OUR sets tariffs and efficiency targets and reviews PPAs, and the minister grants generation licences under the Electricity Act 2015. Rules for wheeling, which lets a producer use its surplus at another site, were gazetted in 2026.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy, Transport and Telecommunications</strong></td><td>Energy policy, IRP, licences, new JPS licence talks</td><td>Government</td></tr>
+  <tr><td><strong>GPE</strong></td><td>Tenders for new generation</td><td>Government entity</td></tr>
+  <tr><td><strong>OUR</strong></td><td>Tariffs, PPA review, loss and heat-rate targets</td><td>Statutory regulator</td></tr>
+  <tr><td><strong>JPS</strong></td><td>Own plants, single buyer, grid, dispatch, distribution, retail</td><td>Marubeni 40%, EWP (KEPCO group) 40%, Government 19.9%</td></tr>
+  <tr><td><strong>SJPC</strong></td><td>194 MW LNG plant at Old Harbour</td><td>JPS 50%</td></tr>
+  <tr><td><strong>InterEnergy</strong></td><td>JEP, West Kingston, JPPC, BMR wind, Paradise Park solar; about a third of grid capacity</td><td>Private</td></tr>
+  <tr><td><strong>Wigton Energy</strong></td><td>62.7 MW of wind; 50 MW solar award (2024)</td><td>Listed company</td></tr>
+  <tr><td><strong>Excelerate Energy</strong></td><td>LNG terminals, Jamalco plant</td><td>Private, United States</td></tr>
+  <tr><td><strong>World Bank, IDB</strong></td><td>Damage assessment, catastrophe bond</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Jamaican electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, procurement, regulation, owners -->
+<rect x="20"  y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="115" y="34" text-anchor="middle" dominant-baseline="central">Energy ministry</text>
+<text class="ns" x="115" y="54" text-anchor="middle" dominant-baseline="central">Policy · IRP · licences</text>
+<rect x="235" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="310" y="34" text-anchor="middle" dominant-baseline="central">GPE</text>
+<text class="ns" x="310" y="54" text-anchor="middle" dominant-baseline="central">Tenders for new plants</text>
+<rect x="410" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="495" y="34" text-anchor="middle" dominant-baseline="central">OUR</text>
+<text class="ns" x="495" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · PPAs · targets</text>
+<rect x="605" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="705" y="34" text-anchor="middle" dominant-baseline="central">Marubeni · EWP</text>
+<text class="ns" x="705" y="54" text-anchor="middle" dominant-baseline="central">40% each · GOJ 19.9%</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="67" y="100">licences</text>
+<path d="M170 70 L170 92 L250 92 L250 118" class="arrd"/>
+<text class="lbl" x="212" y="86" text-anchor="middle">JPS licence</text>
+<line x1="310" y1="70" x2="310" y2="118" class="arrd"/>
+<text class="lbl" x="317" y="100">tenders, PPAs</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<text class="lbl" x="477" y="100">regulates</text>
+<path d="M705 70 L705 96 L620 96 L620 118" class="arrd"/>
+<text class="lbl" x="712" y="88">own JPS</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">JPS 27% · IPPs 73%</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">of 2025 output</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">JPS single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs with IPPs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">JPS grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">138/69 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">JPS distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Retail · billing</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">~710,000 (2025)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">97.7% access (2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M75 226 L315 226 M75 226 L75 238 M195 226 L195 238 M315 226 L315 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">JPS plants</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">Bogue, Hunts Bay</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">Hydro plants</text>
+<rect x="140" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="195" y="258" text-anchor="middle" dominant-baseline="central">InterEnergy</text>
+<text class="ns" x="195" y="274" text-anchor="middle" dominant-baseline="central">JEP, WKPP, JPPC</text>
+<text class="ns" x="195" y="290" text-anchor="middle" dominant-baseline="central">BMR wind, solar</text>
+<rect x="260" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="315" y="258" text-anchor="middle" dominant-baseline="central">Other IPPs</text>
+<text class="ns" x="315" y="274" text-anchor="middle" dominant-baseline="central">SJPC (JPS 50%)</text>
+<text class="ns" x="315" y="290" text-anchor="middle" dominant-baseline="central">Wigton, Jamalco</text>
+
+<!-- ROW 3: fuel supplier and distributed solar -->
+<rect x="400" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="480" y="258" text-anchor="middle" dominant-baseline="central">Excelerate Energy</text>
+<text class="ns" x="480" y="274" text-anchor="middle" dominant-baseline="central">Sole LNG supplier</text>
+<text class="ns" x="480" y="290" text-anchor="middle" dominant-baseline="central">Old Harbour FSRU</text>
+<path d="M440 240 L440 212 L150 212 L150 192" class="arr"/>
+<text class="lbl" x="300" y="207" text-anchor="middle">LNG</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Net billing</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">100 MW planned</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="362" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="376" y="349">Generation</text>
+<rect x="452" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="466" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Jamaican electricity sector. The three JPS boxes are one company. Shares of output from JPS, Annual Report 2025 (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Licence expiry and the future of JPS</h3>
+<p>After the government's notice of June 2025, JPS stopped paying dividends, paused the business plan for its next five-year rate review and in November 2026 put long-term projects on hold. In May 2026 Cabinet approved heads of terms for a new licence to be negotiated with JPS, and the minister said the government would seek another provider abroad if talks fail. JEP's PPA lapsed on 1 March 2026 and its 124 MW was off the grid until an interim contract in June. In November 2026 the OUR ordered JPS to sign a long-term PPA with JEP, after JPS cited the licence talks.</p>
+
+<h3>4.2 Hurricane Melissa and the June 2026 blackout</h3>
+<p>The World Bank and the Inter-American Development Bank (IDB) put Melissa's physical damage at US$8.8 billion, 41% of 2024 GDP, and the World Bank catastrophe bond paid Jamaica its full US$150 million in December 2025. About 98% of JPS customers had supply again by the end of February 2026, at a cost to JPS of about US$260 million. Rebuilding took 83% of JPS capital spending of US$167 million in the first nine months of 2026. On 5 June 2026 faults on 69 kV lines in Kingston during bad weather led to a shutdown of the whole grid, and supply was back to normal early on 6 June.</p>
+
+<h3>4.3 Renewable procurement</h3>
+<p>The 2022 IRP set a target of 50% of generation from renewables by 2030, adding 540 MW of solar and 201 MW of wind. JPS put the renewable share at about 10% in 2025. In November 2024 the GPE awarded 50 MW of solar each to Wigton Energy and SunTerra Energy. The OUR ruled on their PPAs in April 2026, but they were unsigned in November 2026 because of grid integration, storage and contract terms. The next tender, for about 300 MW of renewables and 150 MW of storage, moved from August to the end of 2026. In May 2025 JPS announced a US$300 million plan for 133 MW of solar and 171.5 MW of batteries to replace its Hunts Bay units by 2028.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Imported gas and oil produced 87% of Jamaica's electricity in 2024, and IPPs supplied 73% of grid output in 2025 under PPAs with JPS.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The JPS licence expires on 8 July 2027, the government intends to acquire the business, and JPS has put long-term projects on hold.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Hurricane Melissa cut supply to about 77% of JPS customers in October 2025, and restoration cost JPS about US$260 million.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Renewables supplied about 10% of generation in 2025 against a 50% target for 2030, and 100 MW of solar awarded in 2024 had no signed PPAs by November 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Households paid an average of US$0.37/kWh in 2025, and 26.6% of net generation was lost or unaccounted for.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Jamaica Public Service Company, Annual Report 2025 (2026) &nbsp;·&nbsp; Ministry of Science, Energy, Telecommunications and Transport, 2022 Jamaica Integrated Resource Plan: 2018 IRP Review and Update (2022) &nbsp;·&nbsp; World Bank and IDB, World Bank, IDB estimate Hurricane Melissa damage to Jamaica totals all-time high of US$8.8 billion (2025) &nbsp;·&nbsp; World Bank, Hurricane Melissa triggers 100% payout of $150 million World Bank catastrophe bond for Jamaica (2025) &nbsp;·&nbsp; Excelerate Energy, Press release on completing the acquisition of New Fortress Energy's Jamaica business (2025) &nbsp;·&nbsp; Jamaica Information Service, Cabinet approves new JPS licence terms (2026) &nbsp;·&nbsp; Jamaica Information Service, GPE launches largest renewable energy tender (2026) &nbsp;·&nbsp; Jamaica Information Service, Final preparations under way to implement power wheeling (2026) &nbsp;·&nbsp; The Gleaner, InterEnergy now supplies one-third of local power grid (2025) &nbsp;·&nbsp; The Gleaner, JPS spending US$300m on renewable energy expansion (2025) &nbsp;·&nbsp; The Gleaner, JPS prelim report highlights series of triggers for June 5 all-island outage (2026) &nbsp;·&nbsp; The Gleaner, Push for power: government targets year-end launch of 300MW renewable tender (2026) &nbsp;·&nbsp; The Gleaner, JPS profit up 19 per cent as utility nears licence deadline (2026) &nbsp;·&nbsp; The Gleaner, JPS puts long-term projects on hold amid licensing uncertainty (2026) &nbsp;·&nbsp; The Gleaner, OUR directs JPS to sign JEP deal, cites severe risk to December power supply (2026) &nbsp;·&nbsp; Jamaica Observer, Hurricane Melissa impacts renewable energy players (2025) &nbsp;·&nbsp; Jamaica Observer, Jamaica Energy Partners bets US$150 million on LNG (2026) &nbsp;·&nbsp; Jamaica Observer, Excelerate bullish on Jamaica (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['LNG / natural gas (CCGT)', 'Heavy fuel oil (residual)', 'Wind', 'Solar PV', 'Small hydro + biomass'],
-    datasets: [{ data: [48, 24, 12, 10, 6], backgroundColor: ['#C85020','#8B4513','#6AB0DE','#FFD700','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/JAM.json)
+legend('leg1',['Oil &amp; other fossil','Gas','Wind','Solar','Hydro','Bioenergy'],['#7A7068','#9A7040','#44DAEC','#FFD700','#1E9AF5','#52C860']);
+const L1=['Oil & other fossil','Gas','Solar','Wind','Hydro','Bioenergy'];
+const C1=['#7A7068','#9A7040','#FFD700','#44DAEC','#1E9AF5','#52C860'];
+const D1=[890,460,120,100,30,30];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Oil & other fossil','Wind','Solar','Hydro','Bioenergy'];
+const C2=['#9A7040','#7A7068','#44DAEC','#FFD700','#1E9AF5','#52C860'];
+const D2=[2800,1500,290,150,120,60];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[0,50,820,470,1260,2480,2540,2390,2810,2800];
+const oil=[3840,3890,3050,2910,2790,1210,1230,1520,1380,1500];
+const wind=[130,210,250,300,270,280,260,270,270,290];
+const solar=[10,10,40,50,90,120,130,130,130,150];
+const hydro=[130,120,150,180,160,140,140,120,120,120];
+const bio=[170,210,70,50,70,50,50,60,60,60];
+const dem=[4280,4490,4380,3960,4640,4280,4350,4490,4770,4920];
+legend('leg3',['Gas','Oil &amp; other fossil','Wind','Solar','Hydro','Bioenergy','Demand'],['#9A7040','#7A7068','#44DAEC','#FFD700','#1E9AF5','#52C860','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: JPS operating statistics, 2021-2025 (Annual Report 2025)
+const jy=['2021','2022','2023','2024','2025'];
+const ngen=[4304,4425,4665,4591,4412];
+const sales=[3081,3166,3354,3340,3239];
+const loss=[28.4,28.4,28.1,27.3,26.6];
+legend('leg4',['Net generation and purchases','Sales','Losses (% of net generation)'],['#2E75B6','#B0B8C4','#C0392B'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:jy,datasets:[
+  {label:'Net generation and purchases',data:ngen,backgroundColor:'#2E75B6',yAxisID:'y'},
+  {label:'Sales',data:sales,backgroundColor:'#B0B8C4',yAxisID:'y'},
+  {label:'Losses',data:loss,type:'line',yAxisID:'y1',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y1'?` Losses: ${c.parsed.y}%`:` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y1:{position:'right',min:0,max:35,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{display:false},border:{display:false},title:{display:true,text:'Losses',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

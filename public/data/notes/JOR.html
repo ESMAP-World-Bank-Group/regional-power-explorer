@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jordan Electricity Sector — Briefing Note</title>
+<title>Jordan Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,307 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Jordan</div>
-    <div class="doc-sub">~6.85 GW capacity · 2.6 GW renewable · NEPCO grid · Aqaba LNG terminal · 50% RE by 2030 · Distributed solar surge · 200 MW BOO tender · Aqaba CCGT</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~6.85 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">2.63 GW</div><div class="kpi-lbl">Renewable installed</div></div>
-    <div class="kpi"><div class="kpi-val">2,240 GWh</div><div class="kpi-lbl">Distributed solar 2024 (9% of sales)</div></div>
-    <div class="kpi"><div class="kpi-val">50%</div><div class="kpi-lbl">RE capacity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Jordanian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">7.4 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">23.7 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">24.0%</div><div class="kpi-lbl">Wind and solar share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">0.8%</div><div class="kpi-lbl">NEPCO operating loss, % of GDP (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Jordan has approximately <strong>6.85 GW</strong> of installed electricity capacity: ~4.2 GW conventional (gas, diesel, shale oil) and <strong>2.63 GW renewable</strong> (solar PV, wind, small hydro). Jordan is a resource-poor country — no oil, limited gas, no major rivers — that has transformed its electricity system through aggressive renewable deployment in response to chronic energy import dependency and high fuel costs. Distributed solar generated <strong>2,240 GWh</strong> in 2024 (9% of electricity sales), a dramatic bottom-up transformation driven by businesses and households investing in rooftop solar following the removal of a restrictive 1 MWAC net metering cap in September 2024. National Energy Strategy targets <strong>50% renewable capacity by 2030</strong>.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Gas + oil (conventional)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (utility + distributed)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>Shale oil (est-Tafileh)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~6.85 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: NEPCO; Enerdata; pvknowhow Jordan; privacyshield Jordan RE</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>NEPCO: national grid operator</strong>National Electric Power Company; transmission monopoly; purchases from generators; connects to GECOL (Libya) and Egypt via interconnections; sells to private distributors</div>
-        <div class="stat-item"><strong>Ma'an Solar (Quweira): ~300 MW</strong>Utility-scale PV in Ma'an governorate (southern desert); excellent GHI; multiple projects including Quweira III 100 MW (2025); IPP-financed; NEPCO offtaker</div>
-        <div class="stat-item"><strong>Tafila Wind: 117 MW</strong>First utility-scale wind in Jordan (2015); AES Jordan / EDPR; Tafila district; 20-year PPA; consistent 35%+ capacity factor; pioneered Jordanian wind market</div>
-        <div class="stat-item"><strong>Distributed solar: 2,240 GWh (2024)</strong>9% of electricity sales; explosive growth after 1 MWAC cap lifted Sept 2024; commercial + industrial + residential rooftop; net metering framework; fastest-growing electricity source</div>
-        <div class="stat-item"><strong>Aqaba LNG terminal</strong>Offshore floating storage and regasification unit (FSRU); supplies gas to Aqaba CCGT plants; reduces dependence on Arab Gas Pipeline (Egypt) which has faced supply disruptions</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Jordan imports nearly all of its oil and gas, so its power sector runs mostly on imported fuel. Attacks on the Arab Gas Pipeline from Egypt from 2011 forced plants onto diesel and fuel oil and left the state-owned National Electric Power Company (NEPCO) with debts it still carries. Since then an LNG terminal has opened at Aqaba (2015), gas has flowed from Israel's Leviathan field (2020) and the Attarat oil shale plant has started (2021). Renewables rose from 0.5% of electricity in 2014 to 26.9% in 2024 by the ministry's count. A strategy approved in May 2026 targets 40% by 2035.</p>
 
-    <h2>Energy Security Context</h2>
-    <p>Jordan's renewable energy push is explicitly an energy security and fiscal response to fuel import dependency:</p>
-    <ul>
-      <li>Jordan imports ~90% of its energy needs, making it one of the most energy-import-dependent countries in the world. Historical reliance on Egyptian gas via the Arab Gas Pipeline was disrupted repeatedly by pipeline sabotage in Sinai (2011–2013), costing Jordan billions.</li>
-      <li>The pivot to domestic renewables reduces the foreign currency drain from fuel imports — an acute fiscal pressure for Jordan, which receives US and Gulf aid to cover chronic current account deficits.</li>
-      <li>The 200 MWAC solar BOO tender launched April 2025 is the latest in Jordan's systematic solar expansion; private developers compete with tariffs typically $0.02–0.04/kWh in Jordan's competitive market environment.</li>
-      <li>Jordan–Israel energy deals: a 600 MW solar-to-Jordan deal (Jordanian solar powering desalinated water to Jordan) and an electricity import agreement from Israel are active — reflecting the pragmatic normalisation of energy relations following the 1994 peace treaty.</li>
-    </ul>
-
-    <div class="callout">
-      Jordan is arguably the Arab world's most successful renewable energy market per capita. A country of 11 million with no fossil fuel resources has built 2.6 GW of renewable capacity, driven by competitive IPP tenders, a functional regulatory framework, and a national energy strategy that treats renewables as an economic survival imperative, not an environmental aspiration. The September 2024 removal of the 1 MWAC distributed solar cap is the latest reform step — and the 2,240 GWh of distributed generation it has already enabled dwarfs what the cap-era saw.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Jordan's renewable energy transition is the Arab world's most instructive model for resource-poor, import-dependent economies.</strong> Without oil, gas, or major rivers, Jordan has leveraged solar and wind as domestic substitutes for imported fuel — treating them as import substitution, not environmentalism. The institutional framework (NEPCO, EMRC regulator, competitive IPP tendering) is functional. Other resource-poor Arab states (Lebanon, Palestine, Yemen) could learn from Jordan's model if political conditions allowed.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The September 2024 removal of the 1 MWAC distributed solar cap is the most consequential single energy policy reform in Jordan in a decade.</strong> The cap, introduced in 2019 as a cost-control measure, suppressed a wave of commercial and industrial solar investment. Its removal has unleashed a bottom-up solar deployment that is already measurable in generation data. Jordan is discovering what Lebanon discovered through necessity: distributed solar is the most resilient form of electricity supply in a politically and economically uncertain region.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Jordan–Israel energy relationship is the Gulf-to-Mediterranean clean energy corridor's most strategically sensitive element.</strong> The UAE–Israel–Jordan energy deal (UAE solar → Israel → Jordan electricity, in exchange for desalinated water) is the most innovative cross-border energy transaction in the Arab world. It normalises energy trade between Jordan and Israel, creates infrastructure that links Gulf financial capital to Levant electricity markets, and signals that commercial energy logic can operate independently of political conflicts.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Jordan's 50% RE capacity target by 2030 is achievable — but grid stability at 50% variable RE share requires storage investment that Jordan has not yet mobilised.</strong> The Jordan Solar and Energy Storage Project (100 MW solar + 400 MWh storage, expected 2025) is the first meaningful storage project. As solar and wind reach 50%+ of capacity, evening demand peaks without solar will require dispatchable alternatives — either gas peakers, storage, or demand response. Jordan's grid is not yet sized for this challenge.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>NEPCO's financial distress is the hidden constraint on Jordan's energy transition pace.</strong> Like many emerging market transmission utilities, NEPCO purchases power from IPPs at agreed PPA rates and sells to distributors at regulated tariffs — and has accumulated significant debt from the mismatch, particularly from higher-cost legacy gas PPAs. New renewable IPP PPAs at $0.02–0.04/kWh improve NEPCO's economics long-term, but the legacy debt overhang limits its ability to contract new capacity or invest in grid upgrades without government guarantees or multilateral support.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      NEPCO — Electricity Sector Development ·
-      pvknowhow — Jordan Solar Report ·
-      Enerdata — Jordan Energy Information ·
-      Ecomena — Jordan's Solar Surge: Policy Shifts and Tech Innovations ·
-      US Trade.gov (privacyshield) — Jordan Renewable Energy ·
-      IFC — FRV Solar Jordan project ·
-      Preprints.org — Solar Energy Resources in Jordan
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.4</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">23.7</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>NEPCO lists 4,443 MW of conventional plant and 1,617 MW of renewables on its grid in 2024; most of the rest is customer-owned solar.</p>
+<ul>
+  <li>Gas (54.3% of capacity, 62.0% of generation in 2024): combined-cycle plants at Samra (SEPGCO), Zarqa (ACWA Power), Amman East (AES) and Al Qatrana (KEPCO), and 814 MW of multi-fuel engines at Al Manakher.</li>
+  <li>Solar (29.9% of capacity, 16.6% of generation): about 850 MW of utility-scale plants and 1,321 MW of customer-owned systems at end-2024. NEPCO bought 2,279 GWh; the rest is used on site or wheeled.</li>
+  <li>Wind (8.6% of capacity, 7.4% of generation): 621 MW, including Tafila (117 MW, 2015). NEPCO bought 1,797 GWh in 2024.</li>
+  <li>Oil shale and oil (7.1% of capacity, 13.9% of generation): Attarat (470 MW). NEPCO bought 3,672 GWh from it in 2024, 16.2% of its purchases and more than Ember's 3,300 GWh.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>NEPCO bought 22,723 GWh in 2024, up 5.8%, and sold 21,590 GWh to the three distribution companies. Peak load was 4,240 MW in August 2023 and 4,100 MW in December 2024, since both cooling and heating drive peaks, and reached 4,290 MW in August 2026. Access was 100% in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs:</strong> subsidised households pay 50 fils/kWh up to 300 kWh a month, 100 fils up to 600 kWh and 200 fils above; others pay 120 or 150 fils (tariff of April 2022; JD 1 = 1,000 fils = US$1.41). NEPCO's cost per kWh sold was 89.5 fils in 2024, its revenue 69.1 fils.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>NEPCO's grid had 1,916 circuit-km of 400 kV and 3,956 circuit-km of 132 kV lines in 2024, with transmission losses of 1.76%.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Egypt (Gulf of Aqaba cable)</strong></td><td>400 kV submarine cable, 13 km, in service since 1999</td><td>550 MW. Imports of 264 GWh in 2024. Study for 2,000 MW</td></tr>
+  <tr><td><strong>Iraq: Risha–Ar-Rutbah</strong></td><td>132 kV, from March 2024. Suspended September 2026</td><td>About 40 MW. 175 GWh exported to Iraq in 2024</td></tr>
+  <tr><td><strong>Iraq: Risha–Al Qaim</strong></td><td>400 kV, 336 km. Jordanian side complete, Iraqi side under way (2026)</td><td>150–200 MW in the first phase</td></tr>
+  <tr><td><strong>West Bank and Gaza (Jericho)</strong></td><td>132 kV, 30 km, to JDECO. Rama substation expanded 2022 and 2024</td><td>80 MW. 90.5 GWh exported in 2024, 127 GWh in January–July 2026</td></tr>
+  <tr><td><strong>Syria</strong></td><td>400 kV, 147 km, and 132 kV. A 132 kV section rehabilitated in May 2025</td><td>300–800 MW at 400 kV. No exchange in 2024</td></tr>
+  <tr><td><strong>Lebanon (through Syria)</strong></td><td>Contract signed in 2022, not implemented</td><td>150–250 MW</td></tr>
+  <tr><td><strong>Saudi Arabia</strong></td><td>400 kV, 164 km, planned. Commercial terms under negotiation (2025)</td><td>500 MW, then 1,000 MW</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Egypt <span class="trade-badge">Imports</span></div>
+      <p class="trade-body">The grids have run in synchronism through the Aqaba cable since 1999. NEPCO imported 264 GWh in 2024, 1.2% of its purchases, under an exchange contract renewed each year. Egypt has funding for a study of raising the link to 2,000 MW.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Iraq <span class="trade-badge">Exports</span></div>
+      <p class="trade-body">NEPCO has supplied Ar-Rutbah in western Iraq at 132 kV since March 2024 and exported 95.5 GWh to Iraq in January–July 2026. In September 2026 Iraq moved Ar-Rutbah onto its own grid and suspended imports until the 400 kV line is finished.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Syria and Lebanon <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">Jordan said in September 2025 it was ready to export power to Syria outside its own peak hours once the Syrian side of the line was repaired. Since January 2026 it has piped gas through its territory to Syrian power plants instead. The 2022 contract to supply Lebanon through Syria has not been implemented.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Jordan has a single-buyer model. NEPCO, wholly state-owned, buys all power under long-term contracts, buys the gas the plants burn, runs the grid and dispatch, handles cross-border trade and sells to three private distribution companies and a few large users. The Jordan Electricity Authority was unbundled in 1999, and most plants built since 2008 are private. The Energy and Minerals Regulatory Commission (EMRC) sets tariffs and issues licences. The General Electricity Law of 2025 replaced the temporary law of 2002; it opens renewables and storage to more private investment and lets the government move away from the single-buyer model.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MEMR</strong></td><td>Energy policy, 2025–2035 strategy, tenders for new capacity</td><td>Government</td></tr>
+  <tr><td><strong>EMRC</strong></td><td>Tariffs, licences, connection of customer-owned systems</td><td>Statutory regulator (2017)</td></tr>
+  <tr><td><strong>NEPCO</strong></td><td>Single buyer, gas buyer, transmission, dispatch, cross-border trade</td><td>Government (100%)</td></tr>
+  <tr><td><strong>SEPGCO</strong></td><td>Samra combined-cycle plant</td><td>Government</td></tr>
+  <tr><td><strong>CEGCO</strong></td><td>Aqaba, Rehab and Risha plants</td><td>ENARA (ACWA Power) 51%, government 40%, Social Security 9%</td></tr>
+  <tr><td><strong>Gas IPPs</strong></td><td>Amman East and IPP4 (AES), Al Qatrana and IPP3 (KEPCO), Zarqa (ACWA Power)</td><td>Private, foreign sponsors</td></tr>
+  <tr><td><strong>Attarat Power Company</strong></td><td>470 MW oil shale plant</td><td>YTL Power 45%, Guangdong Yudean 45%, Eesti Energia 10%</td></tr>
+  <tr><td><strong>Renewable IPPs</strong></td><td>621 MW of wind and about 850 MW of solar under contracts with NEPCO</td><td>Private</td></tr>
+  <tr><td><strong>JEPCO</strong></td><td>Distribution in Amman and the centre</td><td>Private, listed</td></tr>
+  <tr><td><strong>EDCO</strong></td><td>Distribution in the south, east and Jordan Valley</td><td>Private</td></tr>
+  <tr><td><strong>IDECO</strong></td><td>Distribution in the north</td><td>Kingdom Electricity 55.5%</td></tr>
+  <tr><td><strong>Leviathan partners</strong></td><td>Gas supply to NEPCO under a 2016 contract</td><td>Private, Chevron-operated</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Jordanian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, ownership -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">MEMR</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · strategy · tenders</text>
+<rect x="215" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="300" y="34" text-anchor="middle" dominant-baseline="central">EMRC</text>
+<text class="ns" x="300" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="410" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="505" y="34" text-anchor="middle" dominant-baseline="central">Government of Jordan</text>
+<text class="ns" x="505" y="54" text-anchor="middle" dominant-baseline="central">Owns NEPCO, SEPGCO</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders, PPAs</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">regulates</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Public, IPPs, Attarat</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">NEPCO single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · gas purchases</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">NEPCO grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">400/132 kV · NCC</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">JEPCO, EDCO, IDECO</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Tariffs set by EMRC</text>
+
+<!-- ROW 3: generator groups -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Gas plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">SEPGCO, CEGCO</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">AES, KEPCO, ACWA</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Attarat</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Oil shale</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">470 MW</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Renewables</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">Wind and solar</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">IPPs, 1.5 GW</text>
+
+<!-- ROW 3: gas supply, neighbours, rooftop solar -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Gas suppliers</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Leviathan (Israel)</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">LNG at Aqaba, Egypt</text>
+<path d="M400 240 L400 214 L310 214 L310 192" class="arr"/>
+<text class="lbl" x="355" y="208" text-anchor="middle">gas</text>
+<rect x="545" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="630" y="258" text-anchor="middle" dominant-baseline="central">Neighbours</text>
+<text class="ns" x="630" y="274" text-anchor="middle" dominant-baseline="central">Imports: Egypt</text>
+<text class="ns" x="630" y="290" text-anchor="middle" dominant-baseline="central">Exports: Iraq, West Bank</text>
+<path d="M600 240 L600 214 L480 214 L480 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="540" y="208" text-anchor="middle">trade</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Net metering 889 MW</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">Wheeling 337 MW, 2025</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / gas</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Jordanian electricity sector. Rooftop capacity from EMRC, 2025. NEPCO is both single buyer and grid operator.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas supply</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">NEPCO electricity purchases by source, 2020–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. NEPCO electricity purchases by source, 2020–2024. Hydro, fuel oil, diesel and other purchases (under 0.5%) are left out. Source: NEPCO, Annual Report 2024 (2025).</p>
+<p>More than 85% of the gas Jordan uses comes from Israel, mainly from the Leviathan field under a 2016 contract for 45 billion cubic metres over 15 years; LNG through Aqaba and Egyptian gas make up most of the rest. Leviathan supply stopped during the June 2025 war between Israel and Iran and again from 1 March to early April 2026. In March 2026 plants switched to LNG, diesel and fuel oil, at an extra cost to NEPCO of about JD 1.8 million a day according to the minister. NEPCO has leased a floating LNG storage unit from BW LNG for ten years, which it expected at Aqaba in the second half of 2026, and the strategy plans to raise Risha gas output to 418 million cubic feet a day by 2029.</p>
+
+<h3>4.2 NEPCO finances</h3>
+<p>NEPCO's 2024 accounts show expenses of JD 2,010 million against revenues of JD 1,568 million. The IMF puts its operating loss at 1.0% of GDP in 2024 and 0.8% in 2025, and expected 1.2% in 2026 because of the gas cut. Reducing it is part of Jordan's IMF Extended Fund Facility (2024) and Resilience and Sustainability Facility (US$700 million, 2025): time-of-use tariffs covered 30% of consumption from January 2025 and are to cover all sectors once smart meters are installed. NEPCO also claimed in arbitration that the Attarat tariff was grossly unfair; the tribunal dismissed the pricing claim in August 2024.</p>
+
+<h3>4.3 Rooftop solar and storage</h3>
+<p>Net metering reached 889 MW in 2025 and wheeling 337 MW, more than half of it in JEPCO's area. New systems now connect under net-value, zero-export or export-all arrangements set by the amended Renewable Energy and Energy Efficiency Law, and the first 200 approvals under these rules were issued in September 2026. NEPCO is preparing a 450 MW pumped-storage plant at the Mujib dam, with up to seven hours of storage, for 2030, and the IMF programme includes a pilot battery tender of at least 40 MWh. Jordan dropped a 2022 plan to sell solar power to Israel for desalinated water in November 2023, citing the war in Gaza.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 62% of electricity in 2024, and most of the gas comes from Israel, whose supply stopped in June 2025 and March 2026.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Wind and solar reached about 2.8 GW in 2024, 1.3 GW of it customer-owned, and the strategy targets 40% renewables by 2035.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>NEPCO, the state-owned single buyer and grid operator, lost the equivalent of 0.8% of GDP in 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 470 MW Attarat oil shale plant supplied 16% of NEPCO's purchases in 2024, at a tariff NEPCO failed to overturn in arbitration.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Trade is small, with 264 GWh imported from Egypt and 266 GWh exported in 2024, and the links to Iraq, Syria and Saudi Arabia are unfinished.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; National Electric Power Company (NEPCO), Annual Report 2024 (2025) &nbsp;·&nbsp; NEPCO, Electrical Interconnection (2022) &nbsp;·&nbsp; International Monetary Fund, Jordan: Fifth Review under the Extended Arrangement and Second Review under the Resilience and Sustainability Facility (2026) &nbsp;·&nbsp; International Monetary Fund, Press Release 25/221: Jordan, third review under the EFF and US$700 million RSF arrangement (2025) &nbsp;·&nbsp; Ministry of Energy and Mineral Resources, Annual Report 2024 (2025) &nbsp;·&nbsp; Jordan Times, Jordan's electricity generation from natural gas declines to 58% in 2024 (2025) &nbsp;·&nbsp; Jordan Times, New electricity tariff to go into effect Friday (2022) &nbsp;·&nbsp; Petra, Energy minister: regional developments disrupt gas supplies, emergency plan activated (2026) &nbsp;·&nbsp; Petra, Jordan approves 10-year energy strategy to boost domestic gas and renewables (2026) &nbsp;·&nbsp; Petra, Peak electricity load hits 4,290 MW (2026) &nbsp;·&nbsp; Jordan News, Grid-Connected Renewable Energy Systems Continue to Expand in 2025 (2026) &nbsp;·&nbsp; Jordan News, Jordan's Electricity Exports Rise 8.3% in First Seven Months of 2026 (2026) &nbsp;·&nbsp; Jordan News, Arbitration Panel Dismisses Case on Exorbitant Pricing in NEPCO-APCO Agreement (2024) &nbsp;·&nbsp; UNEP LEAP, Law No. 10 of 2025: General Electricity Law (2025) &nbsp;·&nbsp; pv magazine, Jordan issues first 200 renewables approvals under new grid connection rules (2026) &nbsp;·&nbsp; Times of Israel, Israel consortium signs 'historic' 15-year, $10b gas deal with Jordan (2016) &nbsp;·&nbsp; Daraj, Gas flow halted from Leviathan field: Jordan reveals power generation alternatives, but at what cost? (2025) &nbsp;·&nbsp; Transformer Magazine, Jordan ready to export power to Syria (2025) &nbsp;·&nbsp; Shafaq News, Iraq pauses Jordan power link in Al-Rutba (2026) &nbsp;·&nbsp; The National, Syria signs deal to buy natural gas from Jordan (2026) &nbsp;·&nbsp; Al Jazeera, Jordan says it won't sign energy and water exchange deal with Israel (2023)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Gas + oil (conventional)', 'Solar PV (utility + distributed)', 'Wind', 'Shale oil (est-Tafileh)'],
-    datasets: [{ data: [3600, 1800, 700, 130], backgroundColor: ['#C85020','#FFD700','#6AB0DE','#3A3A3A'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/JOR.json)
+legend('leg1',['Gas','Solar','Wind','Oil shale &amp; oil','Hydro','Bioenergy'],['#9A7040','#FFD700','#44DAEC','#7A7068','#1E9AF5','#52C860']);
+const L1=['Gas','Solar','Wind','Oil shale & oil','Bioenergy'];
+const C1=['#9A7040','#FFD700','#44DAEC','#7A7068','#52C860'];
+const D1=[4000,2200,630,520,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Solar','Oil shale & oil','Wind','Hydro'];
+const C2=['#9A7040','#FFD700','#7A7068','#44DAEC','#1E9AF5'];
+const D2=[14670,3930,3300,1750,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[9210,16640,16560,16950,16660,15950,15520,16490,14670,14670];
+const oil=[9620,2170,2820,1260,910,830,930,860,3880,3300];
+const solar=[50,430,910,1430,2060,2520,3290,3450,3450,3930];
+const wind=[120,390,450,710,880,1380,1600,1750,1750,1750];
+const hydro=[50,40,40,20,20,20,20,20,20,20];
+const bio=[10,0,0,0,0,0,0,0,0,0];
+const dem=[19610,19960,20770,20460,20670,20890,21580,22640,23840,23730];
+legend('leg3',['Gas','Oil shale &amp; oil','Solar','Wind','Hydro','Bioenergy','Demand'],['#9A7040','#7A7068','#FFD700','#44DAEC','#1E9AF5','#52C860','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil shale & oil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: NEPCO purchases by source, 2020-2024, GWh (NEPCO Annual Report 2024, tables 11 and 13)
+const fy=['2020','2021','2022','2023','2024'];
+const pGas=[15768,15261,15518,14405,14690];
+const pShale=[0,184,993,2989,3672];
+const pWind=[1379,1596,1748,1647,1797];
+const pSolar=[1645,2163,2222,2143,2279];
+const pImp=[381,395,263,266,264];
+legend('leg4',['Gas-fired plants','Oil shale (Attarat)','Wind','Solar','Imports from Egypt'],['#9A7040','#7A7068','#44DAEC','#FFD700','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:fy,datasets:[
+  {label:'Gas-fired plants',data:pGas,backgroundColor:'#9A7040'},
+  {label:'Oil shale (Attarat)',data:pShale,backgroundColor:'#7A7068'},
+  {label:'Wind',data:pWind,backgroundColor:'#44DAEC'},
+  {label:'Solar',data:pSolar,backgroundColor:'#FFD700'},
+  {label:'Imports from Egypt',data:pImp,backgroundColor:'#B0B8C4'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 </script>
 </body>
 </html>

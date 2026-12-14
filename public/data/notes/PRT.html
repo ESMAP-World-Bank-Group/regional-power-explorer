@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portugal Electricity Sector — Briefing Note</title>
+<title>Portugal Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,309 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Portugal</div>
-    <div class="doc-sub">~32 GW installed · 65.8% renewable (2024) · Hydro 30% + Wind 21% + Solar 14% · No nuclear · EDP utility · REN TSO · MIBEL Iberian market · 85% RE target 2030 · Floating offshore wind pioneer</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~32 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">65.8%</div><div class="kpi-lbl">Renewable electricity share (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">Hydro+Wind+Solar</div><div class="kpi-lbl">30% + 21% + 14% of generation (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">85%</div><div class="kpi-lbl">RE electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Portuguese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">26.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">51.1 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">81%</div><div class="kpi-lbl">Renewables share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">9.3 TWh</div><div class="kpi-lbl">Net imports from Spain, REN (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Portugal has one of the most advanced renewable electricity systems in Europe — generating <strong>65.8% of electricity from renewable sources in 2024</strong>, led by hydro (30%), wind (21%), and the fast-growing solar fleet (14%). The country has no nuclear power and has pursued a renewables-first strategy for two decades, driven by its excellent Atlantic wind resources, Douro and Tagus hydropower, and some of Europe's best solar irradiance south of Lisbon. Portugal participates in the <strong>MIBEL Iberian electricity market</strong> with Spain and exports significant volumes in high-hydro or high-wind years. The national utility is <strong>EDP (Energias de Portugal)</strong> — now a global renewables company with assets in Brazil, the US, and across Europe.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydropower (large + pumped)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + other RE</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">65.8%</div>
-            <div class="chart-center-lbl">renewable 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: LowCarbonPower.org 2025; EEA Portugal 2025; ERSE; IEA Portugal; REN annual report</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>EDP — global renewables company</strong>Energias de Portugal; listed utility with Portuguese state as major shareholder; operates hydro, wind, solar globally; EDP Renováveis (EDPR) subsidiary is one of world's top 5 RE companies; ~60 GW global portfolio; Brazil and US among largest markets; sold gas distribution to unlock capital for renewables</div>
-        <div class="stat-item"><strong>REN — national grid + gas TSO</strong>Redes Energéticas Nacionais; operates both electricity transmission (HV) and gas transmission; 8,000 km electric grid; interconnects with Spain at 7 AC crossing points (part of MIBEL); Oman Investment Authority has 15% stake (unusual for EU TSO)</div>
-        <div class="stat-item"><strong>MIBEL: Iberian electricity market</strong>Iberdrola/EDP-dominated wholesale market; day-ahead and intraday auctions; Portugal and Spain form a single price area most hours (occasional congestion splits them); Portugal benefits from Spanish RE surplus and vice versa; negative price events growing as RE share rises</div>
-        <div class="stat-item"><strong>Floating offshore wind: WorldFloat pioneer</strong>Windfloat Atlantic (25 MW, EDP/Repsol/ENGIE) off Viana do Castelo — world's first pre-commercial floating wind farm; Portugal's deep Atlantic waters (200m+) make conventional bottom-fixed offshore wind impossible beyond 50 km; floating offshore is the technology pathway; Aguçadoura floating wind park (200 MW) in development</div>
-        <div class="stat-item"><strong>Hydrogen: H2Med anchor producer</strong>Portugal is a planned anchor producer for the H2Med pipeline (Sines terminal → Barcelona → Marseille); Sines port being upgraded as hydrogen export hub; EDP and Galp leading electrolysis projects; excellent Atlantic wind + solar makes Portuguese green hydrogen among Europe's lowest-cost potential</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Portugal produces no oil, gas or coal: in 2025, 97% of its gas arrived as LNG at Sines, mainly from Nigeria and the United States. Generation and retail supply were opened to competition in the 2000s, Portugal and Spain have shared a wholesale market (MIBEL) since July 2007, and EDP and REN were privatised between 2011 and 2014. Wind power grew from the mid-2000s, the last coal plants, Sines and Pego, closed in 2021, and solar PV has grown fastest since 2020. The revised energy and climate plan (PNEC 2030, 2024) targets 93% renewable electricity in 2030, with 20.8 GW of solar, 10.4 GW of onshore wind and 2 GW offshore. Since the Iberian blackout of 28 April 2025, policy has turned to black-start capacity, storage and interconnections.</p>
 
-    <h2>Atlantic Wind and Deep-Water Offshore</h2>
-    <p>Portugal's most distinctive energy asset is its Atlantic coastline — one of Europe's windiest, with annual average wind speeds exceeding 8–9 m/s off the north coast. This creates both opportunities and challenges:</p>
-    <ul>
-      <li><strong>Onshore wind maturity:</strong> Portugal has ~5.8 GW of onshore wind — among the highest per-capita in Europe. Galicia-border regions and inland Serra da Estrela ridges host dense wind farms. The onshore resource is largely tapped; growth is now offshore.</li>
-      <li><strong>Deep water challenge:</strong> Unlike the UK, Denmark, and Germany (shallow North Sea), Portugal's Atlantic shelf drops steeply to 200m+ within 50 km of shore. Conventional bottom-fixed monopile or jacket foundations are economically viable only within a narrow coastal strip. Floating offshore wind is the only scalable technology for Portuguese offshore — making Portugal both a pioneer and a higher-cost deployer than Northern European neighbours.</li>
-      <li><strong>Aguçadoura floating wind (200 MW):</strong> First large-scale floating offshore project in development; EDP + Principle Power; planning consent proceeding; would be the world's largest floating wind farm on commissioning (~2028-30); critical demonstration project for Portuguese and global floating wind industry.</li>
-      <li><strong>Hydro variability:</strong> Portugal's heavy reliance on hydro (30%) creates significant year-to-year generation variability linked to Atlantic rainfall patterns. Drought years (2022 was severe) can cut hydro output 40-50%, requiring emergency gas generation or imports from Spain. Pumped storage (Alqueva, Alto Lindoso) partially mitigates this by storing water from wet seasons.</li>
-    </ul>
-
-    <div class="callout">
-      Portugal represents one of the clearest examples of a medium-sized European economy that committed to renewables early, built a globally competitive utility (EDP), and is now positioned to benefit from the hydrogen export opportunity. The challenge is scale: Portugal's domestic electricity system (50–60 TWh demand) is too small to justify the billions in offshore and electrolysis infrastructure alone. The H2Med pipeline and the export revenue from green hydrogen to Germany and France are what make the economics work — which makes the pipeline a strategic imperative, not just an infrastructure choice.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Portugal's 65.8% renewable electricity in 2024 — achieved without nuclear, in a medium-income economy — is proof that the energy transition is not limited to rich, industrialised Northern European states.</strong> Portugal's renewable journey began in the 1990s with hydro and onshore wind, long before solar costs collapsed. The country now has three mature RE technologies (hydro, wind, solar) and is pioneering a fourth (floating offshore). This multi-technology, phased development approach — building capability sequentially rather than trying to do everything simultaneously — is a model for emerging market energy transitions.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>EDP's transformation from a domestic utility to one of the world's top renewable energy companies — while remaining majority state-linked — is the most successful European energy utility transformation of the past two decades.</strong> EDP had to internationalise (Brazil, US, Spain) to find growth markets when the Portuguese domestic market was too small. Its renewable pivot preceded most European peers by 5-10 years. The result: EDP Renováveis operates in 28 countries, has a market cap comparable to large European utilities 5× its size, and is now a credible global decarbonisation partner. Portugal's energy policy success is partly EDP's corporate success.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Portugal's floating offshore wind pioneer status — through Windfloat Atlantic — positions it to capture disproportionate technology and industrial value from a market that could exceed 300 GW globally by 2050.</strong> Floating wind is the technology that unlocks offshore wind for 80% of the world's coastlines (where water is too deep for conventional foundations). Portugal, Japan, Norway, and the UK are the primary floating wind pioneers. Portuguese expertise in Atlantic deep-water operations, mooring systems, and umbilical cables — developed through oil and gas in the 1970s-90s — creates a genuine technological head start. Exporting floating wind technology is as valuable as the electricity it generates.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Portugal's hydro-dependent renewable system is its primary resilience risk — and the increasing frequency of Mediterranean drought events under climate change makes this risk grow over time.</strong> A 40% reduction in hydro output (as in 2022) cannot be compensated by onshore wind alone. Gas import reliance during droughts is expensive and politically difficult for a country positioning as a green energy leader. The solution — more pumped storage, more solar, more demand flexibility — is known but requires sustained investment. Climate-driven variability in Portugal's hydro resource is a slowly-building systemic risk that needs explicit planning.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Sines port's transformation from coal terminal to hydrogen export hub is Portugal's most strategically important infrastructure investment for the next decade — and its success depends on German and French industrial decarbonisation demand materialising at scale by 2030.</strong> Sines already handles LNG imports and has infrastructure for bulk liquid and gas handling. The pivot to hydrogen export requires €1–2B of upgrade investment for electrolysis, liquefaction or ammonia conversion, and pipeline connectivity. If H2Med is built and European industrial hydrogen demand develops as projected, Portugal captures significant export revenue from its RE surplus. If either the pipeline or the demand fails to materialise on schedule, the Sines investment risks stranding.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      LowCarbonPower.org — Portugal generation mix 2025 ·
-      EEA — Portugal renewable energy sources, Europe's Environment 2025 ·
-      REN — National grid and annual electricity report ·
-      EDP / EDPR — Annual reports ·
-      IEA — Portugal country electricity data ·
-      ERSE (Entidade Reguladora dos Serviços Energéticos) — market data ·
-      Eurostat — Portugal renewable electricity share 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">26.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">51.1</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>REN, the system operator, counts 23.8 GW on the mainland public grid at the end of 2025. Ember's figure is higher mainly because it includes self-consumption solar, which ERSE put at 1.8 GW at the end of 2024.</p>
+<ul>
+  <li>Hydro (31.8% of capacity, 29.7% of generation): 8,385 MW, with 3,585 MW of pumping capacity, including Iberdrola's Tâmega complex (1,158 MW, 2022–2024).</li>
+  <li>Wind (21.3% of capacity, 26.8% of generation): 5,444 MW onshore. The 25 MW WindFloat Atlantic floating project (2020) is the only offshore plant.</li>
+  <li>Solar (26.4% of capacity, 17.3% of generation): about 1,000 MW connected to the public grid in 2025, after 1.8 GW in 2024.</li>
+  <li>Gas (15.9% of capacity, 16.5% of generation): combined-cycle plants at Ribatejo, Lares, Pego and Tapada do Outeiro, and 567 MW of cogeneration.</li>
+  <li>Bioenergy (2.5% of capacity, 6.7% of generation): 692 MW, half of it industrial cogeneration.</li>
+  <li>Oil and other fossil fuels (1.8% of capacity, 2.6% of generation): mainly plants on the Azores and Madeira.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>REN put consumption from the public grid at a record 53.0 TWh in 2025, up 3.2% and 1.6% above the previous peak of 2010, with maximum demand of 9,395 MW on 3 December. Ember's demand (60.4 TWh) is generation plus net imports and does not deduct the 5.1 TWh used for pumping. In 2024 REN granted the Start Campus data centre at Sines 1.2 GW of grid capacity; its first 26 MW building opened in April 2025.</p>
+<div class="callout"><strong>Tariffs (2026–2027):</strong> ERSE raised regulated low-voltage tariffs by 1.0% in January 2026 and proposed 1.5% for January 2027; about 780,000 customers remain on them. Eurostat put the household price at €23.7 per 100 kWh in the first half of 2026 (EU: €28.3), 33% of it taxes and levies.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>REN operates 9,895 km of transmission lines at 400, 220 and 150 kV (2025). Spain is the only neighbour, so exchanges with the rest of Europe pass through the border between Spain and France.</p>
+<table>
+  <tr><th>Link</th><th>Lines and status</th><th>Capacity</th></tr>
+  <tr><td><strong>Spain: Ponte de Lima–Fontefría</strong></td><td>400 kV, 68 km in Portugal, inaugurated 2 July 2026. More than €70 million on the Portuguese side</td><td>About 1,000 MW added</td></tr>
+  <tr><td><strong>Spain: all links</strong></td><td>Ten lines including the new one (REN, 2026)</td><td>4,200 MW to Portugal, 3,500 MW to Spain</td></tr>
+  <tr><td><strong>Iberia–France</strong></td><td>Four AC lines and one HVDC link; Bay of Biscay HVDC under construction</td><td>About 2,800 MW, 5,000 MW planned for 2028</td></tr>
+  <tr><td><strong>Morocco</strong></td><td>Link under review since July 2025</td><td>None</td></tr>
+  <tr><td><strong>Azores, Madeira</strong></td><td>Isolated island systems run by EDA and EEM</td><td>No link to the mainland</td></tr>
+</table>
+<p class="fig-caption">Sources: REN, Technical Data 2025 (2026) and new 400 kV interconnector (2026); REE, Electricity interconnections (2026); Government of Portugal (2025).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical flows on the border with Spain, 2015–2024 (GWh; exports above zero, imports below)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Physical exports, imports and net exports, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025), as shown in this explorer. REN's 2025 figures below are commercial schedules.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">MIBEL and EU market coupling <span class="trade-badge">OMIE · OMIP</span></div>
+      <p class="trade-body">OMIE, in Madrid, runs the Iberian day-ahead and intraday markets, coupled with the rest of Europe since May 2014, and OMIP, in Lisbon, the futures market. The day-ahead price in Portugal averaged €66.1/MWh in 2025 and €57.3/MWh from January to July 2026. From June 2022 to December 2023 both countries capped the gas price used in power pricing.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Spain <span class="trade-badge">Net imports</span></div>
+      <p class="trade-body">Portugal has been a net importer every year since 2019. In 2025 REN recorded imports of 11,378 GWh and exports of 2,077 GWh, a net balance 11% below 2024. Exchanges stopped after the blackout and resumed gradually, at first with capacity limits.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">France and Morocco <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">The Bay of Biscay link between Spain and France, part-financed by the European Investment Bank, is to raise Iberia's exchange capacity with France to 5,000 MW in 2028. A link from Portugal to Morocco has been under review since July 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation and retail supply are competitive, and transmission and distribution are regulated concessions. REN holds the transmission concession and is the system operator. E-REDES, part of EDP, holds the high- and medium-voltage distribution concession and municipal low-voltage concessions covering 99.5% of low-voltage customers. In September 2026, 42 suppliers were active and 5.86 million customers (95.1% of consumption) were on the free market, where EDP Comercial had 58.3% of customers and 38.4% of consumption. ERSE sets network and regulated tariffs. The Ministry of Environment and Energy sets policy, and its Directorate-General for Energy and Geology (DGEG) handles licensing and auctions.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Environment and Energy, DGEG</strong></td><td>Energy policy, PNEC, licensing, auctions</td><td>Government</td></tr>
+  <tr><td><strong>ERSE</strong></td><td>Regulator: network and regulated tariffs, market supervision</td><td>Independent authority</td></tr>
+  <tr><td><strong>REN</strong></td><td>TSO and system operator, 9,895 km of lines; also gas transmission and the Sines LNG terminal</td><td>Listed; State Grid of China 25%, Portuguese state (Parpública) 19%</td></tr>
+  <tr><td><strong>OMIE, OMIP</strong></td><td>Iberian spot market (Madrid) and futures market (Lisbon)</td><td>Spanish and Portuguese holding companies</td></tr>
+  <tr><td><strong>EDP</strong></td><td>Hydro and gas plants; wind and solar through EDP Renováveis; E-REDES distribution; largest retailer</td><td>Listed; China Three Gorges 22.2% (2025)</td></tr>
+  <tr><td><strong>Iberdrola, Endesa, Galp and others</strong></td><td>Tâmega hydro complex (Iberdrola), solar and wind IPPs, retail</td><td>Private</td></tr>
+  <tr><td><strong>Turbogás</strong></td><td>Tapada do Outeiro gas plant (990 MW), black-start service</td><td>Marubeni</td></tr>
+  <tr><td><strong>EDA, EEM</strong></td><td>Vertically integrated utilities of the Azores and Madeira</td><td>Regional governments</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, market coupling rules, regulatory oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Portuguese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulator, EU layer, state holding -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry · DGEG</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy, PNEC, licences</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">ERSE</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Tariffs, market rules</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU codes and oversight</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">Parpública</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">State holding company</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">licences, auctions</text>
+<path d="M310 70 L310 96 L405 96 L405 118" class="arrd"/>
+<text class="lbl" x="357" y="90" text-anchor="middle">regulates</text>
+<line x1="455" y1="70" x2="455" y2="118" class="arrd"/>
+<text class="lbl" x="462" y="84">network codes</text>
+<path d="M600 70 L600 104 L495 104 L495 118" class="arrd"/>
+<text class="lbl" x="607" y="94">19% of REN</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EDP, Iberdrola, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">self-consumers</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">OMIE · OMIP</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">MIBEL with Spain</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">spot and futures</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">REN</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · system operator</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">9,895 km (2025)</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">E-REDES</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution (EDP)</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">99.5% of LV clients</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">5.86 million free market</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">0.78 million regulated</text>
+
+<!-- ROW 3: main generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">EDP</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">hydro, CCGTs</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">CTG 22.2%</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Iberdrola</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Tâmega hydro</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">1,158 MW</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">solar, wind,</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">gas (Turbogás)</text>
+
+<!-- ROW 3: neighbouring TSO, island utilities, retailers -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">REE (Spain)</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">4,200 MW inbound</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">3,500 MW outbound</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="438" y="222" text-anchor="end">cross-border flows</text>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">EDA · EEM</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">Azores, Madeira</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">isolated systems</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Retailers</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">42 active (Sept 2026)</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">EDP Comercial 38% of use</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state</text>
+<rect x="135" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="349">Regulator</text>
+<rect x="220" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="349">Grid / EU layer</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="344" y="349">Market / consumers</text>
+<rect x="465" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="479" y="349">Generation</text>
+<rect x="555" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="569" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Portuguese electricity sector. Customer numbers and retail shares from ERSE (September 2026); interconnection capacity from REN (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Blackout of 28 April 2025</h3>
+<p>At 11:33 local time on 28 April 2025 the mainland systems of Portugal and Spain collapsed; ENTSO-E's expert panel (March 2026) traced the event to overvoltage that began in Spain. REN restarted the grid from the Tapada do Outeiro gas plant and the Castelo do Bode dam and had restored it early on 29 April. In July 2025 the government announced 31 measures, including four black-start plants instead of two from January 2026, €137 million for the grid and a battery auction. REN then kept more combined-cycle plants running for stability: their output from May to August was 391% higher than a year earlier, and the renewable share of mainland generation fell from 80.5% to 75.6%. ERSE found that the second Tapada do Outeiro unit took almost four hours to start on its own, against one hour in its contract; the plant's service contract was extended to 2029 in November 2026.</p>
+
+<h3>4.2 Solar, storage and offshore wind</h3>
+<p>Solar installations fell to 893 MW from January to November 2025, from 1.34 GW a year earlier. Grid batteries totalled 19 MW at the end of 2025, beside 3,585 MW of pumped storage, and auctions for grid access for 750 MVA of standalone batteries and 300 MVA of co-located storage were scheduled for September 2026. A framework for a first 2 GW floating offshore wind auction was set in April 2025, but no auction had been launched by June 2026.</p>
+
+<h3>4.3 Ownership of REN and EDP</h3>
+<p>State Grid Corporation of China has owned 25% of REN since its privatisation, and China Three Gorges held 22.2% of EDP at the end of 2025. Parpública, the state holding company, bought 13.7% of REN from Pontegadea and then 5.3% from Fidelidade, in a sale closed in November 2026, giving the state 19%.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables produced 81% of Portugal's electricity in 2025, led by hydro and wind, and coal generation ended in 2021.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Consumption reached a record 53.0 TWh in 2025, and net imports from Spain, 9.3 TWh, covered 17% of it.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>After the blackout of 28 April 2025, black-start plants doubled to four and gas-fired output rose to keep the system stable.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>A new 400 kV line to Galicia raised exchange capacity with Spain to 4,200 MW inbound and 3,500 MW outbound in July 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Solar additions slowed in 2025, battery auctions were set for September 2026, and no offshore wind auction had been launched by mid-2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+REN, Dados Técnicos / Technical Data 2025 (2026) &nbsp;·&nbsp; REN, Portugal and Spain have inaugurated the new 400 kV electricity interconnector in the north (2026) &nbsp;·&nbsp; REN, Power supply restored in northern Greater Porto and Santarém region (2025) &nbsp;·&nbsp; REN, Corporate governance: shareholder structure (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025) &nbsp;·&nbsp; ENTSO-E, Grid incident in Spain and Portugal on 28 April 2025: Expert Panel final report (2026) &nbsp;·&nbsp; Red Eléctrica, Electricity interconnections (2026) &nbsp;·&nbsp; ERSE, Proposta de Tarifas e Preços para a Energia Elétrica em 2027 (2026) &nbsp;·&nbsp; ERSE, Mercado retalhista de eletricidade em Portugal continental, setembro 2026 (2026) &nbsp;·&nbsp; ERSE, Boletim comparação preços eletricidade Eurostat, 1.º semestre 2026 (2026) &nbsp;·&nbsp; ERSE, Relatório redes inteligentes 2025 (2026) &nbsp;·&nbsp; ERSE, Relatório Autoconsumo de Energia Elétrica de 2024 (2025) &nbsp;·&nbsp; Government of Portugal, Governo revê PNEC 2030 com metas mais ambiciosas (2024) &nbsp;·&nbsp; Government of Portugal, Portugal is now better prepared for a blackout (2025) &nbsp;·&nbsp; Government of Portugal, Governo conclui a operação de aquisição de participação na REN (2026) &nbsp;·&nbsp; APREN, Análise APREN a 2025 (2026) &nbsp;·&nbsp; APREN, Boletim Energias Renováveis, dezembro 2025 and julho 2026 (2026) &nbsp;·&nbsp; EDP, Shareholder structure (2026) &nbsp;·&nbsp; Iberdrola, Tâmega pumped-storage gigabattery (2025) &nbsp;·&nbsp; European Commission, State aid: Spanish and Portuguese measure to lower wholesale electricity prices (2022) &nbsp;·&nbsp; Start Campus, SINES DC becomes Europe's largest data center campus with 1.2 GW IT capacity (2024) &nbsp;·&nbsp; Observador, Governo prolonga contrato com Tapada do Outeiro até 2029 (2026) &nbsp;·&nbsp; ECO, Leilão de baterias marcado para 14 de setembro (2026) &nbsp;·&nbsp; offshoreWIND.biz, Portugal lays groundwork for first offshore wind auction (2025) &nbsp;·&nbsp; Essential Business, Renewables association warns of lost investments over eolic auction delays (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower (large + pumped)', 'Wind (onshore)', 'Solar PV', 'Natural gas (CCGT)', 'Biomass + other RE'],
-    datasets: [{ data: [30, 21, 14, 20, 15], backgroundColor: ['#1B6CA8','#6AB0DE','#FFD700','#C85020','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const fmt=v=>v.toLocaleString('en-GB');
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/PRT.json)
+const L1=['Hydro','Solar','Wind','Gas','Bioenergy','Oil & other fossil','Other renewables'];
+const C1=['#1E9AF5','#FFD700','#44DAEC','#9A7040','#52C860','#7A7068','#D4A820'];
+legend('leg1',['Hydro','Solar','Wind','Gas','Bioenergy','Oil &amp; other fossil','Other renewables'],C1);
+const D1=[8370,6950,5610,4190,660,470,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[15200,8860,13680,8420,3430,1350,200];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Coal':[14730,12630,14670,12010,5530,2360,800,0,0,0,0],
+  'Gas':[10560,12580,18890,15610,17260,17600,15570,17390,10420,5630,8420],
+  'Oil & other fossil':[1490,1540,1450,1320,1400,1320,1310,1330,1360,1370,1350],
+  'Hydro':[8660,15720,5900,12390,8820,12080,11910,6540,12040,14890,15200],
+  'Wind':[11600,12470,12250,12620,13670,12300,13210,13250,13150,14340,13680],
+  'Solar':[800,870,990,1010,1340,1720,2240,3520,5160,7090,8860],
+  'Bioenergy':[3100,3070,3220,3160,3360,3790,4000,4110,3800,3750,3430],
+  'Other renewables':[200,170,220,230,220,220,180,190,210,200,200]
+};
+const gcol={'Coal':'#808890','Gas':'#9A7040','Oil & other fossil':'#7A7068','Hydro':'#1E9AF5','Wind':'#44DAEC','Solar':'#FFD700','Bioenergy':'#52C860','Other renewables':'#D4A820'};
+const dem=[53410,53960,54910,55690,55000,52850,53970,55580,56370,57740,60430];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Other renewables','Demand'],[...Object.values(gcol),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...Object.keys(gen).map(f=>({label:f,data:gen[f],backgroundColor:gcol[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows with Spain, 2015-2024, GWh (public/data/trade/PRT.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const exp=[2196.5,6882.3,5599.7,5529.1,3520.6,4727.1,3304.4,1807.3,2051.1,2628.5];
+const imp=[4513.5,1844.6,2947.6,2918.7,6925.3,6224.7,8080.5,11083.0,12301.1,13117.3];
+const net=tyrs.map((_,i)=>Math.round(exp[i]-imp[i]));
+legend('leg4',['Exports to Spain','Imports from Spain','Net exports'],['#0F7B72','#0F7B7299','#C0392B'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Exports to Spain',data:exp.map(Math.round),backgroundColor:'#0F7B72',stack:'flows'},
+  {label:'Imports from Spain',data:imp.map(v=>-Math.round(v)),backgroundColor:'#0F7B7299',stack:'flows'},
+  {label:'Net exports',data:net,type:'line',stack:'net',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.dataset.label==='Net exports'?c.parsed.y:Math.abs(c.parsed.y))} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

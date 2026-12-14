@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slovenia Electricity Sector — Briefing Note</title>
+<title>Slovenia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,310 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Slovenia</div>
-    <div class="doc-sub">~4 GW installed · Nuclear 37% (Krško 688 MW, shared 50/50 with Croatia) · Hydro 35% · Lignite coal phase-out (Šoštanj closing) · ELES TSO · GEN energija / HSE utilities · Krško 2 approved (1150 MW, ~2038) · 2 million population · EU's smallest CE4 power system</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~4 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~37%</div><div class="kpi-lbl">Nuclear share (Krško half, 344 MW net to SLO)</div></div>
-    <div class="kpi"><div class="kpi-val">Krško 2</div><div class="kpi-lbl">New 1150 MW unit approved (SLO+HRV), ~2038</div></div>
-    <div class="kpi"><div class="kpi-val">2033</div><div class="kpi-lbl">Šoštanj lignite closure target</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Slovenian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">5.1 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">14.9 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">39%</div><div class="kpi-lbl">Nuclear share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">82%</div><div class="kpi-lbl">Domestic generation, share of consumption, Energy Agency (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Slovenia operates one of the EU's most compact electricity systems (2 million people, ~14 TWh annual consumption) with a notably clean mix: <strong>nuclear ~37%, hydro ~35%</strong>, and the remainder split between gas and declining lignite. The nuclear share comes entirely from <strong>Krško Nuclear Power Plant</strong> (688 MW PWR, Westinghouse design, commissioned 1983) — jointly owned 50/50 with Croatia, meaning Slovenia's effective share is 344 MW. The Sava, Drava, and Soča rivers provide excellent run-of-river hydro. Lignite from the Šoštanj complex has historically provided baseload, but the <strong>Šoštanj coal plant is being phased out</strong> by 2033. The major utilities are <strong>GEN energija</strong> (nuclear + gas) and <strong>HSE</strong> (Holding Slovenske Elektrarne, hydro + coal). The TSO is <strong>ELES</strong>. Slovenia and Croatia jointly approved a second Krško unit (Krško 2, 1150 MW) in 2024 — the most significant energy investment decision in Slovenia's independent history.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#7B2D8B"></span>Nuclear (Krško — Slovenia's 50% share)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Sava, Drava, Soča)</span>
-          <span><span class="lsq" style="background:#4A4A4A"></span>Lignite (Šoštanj, declining)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~72%</div>
-            <div class="chart-center-lbl">nuclear+hydro 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ELES (Slovenian TSO) annual report 2024; AGEN-RS (energy regulator); IEA; Gen energija; Ember Slovenia</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Krško Nuclear Power Plant (NEK)</strong>688 MW PWR (2-loop Westinghouse); owned 50/50 Slovenia (GEN energija) – Croatia (HEP); commissioned 1983; operating licence extended to 2043; life-extension programme approved; Westinghouse fuel supply (not Russian); serves as baseload anchor for both countries. Current safety upgrades include post-Fukushima modifications. Krško is arguably the most productive asset in both countries' electricity systems.</div>
-        <div class="stat-item"><strong>Krško 2: jointly approved 2024 (Slovenia + Croatia)</strong>1150 MW new reactor at Krško site; same 50/50 Slovenia-Croatia ownership; vendor not yet selected (Westinghouse AP1000, EDF EPR2, KHNP APR1400 in tender); EIA approved 2024; FID target 2026-27; commissioning target ~2038; cost estimate €8-10B; financed through GEN energija + HEP equity + EU taxonomy-compliant green bonds; critical for replacing Šoštanj coal + ageing Krško Unit 1 eventually</div>
-        <div class="stat-item"><strong>Drava River cascade (HSE)</strong>The Drava River forms Slovenia's northeastern border with Austria; 11 run-of-river plants operated by HSE subsidiary VERBUND-Hydropower (jointly with Austrian Verbund); total ~580 MW Slovenian portion; significant cross-border power sharing. Sava cascade (eastern Slovenia): 6 plants, 370 MW, operated by HSE's SENG subsidiary. Soča cascade (western Slovenia): 4 plants, 334 MW. Together ~1.3 GW of hydro.</div>
-        <div class="stat-item"><strong>Šoštanj lignite power plant: phase-out by 2033</strong>Šoštanj (Sostanj) complex in Savinja valley: TEŠ (Termoelektrarna Šoštanj); Unit 6 (600 MW, commissioned 2016, after €1.4B EU-funded investment — a controversial infrastructure project that immediately became a stranded asset given EU ETS costs). Units 1-5 already retired. Unit 6 scheduled for closure 2033 under NECP. Premogovnik Velenje lignite mine to close simultaneously.</div>
-        <div class="stat-item"><strong>Solar and wind: late-mover acceleration</strong>Slovenia's solar and wind were minimal until 2022; rapid growth since: solar from ~400 MW (2021) to ~1.3 GW (2024); wind from near zero to ~200 MW (first utility projects at Senožeška Brda); government target 1 GW wind + 3 GW solar by 2030 under Slovenia's NEPN 2024. Constrained by Alps/Dinaric Alps terrain limiting wind zones; Adriatic coast provides limited exposed ridgeline sites.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Slovenia, a country of about 2.1 million people, joined the EU in 2004 and the euro area in 2007. Its own energy resources are hydropower on the Drava, Sava and Soča rivers and lignite from the Velenje mine. The power system built in the Yugoslav period rests on the Krško nuclear plant, shared with Croatia, the Šoštanj lignite plant (TEŠ) and the river hydro chains. TEŠ left the state utility HSE in 2025 and now mainly supplies district heat, and coal mining at Velenje must end by 2033. Solar capacity grew from 470 MW in 2021 to 1,650 MW at end-2025, and the government that took office in June 2026 has named a second Krško reactor (JEK2) its energy priority.</p>
 
-    <h2>Krško 2: Small Country, Enormous Infrastructure Bet</h2>
-    <p>Slovenia's decision to build Krško 2 — jointly with Croatia — represents an infrastructure commitment equivalent to roughly 40% of Slovenia's GDP over the construction period. This is extraordinary for a country of 2 million people:</p>
-    <ul>
-      <li><strong>Financing challenge:</strong> GEN energija (Slovenia's nuclear operator) is a relatively small utility — it cannot finance €4-5B (Slovenia's 50% share of Krško 2) without significant state support, EU green bonds, and international financing. The EU taxonomy inclusion of nuclear (2022) is directly relevant: it allows Krško 2 bonds to qualify as sustainable investments, reducing financing costs. EIB (European Investment Bank) participation is being sought — EIB has historically avoided nuclear financing but is under pressure to review this post-taxonomy.</li>
-      <li><strong>Energy security argument:</strong> Slovenia's case for Krško 2 rests on energy security: replacing ~600 MW of lignite (Šoštanj closing 2033) and eventually Krško 1 (licence to 2043) requires large baseload addition. Solar and wind alone cannot provide the winter firmness that a Central European grid requires without enormous storage investment that Slovenia cannot afford. Krško 2 provides 60 years of firm low-carbon baseload — the most capital-efficient solution available for a small landlocked country without significant wind or seasonal hydro storage.</li>
-      <li><strong>Croatia's co-investment:</strong> Croatia's participation is equally motivated by Šoštanj replacement logic — Croatia uses its Krško 1 share as a reliable low-cost baseload source. Krško 2 gives both countries a clean baseload anchor through 2095 for a jointly managed €8-10B investment. Croatia's HEP utility is more financially robust than GEN energija and may carry a disproportionate share of financing burden.</li>
-    </ul>
-
-    <div class="callout">
-      Slovenia's energy story is quietly remarkable: a country of 2 million that operates a nuclear plant, manages four river cascade systems, and is now planning a second nuclear reactor — all while decarbonising a Soviet-era lignite sector. The Krško 2 decision will define Slovenia's energy future for the next 70 years. If it is built on time and budget (historically very difficult for European nuclear), Slovenia and Croatia will have the cleanest electricity grids in Central Europe. If it is delayed or cancelled, Slovenia faces a critical supply gap in the 2030s when Šoštanj closes and before sufficient RE is deployed.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Slovenia's decision to build Krško 2 — jointly with Croatia — is the most consequential energy infrastructure decision made by any EU member state of its size in the past two decades, representing a capital commitment equivalent to ~40% of GDP for a country of 2 million people.</strong> This is not a routine infrastructure project — it is a generational bet on nuclear technology, Westinghouse or equivalent Western vendor execution, EU financing support, and Croatia's long-term partnership. For comparison, this would be equivalent to a country like New Zealand committing to a €50B infrastructure project. The risk appetite required is extraordinary, and the political consensus across multiple Slovenian and Croatian governments required to sustain it over 12+ years of construction is not guaranteed.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Šoštanj lignite Unit 6 is one of the EU's most striking stranded asset stories: a €1.4B power plant financed partly by EU loans, commissioned in 2016 (the year the Paris Agreement was signed), and already scheduled for closure in 2033 — giving it a useful life of less than 20 years of its intended 40-year design life.</strong> Šoštanj Unit 6 was EU-funded as part of Slovenia's "clean coal" modernisation — a rationale that was already questionable at FID in 2008-09 and was unambiguously wrong by commissioning in 2016. The EU funding decision for Šoštanj Unit 6 is among the clearest examples in Europe of public infrastructure investment in assets that were near-stranded at commissioning. The EU Just Transition Fund now partially compensates for this policy error.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Krško's Westinghouse PWR design — unlike VVER plants in the region — provides fuel supply independence from Russia, and is directly relevant to Central European energy security post-2022 as the region seeks to eliminate Russian nuclear dependencies.</strong> Krško runs on Westinghouse fuel. This means Slovenia and Croatia have no Russian nuclear fuel exposure — unlike Czech, Slovak, Hungarian, Bulgarian, and Finnish VVER operators. This is a genuine competitive advantage in the post-2022 energy security landscape. Krško 2 will also be a Western-vendor plant (Westinghouse, EDF, or KHNP), maintaining this independence. Slovenia's nuclear fleet is effectively Russian-supply-free — a distinction worth emphasising in EU energy security discussions.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Slovenia's Drava River cascade — shared with Austria and jointly operated with Verbund — is a model of transboundary hydro cooperation that predates EU energy market integration and demonstrates that cross-border electricity infrastructure partnerships can be durable, technically successful, and commercially equitable.</strong> The Drava cascade produces ~1,200 MW across both banks of the Slovenia-Austria border; output is split by agreed bilateral formula; operations are jointly coordinated. This arrangement has functioned since the Yugoslav-Austrian period and survived Slovenia's EU accession, market liberalisation, and Verbund's privatisation. It is a template for how the EU should structure cross-border RE projects — revenue sharing, joint operations, shared maintenance costs, and agreed dispatch priority.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Slovenia's solar and wind acceleration (post-2022) is necessary but cannot substitute for Krško 2 in providing the winter baseload security that Slovenia's climate and geography require — making Krško 2 not a political choice but a technical necessity for a landlocked, alpine country with no significant wind resource and no inter-seasonal storage.</strong> Slovenia's solar irradiance is good (1,250 kWh/m²/year) but peaks in summer when demand is lowest; winter solar output is minimal. Wind resources are limited by the Alps and Dinarics — exposed ridgelines exist but are few. Without large-scale seasonal battery storage (not commercially viable at the required scale before 2040), Slovenia's winter peak demand will require either nuclear, gas imports, or a power purchase arrangement with Austria or Croatia. Krško 2 is the only self-sufficient option.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ELES — Slovenian Electricity Transmission System Operator, annual report 2024 ·
-      AGEN-RS — Slovenian Energy Agency ·
-      GEN energija — annual report 2024 ·
-      HSE (Holding Slovenske Elektrarne) — annual report ·
-      IEA — Slovenia energy data ·
-      Ember — Slovenia electricity mix 2025 ·
-      NEK (Nuklearna Elektrarna Krško) — operational report ·
-      Slovenia NEPN 2024 — National Energy and Climate Plan
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">5.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">14.9</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Krško is counted in full, including Croatia's half.</p>
+<ul>
+  <li>Nuclear (14% of capacity, 39% of generation): Krško (NEK), a 696 MW Westinghouse pressurised water reactor. GEN energija and Croatia's HEP each own half and take half of the output.</li>
+  <li>Hydro (22% of capacity, 27% of generation): HSE's Drava and Soča plants, including Avče pumped storage, and the Sava plants of the GEN group and HESS. 2025 was a dry year.</li>
+  <li>Coal (21% of capacity, 15% of generation): TEŠ, where unit 6 (600 MW) is the only unit generating and unit 5 (345 MW) is in cold reserve.</li>
+  <li>Solar (31% of capacity, 10% of generation): almost 70,000 plants with 1,650 MW at end-2025, by ELES's count.</li>
+  <li>Gas (11% of capacity, 7% of generation): Energetika Ljubljana's new gas unit at TE-TOL (two 57 MW gas turbines and a 42 MW steam turbine) and GEN's Brestanica plant.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Ember counts all of Krško as Slovenian generation and HEP's half, about 2.9 TWh a year, as exports. The Energy Agency, whose measure appears to leave out HEP's half, put domestic generation at 82% of consumption in 2025, against 97% in 2024; the government linked the fall to low hydro output and the reduced operation of TEŠ. World Bank data show universal access in 2024.</p>
+<div class="callout"><strong>Tariffs (2024–2026):</strong> Household prices were capped from September 2022 to February 2025, lastly at €77/MWh. In 2025 the energy part of household bills averaged €111/MWh and network charges €42.1/MWh, before VAT. An April 2026 decree required government approval, for six months, for price rises to households and small businesses.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ELES operates 669 km of 400 kV, 328 km of 220 kV and 1,862 km of 110 kV lines. With Croatia and Bosnia and Herzegovina, Slovenia forms the SLO–HR–BIH control block of ENTSO-E. Physical flows run mainly from Austria into Slovenia and on to Italy and Croatia.</p>
+<table>
+  <tr><th>Border</th><th>Exports 2024 (GWh)</th><th>Imports 2024 (GWh)</th><th>Main links</th></tr>
+  <tr><td><strong>Austria</strong></td><td>301</td><td>5,852</td><td>Two 400 kV circuits and one 220 kV line. Day-ahead coupling since July 2016</td></tr>
+  <tr><td><strong>Italy</strong></td><td>4,907</td><td>595</td><td>400 kV Divača–Redipuglia (1,200 MVA), 220 kV Divača–Padriciano. Day-ahead coupling since January 2011</td></tr>
+  <tr><td><strong>Croatia</strong></td><td>4,723</td><td>992</td><td>Three 400 kV lines, including Krško–Tumbri and Divača–Melina, two 220 kV and three 110 kV lines. Coupling since June 2018</td></tr>
+  <tr><td><strong>Hungary</strong></td><td>852</td><td>926</td><td>Double 400 kV Cirkovce–Pince, in service since 2022. Core coupling since June 2022</td></tr>
+</table>
+<p class="fig-caption">Flows: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer. Lines: ELES (2025), Government of Slovenia (2022), Balkan Green Energy News (2025). Coupling dates: BSP Energetska borza.</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Net physical flows by border, 2019–2024 (GWh, exports positive)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Net physical flows by border (exports minus imports) and in total, 2019–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2025), as shown in this explorer. Earlier years are left out: until the German-Austrian bidding zone was split in October 2018, the data repeat the Austrian border as Germany.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">SDAC</span></div>
+      <p class="trade-body">BSP Energetska borza runs the day-ahead and intraday markets. Its day-ahead market was coupled with Italy in 2011, Austria in 2016 and Croatia in 2018, and since June 2022 the Austrian, Croatian and Hungarian borders have been allocated under the flow-based Core method. BSP belongs to ADEX Group, founded in 2022 by ELES, Serbia's EMS and EPEX SPOT.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Italy <span class="trade-badge trade-badge-grey">Upgrade 2029–2031</span></div>
+      <p class="trade-body">ELES and Terna agreed in November 2025 to raise capacity on this border by about 600 MW, more than 50%, for €250 million, about €90 million of it in Slovenia. A third phase-shifting transformer at Divača will lift the 400 kV line to 1,800 MVA, and new conductors will double the 220 kV line to 700 MVA.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Hungary <span class="trade-badge trade-badge-grey">Since 2022</span></div>
+      <p class="trade-body">The double 400 kV Cirkovce–Pince line, 80.5 km long and costing about €160 million, is ELES's largest grid investment and gave Slovenia its first link to Hungary. It was looped into the existing Hungary–Croatia line.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The state owns most of the sector. Two state groups hold most generation: HSE, with the Drava and Soča hydro plants, and GEN energija, whose group, with half of Krško, Sava hydro and Brestanica, produced 3,427 GWh in 2025. ELES, wholly state-owned, is the transmission operator and, since it absorbed SODO in October 2023, also the distribution system operator; five regional Elektro companies own the distribution networks. Borzen, an ELES subsidiary, is the market operator and runs renewable support, and the Energy Agency regulates network charges and the market. Retail supply is open, and GEN-I, half owned by GEN energija, says it is the largest supplier.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Infrastructure and Energy</strong></td><td>Energy policy, nuclear programme, energy permits</td><td>Government (since June 2026)</td></tr>
+  <tr><td><strong>Energy Agency (AGEN)</strong></td><td>Regulator: network charges, licences, market monitoring</td><td>Independent agency</td></tr>
+  <tr><td><strong>ELES</strong></td><td>TSO and, since 2023, distribution system operator</td><td>Republic of Slovenia 100%</td></tr>
+  <tr><td><strong>Borzen</strong></td><td>Market operator, renewable support scheme</td><td>ELES 100%</td></tr>
+  <tr><td><strong>BSP Energetska borza</strong></td><td>Power exchange: day-ahead and intraday</td><td>ADEX Group (ELES, EMS, EPEX SPOT)</td></tr>
+  <tr><td><strong>Elektro Ljubljana, Maribor, Celje, Gorenjska, Primorska</strong></td><td>Own and maintain the distribution networks</td><td>Majority state-owned</td></tr>
+  <tr><td><strong>GEN energija</strong></td><td>Half of Krško, Sava hydro, Brestanica; JEK2 developer</td><td>State-owned</td></tr>
+  <tr><td><strong>HSE</strong></td><td>Drava and Soča hydro, pumped storage, solar</td><td>State-owned</td></tr>
+  <tr><td><strong>NEK</strong></td><td>Krško nuclear plant, 696 MW</td><td>GEN energija 50%, HEP 50%</td></tr>
+  <tr><td><strong>TEŠ</strong></td><td>Šoštanj lignite plant, district heat</td><td>State, through SDH since 2025</td></tr>
+  <tr><td><strong>GEN-I</strong></td><td>Largest supplier, trader</td><td>GEN energija 50%, GEN-EL naložbe 50%</td></tr>
+  <tr><td><strong>ACER, ENTSO-E</strong></td><td>EU regulators' agency; European network of TSOs</td><td>EU agency; TSO association</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Slovenian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, state holding, regulation, EU layer -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Ministry</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Infrastructure and Energy</text>
+<rect x="210" y="18" width="140" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">SDH</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Sovereign holding</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Energy Agency</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="545" y1="44" x2="522" y2="44" class="arrd"/>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="50" y1="70" x2="50" y2="128" class="arrd"/>
+<text class="lbl" x="56" y="96">policy · JEK2</text>
+<path d="M280 70 L280 104 L140 104 L140 128" class="arrd"/>
+<text class="lbl" x="210" y="98" text-anchor="middle">owns TEŠ</text>
+<line x1="445" y1="70" x2="445" y2="128" class="arrd"/>
+<text class="lbl" x="451" y="96">regulates</text>
+<path d="M760 70 L760 110 L500 110 L500 128" class="arrd"/>
+<text class="lbl" x="630" y="104" text-anchor="middle">member</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">GEN, HSE, TEŠ,</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">solar plants</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">BSP exchange</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">SDAC, SIDC coupling</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">ELES</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSO and DSO</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">400/220/110 kV</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">Elektro companies</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Five regional</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">network owners</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">Suppliers: GEN-I</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">and others</text>
+
+<!-- ROW 3: Krško, HEP, Borzen, neighbours -->
+<rect x="20"  y="250" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="268" text-anchor="middle" dominant-baseline="central">NEK Krško</text>
+<text class="ns" x="95"  y="284" text-anchor="middle" dominant-baseline="central">696 MW nuclear</text>
+<text class="ns" x="95"  y="300" text-anchor="middle" dominant-baseline="central">GEN 50%, HEP 50%</text>
+<line x1="60" y1="250" x2="60" y2="202" class="arr"/>
+<text class="lbl" x="66" y="232">half of output</text>
+<rect x="195" y="250" width="140" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="265" y="268" text-anchor="middle" dominant-baseline="central">HEP, Croatia</text>
+<text class="ns" x="265" y="284" text-anchor="middle" dominant-baseline="central">Takes the other half</text>
+<text class="ns" x="265" y="300" text-anchor="middle" dominant-baseline="central">of Krško output</text>
+<line x1="170" y1="286" x2="193" y2="286" class="arr"/>
+
+<rect x="366" y="250" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="268" text-anchor="middle" dominant-baseline="central">Borzen</text>
+<text class="ns" x="441" y="284" text-anchor="middle" dominant-baseline="central">Market operator</text>
+<text class="ns" x="441" y="300" text-anchor="middle" dominant-baseline="central">RES support scheme</text>
+<line x1="420" y1="202" x2="420" y2="248" class="arrd"/>
+<text class="lbl" x="414" y="230" text-anchor="end">owns</text>
+
+<rect x="580" y="250" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="680" y="268" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="680" y="284" text-anchor="middle" dominant-baseline="central">Austria, Italy,</text>
+<text class="ns" x="680" y="300" text-anchor="middle" dominant-baseline="central">Croatia, Hungary</text>
+<path d="M620 250 L620 226 L490 226 L490 202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="555" y="220" text-anchor="middle">cross-border flows</text>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Ministry / owner</text>
+<rect x="140" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="359">Regulators</text>
+<rect x="230" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="359">Grid / market</text>
+<rect x="330" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="359">Generation</text>
+<rect x="420" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="359">Distribution</text>
+<rect x="520" y="350" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="534" y="359">Exchange / consumers</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Slovenian electricity sector. ELES absorbed the distribution operator SODO in October 2023; the Elektro companies own the networks. TEŠ has been held through SDH since 2025.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Krško and the JEK2 project</h3>
+<p>A 20-year extension of Krško's operation, to 2043, was approved in January 2023. GEN energija plans JEK2 beside it as one or two units with up to 2,400 MW. Its January 2024 estimate, excluding financing, ranged from €9.5 billion for a 1,000 MW unit to €15.4 billion for a 1,650 MW unit. Parliament called a consultative referendum for 24 November 2024 and cancelled it on 24 October after disputes over the wording. Vendor studies completed in 2025 found the Westinghouse AP1000 and EDF EPR designs suitable; KHNP withdrew. In February 2026 the government began the national spatial plan, due in 2028, and the final investment decision is planned for 2029, after a referendum. Jernej Vrtovec, energy minister in the Janša government formed in June 2026, has called JEK2 his absolute priority.</p>
+
+<h3>4.2 Coal exit at Šoštanj and Velenje</h3>
+<p>Velenje lignite fuels only TEŠ. In December 2024 the government set aside €403 million to keep TEŠ and the Velenje mine out of bankruptcy and take both over from HSE. Under the law on transitional financing of the coal exit, TEŠ has been held by the state through the Slovenian Sovereign Holding (SDH) since 2025, and until the end of April 2027 it mainly produces district heat for Velenje and Šoštanj. Coal extraction must end by the end of 2033, with closure works until June 2045, and in November 2026 the European Commission approved €1 billion of state aid for closing the mine. A December 2025 act provides up to €282 million for the Savinjsko-Šaleška region in 2026–2035. HSE plans a battery of about 100 MW at the site of the unit 4 cooling tower.</p>
+
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Krško, half owned by Croatia's HEP, produced 39% of the electricity generated in Slovenia in 2025, hydro 27%, coal 15% and solar 10%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>On the Energy Agency's measure, domestic plants covered 82% of consumption in 2025, down from 97% in 2024.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Power flows mainly from Austria through Slovenia to Italy and Croatia, and the Italian border is to gain about 600 MW of capacity by 2031.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>TEŠ, the last coal plant, has been state-held through SDH since 2025 and mainly supplies heat until April 2027; coal mining must end by 2033.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>JEK2, up to 2,400 MW beside Krško, awaits a spatial plan in 2028, a referendum and an investment decision planned for 2029.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; ELES, Slovenia's transmission network (2025) &nbsp;·&nbsp; ELES, Notice of Merger and Changes to the Company (2023) &nbsp;·&nbsp; BSP Energetska borza, About BSP (2025) &nbsp;·&nbsp; GEN-I, Annual Report 2023 (2024) &nbsp;·&nbsp; World Nuclear Association, World Nuclear Outlook Report: Slovenia (2026) &nbsp;·&nbsp; World Nuclear News, Slovenia's JEK2 unit would cost EUR9.5-EUR15.4 billion, review says (2024) &nbsp;·&nbsp; World Nuclear News, Slovenia's referendum on new nuclear cancelled (2024) &nbsp;·&nbsp; Government of Slovenia, The Cirkovce–Pince transmission line to accelerate green transition and improve energy stability (2022) &nbsp;·&nbsp; Government of Slovenia, The government adopts several measures to cut electricity bills this winter (2024) &nbsp;·&nbsp; Government of Slovenia, Up to €282 million for the Savinjsko-Šaleška region: government adopts restructuring act (2025) &nbsp;·&nbsp; Government of Slovenia, Handover of responsibilities at the Ministry of the Environment, Climate and Energy (2026) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia keeps phasing out coal as key heating plant boosts natural gas share to 60% (2025) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia's sole coal-fired power plant Šoštanj to keep main unit offline until fall (2025) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia and Italy to upgrade electricity interconnectors (2025) &nbsp;·&nbsp; Balkan Green Energy News, Slovenija na kraju 2025. imala solarne elektrane snage 1.650 MW (2026) &nbsp;·&nbsp; Balkan Green Energy News, Electricity prices in Slovenia fall 4% for households, 13% for all other consumers in 2025 (2026) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia imposes mandatory state approval for electricity, natural gas prices (2026) &nbsp;·&nbsp; Balkan Green Energy News, GEN Group posts EUR 160 million profit for 2025 (2026) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia's new government slams predecessor over green transition strategy (2026) &nbsp;·&nbsp; Balkan Green Energy News, Slovenia gets EU nod for EUR 1 billion program for closure of last coal mine (2026) &nbsp;·&nbsp; Balkan Green Energy News, Cooling tower at Slovenia's coal power plant to be demolished, replaced by battery (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Nuclear (Krško — Slovenia 50%)', 'Hydro (Sava, Drava, Soča)', 'Lignite (Šoštanj, declining)', 'Natural gas', 'Solar PV + other'],
-    datasets: [{ data: [37, 35, 16, 8, 4], backgroundColor: ['#7B2D8B','#1B6CA8','#4A4A4A','#C85020','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/SVN.json)
+legend('leg1',['Nuclear','Hydro','Coal','Solar','Gas','Bioenergy','Wind'],['#C8A8F0','#1E9AF5','#808890','#FFD700','#9A7040','#52C860','#44DAEC']);
+const L1=['Solar','Hydro','Coal','Nuclear','Gas','Bioenergy'];
+const C1=['#FFD700','#1E9AF5','#808890','#C8A8F0','#9A7040','#52C860'];
+const D1=[1570,1140,1070,700,540,70];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Nuclear','Hydro','Coal','Solar','Gas','Bioenergy','Wind'];
+const C2=['#C8A8F0','#1E9AF5','#808890','#FFD700','#9A7040','#52C860','#44DAEC'];
+const D2=[5830,4060,2180,1540,970,290,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Nuclear':[5650,5720,6290,5780,5820,6350,5710,5610,5600,5840,5830],
+  'Hydro':[3810,4500,3870,4700,4480,4930,4710,3150,5020,5340,4060],
+  'Solar':[270,270,280,250,300,370,450,650,980,1270,1540],
+  'Wind':[10,10,10,10,10,10,10,10,10,10,10],
+  'Bioenergy':[260,280,280,260,250,270,270,260,290,250,290],
+  'Gas':[400,420,480,480,540,580,520,490,500,480,970],
+  'Coal':[4380,5010,4820,4620,4480,4360,3850,3130,3140,3500,2180],
+  'Oil & other fossil':[20,20,20,20,10,20,70,60,10,20,0]
+};
+const gcol={'Nuclear':'#C8A8F0','Hydro':'#1E9AF5','Solar':'#FFD700','Wind':'#44DAEC','Bioenergy':'#52C860','Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068'};
+const dem=[14750,15050,15530,15620,15570,14890,15320,14810,14040,14300,14390];
+legend('leg3',['Nuclear','Hydro','Solar','Wind','Bioenergy','Gas','Coal','Oil &amp; other fossil','Demand'],['#C8A8F0','#1E9AF5','#FFD700','#44DAEC','#52C860','#9A7040','#808890','#7A7068','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+const ds3=Object.keys(gen).map(k=>({label:k,data:gen[k],backgroundColor:gcol[k],stack:'gen',order:1}));
+ds3.push({label:'Demand',data:dem,type:'line',stack:'dem',order:0,borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:ds3},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: ENTSO-E net physical flows by border (exports minus imports), 2019-2024, GWh (public/data/trade/SVN.json)
+const ty=['2019','2020','2021','2022','2023','2024'];
+const net={
+  'Italy':[4971,3485,5358,6037,6480,4312],
+  'Croatia':[1069,3083,-1830,-2426,-2004,3731],
+  'Austria':[-5633,-4544,-3252,-3902,-1712,-5551],
+  'Hungary':[0,0,0,-1110,-1242,-74]
+};
+const bcol={'Italy':'#2E75B6','Croatia':'#0F7B72','Austria':'#8A94A6','Hungary':'#B7770D'};
+const tot=ty.map((_,i)=>Object.values(net).reduce((a,s)=>a+s[i],0));
+legend('leg4',['Italy','Croatia','Austria','Hungary','Net exports, all borders'],['#2E75B6','#0F7B72','#8A94A6','#B7770D','#1B3A5C'],[0,0,0,0,1]);
+const ds4=Object.keys(net).map(k=>({label:k,data:net[k],backgroundColor:bcol[k],stack:'net',order:1}));
+ds4.push({label:'Net exports, all borders',data:tot,type:'line',stack:'tot',order:0,borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+const ax4=axes('GWh',true);ax4.y.beginAtZero=false;
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:ds4},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:ax4}});
 </script>
 </body>
 </html>

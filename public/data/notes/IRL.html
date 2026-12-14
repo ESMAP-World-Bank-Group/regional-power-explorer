@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ireland Electricity Sector — Briefing Note</title>
+<title>Ireland Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,302 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Ireland</div>
-    <div class="doc-sub">~14 GW installed · ~40% wind + ~40% gas (2024) · No nuclear · EirGrid TSO · SONI (Northern Ireland) · Data centre demand surge · 5 GW Celtic Sea offshore target · 80% RE by 2030 · Synchronous condensers for grid stability</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~14 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~40%</div><div class="kpi-lbl">Wind share of generation (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">80% RE</div><div class="kpi-lbl">Electricity target 2030</div></div>
-    <div class="kpi"><div class="kpi-val">5 GW</div><div class="kpi-lbl">Celtic Sea offshore wind target (Phase 1)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Irish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">14.5 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">31.0 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">23%</div><div class="kpi-lbl">Data centre share of metered use (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.1 TWh</div><div class="kpi-lbl">Net imports (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Ireland has one of Europe's best wind resources — average wind speeds of 7–9 m/s across the island, driven by North Atlantic storms — and has built roughly <strong>4.8 GW of onshore wind</strong> (one of Europe's highest per-capita). Wind generates approximately <strong>40% of Ireland's electricity</strong>, with natural gas (primarily via CCGT plants) providing the other 40% backup. Solar (~6%), biomass (~5%), and hydro (~3%) make up the remainder. Ireland has no nuclear power and no coal remaining. The system is operated by <strong>EirGrid</strong> (Republic of Ireland TSO) and <strong>SONI</strong> (System Operator for Northern Ireland), which jointly operate the all-island electricity grid as part of the SEM (Single Electricity Market) arrangement that covers both the Republic and Northern Ireland since 2007.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + OCGT)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / biogas</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro + pumped storage</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~40%</div>
-            <div class="chart-center-lbl">wind 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EirGrid Grid Information Report 2024; SEAI (Sustainable Energy Authority of Ireland) 2025; CRU; IEA Ireland</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>EirGrid: all-island TSO</strong>EirGrid operates the Republic of Ireland transmission system; jointly manages all-island grid with SONI (Northern Ireland) through the Single Electricity Market (SEM); 2,500 km HV transmission; two DC interconnectors to Great Britain (East-West 500 MW, Moyle 500 MW Northern Ireland); Celtic Interconnector to France (700 MW; commissioning ~2026-27) will reduce Ireland's energy isolation significantly</div>
-        <div class="stat-item"><strong>Data centre demand explosion</strong>Ireland hosts more Microsoft, Google, Apple, Meta, Amazon data centres than any other EU country (favourable tax regime, EU membership, Atlantic fibre cables); data centres accounted for ~21% of total Irish electricity consumption in 2023 — highest proportion in the EU; EirGrid issued moratorium on new Dublin data centre connections 2021-22 due to grid saturation; demand growth continues to stress the system despite more offshore wind; data centres projected to reach 30%+ of demand by 2030</div>
-        <div class="stat-item"><strong>Synchronous condensers: grid stability solution</strong>As wind displaces gas, Ireland loses synchronous inertia (spinning mass that stabilises grid frequency during faults). EirGrid's solution: install large synchronous condensers (spinning flywheel + electrical machine) at key substations to provide inertia without fuel. Multiple units operational from 2020 onwards. Ireland is a global leader in synchronous condenser deployment for high-RE grids — a technology solution now being studied by Australia, UK, and others.</div>
-        <div class="stat-item"><strong>Celtic Sea offshore pipeline</strong>Ireland's offshore wind potential is enormous — the Celtic Sea has water depths 50-100m, sustained 10-11 m/s winds, and is one of Europe's largest underdeveloped offshore zones. Government target: 5 GW by 2030 (Phase 1); 7 GW by 2035. Designated Maritime Area Plan (DMAP) approved 2025. Key projects: Codling Wind Park (2.2 GW, ESB), DP Energy floating (500 MW), Oriel Offshore. First power 2029-30 at earliest. Floating wind being evaluated for deeper western Atlantic sites (>60m).</div>
-        <div class="stat-item"><strong>Gas import vulnerability: no domestic reserves</strong>Ireland has no domestic gas production (Corrib field in decline since 2015, near depletion). 100% dependent on UK gas interconnectors (Moffat and Twynholm pipelines). If UK-Ireland gas interconnection failed, Ireland would face a gas emergency within days. The Celtic Interconnector and LNG terminal proposal (Shannon LNG — stalled since 2010 over planning) are both part of Ireland's long-term strategy to reduce gas import dependency and diversify electricity supply during wind lulls.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Ireland is an EU member of 5.5 million people (April 2026). It produces no coal or oil, and about 80% of its gas comes through two pipelines from Great Britain, the rest from the declining Corrib field. The state utility ESB built most of the fleet, burning peat, coal, oil and gas, and onshore wind reached 5.1 GW in 2025. Peat-fired generation has ended, and coal ended at Moneypoint in June 2025. The Republic and Northern Ireland have shared one wholesale market since 2007, on an island grid joined to Great Britain only by direct-current cables. Demand rose 30.2% between 2015 and 2025, mostly because of data centres.</p>
 
-    <h2>Celtic Sea Offshore Wind and the Data Centre Dilemma</h2>
-    <p>Ireland faces a characteristic tension of successful energy transitions: the growth of clean electricity demand from data centres is outpacing grid expansion, threatening to slow RE deployment by saturating the grid it's meant to use:</p>
-    <ul>
-      <li><strong>EirGrid's capacity constraint:</strong> The Dublin region transmission network is saturated — the 2021 moratorium on new data centre connections in the greater Dublin area reflects EirGrid's inability to build transmission fast enough to accommodate both RE generation and large new loads simultaneously. Grid upgrades (HVDC north-south link, substation expansions) take 7-10 years to deliver, while data centre demand grew 4-5 GW in a decade.</li>
-      <li><strong>North Sea/Celtic Sea disconnect:</strong> Ireland's best onshore wind is in the west and northwest — Clare, Mayo, Galway, Donegal — while load is concentrated in Dublin (east). The transmission corridor from west to east is constrained. Several 400kV line upgrades are in planning/construction (Kilkenny–Galway, Western HVDC) but face permitting delays. Without this grid, Celtic Sea offshore wind connecting to the southern and western coast cannot reach Dublin.</li>
-      <li><strong>Celtic Interconnector (Ireland-France, 700 MW):</strong> This submarine cable under the Celtic Sea, connecting Crusteen (Cork) to La Martyre (Brittany), is Ireland's biggest energy infrastructure investment. It will give Ireland direct access to French nuclear power during wind lulls, and allows Irish wind surplus to reach Continental Europe during storm events. Commissioning expected 2026-27.</li>
-      <li><strong>Wind curtailment cost:</strong> Ireland already curtails 10-15% of available wind generation — paying wind farms to switch off because the grid cannot absorb their output or because gas must remain online for grid stability. This curtailment cost (€200-400M/year) would be greatly reduced by new storage, interconnection, and synchronous condenser deployment. The data centre load, paradoxically, reduces curtailment by consuming wind electricity that would otherwise be wasted — but at the cost of creating a very high-emissions demand segment.</li>
-    </ul>
-
-    <div class="callout">
-      Ireland is the clearest case in Europe of the data centre economy stress-testing an electricity system designed for 5 million people. The Republic of Ireland has roughly the electricity demand of Denmark or Austria — but has attracted hyperscaler investment that has added a third of Danish total demand in under 10 years. This is not a grid failure; it is an economic success creating infrastructure demand beyond what any small EU country could have anticipated or planned for. The lesson for smaller economies hosting digital infrastructure: data centre policy is energy policy.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Ireland's wind resource is among the world's best for its latitude — average annual capacity factors of 35-40% onshore — but the island's physical isolation (limited interconnection) means every TWh generated must be consumed domestically or wasted.</strong> Until the Celtic Interconnector to France is operational and the Grids for Future project (potential North Sea interconnection) is developed, Ireland cannot export wind surpluses to the wider European market. This forces curtailment rather than export during storm events, reducing the economics of wind investment and wasting clean electricity. Ireland's energy transition is constrained more by interconnection than by wind resource.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The SEM (Single Electricity Market) — the all-island electricity market covering both the Republic and Northern Ireland — is one of the few post-Brexit EU-UK arrangements that continues to function effectively, and its preservation is a mutual interest that transcends political tensions over the Northern Ireland Protocol.</strong> Electricity markets require instant coordination and do not respect political borders. The SEM allocates generation and transmission efficiently across both jurisdictions, lowering costs for consumers on both sides. Any breakdown of the SEM (driven by Brexit regulatory divergence or political conflict) would harm both Irish and Northern Irish electricity consumers simultaneously — a powerful mutual incentive for the arrangement's preservation.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>EirGrid's synchronous condenser programme makes Ireland one of the world's most technically sophisticated grid operators relative to its size — and positions it as a laboratory for the inertia management challenges that every high-RE power system will eventually face.</strong> By 2025, Ireland regularly operates at 80-90% instantaneous non-synchronous penetration (wind + solar + HVDC imports) — a level that most European systems haven't yet encountered. EirGrid's DS3 programme (Delivering a Secure, Sustainable Electricity System) has developed operationally validated solutions for frequency control, inertia management, and ramp rate control that are now referenced in grid code development globally.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Ireland's data centre boom is simultaneously its biggest energy challenge and its most powerful economic argument for RE investment — but it requires active management to prevent the digital economy from crowding out the energy transition rather than enabling it.</strong> If data centres simply displace gas peakers with direct gas supply contracts (as some have proposed using on-site diesel + gas backup), Ireland's RE deployment is undermined. If instead data centres sign long-term PPAs directly with Celtic Sea offshore wind projects, they become de facto co-financiers of Ireland's most important RE infrastructure. Government PPA policy, data centre energy certification, and offshore wind tender design must be deliberately aligned to ensure the latter outcome.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Ireland's 80% renewable electricity target by 2030 requires roughly doubling total RE capacity in six years — achievable in generation terms but critically constrained by grid and planning timelines.</strong> The offshore wind pipeline (5 GW Celtic Sea Phase 1 + onshore additions) is physically sufficient. The constraint is: grid upgrades take 7-10 years, planning permissions for HV lines face community opposition, and offshore auction winners face permitting uncertainty. If 2-3 major grid upgrades slip their commissioning dates by 2-3 years, the 2030 target slips with them. Ireland's energy transition is ultimately limited not by technology, cost, or resource — but by permitting speed and grid investment timelines.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EirGrid — Grid Information Report 2024; Tomorrow's Energy Scenarios ·
-      SEAI — Sustainable Energy Authority of Ireland, energy statistics 2024-2025 ·
-      CRU — Commission for Regulation of Utilities, electricity market data ·
-      IEA — Ireland energy policy review ·
-      Eurostat — Ireland electricity statistics ·
-      OPAL-RT / EirGrid — DS3 programme documentation ·
-      Department of the Environment, Climate and Communications — Climate Action Plan 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">14.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">31.0</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Republic of Ireland only.</p>
+<ul>
+  <li>Gas (33.6% of capacity, 48.4% of generation): combined-cycle plants of ESB (Aghada, Poolbeg, Dublin Bay), Bord Gáis Energy (Whitegate), Energia (Huntstown) and SSE (Great Island).</li>
+  <li>Wind (35.3% of capacity, 38.0% of generation): 5.1 GW onshore at the end of 2025. The 25 MW Arklow Bank farm is the only offshore one.</li>
+  <li>Solar (17.1% of capacity, 4.8% of generation): the first grid-scale solar farm started in April 2023, and about 10% of households had rooftop panels in 2025.</li>
+  <li>Oil and other fossil (10.9% of capacity, 3.0% of generation): includes Moneypoint (915 MW), held in reserve on heavy fuel oil since June 2025 and run only on EirGrid's instruction.</li>
+  <li>Hydro and storage: the largest hydro plant is Ardnacrusha (86 MW). Turlough Hill pumped storage (292 MW) and 0.76 GW of batteries (2025) are not charted.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand above generation is met by net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Data centres used 7,663 GWh in 2025, 23% of metered consumption against 5% in 2015, and grew by an average of 23% a year over the decade while other demand grew about 0.5% a year. Households took 28% of metered consumption in 2025. The all-island peak is about 7.5 GW.</p>
+<div class="callout"><strong>Prices (2025):</strong> households paid 40.42 euro cents/kWh including taxes in the second half of 2025, the highest in the EU, where the average was 28.96 cents. The wholesale price averaged EUR 114.24/MWh, against EUR 87.95/MWh for the EU, because gas plants usually set the price.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EirGrid operates the transmission grid, which ESB Networks owns. On this small synchronous island, wind, solar and HVDC imports could supply at most 75% of demand at any moment in 2025, against a target of 85%.</p>
+<table>
+  <tr><th>Link</th><th>Route and type</th><th>Capacity and status</th></tr>
+  <tr><td><strong>East West Interconnector (Great Britain)</strong></td><td>Portan (Co Meath)–Shotton (Wales), HVDC</td><td>500 MW, in service since 2012. Owned by EirGrid</td></tr>
+  <tr><td><strong>Greenlink (Great Britain)</strong></td><td>Great Island (Co Wexford)–Pembroke (Wales), HVDC</td><td>500 MW, commercial operation 2025. Private (Partners Group)</td></tr>
+  <tr><td><strong>Moyle (Northern Ireland–Scotland)</strong></td><td>Islandmagee–Auchencrosh, HVDC</td><td>500 MW. Owned by Mutual Energy</td></tr>
+  <tr><td><strong>North–South tie (Northern Ireland)</strong></td><td>AC, inside the single market</td><td>Currently the only interconnector between the two jurisdictions</td></tr>
+  <tr><td><strong>Second North South Interconnector</strong></td><td>400 kV overhead, 138 km, Meath–Tyrone</td><td>Consented in both jurisdictions; completion estimated 2031</td></tr>
+  <tr><td><strong>Celtic Interconnector (France)</strong></td><td>East Cork–Brittany, HVDC</td><td>700 MW. Irish converter energised December 2026; commercial operation expected Q4 2028</td></tr>
+</table>
+<p class="fig-caption">Sources: EirGrid, Interconnection and North South Interconnector (2026); Climate Change Advisory Council, Annual Review 2026: Electricity (2026); pv magazine (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Great Britain <span class="trade-badge">Net imports</span></div>
+      <p class="trade-body">Since 31 December 2020, when the United Kingdom left the EU energy market, capacity to Great Britain has been sold only in intraday auctions, outside EU day-ahead coupling. Greenlink raised the island's links to 1.5 GW in 2025, and net imports rose 21% that year to 6,130 GWh.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Northern Ireland <span class="trade-badge trade-badge-grey">Single market</span></div>
+      <p class="trade-body">The all-island Single Electricity Market (SEM) started in 2007 and was redesigned on 1 October 2018 with day-ahead, intraday and balancing markets. Flows on the North–South tie are dispatched within it.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">France <span class="trade-badge trade-badge-grey">From 2028</span></div>
+      <p class="trade-body">The Celtic Interconnector, built by EirGrid and RTE, will be Ireland's first direct link to another EU member state. Approved in 2022 at EUR 1.623 billion for 2026, it is now due in late 2028, at about EUR 2 billion according to industry sources.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical imports and exports with the United Kingdom, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows with the United Kingdom, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. This series gives 2.8 TWh of imports in 2024, about half the 5.3 TWh in CSO figures, which also count flows from Northern Ireland.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generators sell into the SEM, where SEMOpx runs the day-ahead and intraday markets and SEMO the balancing market, both joint ventures of EirGrid and SONI, the Northern Ireland system operator that EirGrid owns. Capacity is bought in separate auctions. The SEM Committee, a joint committee of the Commission for Regulation of Utilities (CRU) and Northern Ireland's Utility Regulator, sets market rules, and the CRU regulates networks and retail supply in Ireland. ESB, 97.7% state-owned, had 24% of all-island generation and 32% of supply in 2025, and its subsidiary ESB Networks owns the grid and is the only distribution operator.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Department of Climate, Energy and the Environment (DCEE)</strong></td><td>Energy policy, Climate Action Plan, renewable auctions</td><td>Government</td></tr>
+  <tr><td><strong>CRU</strong></td><td>Network revenues, retail, connection policy</td><td>Independent regulator</td></tr>
+  <tr><td><strong>SEM Committee</strong></td><td>All-island wholesale market rules</td><td>CRU and Utility Regulator (Northern Ireland)</td></tr>
+  <tr><td><strong>EirGrid</strong></td><td>TSO, auction delivery, East West Interconnector, Celtic Interconnector with RTE</td><td>State-owned; owns SONI</td></tr>
+  <tr><td><strong>SEMO, SEMOpx</strong></td><td>Market operator and power exchange</td><td>EirGrid and SONI joint ventures</td></tr>
+  <tr><td><strong>ESB</strong></td><td>6.3 GW of generation (all-island), ESB Networks, Electric Ireland</td><td>State 97.7%, employee share plan 2.3%</td></tr>
+  <tr><td><strong>Bord Gáis Energy, Energia, SSE Airtricity</strong></td><td>Gas-fired plants, wind farms, retail supply</td><td>Private (Centrica, Energia Group, SSE)</td></tr>
+  <tr><td><strong>Gas Networks Ireland</strong></td><td>Gas grid, Strategic Gas Emergency Reserve</td><td>State-owned</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, opinions on adequacy assessments</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Irish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation and EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">DCEE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · auctions</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">SEM Committee</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">CRU + NI regulator</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU codes · adequacy</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">CRU</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Regulator (Ireland)</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">auctions</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">market rules</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">network codes</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">revenue caps</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">gas 48%, wind 38%</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">(2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">SEMOpx · SEMO</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">all-island SEM</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">capacity auctions</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EirGrid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · owns SONI</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">ESB Networks</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">DSO · grid owner</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">via suppliers</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">ESB share 32% (2025)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L298 226 M72 226 L72 238 M185 226 L185 238 M298 226 L298 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">ESB</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">state 97.7%</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">24% share (2025)</text>
+<rect x="133" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="185" y="258" text-anchor="middle" dominant-baseline="central">BGE · Energia</text>
+<text class="ns" x="185" y="274" text-anchor="middle" dominant-baseline="central">SSE and others</text>
+<text class="ns" x="185" y="290" text-anchor="middle" dominant-baseline="central">gas-fired plants</text>
+<rect x="246" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="298" y="258" text-anchor="middle" dominant-baseline="central">Wind, solar</text>
+<text class="ns" x="298" y="274" text-anchor="middle" dominant-baseline="central">developers</text>
+<text class="ns" x="298" y="290" text-anchor="middle" dominant-baseline="central">5.1 GW onshore</text>
+
+<!-- ROW 3: interconnectors and data centres -->
+<rect x="380" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="258" text-anchor="middle" dominant-baseline="central">Interconnectors</text>
+<text class="ns" x="475" y="274" text-anchor="middle" dominant-baseline="central">EWIC, Greenlink, Moyle</text>
+<text class="ns" x="475" y="290" text-anchor="middle" dominant-baseline="central">1.5 GW · Celtic in 2028</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="222">imports / exports</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Data centres</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">23% of metered use</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">2 GW contracted</text>
+<line x1="820" y1="190" x2="820" y2="238" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / EU / other</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="245" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="259" y="349">Grid / market</text>
+<rect x="340" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="354" y="349">Generation</text>
+<rect x="430" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="444" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">mandate / rules</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Irish electricity sector. Shares of generation from Ember (2025); ESB shares are all-island (ESB, 2026). The CRU also regulates EirGrid. Moyle connects Northern Ireland to Scotland.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Data centres and grid connections</h3>
+<p>EirGrid reports 2 GW of contracted data centre capacity, mostly around Dublin, which would be nearly a third of Irish demand once fully used. The CRU's connection policy of 12 December 2025 (CRU/2025236) requires new data centres of 10 MVA or more to bring on-site or nearby dispatchable generation or storage matching their import capacity, offered into the SEM, and to match 80% of their annual demand with new renewable generation in Ireland within six years. In May 2026 EirGrid described the greater Dublin region as fully constrained by short-circuit levels and overloads, and saw room for 150–300 MW around Galway, Limerick and Cork. It found interest in a further 6 GW, which would double the system peak, and ACER noted in May 2026 that data centres could reach 31% of demand by 2034.</p>
+
+<h3>4.2 Renewable targets and offshore wind</h3>
+<p>The Climate Action Plan sets 80% renewable electricity by 2030, with 9 GW of onshore wind, 8 GW of solar and at least 5 GW offshore. Renewables met 41% of demand in 2025, when 0.8 GW of wind and solar was added against about 2 GW a year needed. Dispatch-down, output lost to grid constraints and curtailment, reached 10% of wind in 2025, worth EUR 523 million according to the Climate Change Advisory Council (CCAC). The first offshore auction (ORESS 1, 2023) awarded 3,074 MW to four projects at an average EUR 86.05/MWh, and one of them, Sceirde Rocks (450 MW), withdrew in December 2025. Five projects (3.8 GW) awaited planning decisions at the end of 2025, and decisions on Codling (1,300 MW) and Oriel (375 MW) are due by 15 March and 31 May 2027. In November 2025 ESB and Ørsted won the 900 MW Tonn Nua site off Waterford at EUR 98.72/MWh. The CCAC found in 2026 that Ireland is not on track for 5 GW offshore by 2030.</p>
+
+<h3>4.3 Security of supply</h3>
+<p>EirGrid's adequacy assessment of February 2026 found Ireland outside its reliability standard in 2026–2028, and short by about 200 MW in 2029 and over 400 MW in 2034 in its secure scenario. Moneypoint stays available on oil, outside the market, until 31 March 2029. Gas Networks Ireland expects the country to depend fully on imported gas by the early 2030s as Corrib declines. In March 2025 the government approved a Strategic Gas Emergency Reserve, a floating storage and regasification unit at Cahiracon on the Shannon Estuary, to be developed by Gas Networks Ireland for use only in emergencies. Net imports met 17.3% of electricity supply in 2025, against 0.8% in 2022.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 48% and wind 38% of Ireland's electricity in 2025, and coal-fired generation ended at Moneypoint in June 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Demand rose 30% between 2015 and 2025, mostly from data centres, which used 23% of metered electricity in 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Net imports met 17.3% of supply in 2025, after Greenlink raised the island's links to Great Britain to 1.5 GW.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Renewables met 41% of demand in 2025 against an 80% target for 2030, and no offshore wind farm from the first auction had planning consent by December 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The 700 MW Celtic Interconnector, Ireland's first direct link to another EU member, is expected in late 2028 at a cost now estimated at about EUR 2 billion.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; Central Statistics Office, Electricity Supply by Source 2025 (2026) &nbsp;·&nbsp; Central Statistics Office, Data Centres Metered Electricity Consumption 2025 (2026) &nbsp;·&nbsp; Central Statistics Office, Population and Migration Estimates April 2026 (2026) &nbsp;·&nbsp; Climate Change Advisory Council, Annual Review 2026: Electricity (2026) &nbsp;·&nbsp; EirGrid, Data Centre Constrained Area Overview (2026) &nbsp;·&nbsp; EirGrid, New EirGrid analysis examines balance between electricity demand and supply in Ireland over 10 years (2026) &nbsp;·&nbsp; EirGrid, Interconnection (2026) &nbsp;·&nbsp; EirGrid, North South Interconnector (2026) &nbsp;·&nbsp; EirGrid, ORESS 1 Final Auction Results (2023) &nbsp;·&nbsp; ACER, Ireland and Northern Ireland adequacy assessment highlights interconnection as central to security of electricity supply (2026) &nbsp;·&nbsp; Commission for Regulation of Utilities, Large Energy Users Connection Policy, Decision Paper CRU/2025236 (2025) &nbsp;·&nbsp; Department of Climate, Energy and the Environment, ORESS Tonn Nua Offshore Wind Auction (2025) &nbsp;·&nbsp; An Coimisiún Pleanála, Overview of Current Status of Phase 1 ORE Applications (2026) &nbsp;·&nbsp; An Coimisiún Pleanála, case pages OA29N.320768 (Codling Wind Park) and OA15.319799 (Oriel Wind Farm) (2026) &nbsp;·&nbsp; ESB, Our investment proposition (2026) &nbsp;·&nbsp; ESB, Moneypoint coal cessation (2025) &nbsp;·&nbsp; Gas Networks Ireland, Strategic Gas Emergency Reserve (2026) &nbsp;·&nbsp; Eurostat, Electricity prices for household consumers, second half of 2025, reported by RTÉ (2026) &nbsp;·&nbsp; EPEX SPOT, Irish power spot market launched (2018) &nbsp;·&nbsp; RTÉ, Plans withdrawn for €1.4 billion wind farm on west coast (2026) &nbsp;·&nbsp; The Irish Times, Irish-French power line could cost €2bn due to delays (2026) &nbsp;·&nbsp; pv magazine, French-Irish interconnector reaches milestone as converter station goes online (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore)', 'Natural gas (CCGT + OCGT)', 'Solar PV', 'Biomass / biogas', 'Hydro + pumped storage'],
-    datasets: [{ data: [40, 40, 6, 7, 7], backgroundColor: ['#6AB0DE','#C85020','#FFD700','#4CAF50','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/IRL.json)
+legend('leg1',['Wind','Gas','Solar','Oil &amp; other fossil','Hydro','Bioenergy','Other renewables','Coal'],['#44DAEC','#9A7040','#FFD700','#7A7068','#1E9AF5','#52C860','#D4A820','#808890']);
+const L1=['Wind','Gas','Solar','Oil & other fossil','Hydro','Bioenergy','Other renewables'];
+const C1=['#44DAEC','#9A7040','#FFD700','#7A7068','#1E9AF5','#52C860','#D4A820'];
+const D1=[5130,4880,2490,1590,240,160,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Wind','Solar','Bioenergy','Oil & other fossil','Hydro','Coal'];
+const C2=['#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#1E9AF5','#808890'];
+const D2=[14990,11760,1490,1020,920,650,120];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gas=[12370,15330,15680,16020,15910,16240,15160,16530,15350,15100,14990];
+const wind=[6680,6250,7570,8780,10180,11740,9940,11390,11860,11600,11760];
+const coal=[4870,4700,3640,2150,510,670,2720,2370,1210,630,120];
+const oil=[2940,2660,2460,2530,2500,1600,2100,1640,700,890,920];
+const solar=[0,0,10,20,30,60,80,150,650,1090,1490];
+const bio=[480,680,740,850,850,920,990,1010,830,1000,1020];
+const hydro=[810,680,690,690,890,930,750,700,940,770,650];
+const dem=[28820,29590,30110,31010,31510,32010,33330,34040,34810,36140,37080];
+legend('leg3',['Gas','Wind','Coal','Oil &amp; other fossil','Solar','Bioenergy','Hydro','Demand'],['#9A7040','#44DAEC','#808890','#7A7068','#FFD700','#52C860','#1E9AF5','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows with the United Kingdom, 2015-2024, GWh (public/data/trade/IRL.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const imp=[1527,576,574,774,1049,684,1030,389,813,2811];
+const exp=[453,854,1414,1269,1230,1587,533,979,179,134];
+legend('leg4',['Imports','Exports'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

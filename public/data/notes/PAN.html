@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panama Electricity Sector — Briefing Note</title>
+<title>Panama Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,130 +64,296 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Panama</div>
-    <div class="doc-sub">SIEPAC southern anchor · ETESA transmission monopoly · 5.1 GW total · 73% renewable (2024) · AES hydro · Panama–Colombia interconnection planned</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Panamanian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~5.1 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">73%</div><div class="kpi-lbl">Renewable generation share (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">1.85 GW</div><div class="kpi-lbl">Hydro installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">6.91 TWh</div><div class="kpi-lbl">Hydro generation (2024)</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">5.3 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">13.4 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">96.0%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1.18 TWh</div><div class="kpi-lbl">Exports to Central America, ASEP (2025)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Panama is the largest electricity market in Central America by installed capacity, with approximately <strong>5.1 GW total</strong> — nearly double Costa Rica's. Hydropower remains the backbone at <strong>1.85 GW</strong> (36% of capacity), generating <strong>6.91 TWh in 2024</strong> (up from 6.06 TWh in 2023). Renewables accounted for <strong>73% of generation in 2024</strong>, though this share fluctuates significantly with hydrology — swinging between 45% and nearly 70% since 2019. Natural gas capacity has expanded substantially alongside hydro, providing firm dispatchable generation during dry-season hydro shortfalls. Solar and wind are growing but from a smaller base.</p>
+<h2>1. Energy context</h2>
+<p>Panama has about 4.5 million people and a services economy built on the Panama Canal, logistics and banking. It has no oil, gas or coal; its power comes from rivers in the western provinces, imported fuels, and a growing fleet of solar and wind plants. Law 6 of 1997 broke up the state utility IRHE and opened generation and distribution to private operators, while the state kept the transmission company ETESA. Until 2018 dry years were covered by plants burning imported fuel oil, diesel and coal; AES Colón (381 MW) then brought liquefied natural gas (LNG), and the 670 MW Gatún plant followed in October 2024. In 2026 the National Assembly began debating Bill 705, a revision of Law 6.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas / thermal</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#C85020"></span>Other thermal</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~5.1 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: IRENA Panama 2024; Climatescope 2025; ETESA PDP 2023–37; Enerdata</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>AES Panama — Changuinola: 231 MW</strong>Chiriquí province; AES-operated; largest single hydro plant; run-of-river with daily pondage on the Changuinola River</div>
-        <div class="stat-item"><strong>AES Panama — Estí: 120 MW</strong>Chiriquí River; run-of-river; AES-operated; part of the western hydro cluster alongside Bonyic (32 MW)</div>
-        <div class="stat-item"><strong>Bayano HPP: ~260 MW</strong>Bayano River (AES operated); Panama's oldest large hydro; reservoir-type; important for seasonal storage</div>
-        <div class="stat-item"><strong>Natural gas: ~1.8 GW</strong>Multiple CCGT and open-cycle plants; AES + other operators; Gas Natural Atlántico LNG terminal enables gas imports; dry-season backbone</div>
-        <div class="stat-item"><strong>Solar: ~700 MW</strong>Rapid growth 2020–2024 across Coclé, Herrera, and Los Santos provinces; private IPP driven; continues expanding</div>
-        <div class="stat-item"><strong>ETESA transmission:</strong> State monopoly on ~2,300 km of HV lines; SIEPAC southern terminus; planning 4% demand growth/year through 2037</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">5.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>Market Structure</h2>
-    <p>Panama has the most commercially developed electricity market in Central America, with liberalised generation, a state transmission monopoly, and private distribution concessions:</p>
-    <ul>
-      <li><strong>ETESA (Empresa de Transmisión Eléctrica S.A.):</strong> State-owned; sole owner and operator of the national transmission system; manages Panama's SIEPAC border points with Costa Rica; publishes the 15-year Power Development Plan (PDP).</li>
-      <li><strong>ASEP (Autoridad Nacional de los Servicios Públicos):</strong> Multi-sector regulator including electricity; sets distribution tariffs; oversees concessions.</li>
-      <li><strong>CND (Centro Nacional de Despacho):</strong> System operator under ETESA; manages real-time dispatch and economic merit-order.</li>
-      <li><strong>AES Panama:</strong> Largest single generator; operates Changuinola, Estí, Bayano hydro plants plus gas peakers; US-listed AES Corporation subsidiary; has been in Panama since 1999.</li>
-      <li><strong>NATURGY / Gas Natural:</strong> Operates the Bahía Las Minas coastal gas plants; Gas Natural Atlántico operates the LNG regasification terminal at Colón (first in Central America).</li>
-      <li><strong>Distribution:</strong> EDEMET, EDECHI (western region), and Elektra Noreste (Naturgy) — all private concessions serving residential and commercial customers.</li>
-    </ul>
-
-    <div class="callout">
-      Panama's electricity sector is uniquely shaped by the Canal. The Panama Canal is a massive, non-negotiable electricity consumer — its locks, pumps, and locomotive systems demand reliable, continuous power. AES Panama's hydro plants supply much of the Canal's electricity; in severe droughts (as in 2023, when low Gatún Lake levels forced Canal transit restrictions), the energy system and the Canal's water system face linked stress simultaneously.
-    </div>
-
-    <h2>Strategic Crossroads — Colombia Interconnection &amp; Hub Ambitions</h2>
-    <p>Panama occupies the most strategically significant position in the SIEPAC system — it is the southern terminus, and the planned <strong>Panama–Colombia interconnection</strong> would extend regional integration into South America for the first time:</p>
-    <ul>
-      <li>The planned interconnection would traverse the Darién Gap via submarine cable or overland HVDC — technically challenging but strategically transformative: it would link SIEPAC to the Andean electricity market (Colombia, Ecuador, Peru).</li>
-      <li>Colombia's large hydro system and Panama's gas + hydro portfolio would provide natural balancing opportunities; estimated investment exceeds $1 billion.</li>
-      <li>ETESA's PDP 2023–37 explicitly includes the Colombia interconnection as a strategic priority, alongside a second SIEPAC circuit with Costa Rica.</li>
-      <li>As SIEPAC's southern gateway, Panama already earns transit revenues and system fees; the Colombia link would significantly increase this role.</li>
-    </ul>
-
-    <h2>Drought Vulnerability — The Canal Link</h2>
-    <p>Panama's 2023 drought underlined the structural coupling between the electricity system and the Canal:</p>
-    <ul>
-      <li>Low rainfall reduced Gatún Lake levels, forcing the Panama Canal Authority (ACP) to restrict vessel drafts and transit numbers — costing Panama an estimated $200M+ in lost Canal revenue.</li>
-      <li>Simultaneously, lower reservoir levels reduced hydro generation, increasing gas dispatch and electricity costs.</li>
-      <li>Both the Canal and the hydro system draw from the same watershed; climate-driven changes in rainfall patterns threaten both simultaneously.</li>
-      <li>ETESA's expansion plan addresses this by diversifying toward solar (less water-dependent) and maintaining gas capacity as a climate-resilient backup.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Panama's Panama–Colombia interconnection is the most strategically consequential pending energy infrastructure decision in Latin American integration.</strong> Linking SIEPAC to the Andean electricity market would create the first transcontinental power grid in the Americas. The economics are compelling — Colombia's hydro surplus in wet years could balance SIEPAC's drought periods — but Darién's geography, bilateral political alignment, and financing complexity have delayed the project for two decades. The next financing breakthrough will define whether this decade sees completion.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Canal–electricity coupling is Panama's most distinctive and underappreciated energy security risk.</strong> No other country has its primary export revenue source (Canal tolls) directly linked to the same watershed that powers 36% of its electricity. Climate-driven rainfall variability simultaneously threatens Canal revenues and hydro generation — a dual fiscal and energy shock. Decoupling Panama's electricity system from rainfall dependence through solar, storage, and gas is both an energy and macroeconomic resilience priority.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Panama has Central America's most commercially mature electricity market — and its most complex governance.</strong> With ETESA, ASEP, CND, AES, NATURGY, and multiple distribution concessions, Panama's sector involves more sophisticated institutional actors than any other SIEPAC country. This complexity enables sophisticated PPAs and project financing — but also creates coordination challenges and regulatory disputes that slow new investment.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>AES Panama's dominant position in hydro is a concentration risk the sector needs to manage.</strong> AES operates Changuinola, Estí, Bayano, and several gas plants — giving a single foreign corporate entity disproportionate influence over Panama's generation stack. Diversifying the generator base through new IPP solar and wind entrants is strategically important for both competition and resilience.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Panama's LNG terminal at Colón is a regional asset whose value extends beyond Panama's own market.</strong> The Gas Natural Atlántico LNG terminal — Central America's first — gives Panama the ability to import gas at international spot prices and distribute it to thermal generators. As regional gas demand grows and domestic reserves decline in neighbouring countries, Panama's LNG infrastructure positions it as a potential gas hub for the isthmus — complementing its electricity transit role.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      IRENA — The Energy Sector of Panama: Climate Change Adaptation Challenges (July 2024) ·
-      ETESA — Power Development Plan 2023–2037 ·
-      Climatescope 2025 — Panama ·
-      GEM Wiki — Energy Profile: Panama ·
-      Enerdata — Panama Energy Market Report ·
-      AES Panama — global x local profile ·
-      Business Panama — Energy and Power ·
-      IDB — SIEPAC expansion: IDB advances energy integration in Central America ·
-      Lexology — Q&amp;A: electricity generation and transmission in Panama
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">13.4</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>The regulator, ASEP, counts 5,045 MW and 13,147 GWh for 2024 with hydro at 60% of output, against 53% in Ember; the two sources split hydro and thermal output differently.</p>
+<ul>
+  <li>Hydro (35% of capacity, 53% of generation): Fortuna (300 MW, Enel) and Bayano (260 MW, AES Panamá) are the main reservoir plants; Changuinola I (222 MW) and Estí (120 MW) lead dozens of smaller run-of-river plants in Chiriquí and Bocas del Toro.</li>
+  <li>Gas (23% of capacity, 21% of generation): Gatún (670 MW) and AES Colón (381 MW), both in Colón province and run on imported LNG. Gatún alone produced 16% of 2025 generation (ASEP).</li>
+  <li>Oil and coal (20%, 11%): fuel-oil plants such as EnfraGen's Bahía Las Minas and Cativá (223 MW) and the Canal's Miraflores (100 MW), and the 300 MW coal plant of the closed Cobre Panamá mine, allowed to supply the grid from March 2025.</li>
+  <li>Solar (14%, 7%): 771 MW at the end of 2025 (ASEP), mostly plants of 10 MW or less; Avanzalia's 120 MW plant is the largest.</li>
+  <li>Wind (6%, 7%): Penonomé II (215 MW), Toabré (66 MW) and AES's Nuevo Chagres (55 MW).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Demand is concentrated in and around Panama City, far from the western hydro plants. The grid peak was 2,235 MW in 2023, less than half of installed capacity (ASEP). Access was 98.0% in urban areas and 92.1% in rural areas in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs (2025):</strong> Regulated customers paid an average of 18.4 US cents/kWh (ASEP). Customers using up to 300 kWh a month paid 11.2 cents, a price reduced by the state's tariff stabilisation fund (FET).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ETESA operated 2,980 km of 230 kV and 313 km of 115 kV lines in 2025, with losses of 3.6%, rising to 6.5% in October when the western hydro plants ran at full output. In September 2025 it dropped the planned 500 kV fourth line from Chiriquí Grande in favour of upgrading lines 1 and 2.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>SIEPAC (Costa Rica)</strong></td><td>230 kV, single circuit, in service. Part of the 1,790 km line from Guatemala to Panama</td><td>About 300 MW. Exports of 1,178 GWh and imports of 52 GWh in 2025 (ASEP)</td></tr>
+  <tr><td><strong>SIEPAC second circuit</strong></td><td>EPR tender for works in Honduras, Nicaragua and Costa Rica, bids due September 2026</td><td>Expected around 2029–2030. No Panama section in this tender</td></tr>
+  <tr><td><strong>Colombia (ICP)</strong></td><td>About 500 km: 220 km overhead in Panama, 120 km submarine, 150 km in Colombia. Not started</td><td>400 MW, about US$800 million</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity exports and imports through the regional market (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Panama's electricity exports and imports through the Regional Electricity Market (MER), 2020–2025. Source: ASEP, Estadísticas eléctricas, Oferta (2020–2025).</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Costa Rica and the regional market <span class="trade-badge">Net exporter</span></div>
+      <p class="trade-body">CRIE data put Panama at 29% of all injections into the MER in 2025. In May 2026, during a trade dispute, President José Raúl Mulino ordered a halt to any plan to raise sales to Costa Rica, and Costa Rica's ICE said it did not expect to import from Panama for the rest of 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Colombia <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">ICP, created in 2007 by Colombia's ISA and ETESA with equal shares, is developing the link. A 2025 schedule set construction for late 2026, but in September 2026 Colombia's foreign minister said the project had stalled and both governments aimed to agree a roadmap by the end of the year.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">LNG imports <span class="trade-badge trade-badge-grey">Fuel</span></div>
+      <p class="trade-body">AES's Costa Norte terminal in Colón receives LNG for AES Colón and Gatún, mainly from the United States. A consortium led by Global Infrastructure Partners (BlackRock) and EQT agreed in 2026 to buy AES Corporation, with closing expected around the turn of 2027.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Law 6 of 1997 split IRHE into four generation companies, three distribution companies and ETESA, the only one left wholly state-owned. In 1998 private operators bought 49% of the generation companies and 51% of the distributors, with management control, so the state still holds 50.5% of AES Panamá, 49.9% of Enel Fortuna and about 48% of the distributors. Distributors buy most of their energy under long-term contracts awarded in tenders run by ETESA; the latest, LPI ETESA 01-26 of May 2026, awarded 22.6 TWh to 19 companies at US$33.7–34.4/MWh. The rest is traded on a spot market, with dispatch by ETESA's National Dispatch Centre (CND). The Secretaría Nacional de Energía (SNE) sets policy and ASEP regulates.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>SNE</strong></td><td>Energy policy, instructions for procurement tenders</td><td>Government (Presidency)</td></tr>
+  <tr><td><strong>ASEP</strong></td><td>Tariffs, licences and concessions, service quality, fines</td><td>Autonomous state regulator</td></tr>
+  <tr><td><strong>ETESA</strong></td><td>Transmission, CND dispatch, expansion plan, supply tenders</td><td>State 100%</td></tr>
+  <tr><td><strong>AES Panamá</strong></td><td>Bayano, Estí and other hydro, solar, Nuevo Chagres wind; 49% of Gatún</td><td>State 50.5%, AES Corp. 49.1%</td></tr>
+  <tr><td><strong>AES Changuinola, AES Colón</strong></td><td>Changuinola I hydro (222 MW); gas plant (381 MW) and Costa Norte LNG terminal</td><td>AES Corp. 80%; AES Corp. 65%</td></tr>
+  <tr><td><strong>Generadora Gatún</strong></td><td>Gas combined cycle, 670 MW (2024)</td><td>InterEnergy 51%, AES Panamá 49%</td></tr>
+  <tr><td><strong>Enel Fortuna</strong></td><td>Fortuna hydro (300 MW); Enel also owns solar plants</td><td>Enel about 50%, state 49.9%</td></tr>
+  <tr><td><strong>EnfraGen</strong></td><td>Gualaca, Lorena and Prudencia hydro; Bahía Las Minas and Cativá thermal</td><td>Private</td></tr>
+  <tr><td><strong>EDEMET, EDECHI</strong></td><td>Distribution in Panama City west, central provinces and Chiriquí</td><td>Naturgy 51%, state about 48%</td></tr>
+  <tr><td><strong>ENSA</strong></td><td>Distribution in Panama City east, Colón and the east</td><td>EPM (Colombia) control, state minority</td></tr>
+  <tr><td><strong>ACP</strong></td><td>Canal operator; 60 MW hydro, 100 MW thermal</td><td>Autonomous state authority</td></tr>
+  <tr><td><strong>ICP</strong></td><td>Developer of the Colombia link</td><td>ISA 50%, ETESA 50%</td></tr>
+  <tr><td><strong>CRIE, EOR, EPR</strong></td><td>Regional regulator, market operator, owner of the SIEPAC line</td><td>Regional bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Panamanian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, owner, regulator -->
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">SNE</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Energy policy</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Panamanian State</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">ETESA 100% + stakes</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">ASEP</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · concessions</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">tender rules</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">5.1 GW (ASEP, 2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Contracts + spot</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">ETESA tenders</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ETESA</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Grid · CND dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distributors</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">EDEMET · EDECHI · ENSA</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Access 96.0% (2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">AES group</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">Bayano · Colón</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">hydro, gas, wind</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Gatún</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">670 MW gas</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">InterEnergy 51%</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Enel Fortuna</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">300 MW hydro</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">State 49.9%</text>
+
+<!-- ROW 3: regional market, distribution owners, Colombia link -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">SIEPAC · MER</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">230 kV to Costa Rica</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">CRIE · EOR</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="220">exports / imports</text>
+<line x1="620" y1="190" x2="620" y2="238" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Naturgy · EPM</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">EDEMET, EDECHI · ENSA</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">state minority stakes</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">ICP (planned)</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">400 MW link to Colombia</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">ISA 50% · ETESA 50%</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Panamanian electricity sector. Ownership from ASEP (2025) and press reports (2026). The Colombia link is not built.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Drought, hydro and the Canal</h3>
+<p>Hydro output follows rainfall in the western watersheds. In the El Niño year of 2023, ASEP recorded hydro at 42.8% of generation and thermal plants at 45.7%, against 59.8% hydro in 2025. The same drought caused the most severe disruption in the Panama Canal's 110 years. The Panama Canal Authority (ACP) is designing a reservoir on the Río Indio, with its environmental study due between late 2026 and early 2027, and lowered the maximum draft for Neopanamax ships from July 2026 as El Niño returned.</p>
+
+<h3>4.2 Prices, tenders and subsidies</h3>
+<p>In June 2026 the general manager of Generadora Gatún said the plant had roughly halved the spot price paid by distributors. In May 2026 Panama's price in the regional market was US$62.92/MWh, against US$183–240/MWh in El Salvador, Honduras, Nicaragua and Guatemala. LPI ETESA 01-26 cleared below the US$47.8/MWh reference set for its solar and hydro lot, with a lowest bid of US$29.7/MWh from AES Panamá. The FET subsidy for households using up to 300 kWh a month continues, and the Cabinet approves its amount each half-year; a temporary extra subsidy for larger users ended in January 2026.</p>
+
+<h3>4.3 Reform of Law 6 and the 2028 concessions</h3>
+<p>Bill 705, sent by the government to the National Assembly in 2026, would move supply tenders from ETESA to the distributors from 22 October 2028, bar generators from controlling distributors, cap new licences at 30% of national consumption for any generator (data centres excepted), limit distributors' own generation to 15% of their demand and allow ASEP fines of up to B/.20 million. The Assembly's Commerce Committee finished its consultations in September 2026. The distribution concessions expire in October 2028, and ASEP has until 21 October 2027 to call the sale of the 51% controlling stakes. In 2025 the European Investment Bank lent Naturgy US$300 million to modernise the EDEMET and EDECHI networks.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro produced 53% of Panama's electricity in 2024 (Ember), and gas from imported LNG, burned at Gatún and AES Colón, was the largest thermal source.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>ETESA, wholly state-owned, runs the grid, dispatch and the tenders through which distributors buy power, while private operators manage the former state generators and distributors, in which the state keeps stakes of 48–50.5%.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Panama exported 1,178 GWh to Central America in 2025, but in May 2026 the government halted plans to raise sales to Costa Rica.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 400 MW link to Colombia, planned by ISA and ETESA since 2007, had not started construction by December 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Bill 705 would hand supply tenders to the distributors in October 2028, the month their concessions expire.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+ASEP, Estadísticas eléctricas 2025: Oferta, Transmisión, Precios y facturación (2026) &nbsp;·&nbsp; ASEP, Estadísticas eléctricas: Oferta, 2020 to 2024 (2021–2025) &nbsp;·&nbsp;Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; European Investment Bank, EIB and Naturgy sign US$300 million loan guaranteed by CESCE to modernise Panama's electricity grids (2025) &nbsp;·&nbsp; La Prensa, Etesa apuesta por repotenciar líneas de transmisión existentes (2025) &nbsp;·&nbsp; La Prensa, ASEP convoca licitación y abre paso a nueva concesión eléctrica en Panamá (2025) &nbsp;·&nbsp; La Prensa, Tarifas eléctricas se ajustan a partir del 1 de enero de 2026 (2025) &nbsp;·&nbsp; Panamá América, Planta de energía de la mina podría abaratar costos (2025) &nbsp;·&nbsp;Infobae (EFE), Arranca en Panamá operación comercial de generadora eléctrica de 1.200 millones de dólares (2024) &nbsp;·&nbsp; La Estrella de Panamá, Tarifas al doble o triple: el costo que acecha a Costa Rica tras el freno energético de Panamá (2026) &nbsp;·&nbsp; La Estrella de Panamá, Esteban Barrientos: Con el gas natural, Panamá tiene suficiente energía para soportar el fenómeno de El Niño (2026) &nbsp;·&nbsp; La Estrella de Panamá, El Canal de Panamá recorta calado por El Niño y acelera proyecto de río Indio (2026) &nbsp;·&nbsp; La Estrella de Panamá, Tarifa eléctrica del primer semestre de 2027 se definirá a finales de diciembre (2026) &nbsp;·&nbsp; Revista E&amp;N, Estado panameño tendrá nuevos socios en sector eléctrico tras venta de AES (2026) &nbsp;·&nbsp; Energía Estratégica, Panamá adjudica 22,6 TWh en su licitación y redefine el mapa renovable (2026) &nbsp;·&nbsp; Energía Estratégica, Licitación de Panamá cierra renovables a 33,7 USD/MWh (2026) &nbsp;·&nbsp; Energía Estratégica, Panamá limita nueva generación al 30% pero hace una excepción clave (2026) &nbsp;·&nbsp; Panamá América, Las reformas harán que baje la luz (2026) &nbsp;·&nbsp; Vanguardia, Colombia y Panamá buscan reactivar proyecto de interconexión eléctrica (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas / thermal', 'Hydro', 'Solar PV', 'Wind', 'Other thermal'],
-    datasets: [{ data: [1800, 1850, 700, 350, 400], backgroundColor: ['#9A7040','#1E9AF5','#FFD700','#6AB0DE','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/PAN.json)
+const L1=['Hydro','Gas','Oil & other fossil','Coal','Solar','Wind','Bioenergy'];
+const C1=['#1E9AF5','#9A7040','#7A7068','#808890','#FFD700','#44DAEC','#52C860'];
+legend('leg1',['Hydro','Gas','Oil &amp; other fossil','Coal','Solar','Wind','Bioenergy'],C1);
+const D1=[1850,1200,780,310,740,340,100];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[7130,2800,1000,500,990,960,50];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[6260,6520,7250,7860,5100,7350,8340,8120,6150,7130];
+const gas=[0,0,0,620,2810,1400,1590,1420,2790,2800];
+const oil=[2860,2970,2940,1390,1620,650,530,870,1910,1000];
+const coal=[710,660,170,480,1070,610,500,500,460,500];
+const solar=[20,70,160,230,290,320,590,700,870,990];
+const wind=[420,630,490,590,720,580,530,580,890,960];
+const bio=[30,30,30,30,30,30,30,60,40,50];
+const dem=[10180,10510,10730,10890,11290,10490,11670,11930,12970,13290];
+legend('leg3',['Hydro','Gas','Oil &amp; other fossil','Coal','Solar','Wind','Bioenergy','Demand'],['#1E9AF5','#9A7040','#7A7068','#808890','#FFD700','#44DAEC','#52C860','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ASEP exports and imports through the MER, GWh
+const ty=['2020','2021','2022','2023','2024','2025'];
+const exp=[524.1,519.6,109.6,269.7,593.5,1178.2];
+const imp=[86.0,23.7,204.7,103.5,54.9,51.6];
+legend('leg4',['Exports','Imports'],['#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

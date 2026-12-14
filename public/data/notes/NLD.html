@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Netherlands Electricity Sector — Briefing Note</title>
+<title>Netherlands Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,314 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Netherlands</div>
-    <div class="doc-sub">~50 GW installed · 50% renewable electricity (2024) · Wind 11.7 GW (4.75 GW offshore) · Solar ~22 GW · Gas still ~40% · 35 GW offshore target 2035 (revised) · Rotterdam LNG hub · 2 new nuclear reactors planned</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~50 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">50.4%</div><div class="kpi-lbl">Renewable electricity share (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">11.7 GW</div><div class="kpi-lbl">Wind installed (end 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">35 GW</div><div class="kpi-lbl">Offshore wind target by 2035</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Dutch electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">58.6 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">Wind and solar share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">13.9 TWh</div><div class="kpi-lbl">Net exports, Ember (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">15,498</div><div class="kpi-lbl">Businesses in the grid connection queue (H1 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>The Netherlands reached a historic milestone in 2024: <strong>50.4% of electricity consumption came from renewables</strong>, the first time the majority of Dutch electricity was clean. Wind leads with <strong>11.7 GW total</strong> (6.97 GW onshore + 4.75 GW offshore), supplemented by a rapidly growing solar fleet (~22 GW). However, <strong>natural gas still provides roughly 40% of electricity generation</strong>, reflecting the Netherlands' deep historical reliance on its own Groningen gas field (now closed) and its role as Europe's gas trading hub (TTF). The country has also announced plans for <strong>two new nuclear reactors</strong> at Borssele, potentially delivering ~2.5 GW by 2035. The single operational reactor (Borssele, 485 MW) continues to run.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore + offshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / waste</span>
-          <span><span class="lsq" style="background:#9B59B6"></span>Nuclear (Borssele)</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>Coal (residual)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">50.4%</div>
-            <div class="chart-center-lbl">renewable 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: CBS Netherlands; IEA Netherlands 2024; CLO; NedZero; Statista</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>TenneT — TSO and offshore grid builder</strong>State-owned (100% Dutch government); one of Europe's largest TSOs; operates the Dutch high-voltage grid + large German grid segment; building the offshore wind grid "plug and play" modular substations at sea; recently received €5B EC state aid for grid expansion</div>
-        <div class="stat-item"><strong>Groningen gas field: closed 2023</strong>Once Europe's largest gas field; shut definitively in 2023 after decades of earthquake damage to local homes; closure ended Dutch domestic gas production role; Netherlands now imports gas via Rotterdam LNG terminals; TTF hub remains Europe's gas price benchmark</div>
-        <div class="stat-item"><strong>Offshore wind: 4.75 GW → 35 GW by 2035</strong>Hollandse Kust Noord + Zuid (1.5 GW each, 2023), Borssele (1.5 GW); next: IJmuiden Ver (4 GW), CrossWind; 35 GW target by 2035 revised from 50 GW by 2030; delay driven by cost inflation and grid congestion</div>
-        <div class="stat-item"><strong>Grid congestion crisis</strong>Dutch high-voltage grid is severely congested; ~50,000 businesses and households on waiting lists for grid connections as of 2025; TenneT fast-tracking €40B+ grid investment but cannot resolve backlog before 2030; de facto brake on new RE projects and industrial electrification</div>
-        <div class="stat-item"><strong>New nuclear: 2 Borssele reactors (2035+)</strong>Government approved plans for 2 new reactors at Borssele (SW Netherlands); technology selection in progress (Westinghouse AP1000, Korean APR-1400 candidates); estimated cost €20–25B; first power: 2035-2037 optimistically</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>The Netherlands has about 18 million people and a large industrial cluster around the ports of Rotterdam and Amsterdam. Its power sector grew around natural gas from the Groningen field, discovered in 1959. After earthquakes linked to extraction, production stopped in October 2023 and the Senate voted in April 2024 to close the field. Solar capacity rose from 1.5 GW in 2015 to 25.9 GW in 2025 and wind from 3.4 GW to 11.8 GW. Grid expansion has lagged, and almost the whole country now has congestion.</p>
 
-    <h2>The Grid Congestion Emergency</h2>
-    <p>The Netherlands is experiencing one of Europe's most acute electricity grid congestion crises — a bottleneck that is actively slowing its energy transition:</p>
-    <ul>
-      <li><strong>Scale of the problem:</strong> TenneT reports that as of mid-2025, nearly 50,000 connection requests are pending, ranging from household solar installations to multi-GW industrial electrolysers. The grid simply cannot accept the electricity that solar panels, wind farms, and industrial consumers want to exchange.</li>
-      <li><strong>Root cause:</strong> Decades of under-investment in grid infrastructure, combined with a faster-than-anticipated energy transition (solar from 0 to 22 GW in 10 years), overwhelmed a system designed for centralised, predictable fossil fuel generation.</li>
-      <li><strong>Economic impact:</strong> Renewable curtailment costs, connection delays, and blocked industrial investments are estimated to cost the Dutch economy €2–4B per year. Companies including major electrolysers for green hydrogen have delayed investment decisions due to grid uncertainty.</li>
-      <li><strong>Resolution timeline:</strong> TenneT's €40B+ grid investment programme will take 10–15 years to fully execute. The government has introduced emergency permitting measures, but the backlog will persist through at least 2030.</li>
-    </ul>
-
-    <div class="callout">
-      The Netherlands' grid congestion crisis is a cautionary tale for every country rushing to deploy renewable energy: the generation side of the transition moved far faster than the network infrastructure side. Solar deployment (0 to 22 GW in a decade) outpaced grid investment by a decade. The resulting bottleneck is more expensive to fix than it would have been to prevent — and serves as the primary lesson for emerging markets planning rapid RE deployment: grid investment must lead generation deployment, not follow it.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>The Netherlands demonstrates that crossing the 50% renewable electricity threshold in an advanced economy is achievable — but grid infrastructure, not generation technology, becomes the binding constraint at that scale.</strong> Dutch solar and wind are cost-competitive and technically proven. The transition stalled not because of technology or policy failure but because the grid was not built to handle bi-directional, distributed power flows at scale. This resequencing lesson — build the grid before the generation — is the most important lesson from the Dutch experience for developing country planners.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The closure of the Groningen gas field and the retention of the TTF gas hub represent a calculated bet: eliminate domestic gas production while remaining Europe's gas price-setter.</strong> The Netherlands ended its own gas extraction (for domestic safety and political reasons) while Rotterdam's LNG infrastructure makes it the primary European gas import hub. TTF prices drive European energy markets. This gives the Netherlands significant geopolitical influence over European energy pricing while eliminating the local seismic and political risks of domestic extraction — a structurally advantageous position.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The offshore wind target revision (50 GW by 2030 → 30–40 GW by 2040) reflects a European-wide recalibration of offshore wind ambitions driven by supply chain costs, not political will.</strong> Cost inflation in offshore wind (steel, cables, foundations, installation vessels) raised levelised costs 40–60% between 2020 and 2023. Several European governments overestimated how fast costs would continue to fall; the Dutch revision is an honest acknowledgment. The 35 GW by 2035 target remains extremely ambitious — it requires roughly 6-7× the current installed capacity in 9 years.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>TenneT's role as TSO for both the Netherlands and a large portion of Germany makes it one of Europe's most systemically important energy infrastructure companies — and its €40B+ investment need has become a European financing challenge.</strong> TenneT's capital requirements are so large that the Dutch government briefly sought a German partner for its German operations (2023-24) before ultimately deciding to sell the German grid to a consortium. The scale of transmission investment required for European energy transition exceeds most TSOs' balance sheets — requiring new financing structures involving public banks, EC support, and private capital.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Dutch new nuclear decision (2 reactors at Borssele) signals a fundamental European policy shift: nuclear is back as a mainstream option even in countries that successfully deployed large-scale renewables.</strong> The Netherlands has 22 GW of solar and 12 GW of wind — a credible RE programme. The nuclear decision is not a fallback but a complement: providing firm, dispatchable, low-carbon baseload for periods when wind is low and solar is dark. Combined with hydrogen storage ambitions, the Dutch are explicitly planning for a mixed-technology zero-carbon grid — not a 100% variable RE future.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      IEA — The Netherlands Energy Policy Review 2024 ·
-      CBS Netherlands — Renewable energy statistics 2024 ·
-      CLO (Compendium voor de Leefomgeving) — Wind energy capacity 2024 ·
-      NedZero — Offshore wind facts; KEV 2025 report ·
-      TenneT — Annual grid investment reports ·
-      Chambers and Partners — Netherlands Renewable Energy 2025 ·
-      Bird &amp; Bird — Dutch Energy Law Updates 2025
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">58.6</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">135</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Gas (25.5% of capacity, 34.9% of generation in 2025): 14.9 GW of combined-cycle and industrial combined heat and power plants.</li>
+  <li>Wind (20.1% of capacity, 25.0% of generation): 11.8 GW, of which about 4.7 GW offshore in October 2025, at Borssele, Hollandse Kust Zuid, Hollandse Kust Noord and older farms.</li>
+  <li>Solar (44.2% of capacity, 21.1% of generation): 25.9 GW on rooftops and in solar parks. Output rose 31% in 2025.</li>
+  <li>Coal (6.0% of capacity, 7.1% of generation): RWE's Eemshaven plant (1,560 MW), Uniper's Maasvlakte 3 (about 1,100 MW) and Onyx Power's Maasvlakte plant (731 MW). A 2019 law bans coal for power generation from 2030.</li>
+  <li>Nuclear (3.0% of generation): Borssele, a 482 MW net reactor run by EPZ since 1973 (Ember counts 510 MW).</li>
+  <li>Bioenergy (5.1%) and other fossil fuels (3.9%): waste, industrial gases and biomass, including RWE's Amer plant, fully on biomass since early 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Demand fell from 121.1 TWh in 2021 to 114.3 TWh in 2023, during the gas price crisis, and was back at 121.1 TWh in 2025. Requests for new or larger business connections reached 9,986 MW in the first half of 2026, almost a third of it for data centres. Electricity access is 100% (World Bank WDI, 2024).</p>
+<div class="callout"><strong>Tariffs (2026):</strong> CBS puts the average household bill for gas and electricity at €1,993 a year at January 2026 prices, €52 less than in 2025. Network tariffs rose 3.38% in 2026, and net metering for rooftop solar ends on 1 January 2027.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>TenneT runs the 110–380 kV grid and the offshore grid, and six regional operators run the lower voltages. Only the subsea DC links have a fixed rating.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity</th></tr>
+  <tr><td><strong>Germany</strong></td><td>Several 380 kV AC lines with Amprion and TenneT Germany, including Doetinchem–Wesel</td><td>Set by Core flow-based allocation</td></tr>
+  <tr><td><strong>Belgium</strong></td><td>380 kV AC lines with Elia</td><td>Set by Core flow-based allocation</td></tr>
+  <tr><td><strong>BritNed (Great Britain)</strong></td><td>HVDC subsea, Maasvlakte–Isle of Grain, 2011</td><td>1,000 MW</td></tr>
+  <tr><td><strong>NorNed (Norway)</strong></td><td>HVDC subsea, 580 km, 2008</td><td>700 MW</td></tr>
+  <tr><td><strong>COBRAcable (Denmark)</strong></td><td>HVDC subsea, Eemshaven–Endrup, 2019</td><td>700 MW</td></tr>
+  <tr><td><strong>LionLink (Great Britain)</strong></td><td>Planned HVDC link via a Dutch offshore wind farm. Joint development agreement March 2026</td><td>1.8 GW (UK figure; 2 GW in Dutch documents)</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Cross-border physical flows, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Total exports and imports, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Market coupling <span class="trade-badge">EU</span></div>
+      <p class="trade-body">The Dutch day-ahead and intraday markets are coupled with the rest of the EU, and since June 2022 capacity on the German and Belgian borders has been allocated by the Core flow-based method. The day-ahead price averaged €83.0/MWh in 2025, with 584 hours of negative prices against 458 in 2024.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Belgium and Germany <span class="trade-badge">AC borders</span></div>
+      <p class="trade-body">In 2024 the Netherlands sent 7.7 TWh to Belgium and received 1.7 TWh, and exchanged about 7.6 TWh each way with Germany. Belgium took its last two working reactors offline in April 2026 for safety upgrades, and its net imports reached a record 7.5 TWh in the second quarter, mostly from the Netherlands and France.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Great Britain, Norway and Denmark <span class="trade-badge trade-badge-grey">HVDC</span></div>
+      <p class="trade-body">In 2024 the Netherlands imported 3.5 TWh from Norway and 2.3 TWh from Denmark, and exported 3.3 TWh to Great Britain. Since the UK left the EU energy market in 2021, BritNed capacity has been sold in separate auctions.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The 1998 Electricity Act opened the market and created TenneT as the national grid operator, and the 2006 Independent Grid Management Act made the integrated regional companies split off their grids. Nuon and Essent were sold to Vattenfall and RWE in 2009, and Eneco was sold to a Mitsubishi Corporation-led group in 2020. The law keeps distribution grids in public hands: the six regional operators are owned by provinces and municipalities. ACM regulates network tariffs and licenses suppliers, 52 of which held licences for small consumers in mid-2025. The Energy Act, in force since 1 January 2026, replaced the Electricity Act 1998 and the Gas Act.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Climate and Green Growth (KGG)</strong></td><td>Energy policy, offshore wind and nuclear programmes</td><td>Government</td></tr>
+  <tr><td><strong>ACM</strong></td><td>Network tariffs, market supervision, supplier licences</td><td>Independent authority</td></tr>
+  <tr><td><strong>TenneT</strong></td><td>TSO for 110–380 kV and offshore grid; also TSO in much of Germany</td><td>Dutch state (100%). TenneT Holding to keep about 28.9% of TenneT Germany</td></tr>
+  <tr><td><strong>Liander, Stedin, Enexis, Westland Infra, Coteq, Rendo</strong></td><td>Regional distribution</td><td>Provinces and municipalities</td></tr>
+  <tr><td><strong>RWE, Vattenfall, Uniper, Engie, Onyx Power</strong></td><td>Gas and coal plants</td><td>Foreign groups; Vattenfall and Uniper are owned by the Swedish and German states</td></tr>
+  <tr><td><strong>EPZ</strong></td><td>Borssele nuclear plant (482 MW)</td><td>ZEH 70%, RWE 30%. State purchase of ZEH stake agreed September 2026</td></tr>
+  <tr><td><strong>NEO NL</strong></td><td>New large reactors</td><td>Dutch state (2026)</td></tr>
+  <tr><td><strong>Eneco, Essent, Vattenfall and others</strong></td><td>Retail supply</td><td>Mitsubishi Corporation, E.ON, Vattenfall</td></tr>
+  <tr><td><strong>EPEX SPOT, Nord Pool</strong></td><td>Power exchanges</td><td>EEX and Euronext groups</td></tr>
+  <tr><td><strong>ACER, ENTSO-E</strong></td><td>EU network codes, market coupling methods</td><td>EU agency; association of TSOs</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Dutch electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, ownership, regulation, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry KGG</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · wind tenders</text>
+<rect x="193" y="18" width="145" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="266" y="34" text-anchor="middle" dominant-baseline="central">Dutch state</text>
+<text class="ns" x="266" y="54" text-anchor="middle" dominant-baseline="central">Owns TenneT, NEO NL</text>
+<rect x="374" y="18" width="145" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="447" y="34" text-anchor="middle" dominant-baseline="central">ACM</text>
+<text class="ns" x="447" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="560" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="635" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="635" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<rect x="738" y="18" width="160" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="818" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="818" y="54" text-anchor="middle" dominant-baseline="central">EU TSO association</text>
+
+<!-- mandate and ownership arrows (dashed) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders, permits</text>
+<path d="M300 70 L300 94 L420 94 L420 118" class="arrd"/>
+<text class="lbl" x="360" y="88" text-anchor="middle">owns</text>
+<line x1="447" y1="70" x2="447" y2="118" class="arrd"/>
+<text class="lbl" x="453" y="84">regulates</text>
+<line x1="560" y1="44" x2="521" y2="44" class="arrd"/>
+<text class="lbl" x="540" y="37" text-anchor="middle">rules</text>
+<path d="M780 70 L780 104 L490 104 L490 118" class="arrd"/>
+<text class="lbl" x="640" y="98" text-anchor="middle">member</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">58.6 GW (2025)</text>
+<line x1="170" y1="155" x2="191" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="266" y="145" text-anchor="middle" dominant-baseline="central">Power exchanges</text>
+<text class="ns" x="266" y="163" text-anchor="middle" dominant-baseline="central">EPEX SPOT, Nord Pool</text>
+<line x1="338" y1="155" x2="372" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="447" y="145" text-anchor="middle" dominant-baseline="central">TenneT</text>
+<text class="ns" x="447" y="163" text-anchor="middle" dominant-baseline="central">TSO · 110–380 kV</text>
+<text class="ns" x="447" y="178" text-anchor="middle" dominant-baseline="central">and offshore grid</text>
+<line x1="519" y1="155" x2="554" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="629" y="145" text-anchor="middle" dominant-baseline="central">Regional DSOs</text>
+<text class="ns" x="629" y="163" text-anchor="middle" dominant-baseline="central">Liander, Stedin,</text>
+<text class="ns" x="629" y="178" text-anchor="middle" dominant-baseline="central">Enexis + 3 others</text>
+<line x1="701" y1="155" x2="736" y2="155" class="arr"/>
+<rect x="738" y="120" width="160" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="818" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="818" y="163" text-anchor="middle" dominant-baseline="central">Households, industry,</text>
+<text class="ns" x="818" y="178" text-anchor="middle" dominant-baseline="central">data centres</text>
+
+<!-- ROW 3: generator groups -->
+<path d="M95 190 L95 226 M75 226 L311 226 M75 226 L75 238 M193 226 L193 238 M311 226 L311 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">Thermal</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">RWE, Uniper,</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">Vattenfall, Onyx</text>
+<rect x="138" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="193" y="258" text-anchor="middle" dominant-baseline="central">Offshore wind</text>
+<text class="ns" x="193" y="274" text-anchor="middle" dominant-baseline="central">4.7 GW (2025)</text>
+<text class="ns" x="193" y="290" text-anchor="middle" dominant-baseline="central">RVO tenders</text>
+<rect x="256" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="311" y="258" text-anchor="middle" dominant-baseline="central">EPZ Borssele</text>
+<text class="ns" x="311" y="274" text-anchor="middle" dominant-baseline="central">482 MW nuclear</text>
+<text class="ns" x="311" y="290" text-anchor="middle" dominant-baseline="central">ZEH 70%, RWE 30%</text>
+
+<!-- ROW 3: interconnectors, DSO owners, suppliers -->
+<rect x="386" y="240" width="140" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="456" y="258" text-anchor="middle" dominant-baseline="central">Interconnectors</text>
+<text class="ns" x="456" y="274" text-anchor="middle" dominant-baseline="central">DE, BE, GB, NO, DK</text>
+<text class="ns" x="456" y="290" text-anchor="middle" dominant-baseline="central">13.9 TWh net (2025)</text>
+<path d="M456 240 L456 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="462" y="222">imports / exports</text>
+<rect x="556" y="240" width="145" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="629" y="258" text-anchor="middle" dominant-baseline="central">Public owners</text>
+<text class="ns" x="629" y="274" text-anchor="middle" dominant-baseline="central">Provinces and</text>
+<text class="ns" x="629" y="290" text-anchor="middle" dominant-baseline="central">municipalities</text>
+<line x1="629" y1="240" x2="629" y2="192" class="arrd"/>
+<text class="lbl" x="635" y="222">own</text>
+<rect x="738" y="240" width="160" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="818" y="258" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="818" y="274" text-anchor="middle" dominant-baseline="central">52 licensed (2025)</text>
+<text class="ns" x="818" y="290" text-anchor="middle" dominant-baseline="central">Eneco, Essent, Vattenfall</text>
+<line x1="818" y1="240" x2="818" y2="192" class="arr"/>
+<text class="lbl" x="824" y="222">retail supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / other</text>
+<rect x="150" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="164" y="349">Regulator</text>
+<rect x="230" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="349">Grid / EU TSOs</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="349" y="349">Market / retail</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="459" y="349">Generation</text>
+<rect x="530" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="544" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Dutch electricity sector. Net exports from Ember (2025); offshore wind from RVO (October 2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Grid congestion and TenneT's finances</h3>
+<p>Netbeheer Nederland counted 15,498 businesses waiting for a new or larger connection from regional operators in the first half of 2026, for 9,986 MW, and about 8,600 parties were waiting to feed power in at the end of 2025. In February 2026 the government, grid operators, ACM and business groups agreed eight actions, including paid contracts with users who free up capacity, at least four regional flexibility tenders and talks with the 50 largest users. TenneT Netherlands plans to invest €43 billion in 2025–2029 and borrows under a state guarantee that gives it the state's AAA rating. For the German grid, the Dutch state sold about 46% of TenneT Germany to APG, Norges Bank Investment Management and GIC for €9.5 billion (September 2025) and 25.1% to the German state through KfW for about €3.3 billion (February 2026).</p>
+
+<h3>4.2 Offshore wind</h3>
+<p>The Offshore Wind Energy Roadmap aims at 21 GW by the end of 2032, moved from 2030, against about 4.7 GW in operation and 5.5 GW under construction in October 2025. In July 2025 the government replaced its 50 GW goal for 2040 with a range of 30–40 GW, citing higher costs and lower demand projections. Sites have been tendered without subsidy since 2018, but the October 2025 tender for Nederwiek I-A (1 GW) received no bids. The next site, IJmuiden Ver Gamma-A (about 1 GW), offers a subsidy of up to €0.117/kWh; bids closed on 10 December 2026 and the permit is expected in early 2027.</p>
+
+<h3>4.3 Coal exit and nuclear plans</h3>
+<p>High gas prices and Belgian demand pushed Dutch coal output past its 2024 total by August 2026, and the CDA leader called for keeping the plants open as a backstop. A law passed by the House of Representatives in June 2026 and the Senate in September 2026 removed Borssele's 2033 closure date, and EPZ plans to seek a licence in 2027 for operation to about 2053. NEO NL, a state company set up in February 2026, gave EDF and Westinghouse front-end engineering contracts for new reactors in August 2026. The candidate sites are two at Eemshaven and one at Terneuzen, no new reactor is expected before 2035, and the June 2026 roadmap aims at up to 7 GW of nuclear by 2050.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Wind and solar produced 46% of Dutch electricity in 2025, more than fossil fuels for the first time, while gas still supplied 35%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The Netherlands went from net imports of 8.7 TWh in 2015 to net exports of 13.9 TWh in 2025, mainly to Belgium and Germany.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Almost the whole grid is congested, with 15,498 businesses waiting for 9,986 MW of connections in the first half of 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Offshore wind is behind plan: 4.7 GW operated in October 2025, the 21 GW target moved to 2032, and a 2025 tender drew no bids.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Coal must stop by 2030, Borssele may run to about 2053, and no new reactor is expected before 2035.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; Ember, European Electricity Review 2026 (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Electricity Maps, Grid in Review 2025: The Netherlands (2026) &nbsp;·&nbsp; World Nuclear Association, Nuclear Power in the Netherlands (2026) &nbsp;·&nbsp; Netherlands Enterprise Agency (RVO), Offshore Wind Energy Roadmap (2025) &nbsp;·&nbsp; RVO, No applications for construction of new wind farm in the North Sea (2025) &nbsp;·&nbsp; RVO, Permit IJmuiden Ver Gamma-A (2026) &nbsp;·&nbsp; Government of the Netherlands, Letter to Parliament: The North Sea Wind Energy Infrastructure Plan (2025) &nbsp;·&nbsp; Government of the Netherlands, Structural solutions for financing TenneT (2025) &nbsp;·&nbsp; Government of the Netherlands, Private investors invest funds into TenneT Germany (2025) &nbsp;·&nbsp; Government of the Netherlands, The Dutch state sells part of TenneT Germany to the German state (2026) &nbsp;·&nbsp; Ministry of Climate and Green Growth, Gezamenlijk plan om de wachtrij voor het volle stroomnet komende jaren fors te versnellen (2026) &nbsp;·&nbsp; Energy Global, TenneT invested €14.8 billion in grid investments in 2025 (2026) &nbsp;·&nbsp; KVK, How to deal with grid congestion (2026) &nbsp;·&nbsp; NL Times, Data centers account for nearly a third of Dutch electricity grid waiting list (2026) &nbsp;·&nbsp; CBS, Average energy bill slightly lower this year (2026) &nbsp;·&nbsp; ACM, Households pay 25 euros a year more in 2026 for network tariffs (2025) &nbsp;·&nbsp; De Brauw, Key changes and implications for regulatory approvals under the new Energy Act (2026) &nbsp;·&nbsp; DutchNews, Belgian demand pushes Dutch coal plants to run harder (2026) &nbsp;·&nbsp; NL Times, Senate approves permanent closure of Groningen gas field (2024) &nbsp;·&nbsp; Enerdata, Netherlands schedules closure of all coal-fired plants by 2030 (2019) &nbsp;·&nbsp; Energinet, COBRAcable: Interconnector to the Netherlands (2019) &nbsp;·&nbsp; National Grid, BritNed marks 15 years as LionLink moves forward (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (CCGT)', 'Wind (onshore + offshore)', 'Solar PV', 'Biomass / waste', 'Nuclear (Borssele)', 'Coal (residual)'],
-    datasets: [{ data: [40, 26, 17, 8, 4, 5], backgroundColor: ['#C85020','#6AB0DE','#FFD700','#4CAF50','#9B59B6','#3A3A3A'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/NLD.json)
+legend('leg1',['Gas','Wind','Solar','Coal','Bioenergy','Oil &amp; other fossil','Nuclear','Hydro','Other renewables'],['#9A7040','#44DAEC','#FFD700','#808890','#52C860','#7A7068','#C8A8F0','#1E9AF5','#D4A820']);
+const L1=['Solar','Gas','Wind','Coal','Oil & other fossil','Nuclear','Bioenergy','Other renewables','Hydro'];
+const C1=['#FFD700','#9A7040','#44DAEC','#808890','#7A7068','#C8A8F0','#52C860','#D4A820','#1E9AF5'];
+const D1=[25880,14930,11780,3500,1070,510,480,400,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Wind','Solar','Coal','Bioenergy','Oil & other fossil','Nuclear','Hydro'];
+const C2=['#9A7040','#44DAEC','#FFD700','#808890','#52C860','#7A7068','#C8A8F0','#1E9AF5'];
+const D2=[47090,33700,28500,9550,6850,5230,3990,50];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Gas':[45810,52530,57730,57630,70720,72520,56690,47740,46090,44290,47090],
+  'Coal':[39390,36820,31380,27580,17690,7620,14600,14800,8710,7470,9550],
+  'Oil & other fossil':[6020,5870,6100,5500,4930,5000,5330,5160,4330,4930,5230],
+  'Nuclear':[4080,3960,3400,3510,3910,4090,3830,4160,3990,3570,3990],
+  'Bioenergy':[4940,4910,4600,4550,5820,8840,10920,9820,7640,6680,6850],
+  'Hydro':[90,100,60,70,70,50,90,50,70,90,50],
+  'Wind':[7550,8170,10570,10550,11510,15270,18130,21570,29520,33480,33700],
+  'Solar':[1110,1600,2200,3710,5400,8570,11300,16660,19610,21820,28500]
+};
+const genC={'Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068','Nuclear':'#C8A8F0','Bioenergy':'#52C860','Hydro':'#1E9AF5','Wind':'#44DAEC','Solar':'#FFD700'};
+const dem=[117740,118870,119550,121070,120910,119300,121140,115690,114300,118110,121050];
+legend('leg3',['Gas','Coal','Oil &amp; other fossil','Nuclear','Bioenergy','Hydro','Wind','Solar','Demand'],[...Object.values(genC),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...Object.keys(gen).map(f=>({label:f,data:gen[f],backgroundColor:genC[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: ENTSO-E cross-border physical flows, total exports and imports, GWh (public/data/trade/NLD.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const exp=[20962,16964,17401,17493,17670,20011,17688,19691,22324,20936];
+const imp=[29648,21929,20940,24641,17927,17395,18043,15514,16745,16773];
+legend('leg4',['Exports','Imports'],['#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',false)}});
 </script>
 </body>
 </html>

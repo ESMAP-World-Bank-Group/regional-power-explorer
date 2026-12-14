@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dominica Electricity Sector — Briefing Note</title>
+<title>Dominica Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,290 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean / OECS</div>
-    <div class="doc-title">Dominica</div>
-    <div class="doc-sub">~85 MW installed · Diesel/HFO ~78% + small hydro ~14% + solar ~6% · DOMLEC (Fortis Canada) · Geothermal potential 150-200 MW (Wotten Waven) — island needs only ~30 MW · Hurricane Maria 2017 (Category 5, 90% buildings damaged) · "Climate Resilient Island" commitment · ~72,000 people · Could become Caribbean's first geothermal electricity exporter via submarine cable to Martinique/Guadeloupe</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~85 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">150-200 MW</div><div class="kpi-lbl">Estimated geothermal potential (vs. ~30 MW peak demand)</div></div>
-    <div class="kpi"><div class="kpi-val">Maria 2017</div><div class="kpi-lbl">Category 5 landfall — 90% buildings damaged</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030 (primarily geothermal)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Dominica electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">25.5 MW</div><div class="kpi-lbl">Installed capacity, DOMLEC (2022)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">43%</div><div class="kpi-lbl">Geothermal share of supply (June 2026)</div></div>
+  <div class="kpi"><div class="kpi-val">EC$0.50</div><div class="kpi-lbl">Fuel surcharge per kWh (April 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Dominica, the "Nature Isle of the Caribbean," is a rugged volcanic island of ~750 km² with one of the Eastern Caribbean's most dramatic geothermal resources — and one of its most diesel-dependent current electricity systems. The island's approximately 85 MW of installed generation is operated by <strong>DOMLEC (Dominica Electricity Services Ltd.)</strong>, a subsidiary of <strong>Fortis Inc.</strong> (Canada), with approximately 78% coming from diesel and HFO at the Fond Cole Power Station and satellite plants. Small run-of-river hydro stations on the Trafalgar, Padu, and Laudat rivers contribute ~14%. A modest solar fleet (~6%) has been added post-2018. Peak demand is only ~25-30 MW — making this one of the Caribbean's smallest grids in absolute terms. The defining feature of Dominica's energy future is not its current mix but its untapped <strong>geothermal potential: 150-200 MW</strong> in the Wotten Waven / Laudat geothermal field — more than five times the island's peak electricity demand. If developed, Dominica could supply 100% of its own electricity from geothermal, retire all diesel, and export surplus electricity to neighbouring Martinique and Guadeloupe (French overseas territories) via submarine cable — transforming from one of the region's most fuel-import-dependent islands to a clean energy exporter.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (Fond Cole Power Station)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Small hydro (Trafalgar, Padu, Laudat rivers)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (utility + rooftop)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Geothermal (pilot, pre-commercial)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~20%</div>
-            <div class="chart-center-lbl">RE share 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: DOMLEC Annual Report 2024; Dominica Bureau of Standards / DGED; IRENA Caribbean 2025; WB geothermal assessment</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Wotten Waven geothermal: more energy than Dominica needs</strong>The Wotten Waven / Laudat geothermal field in Dominica's volcanic interior is one of the Eastern Caribbean's most promising geothermal resources. Surface manifestations: boiling springs, fumaroles, mud pools at Wotten Waven village and Titou Gorge area; subsurface temperature gradient drilling (IDA-financed, 2012-2014) confirmed viable resource at ~2,000m depth. Estimated resource: 150-200 MWe; Dominica's peak electricity demand: ~27-30 MW. Geothermal capacity factor ~85-90% (baseload, unlike solar or wind). Development history: multiple exploration permits; Ormat Technologies (US, Israel) undertook initial exploration 2015-2018; IDA/ESMAP funded phases 1-2. Hurricane Maria 2017 caused significant delay (exploration camp damaged; equipment destroyed). Current status (2026): Phase 3 exploration ongoing; commercial FID expected 2026-2027; first commercial production target: 2028-2030. Export scenario: 50-60 MW domestic use + 80-100 MW export via submarine cable to Martinique / Guadeloupe. France (as Martinique/Guadeloupe's sovereign) has formally expressed interest in the export option.</div>
-        <div class="stat-item"><strong>Hurricane Maria 2017: worst natural disaster in Caribbean history per capita</strong>Hurricane Maria (Category 5, 257 km/h sustained winds) made direct landfall on Dominica on 18 September 2017. Damage: ~90% of buildings damaged or destroyed; 65% loss of roof cover island-wide; total economic damage ~US$1.3B (~225% of GDP); 31 confirmed deaths. DOMLEC grid: complete destruction — all distribution lines down, substations flooded, generating equipment damaged. Power restoration took 4-5 months for most of the island (some communities waited 6+ months). The Maria experience validated PM Roosevelt Skerrit's "Climate Resilient Island" strategy — all post-Maria reconstruction (schools, hospitals, roads, electricity infrastructure) was built to hurricane-resistant standards. DOMLEC's post-Maria grid rebuild used underground cabling in vulnerable areas, elevated substations, and hurricane-rated switchgear. The rebuild cost (IDA/IDB/EU funded): ~US$70M for electricity infrastructure alone.</div>
-        <div class="stat-item"><strong>DOMLEC and Fortis: same model as Belize</strong>Dominica Electricity Services Ltd. is 71% owned by Fortis Inc. (St. John's, Newfoundland), with the Government of Dominica holding 21% and the public ~8%. The DOMLEC-Fortis relationship mirrors Belize's BEL-Fortis structure: a small Caribbean utility within a large North American investor-owned utility conglomerate. Fortis provides management and technical expertise; the regulatory framework (Dominica NTRC, National Telecommunications Regulatory Commission) sets tariffs. Post-Maria, Fortis has increased investment in grid resilience but faces the same tension as in Belize: generating a regulated return while the government pushes for rapid RE transition investment that may dilute near-term returns.</div>
-        <div class="stat-item"><strong>Citizenship by Investment (CBI): funding the energy transition</strong>Dominica's Citizenship by Investment Programme (CBI) — one of the Caribbean's most active, generating ~US$100-150M/year — has been a significant source of government investment capital for post-Maria reconstruction and energy infrastructure. CBI funds have contributed to: the Fond Cole Power Station resilience upgrades; rooftop solar grants for households; road infrastructure enabling access to geothermal sites. The CBI-to-energy pipeline is unusual among SIDS — most rely exclusively on MDB borrowing. Dominica's CBI revenue provides a degree of fiscal flexibility for energy investment that most OECS peers lack. The sustainability of CBI revenue (given scrutiny from EU/US of Caribbean CBI programmes) is a medium-term risk to this financing model.</div>
-        <div class="stat-item"><strong>Export scenario: Dominica as the Caribbean's green energy hub</strong>If the Wotten Waven geothermal field is developed to 100+ MW, Dominica would need only ~30 MW domestically, leaving 70-80 MW for export. A submarine cable to Martinique (~35 km southeast, French territory, ~400,000 people, heavily diesel-dependent grid) would allow France to count this clean energy toward its RE targets for overseas territories. A further extension to Guadeloupe (~100 km north, ~400,000 people) would complete an Eastern Caribbean clean energy triangle. The IDB has funded a cable feasibility study (2022-2023); results were positive technically, though finance structuring between three jurisdictions (Dominica, France/Martinique, France/Guadeloupe) remains complex. The export revenue — potentially US$20-30M/year at European electricity prices — would transform Dominica's national income.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Dominica is a mountainous volcanic island in the Eastern Caribbean Currency Union, whose dollar is pegged at EC$2.70 to the US dollar. It has no fossil fuels, but rivers in the Roseau Valley drive three small hydro plants and the valley holds a geothermal field at Laudat and Wotten Waven. Dominica Electricity Services Ltd (<strong>DOMLEC</strong>) generates, transmits and sells all grid power; the state sold 72% of it in 1997 and bought back 52% from Emera, a Canadian utility group, in 2022. Hurricane Maria damaged most of the network on 18 September 2017. Diesel produced 77% of DOMLEC's output in 2022, and a 10 MW geothermal plant run by Ormat Technologies has fed the grid since March 2026.</p>
 
-    <h2>Post-Maria: Building Back Better or Just Building Back?</h2>
-    <p>Dominica's post-Maria reconstruction offers the Caribbean's most instructive case study in resilient rebuilding:</p>
-    <ul>
-      <li><strong>What worked:</strong> Underground cabling in Roseau (the capital) dramatically reduced the time to restore electricity post-Maria vs. equivalent overhead line areas — undergrounded areas were back online in days, not months. Hospital and emergency services with backup generation survived the storm operationally. The IDA-funded grid resilience project (2018-2022) has now completed much of the island's distribution upgrade.</li>
-      <li><strong>What was delayed:</strong> The geothermal development — which Maria disrupted — remains the critical long-term item. Each year of delay costs Dominica an estimated US$15-20M in avoided diesel fuel costs. The exploration-to-commercial-production timeline has slipped repeatedly; a 2026-2027 FID now looks the earliest realistic date for commercial geothermal.</li>
-      <li><strong>The counterfactual risk:</strong> Without geothermal coming online, Dominica's 100% RE by 2030 target is unachievable. Solar alone cannot provide the baseload reliability that geothermal would supply, and Dominica's small land area (only ~750 km²) with rugged topography limits utility-scale solar siting. The 100% RE target is effectively conditional on geothermal — which is conditional on a multi-year commercial development process outside DOMLEC or the government's direct control.</li>
-    </ul>
-
-    <div class="callout">
-      Dominica's energy situation is uniquely paradoxical: an island with enough geothermal energy in its rocks to supply itself and two neighbouring islands five times over, currently burning diesel for 78% of its electricity. The barrier is not resource availability, not technology, not even fundamentally finance — it is the timeline of commercial geothermal development, which requires 8-12 years from exploration to commercial operation even with adequate funding, and which was set back 3-5 years by Hurricane Maria. The Caribbean's most energy-rich small island is also, for now, one of its most fossil-fuel-dependent.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Dominica's geothermal resource (150-200 MW estimated) exceeds its domestic electricity demand (~30 MW) by a factor of five — making it the only SIDS in the Eastern Caribbean with a credible pathway to becoming a net clean energy exporter, and the decision whether and how to develop geothermal for export is the most consequential energy policy choice the island will make in the next decade.</strong> The domestic-only scenario (30 MW geothermal for 100% RE) and the export scenario (100+ MW with submarine cable to Martinique/Guadeloupe) have fundamentally different implications for Dominica's economy, fiscal position, and political relationships with France. The export scenario would generate national income equivalent to doubling tourism revenues — but requires France's sustained political commitment to a long-term RE import arrangement from a non-EU territory, which carries geopolitical complexity.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Hurricane Maria's destruction of DOMLEC's grid and the subsequent IDA-funded rebuild represents the Caribbean's most advanced implementation of "build back better" for electricity infrastructure — and its lessons (underground cabling priority, elevated substations, hurricane-rated switchgear, backup generation at critical facilities) should be systematically applied across all Eastern Caribbean grid rebuilds rather than reinvented after each storm.</strong> The DOMLEC post-Maria rebuild was not perfect — geothermal was delayed, some communities waited 6+ months for power — but it produced a measurably more resilient grid than existed before Maria. Restoration after a subsequent Category 4 storm in 2021 (Tropical Storm Elsa impacts) was demonstrably faster in areas rebuilt post-Maria. The "resilient rebuild" premium (estimated +15-20% capital cost vs. pre-Maria standard) is worth paying as an infrastructure insurance premium in the Caribbean context.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The DOMLEC-Fortis ownership structure, which provides management competence and access to Fortis' capital markets but also requires a regulated return that inflates tariffs, becomes an acute problem in the geothermal development context — because Fortis' regulated return model is not designed for the pre-revenue exploration risk phase of geothermal development, creating a structural mismatch that requires concessional public capital (IDA, IDB) to fill the exploration phase before private commercial capital can take over for the production phase.</strong> This is why geothermal development globally (including in Dominica) requires a public-risk-taking / private-return structure: governments and MDBs absorb the ~US$20-40M exploration drilling risk; private developers (Ormat, Cyrq, others) then bid competitively for the production phase once the resource is confirmed. The Dominica geothermal finance architecture (IDA exploration → commercial PPA for production) is conceptually sound but took a decade to reach the PPA negotiation stage.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Dominica's CBI-funded government fiscal space — unusual among OECS micro-states — has been essential for maintaining RE transition investment momentum between MDB disbursements and between hurricane reconstruction cycles, and demonstrates that diversified non-tax revenue sources (tourism levies, CBI, REDD+ where available) can materially accelerate SIDS energy transitions when directed toward the energy sector by capable governments.</strong> Most OECS states depend almost exclusively on MDB project loans for energy infrastructure investment; Dominica's CBI income (~US$100-150M/year, 15-20% of GDP) provides the government budget flexibility to co-invest in energy projects, accelerate regulatory approvals, and maintain grid investment even when MDB disbursement cycles are slow. The CBI sustainability risk (EU and US scrutiny of Caribbean passport programmes) means this financing model cannot be assumed permanent — an argument for accelerating geothermal development while CBI revenues remain strong.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Dominica's "Climate Resilient Island" branding — initiated by PM Roosevelt Skerrit immediately after Hurricane Maria — has been more than rhetorical: it has attracted disproportionate climate finance attention, secured a dedicated IDA climate resilience facility, and kept Dominica in international climate conversations far above what a 72,000-person economy would normally achieve, demonstrating that credible national climate narrative combined with demonstrated post-disaster action can generate real financial and diplomatic returns for micro-states.</strong> The Climate Resilient Island commitment includes binding climate-proofing standards for all new public construction, a National Resilience Development Strategy, and explicit linkage of CBI investment to resilience infrastructure. Whether this brand promise is being consistently delivered (some infrastructure rebuild has used non-resilient standards due to cost pressure) is debated internally. But the international attention it has generated — including dedicated IDA and EU trust fund windows — has mobilised capital that would not otherwise have reached a 72,000-person island in the Eastern Caribbean.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      DOMLEC (Dominica Electricity Services) — Annual Report 2024 ·
-      Dominica NTRC — tariff and regulatory orders ·
-      IDA/World Bank — Dominica Resilience, Recovery and Reconstruction Programme ·
-      IDB — Dominica geothermal development ·
-      IRENA — Caribbean energy data 2025 ·
-      ESMAP — Dominica geothermal resource assessment ·
-      Fortis Inc. — Dominica investor disclosures ·
-      NOAA — Hurricane Maria post-season report 2017 ·
-      UNFCCC — Dominica NDC 2022
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">30</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">150</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2023. Source: Ember Yearly Electricity Data (2023), as shown in this explorer. Ember rounds Dominica's figures to 10 MW and 10 GWh.</p>
+<p>DOMLEC reports 25.5 MW and 100.5 GWh of gross generation for 2022, against Ember's 30 MW and 150 GWh; most of the gap is in diesel output. The shares below are DOMLEC's.</p>
+<ul>
+  <li>Diesel (77% of generation in 2022): 18.9 MW at Fond Cole, on the edge of Roseau, and Sugar Loaf. DOMLEC rented 2 MW of temporary units in 2023 as demand rose and its engines aged.</li>
+  <li>Hydro (23%): 6.64 MW at Laudat, Trafalgar and Padu; Padu was recommissioned in December 2022. Hydro gave about 35% of production in December 2025 and 25.5% in March 2026.</li>
+  <li>Geothermal: the 10 MW Laudat plant gave 6.1% of production in March 2026, during commissioning, and about 43% in June. CARILEC, the regional utility association, expects 59.6 GWh from it in 2026, about half of supply.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2023 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2023. Source: Ember Yearly Electricity Data (2023), as shown in this explorer.</p>
+<p>DOMLEC sold 89.0 GWh in 2022 to 37,000 customers, 47% of it to households and 43% to commercial customers. Sales fell 27.5% in 2018, after Hurricane Maria, and passed their 2019 level in 2020. Peak demand was 16.3 MW in 2022, against firm capacity of 18.1 MW. DOMLEC expects a planned international airport and new hotels to add load. Access was 100% in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs.</strong> Bills combine base rates approved by the Independent Regulatory Commission (IRC) and a monthly fuel surcharge. DOMLEC earned 125.7 EC cents (US$0.47) per kWh sold in 2022, 57 cents of it from the surcharge.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>DOMLEC ran its whole network at 11 kV until March 2026, when a 33 kV system, partly underground, was energised between the Laudat plant, the Trafalgar and Padu hydro stations and Fond Cole.</p>
+<table>
+  <tr><th>Plant or grid asset</th><th>Capacity</th><th>Type and owner</th><th>Status</th></tr>
+  <tr><td><strong>Fond Cole and Sugar Loaf</strong></td><td>18.9 MW (2022)</td><td>Diesel, DOMLEC</td><td>Main stations; 2 MW rented in 2023</td></tr>
+  <tr><td><strong>Laudat, Trafalgar, Padu</strong></td><td>6.64 MW</td><td>Hydro, DOMLEC</td><td>Padu back in service December 2022</td></tr>
+  <tr><td><strong>Laudat geothermal plant</strong></td><td>10 MW</td><td>Geothermal, GPC (Ormat)</td><td>On the grid from 30 March 2026; commercial operation reported August 2026</td></tr>
+  <tr><td><strong>33 kV transmission</strong></td><td>About 19 km; substations at Laudat, Trafalgar, Padu, Fond Cole</td><td>Government-owned, operated by DOMLEC</td><td>Energised March 2026</td></tr>
+  <tr><td><strong>69 kV lines</strong></td><td>Laudat to Fond Cole, Fond Cole to Sugar Loaf</td><td>Government</td><td>In DGDC's phased plan</td></tr>
+  <tr><td><strong>Distribution</strong></td><td>11 kV</td><td>DOMLEC</td><td>Losses 8.2% of gross generation (2022)</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>n/a</td><td>Study of cables to Guadeloupe and Martinique funded in 2012</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel imports <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">DOMLEC burned 4.5 million imperial gallons (20.5 million litres) of imported diesel in 2022, at 17.3 kWh per gallon. Its fuel bill rose 53.9% that year, to EC$59.0 million (US$21.9 million), and was EC$54.9 million in 2023, half of its operating costs.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel surcharge <span class="trade-badge">Pass-through</span></div>
+      <p class="trade-body">An IRC-approved formula passes each month's fuel cost to customers. In 2022 DOMLEC did not pass on the full rise and the government took statutory measures to limit prices. Geothermal power, discounted during commissioning, entered the formula in early 2026, but the surcharge rose from EC$0.32 per kWh in January to EC$0.50 in April as fuel cost rose about 33%.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Guadeloupe and Martinique <span class="trade-badge trade-badge-grey">Dormant</span></div>
+      <p class="trade-body">In 2012 the European Investment Bank granted €1.1 million to study submarine cables to Guadeloupe and Martinique for an export plant of up to 120 MW. EDF later withdrew. In April 2024 Energy Minister Vince Henderson said French partners' lack of interest had set back export plans.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">DOMLEC revenue and fuel expense, 2018–2023 (EC$ million)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Revenue from base rates and from the fuel surcharge (bars) and fuel expense (line). EC$2.70 = US$1. Sources: DOMLEC Annual Report 2022 (five-year statistics) and audited financial statements 2023.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Under the Electricity Supply Act of 2006, generation, transmission, distribution and supply each need a licence from the IRC, which also sets tariffs. DOMLEC, listed on the Eastern Caribbean Securities Exchange, runs the grid and supplies all customers. The Geothermal Power Company of Dominica (GPC), an Ormat subsidiary, sells Laudat's output to DOMLEC and will hand the plant to the state after 25 years. The state-owned Dominica Geothermal Development Company (DGDC) drilled the wells, which the government keeps, and ran the project for the new lines, which the government owns and DOMLEC operates. Energy policy sits with the Ministry of Foreign Affairs, International Business, Trade and Energy.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Foreign Affairs, International Business, Trade and Energy</strong></td><td>Energy policy, geothermal programme</td><td>Government of Dominica</td></tr>
+  <tr><td><strong>IRC</strong></td><td>Licences, tariffs, fuel surcharge formula</td><td>Statutory body (Electricity Supply Act 2006)</td></tr>
+  <tr><td><strong>DOMLEC</strong></td><td>Diesel and hydro generation, grid operation, supply to 37,000 customers (2022)</td><td>Government 52% (Dominica Power Holding Ltd), Dominica Social Security 20%, public 28%</td></tr>
+  <tr><td><strong>GPC</strong></td><td>Builds and runs the 10 MW Laudat plant for 25 years, sells to DOMLEC</td><td>Ormat Technologies subsidiary</td></tr>
+  <tr><td><strong>DGDC</strong></td><td>Geothermal wells, 33 kV transmission project</td><td>State-owned company</td></tr>
+  <tr><td><strong>World Bank</strong></td><td>Wells (2019, US$27.2 million); transmission, spare parts (2024, US$38.75 million)</td><td>IDA, Clean Technology Fund, Canada</td></tr>
+  <tr><td><strong>CDB and co-lenders</strong></td><td>US$34.8 million of concessional loans to GPC; CARICOM Development Fund US$15 million</td><td>Green Climate Fund (through the IDB), Canada's SuRGE programme, CDB, CARICOM</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Dominica electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulator, owners, World Bank -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Energy ministry</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · geothermal</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">IRC</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="390" y="18" width="250" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="515" y="34" text-anchor="middle" dominant-baseline="central">DOMLEC shareholders</text>
+<text class="ns" x="515" y="54" text-anchor="middle" dominant-baseline="central">Govt 52% · DSS 20% · public 28%</text>
+<rect x="665" y="18" width="235" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="782" y="34" text-anchor="middle" dominant-baseline="central">World Bank</text>
+<text class="ns" x="782" y="54" text-anchor="middle" dominant-baseline="central">IDA: wells, 33 kV lines</text>
+<line x1="190" y1="44" x2="213" y2="44" class="arrd"/>
+
+<!-- Regulation, ownership and finance arrows -->
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="284" y="98" text-anchor="end">regulates</text>
+<path d="M420 70 L420 100 L320 100 L320 118" class="arrd"/>
+<text class="lbl" x="370" y="94" text-anchor="middle">own</text>
+<path d="M720 70 L720 104 L470 104 L470 118" class="arrd"/>
+<text class="lbl" x="595" y="98" text-anchor="middle">finances lines</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">DOMLEC plants</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Diesel 18.9 MW</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Hydro 6.6 MW</text>
+<line x1="170" y1="155" x2="191" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="266" y="145" text-anchor="middle" dominant-baseline="central">DOMLEC</text>
+<text class="ns" x="266" y="163" text-anchor="middle" dominant-baseline="central">Single buyer</text>
+<text class="ns" x="266" y="178" text-anchor="middle" dominant-baseline="central">dispatch · billing</text>
+<line x1="338" y1="155" x2="372" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="447" y="145" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="447" y="163" text-anchor="middle" dominant-baseline="central">33 kV, from 2026</text>
+<text class="ns" x="447" y="178" text-anchor="middle" dominant-baseline="central">state-owned</text>
+<line x1="519" y1="155" x2="554" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="629" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="629" y="163" text-anchor="middle" dominant-baseline="central">11 kV · DOMLEC</text>
+<line x1="701" y1="155" x2="736" y2="155" class="arr"/>
+<rect x="738" y="120" width="162" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="819" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="819" y="163" text-anchor="middle" dominant-baseline="central">37,000 accounts</text>
+<text class="ns" x="819" y="178" text-anchor="middle" dominant-baseline="central">(2022)</text>
+
+<!-- ROW 3: specific players -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">Fuel imports</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">4.5m imp. gallons</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">diesel (2022)</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arr"/>
+<text class="lbl" x="101" y="224">diesel</text>
+
+<rect x="193" y="240" width="145" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="266" y="258" text-anchor="middle" dominant-baseline="central">GPC (Ormat)</text>
+<text class="ns" x="266" y="274" text-anchor="middle" dominant-baseline="central">Laudat geothermal</text>
+<text class="ns" x="266" y="290" text-anchor="middle" dominant-baseline="central">10 MW · 2026</text>
+<line x1="266" y1="240" x2="266" y2="192" class="arr"/>
+<text class="lbl" x="272" y="224">sells power</text>
+
+<rect x="374" y="240" width="145" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="447" y="258" text-anchor="middle" dominant-baseline="central">CDB-led lenders</text>
+<text class="ns" x="447" y="274" text-anchor="middle" dominant-baseline="central">GCF, Canada, CDF</text>
+<text class="ns" x="447" y="290" text-anchor="middle" dominant-baseline="central">US$49.8m (2025)</text>
+<line x1="374" y1="276" x2="340" y2="276" class="arr"/>
+
+<rect x="556" y="240" width="145" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="629" y="258" text-anchor="middle" dominant-baseline="central">DGDC</text>
+<text class="ns" x="629" y="274" text-anchor="middle" dominant-baseline="central">state company</text>
+<text class="ns" x="629" y="290" text-anchor="middle" dominant-baseline="central">wells, 33 kV project</text>
+<path d="M629 240 L629 216 L490 216 L490 192" class="arrd"/>
+<text class="lbl" x="560" y="210" text-anchor="middle">built lines</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government, owners, lenders</text>
+<rect x="210" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="224" y="349">Regulator</text>
+<rect x="295" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="309" y="349">Transmission</text>
+<rect x="395" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="409" y="349">Utility, consumers</text>
+<rect x="525" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="539" y="349">Generation</text>
+<rect x="615" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="629" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power, fuel or money</text>
+<line x1="200" y1="366" x2="222" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="228" y="370">ownership, regulation, mandate or finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Dominica electricity sector. Sources: DOMLEC Annual Report 2022 and financial statements 2023; DGDC (2023); World Bank (2019, 2024) and CDB (2025) project announcements.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Laudat geothermal plant</h3>
+<p>Exploration drilling at Laudat and Wotten Waven began in 2011 with support from the European Union and France's development agency, AFD. The World Bank's Geothermal Risk Mitigation Project (2019) added US$27.2 million from IDA and the Clean Technology Fund for wells and a plant then sized at 7 MW. In December 2023 the government and DOMLEC signed with Ormat, which finances, builds and operates a 10 MW plant. The Caribbean Development Bank (CDB) approved US$34.8 million in December 2024, about half of the US$68 million cost, and the CARICOM Development Fund lent US$15 million. Commissioning began in December 2025, after targets of 2024 and 2025 had passed. In 2024 Energy Minister Vince Henderson said about US$50 million had been spent over 15 years, more than half of it grants, and that the field could support a 20 MW plant.</p>
+
+<h3>4.2 Hurricane Maria and the grid</h3>
+<p>The government's assessment put damage and losses from Hurricane Maria at 226% of 2016 GDP, and DOMLEC counted 11,374 of its 18,965 poles needing replacement or straightening. Gross generation fell 23.7% in 2018, to 65.4 GWh. DOMLEC now holds US$20 million of parametric insurance against windstorms of Category 2 and above. The World Bank's second geothermal project, approved in January 2024 with a US$38.5 million IDA credit, finances the new lines, emergency spare parts and preparedness.</p>
+
+<h3>4.3 State ownership and the 2026 tariff review</h3>
+<p>The government bought Emera's stake through Dominica Power Holding Ltd on 31 March 2022 for EC$13.5 million, 28.6% below the listed share price. DOMLEC lost EC$0.8 million in 2022 and EC$1.8 million in 2023, after a profit of EC$3.6 million in 2021. In April 2026 the IRC conditionally approved a 4% increase, subject to consultation, in what DOMLEC says is the first rate review since 2007. A new structure with lower off-peak rates, from late evening to early morning, applies from 1 November 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>DOMLEC generated 100.5 GWh in 2022, 77% from diesel at Fond Cole and Sugar Loaf and 23% from three hydro plants, for a peak demand of 16.3 MW.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>A 10 MW geothermal plant at Laudat, built and run by Ormat for 25 years, has fed the grid since March 2026 and supplied about 43% of electricity in June 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Fuel cost DOMLEC EC$54.9 million in 2023, half of its operating costs, and passes to customers through a monthly surcharge that reached EC$0.50 per kWh in April 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The government has held 52% of DOMLEC since buying Emera's stake in March 2022, and the IRC approved a new tariff with off-peak rates from November 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Dominica has no link to its neighbours, and a 2012 study of cables to Guadeloupe and Martinique for a 120 MW export plant has not led to a project.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+DOMLEC, Annual Report 2022 (2023) &nbsp;·&nbsp; DOMLEC, Audited financial statements for the year ended 31 December 2023 (2024) &nbsp;·&nbsp; DOMLEC, Annual Report 2017 (2018) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: access to electricity (2024 data) &nbsp;·&nbsp; World Bank, Dominica Geothermal Risk Mitigation Project, press release and loan summary (2019) &nbsp;·&nbsp; World Bank, World Bank supports clean energy generation in Dominica (2024) &nbsp;·&nbsp; Government of Dominica, Post-Disaster Needs Assessment: Hurricane Maria (2017) &nbsp;·&nbsp; Government of Dominica, Government acquires 52% majority shares of DOMLEC (2022) &nbsp;·&nbsp; Dominica Geothermal Development Company, Transmission network (2023) &nbsp;·&nbsp; European Investment Bank, EIB backs Caribbean geothermal energy scheme (2012) &nbsp;·&nbsp; ThinkGeoEnergy, Dominica signs deal with Ormat for 10 MW geothermal power plant (2023) &nbsp;·&nbsp; ThinkGeoEnergy, CDB announces financial close for Dominica geothermal power project (2025) &nbsp;·&nbsp; ThinkGeoEnergy, Geothermal power plant in Dominica enters advanced stages of commissioning (2026) &nbsp;·&nbsp; ThinkGeoEnergy, Dominica highlights geothermal power benefits while commissioning continues (2026) &nbsp;·&nbsp; ThinkGeoEnergy, Dominica geothermal power plant enters commercial operations (2026) &nbsp;·&nbsp; Stabroek News, CDB approves US$34.8m loan for geothermal energy plant in Dominica (2024) &nbsp;·&nbsp; Jamaica Gleaner, Dominica hoping to commission geothermal plant in 2026 (2024) &nbsp;·&nbsp; Jamaica Gleaner, Electricity provider in Dominica increases fuel surcharge (2026) &nbsp;·&nbsp; iWitness News, Dominica offers other Caribbean countries lessons in geothermal energy development (2024) &nbsp;·&nbsp; Radio Jamaica, Dominica grapples with power crisis as aging plants struggle to meet demand (2023) &nbsp;·&nbsp; DBC Radio, IRC grants conditional approval for DOMLEC's revised electricity tariff rates (2026) &nbsp;·&nbsp; Caribbean National Weekly, Dominica electricity tariff changes to take effect Nov. 1 (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (Fond Cole Power Station)', 'Small hydro (Trafalgar, Padu, Laudat)', 'Solar PV (utility + rooftop)', 'Geothermal (pilot, pre-commercial)'],
-    datasets: [{ data: [78, 14, 6, 2], backgroundColor: ['#8B4513','#1B6CA8','#FFD700','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2023, MW and GWh (public/data/supply/DMA.json)
+legend('leg1',['Oil &amp; other fossil','Hydro'],['#7A7068','#1E9AF5']);
+const L1=['Oil & other fossil','Hydro'];
+const C1=['#7A7068','#1E9AF5'];
+const D1=[20,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[130,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2023, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
+const oil=[130,120,100,90,120,120,120,130,130];
+const hydro=[20,40,30,20,20,20,20,20,20];
+const dem=[150,160,130,110,140,140,140,150,150];
+legend('leg3',['Oil &amp; other fossil','Hydro','Demand'],['#7A7068','#1E9AF5','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: DOMLEC operating revenue and fuel expense, EC$ million (AR 2022 five-year statistics; FS 2023)
+const yrs4=['2018','2019','2020','2021','2022','2023'];
+const baseRev=[38.8,55.3,58.7,61.0,60.8,65.0];
+const fuelRev=[17.9,29.3,21.3,30.8,51.0,46.5];
+const fuelExp=[20.6,35.8,28.4,38.4,59.0,54.9];
+legend('leg4',['Base rates','Fuel surcharge','Fuel expense'],['#1B3A5C','#7A7068','#C0392B'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs4,datasets:[
+  {label:'Fuel expense',data:fuelExp,type:'line',stack:'exp',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false,order:0},
+  {label:'Base rates',data:baseRev,backgroundColor:'#1B3A5C',stack:'rev',order:1},
+  {label:'Fuel surcharge',data:fuelRev,backgroundColor:'#7A7068',stack:'rev',order:1}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: EC$${c.parsed.y} million`}}},scales:axes('EC$ million')}});
 </script>
 </body>
 </html>

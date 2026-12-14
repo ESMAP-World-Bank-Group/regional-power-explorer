@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guyana Electricity Sector — Briefing Note</title>
+<title>Guyana Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,305 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Guyana</div>
-    <div class="doc-sub">~550 MW installed · HFO/diesel ~85% · Gas-to-Shore project (300 MW, ExxonMobil pipeline) commissioning 2025 · Stabroek offshore: 11+ Bbbl discovered (ExxonMobil/Hess/CNOOC) · 650,000+ bbl/day production 2024 · GPL utility (state) · Amaila Falls hydro (165 MW) long-stalled · ~800,000 population · World's fastest-growing oil economy</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~550 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">650k bbl/d</div><div class="kpi-lbl">Oil production 2024 (Stabroek block)</div></div>
-    <div class="kpi"><div class="kpi-val">300 MW</div><div class="kpi-lbl">Gas-to-Shore CCGT (Wales, commissioning 2025)</div></div>
-    <div class="kpi"><div class="kpi-val">&gt;60%</div><div class="kpi-lbl">World's highest GDP growth rate 2022-2024</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Guyanese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">380 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">96%</div><div class="kpi-lbl">Oil share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">93.0%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">222 MW</div><div class="kpi-lbl">GPL peak demand (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Guyana's electricity sector is undergoing the most rapid transformation of any Caribbean SIDS — driven not by renewable energy policy but by the largest oil discovery in the Western Hemisphere in decades. The <strong>Stabroek Block</strong> (offshore Guyana, operated by ExxonMobil with Hess and CNOOC as partners) has yielded 11+ billion barrels of discovered recoverable oil since 2015, transforming Guyana from one of South America's poorest countries to one of the fastest-growing economies on earth. Oil production reached 650,000+ bbl/day in 2024, generating government revenues that exceed the entire previous national budget. The electricity sector — dominated by <strong>GPL (Guyana Power and Light)</strong>, a state utility — has historically run on expensive heavy fuel oil and diesel, with poor reliability and high tariffs for a country of only ~800,000 people. The transformative project: a <strong>Gas-to-Shore pipeline</strong> from the Stabroek block to a new 300 MW CCGT plant at Wales (west of Georgetown), set to radically reduce electricity costs and expand generation capacity from 2025 onward.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024 — transitional)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Heavy fuel oil + diesel (GPL plants)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (growing, IDB-funded)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Small hydro (Madhia + others)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass (sugar cane bagasse)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~85%</div>
-            <div class="chart-center-lbl">HFO/diesel 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: GPL annual report 2024; Guyana Energy Agency; WB Guyana energy data; ExxonMobil Guyana operations; IDB project data</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Stabroek Block: Guyana's transformative resource</strong>ExxonMobil (45% operator) + Hess Corp (30%) + CNOOC (25%); discoveries beginning 2015 (Liza-1 well); 30+ discoveries by 2024; 11+ billion barrels certified recoverable; Liza Phase 1 (120 kbbl/d, 2019), Liza Phase 2 (220 kbbl/d, 2022), Payara (220 kbbl/d, 2024); additional phases in development. Guyana's production reached 650,000+ bbl/d in 2024 — making it a significant OPEC-equivalent producer for a country of 800,000. Government take: ~50% production sharing, generating US$1.5-2B+ annual revenues at current oil prices.</div>
-        <div class="stat-item"><strong>Gas-to-Shore: electricity transformation</strong>ExxonMobil/Hess/CNOOC building 220 km subsea + onshore pipeline from Stabroek FPSO vessels to Wales (west of Georgetown); associated natural gas (currently flared or re-injected) piped to shore to feed: (1) 300 MW CCGT power plant at Wales (GPL-owned, GPL/GPL subsidiary operating), (2) natural gas liquid (NGL) processing plant, (3) potential petrochemical/fertiliser facility. CCGT commissioning: 2025 (delayed from 2024). At 300 MW, the Wales plant will more than double Guyana's current reliable generation capacity — reducing electricity tariffs an estimated 30-50%.</div>
-        <div class="stat-item"><strong>GPL: reliability crisis and modernisation</strong>Guyana Power and Light; state utility; serves Georgetown (Demerara-Berbice coastland, ~600,000 people) and regional centres; interior Amerindian communities served by standalone diesel mini-grids or off-grid SHS. GPL reliability historically poor — outages of 4-8 hours/day common in Georgetown due to aging HFO generators and distribution network. GPL's generation fleet (Kingston, Garden of Eden, Vreed-en-Hoop plants) consists of aging MAN and Caterpillar HFO units. Gas-to-Shore will displace most HFO generation, dramatically improving reliability.</div>
-        <div class="stat-item"><strong>Amaila Falls: the stalled hydro giant</strong>Amaila Falls Hydroelectric Project (165 MW, Kuribrong River, interior Guyana); proposed since the 1990s; SITHE Global (private developer), then IDB/WB/China financing rounds. Multiple false starts: 2013 cancelled by parliament; revived 2021; feasibility study update 2022-23. Key challenges: remote interior location requiring 85 km access road construction; Amerindian community consultation; high cost ($800M+); political controversy over developer selection. If built, Amaila would provide ~750 GWh/year of firm hydro — transformative for Guyana's electricity mix. Likelihood of FID before 2030: uncertain.</div>
-        <div class="stat-item"><strong>Interior communities: off-grid diesel + solar</strong>~170 interior Amerindian communities (Rupununi, Northwest District, Pakaraima Mountains) served by Guyana's Hinterland Electrification Programme — standalone diesel generators (monthly fuel delivery by boat/aircraft) and growing solar home systems (WB-funded). Gov target: 100% hinterland electricity access by 2025 (partially achieved through SHS). High-cost, high-logistics electricity serving Indigenous communities in one of South America's most biodiverse regions.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Guyana has fewer than one million people, most of them on the coast. Oil production in the offshore Stabroek block, operated by ExxonMobil with Chevron and CNOOC, began in 2019 and reached 900,000 barrels a day in November 2025. Electricity still comes almost entirely from fuel oil and diesel burned by Guyana Power and Light (GPL), the state utility, at tariffs held at their April 2021 level with government grants. Peak demand on GPL's system rose from 130 MW in 2019 to 268 MW in November 2026, and GPL added engine plants, two leased powerships and solar farms. A 300 MW plant at Wales, to be fed with associated gas from the offshore fields, is meant to replace most oil-fired output and halve tariffs, but its first power has slipped to 2027.</p>
 
-    <h2>Oil Wealth and the Energy Transition Paradox</h2>
-    <p>Guyana's oil discovery creates a specific version of the resource curse paradox for energy transition policy:</p>
-    <ul>
-      <li><strong>Gas-to-Shore is not a climate transition:</strong> The Wales CCGT plant will run on associated natural gas for 25-30 years. It replaces HFO (dirtier) with gas (cleaner per kWh) — a genuine emission reduction and cost reduction for Guyanese consumers. But it is not a pathway to the RE-dominated electricity system that Guyana's climate commitments envision. LCDS 2030 (Guyana's Low Carbon Development Strategy) commits to 70% RE by 2030 — yet the flagship electricity project being commissioned in 2025 is a gas plant.</li>
-      <li><strong>Natural Wealth Fund and electricity investment:</strong> Guyana's Natural Resource Fund (NRF) — oil revenue savings vehicle — had accumulated ~US$2B by 2024 and is governed by legislation mandating long-term savings and intergenerational equity. A portion of NRF revenues is being allocated to infrastructure including energy. With US$1.5-2B/year in oil revenues, Guyana has — for the first time in its history — genuine fiscal capacity to fund large-scale energy infrastructure (Amaila hydro, solar roll-out) without donor dependency.</li>
-      <li><strong>Deforestation risk and energy:</strong> Guyana's ~18 million hectares of tropical forest (87% of land area) are one of the world's largest intact forest carbon stocks. The Guyana-Norway REDD+ agreement (2009 onwards, US$250M) compensates Guyana for maintaining low deforestation rates. As oil production drives economic growth and population increases, forest-clearing pressure from agriculture, mining, and infrastructure grows. Electricity infrastructure — both Grid extension to reduce wood fuel use, and RE to displace diesel in gold mining operations — is a direct REDD+ co-benefit.</li>
-    </ul>
-
-    <div class="callout">
-      Guyana is the Caribbean's most striking energy paradox in 2026: a country whose offshore oil production will generate more revenue in one year than its entire GDP a decade ago, yet whose citizens in Georgetown endure daily power outages from aging HFO generators. The Gas-to-Shore project is the bridge — gas-fired electricity replacing diesel as the national fuel for electricity, funded by oil revenues, while the longer-term RE transition (Amaila hydro, solar) remains dependent on political and project development timelines that have slipped for 20+ years. Guyana's energy challenge is now a capacity and governance challenge, not a financing challenge.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Guyana's Gas-to-Shore project — replacing expensive HFO with associated gas from Stabroek — is the right near-term electricity decision for Guyanese consumers (lower costs, higher reliability, lower emissions per kWh), but it should not be counted as progress toward the 70% RE by 2030 target in Guyana's LCDS, because a 25-year gas plant is a 25-year gas commitment.</strong> The transition from HFO to gas is a genuine improvement — HFO emits ~40% more CO₂ per kWh than natural gas CCGT. But the Wales plant will still be operating in 2050. Guyana's climate commitments require that gas is a bridge, not a destination — which means planning for renewable capacity additions (Amaila hydro, utility solar) that can displace Wales gas generation within 10-15 years of commissioning.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Guyana's oil revenues — US$1.5-2B/year and growing — give it the fiscal capacity to fund Amaila Falls hydro (~US$800M) as a national investment without donor dependency, for the first time in the project's 30-year history, making the political obstacles to Amaila now exclusively governance and procurement failures rather than financing constraints.</strong> Amaila has been proposed, cancelled, and revived multiple times since the 1990s. In every previous iteration, the financing was the constraint. In 2026, the NRF has sufficient capital to fund Amaila directly or to provide sovereign guarantees that unlock private financing. If Amaila fails again in this fiscal environment, the failure is definitively political and procurement-related — not financial. This distinction matters for WB/IDB advisory engagement.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Guyana's 170+ interior Amerindian communities — currently served by expensive diesel mini-grids — represent both a social equity priority and a REDD+ co-benefit opportunity: solar-powered electricity in hinterland communities reduces wood fuel consumption, displaces diesel (high cost, high logistics), and supports the economic activity that makes maintaining forest cover compatible with development.</strong> Each interior community converted from diesel to solar saves roughly US$0.25-0.40/kWh in fuel cost and logistics, reduces CO₂ emissions, and eliminates the monthly aircraft or boat fuel delivery that is the logistics backbone of hinterland service. A systematic solar electrification programme (financed from NRF, implemented by GPL Hinterland division, with community ownership models) is the highest-return social investment available from oil revenues for the most marginalised Guyanese communities.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Hess Corporation acquisition by Chevron — contested by ExxonMobil under pre-emption rights in the Stabroek PSC — is the most consequential pending corporate decision for Guyana's energy sector, because it determines whether ExxonMobil acquires Hess's 30% Stabroek stake (concentrating operator control) or whether Chevron enters as a major Stabroek partner (diversifying corporate governance).</strong> ExxonMobil claimed pre-emption rights over Hess's 30% Stabroek stake in the Chevron-Hess merger (2024-25 arbitration). The outcome determines the governance structure of Guyana's most important economic asset for decades. The Guyana government's ability to negotiate with a concentrated ExxonMobil-CNOOC partnership differs from its options with three separate major oil companies — making the corporate structure of Stabroek governance a national energy security issue.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Guyana's electricity sector transformation — from 550 MW of aging HFO to 850+ MW including gas CCGT, with Amaila hydro potentially adding 165 MW more — will occur in the 2025-2035 decade at a pace unprecedented for any Caribbean country, and GPL's institutional capacity to manage this transformation (procurement, operations, financial management) is the binding constraint, not capital.</strong> GPL has spent its entire institutional history managing 500 MW of aging diesel and HFO units, serving 100,000 customers in Georgetown. In 10 years it must operate a 850+ MW gas-dominated system with potential hydro addition, serve a rapidly growing population and industrial base (mining, services), and manage interconnection with interior mini-grids. GPL's human capital — engineering, operations, finance, regulation — must be dramatically upgraded simultaneously with the physical infrastructure build-out. Technical assistance and capacity building are as important as equipment procurement.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      GPL (Guyana Power and Light) — annual report 2024 ·
-      Guyana Energy Agency — energy statistics ·
-      ExxonMobil Guyana — Stabroek development updates ·
-      Government of Guyana — Natural Resource Fund; LCDS 2030 ·
-      World Bank — Guyana electricity access and energy efficiency project ·
-      IDB — Guyana energy sector technical assistance ·
-      IEA — Guyana energy profile 2024 ·
-      IRENA — Caribbean energy data 2025
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">380</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1,380</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's 2024 values repeat those of 2023. GPL reports about 1,485 GWh generated in 2025, up from 903 GWh in 2020, and the PUC put its capacity at slightly over 350 MW in 2025, nearly 80 MW of it derated. Self-generation outside GPL is estimated at about 100 MW.</p>
+<ul>
+  <li>Oil (84% of capacity, 96% of generation in 2024): GPL's fuel-oil and diesel engine plants, including Garden of Eden (46.5 MW) and Columbia (28.9 MW), and two powerships leased since 2024 (36 MW and 60 MW).</li>
+  <li>Bioenergy (11% of capacity): the Skeldon sugar-estate plant, built for bagasse and fuel oil, now burns fuel oil only.</li>
+  <li>Solar (5% of capacity): GPL added about 15.6 MWp in 2025, including Trafalgar (4 MWp). GUYSOL, funded with US$83.3 million from the Guyana–Norway partnership through the IDB, covers eight farms with 33 MWp and 34 MWh of storage.</li>
+  <li>Hydro: Moco Moco and Kumu (about 2.2 MW) supply Lethem. The 165 MW Amaila Falls project, stopped in 2014, drew five bids in May 2026 that were still under evaluation in September.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>GPL's peak demand rose 7% in 2025 to 222 MW and reached about 257 MW in September 2026. Households bought 46% of GPL's sales in 2025 and industry 22%, and GPL had 243,525 accounts, 4% more than in 2024. GPL forecasts a peak of 1,575 MW by 2030. World Bank data, which count off-grid solar, put rural access at 90.5% in 2024, and 218 hinterland communities have no grid connection.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> GPL's average rate was G$50.39/kWh (about US$0.24), unchanged since April 2021. Residential rates are G$39.10/kWh for the first 75 kWh a month and G$43.43/kWh above.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>GPL runs the Demerara–Berbice Interconnected System (DBIS) on the coast and four isolated systems. Linden and the hinterland towns have their own utilities.</p>
+<table>
+  <tr><th>Grid</th><th>Capacity and demand</th><th>Main plants</th><th>Operator</th></tr>
+  <tr><td><strong>DBIS (coast, Demerara to Berbice)</strong></td><td>Most of GPL's 350 MW (2025); peak 222 MW (2025), about 257 MW (September 2026)</td><td>Fuel-oil plants incl. Garden of Eden and Columbia; powerships 36 MW and 60 MW; Trafalgar, Hampshire and Prospect solar (10 MWp; Trafalgar in service December 2025); Wales gas plant (300 MW) due 2027</td><td>GPL</td></tr>
+  <tr><td><strong>Essequibo coast, Wakenaam, Leguan, Bartica</strong></td><td>Small isolated systems</td><td>One thermal plant on each grid; Onderneeming and Charity solar (8 MWp, 8 MWh); Bartica solar 1.5 MW (2023)</td><td>GPL</td></tr>
+  <tr><td><strong>Linden</strong></td><td>14.5 MW available, peak above 15 MW (August 2026)</td><td>Thermal supply under contract; three 5 MWp solar farms with 22 MWh of storage (GUYSOL) under construction</td><td>LECI (HECI)</td></tr>
+  <tr><td><strong>Hinterland towns</strong></td><td>Lethem, Mahdia, Port Kaituma, Mabaruma, Matthew's Ridge, Kwakwani</td><td>Diesel; Lethem solar 1 MW (2022) and Moco Moco and Kumu hydro; Mahdia solar 0.65 MW with 1.5 MWh battery (2024)</td><td>HECI subsidiaries</td></tr>
+  <tr><td><strong>Off-grid</strong></td><td>4.8 MW of solar home systems (2023–2025); about 0.6 MW of village mini-grids</td><td>30,000 home systems in more than 245 communities; mini-grids in about 35 villages</td><td>Government</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>IDB Arco Norte study (2016–2017)</td><td>n/a</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel imports <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">All fuel for power is imported. In 2025 GPL needed 2.46 million barrels but could pay for 1.66 million at current tariffs, and the budget funded the rest, about G$18 billion. Fuel imports have been exempt from excise tax since 2022.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Powership leases <span class="trade-badge">Since 2024</span></div>
+      <p class="trade-body">GPL leased the powerships through emergency tenders from a joint venture of Karpowership (Türkiye) and UCC Energy International (Qatar). It pays 6.62 US cents/kWh in charter fees plus an operation and maintenance fee, and supplies the fuel oil.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Arco Norte study <span class="trade-badge trade-badge-grey">Study</span></div>
+      <p class="trade-body">A 2016–2017 IDB study of linking Guyana, Suriname, French Guiana and Brazil's Amapá and Roraima states found a regional grid feasible, with net benefits of US$723 million, starting with Guyana–Suriname. Roraima, which borders Guyana, joined Brazil's national grid in September 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>GPL is a state-owned, vertically integrated utility and, under the Electricity Sector Reform Act of 1999, the exclusive public supplier in its licence area. The Public Utilities Commission (PUC) approves tariffs and sets yearly performance targets; in 2025 it approved the tariff of a take-or-pay PPA between GPL and Guyana Power &amp; Gas Inc. (GPGI), the state company that will own the Wales plant. The Ministry of Public Utilities and Aviation oversees GPL, the Office of the Prime Minister issues licences, and the Guyana Energy Agency (GEA) handles planning, rural electrification and renewables policy. Subsidiaries of the state-owned Hinterland Electrification Company (HECI) serve Linden and six hinterland towns.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Public Utilities and Aviation</strong></td><td>Oversight of GPL and the Gas-to-Energy project</td><td>Government</td></tr>
+  <tr><td><strong>Office of the Prime Minister</strong></td><td>Electricity licences</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Grants to GPL; borrower of the US EXIM loan</td><td>Government</td></tr>
+  <tr><td><strong>PUC</strong></td><td>Tariffs, performance targets, PPA approval</td><td>Statutory commission (PUC Act 2016)</td></tr>
+  <tr><td><strong>GEA</strong></td><td>Energy planning, renewables, solar home systems</td><td>Government agency</td></tr>
+  <tr><td><strong>GPL</strong></td><td>Generation, DBIS grid, distribution; 243,525 accounts (2025)</td><td>State-owned company</td></tr>
+  <tr><td><strong>GPGI</strong></td><td>Owner of the 300 MW Wales plant; sells to GPL</td><td>State company</td></tr>
+  <tr><td><strong>HECI (LECI and others)</strong></td><td>Utilities of Linden, Lethem, Mahdia, Port Kaituma, Mabaruma, Matthew's Ridge, Kwakwani</td><td>State, subsidiary of NICIL</td></tr>
+  <tr><td><strong>Karpowership–UCC joint venture</strong></td><td>Two leased powerships (96 MW)</td><td>Private (Türkiye, Qatar)</td></tr>
+  <tr><td><strong>ExxonMobil, Chevron, CNOOC</strong></td><td>Stabroek block; gas pipeline to Wales</td><td>Private (45%, 30%, 25%)</td></tr>
+  <tr><td><strong>Lindsayca</strong></td><td>EPC contractor for the Wales plant and NGL facility</td><td>Private</td></tr>
+  <tr><td><strong>US EXIM</strong></td><td>US$526 million loan for the Wales project (2024)</td><td>US government agency</td></tr>
+  <tr><td><strong>IDB</strong></td><td>GUYSOL solar (Norway funds), Arco Norte study</td><td>Multilateral bank</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Guyanese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, finance and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Office of the PM</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Licences · policy</text>
+<rect x="195" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">Public Utilities</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Ministry · GPL oversight</text>
+<rect x="385" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="465" y="54" text-anchor="middle" dominant-baseline="central">Grants · EXIM loan</text>
+<rect x="565" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="645" y="34" text-anchor="middle" dominant-baseline="central">PUC</text>
+<text class="ns" x="645" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · targets · PPAs</text>
+<rect x="745" y="18" width="155" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="822" y="34" text-anchor="middle" dominant-baseline="central">GEA</text>
+<text class="ns" x="822" y="54" text-anchor="middle" dominant-baseline="central">Planning · solar homes</text>
+
+<!-- mandate, ownership and money arrows -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">licences</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="263" y="100" text-anchor="end">oversees GPL</text>
+<path d="M410 70 L410 104 L320 104 L320 118" class="arr"/>
+<text class="lbl" x="365" y="98" text-anchor="middle">grants</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">GPL plants,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">powerships, Skeldon</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">GPL</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Buys · dispatches</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">state-owned</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">GPL grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">DBIS · 69/230 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">GPL distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Losses 25.4% (2025)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">243,525 GPL accounts</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2025)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">GPL plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">HFO, diesel</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">Garden of Eden</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Powerships</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Karpowership</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">96 MW leased</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Wales plant</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">GPGI · 300 MW</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">gas, from 2027</text>
+
+<!-- ROW 3: gas supply, self-generation, hinterland -->
+<rect x="370" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="455" y="258" text-anchor="middle" dominant-baseline="central">Stabroek partners</text>
+<text class="ns" x="455" y="274" text-anchor="middle" dominant-baseline="central">ExxonMobil, Chevron,</text>
+<text class="ns" x="455" y="290" text-anchor="middle" dominant-baseline="central">CNOOC · offshore gas</text>
+<line x1="370" y1="292" x2="338" y2="292" class="arr"/>
+<text class="lbl" x="354" y="284" text-anchor="middle">gas</text>
+<rect x="575" y="240" width="140" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="645" y="258" text-anchor="middle" dominant-baseline="central">Self-generation</text>
+<text class="ns" x="645" y="274" text-anchor="middle" dominant-baseline="central">about 100 MW</text>
+<text class="ns" x="645" y="290" text-anchor="middle" dominant-baseline="central">outside GPL</text>
+<rect x="745" y="240" width="155" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="822" y="258" text-anchor="middle" dominant-baseline="central">HECI utilities</text>
+<text class="ns" x="822" y="274" text-anchor="middle" dominant-baseline="central">Linden, Lethem,</text>
+<text class="ns" x="822" y="290" text-anchor="middle" dominant-baseline="central">Mahdia, Kaituma</text>
+<line x1="822" y1="240" x2="822" y2="192" class="arr"/>
+<text class="lbl" x="829" y="222">isolated grids</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / buyer</text>
+<rect x="320" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="334" y="349">Generation</text>
+<rect x="410" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="424" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / gas</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Guyanese electricity sector. Accounts and losses from the PUC, 2025. Linden and the hinterland towns are not connected to the DBIS.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas-to-Energy project at Wales</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">GPL capacity in 2025 and projects under construction or in tender (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 5. GPL capacity in 2025 and the main projects: Wales phase 1 under construction, Wales phase 2 and Amaila Falls in tender, GUYSOL solar partly built. Sources: PUC, Annual Report 2025 (2026); Energy for Growth Hub (2026); OilNOW (2026); Kaieteur News (2026); GPL, GUYSOL (2025).</p>
+<p>ExxonMobil laid a pipeline in 2024 to bring associated gas from two production vessels to Wales, on the west bank of the Demerara River, where the government is building a 300 MW combined-cycle plant and a natural gas liquids plant. The EPC contract with Lindsayca was US$759 million, raised by 12.8% in a May 2026 settlement, and the US Export-Import Bank approved a US$526 million loan in December 2024. First power, due in late 2024, was put back several times. On 26 November 2026 Vice President Bharrat Jagdeo set a target of about 220 MW in single cycle by the end of March 2027 and combined cycle around June 2027, after ExxonMobil said a nitrogen leak on the pipeline required more analysis before gas could flow. A second plant at Wales, under a 20- to 25-year PPA, was in tender in 2026.</p>
+
+<h3>4.2 Demand growth and outages</h3>
+<p>GPL had nine total system shutdowns in 2025. In September 2026 it blamed most feeder trips on overloading and cut some areas at peak hours, and in November the Vice President put peak demand at 268 MW against 255 MW available. In 2025 GPL signed over US$235 million of contracts with Kalpataru and CMC for 42 km of 69 kV lines, four substations and 193 km of feeders, and hired InterEnergy Group for US$15.6 million to supervise its projects. Losses rose from 24.71% in 2024 to 25.43% in 2025, against a target of 22.43%.</p>
+
+<h3>4.3 Tariff freeze and GPL finances</h3>
+<p>In 2025 GPL's licence formula entitled it to a 15.71% tariff increase, which it did not apply; its forgone-revenue account stood at G$63 billion at the end of 2024. Government grants of G$24.8 billion made up 31% of GPL's 2025 revenue, and GPL still lost G$4.31 billion. GPL and other state companies owed the government about US$392.6 million in on-lent loans in September 2024. Once the Wales plant runs, GPL will pay GPGI under the take-or-pay PPA while the government plans to cut tariffs by about 50%.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Fuel-oil and diesel plants, including two leased powerships, produced 96% of Guyana's electricity in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>GPL's peak demand rose from 130 MW in 2019 to 268 MW in November 2026, above the 255 MW then available.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The 300 MW Wales gas plant, fed by associated gas from the Stabroek block, has slipped from late 2024 to a first 220 MW by March 2027.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Tariffs have been frozen since April 2021, and government grants made up 31% of GPL's 2025 revenue.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>GPL lost 25.4% of its power and had nine total shutdowns in 2025, the year it signed over US$235 million of grid contracts.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Public Utilities Commission, Annual Report 2025 (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Energy for Growth Hub, A Snapshot View of Transparency in Guyana's Electricity Sector (2026) &nbsp;·&nbsp; Guyana Power and Light, Rates and tariffs (2021) &nbsp;·&nbsp; Guyana Power and Light, GUYSOL project (2025) &nbsp;·&nbsp; Export-Import Bank of the United States, Board approves more than $526 million for Guyanese energy project (2024) &nbsp;·&nbsp; ExxonMobil Guyana, Daily oil production hits 900,000 barrels in Guyana's Stabroek block (2025) &nbsp;·&nbsp; Inter-American Development Bank, Arco Norte Electrical Interconnection Study: Pre-Feasibility Study (2017) &nbsp;·&nbsp; Enerdata, Brazil starts operating 1 GW transmission line to Roraima (2025) &nbsp;·&nbsp; OilNOW, Guyana settles Gas-to-Energy disputes, keeps end-2026 start-up timeline (2026) &nbsp;·&nbsp; OilNOW, Gas-to-Energy faces another delay; Jagdeo targets March 2027 for first 220 MW (2026) &nbsp;·&nbsp; Kaieteur News, Guyana's peak electricity demand to surpass 1,500 MW by 2030: GPL (2026) &nbsp;·&nbsp; Kaieteur News, GPL experienced nine total shutdowns in 2025 (2026) &nbsp;·&nbsp; Kaieteur News, Govt evaluating fresh bids for Amaila hydro power project (2026) &nbsp;·&nbsp; Guyana Times, $18B approved in budget for 2.4M barrels of fuel for GPL (2025) &nbsp;·&nbsp; The Gleaner (CMC), High electricity demand one of factors behind recent outages, says power company (2026) &nbsp;·&nbsp; The Gleaner (CMC), Power outages in town in Guyana blamed on demand surge and El Niño conditions (2026) &nbsp;·&nbsp; pv magazine, Guyana installs 4.8 MW of home solar systems (2025) &nbsp;·&nbsp; Demerara Waves, GPL inks two-year contract with InterEnergy to fast-track GPL's modernisation (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Heavy fuel oil + diesel (GPL plants)', 'Solar PV (growing)', 'Small hydro', 'Biomass (bagasse)'],
-    datasets: [{ data: [85, 8, 4, 3], backgroundColor: ['#8B4513','#FFD700','#1B6CA8','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/GUY.json)
+legend('leg1',['Oil &amp; other fossil','Bioenergy','Solar','Gas'],['#7A7068','#52C860','#FFD700','#9A7040']);
+const L1=['Oil & other fossil','Bioenergy','Solar'];
+const C1=['#7A7068','#52C860','#FFD700'];
+const D1=[320,40,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Solar','Bioenergy','Gas'];
+const C2=['#7A7068','#FFD700','#52C860','#9A7040'];
+const D2=[1330,20,20,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[970,1060,1080,1110,1110,1110,1100,1240,1330,1330];
+const gas=[0,0,0,0,0,0,0,10,10,10];
+const solar=[0,0,10,10,20,10,10,10,20,20];
+const bio=[40,40,30,20,20,20,30,20,20,20];
+const dem=[1010,1100,1120,1140,1150,1140,1140,1280,1380,1380];
+legend('leg3',['Oil &amp; other fossil','Gas','Solar','Bioenergy','Demand'],['#7A7068','#9A7040','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: GPL capacity 2025 (PUC) and projects, MW
+const L5=['GPL capacity, 2025','Wales gas plant, phase 1','Wales gas plant, phase 2','Amaila Falls hydro','GUYSOL solar farms'];
+const S5=['in service, mostly fuel oil','under construction, first power 2027','in tender','bids under evaluation','partly built, 2025–2026'];
+const D5=[350,300,300,165,33];
+const C5=['#7A7068','#9A7040','rgba(154,112,64,.5)','#1E9AF5','#FFD700'];
+legend('leg5',['Oil &amp; other fossil','Gas','Hydro','Solar'],['#7A7068','#9A7040','#1E9AF5','#FFD700']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:L5,datasets:[{data:D5,backgroundColor:C5,borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString('en-GB')} MW (${S5[c.dataIndex]})`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

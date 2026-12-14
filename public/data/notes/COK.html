@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cook Islands Electricity Sector — Briefing Note</title>
+<title>Cook Islands Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,108 +40,300 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
 </style>
-</head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Pacific (Polynesia)</div>
-    <div class="doc-title">Cook Islands</div>
-    <div class="doc-sub">~25 MW installed · Rarotonga: diesel ~45% + hydro ~25% (Avatiu, Tupapa run-of-river) + solar ~25% + wind ~5% · Te Aponga Uira (TAU, state utility) · 15 inhabited islands, ~17,000 resident population (diaspora ~80,000 in NZ) · Free association with New Zealand; NZ citizenship for Cook Islanders · Tourism-driven economy (~200,000 visitors/year, Rarotonga) · Mangaia: world's first fully solar-powered island grid (ADB 2012) · 100% RE 2030 target</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~55%</div><div class="kpi-lbl">Rarotonga RE share 2024 (solar + hydro + wind)</div></div>
-    <div class="kpi"><div class="kpi-val">Mangaia</div><div class="kpi-lbl">World's first 100% solar island grid (ADB 2012)</div></div>
-    <div class="kpi"><div class="kpi-val">~200K</div><div class="kpi-lbl">Annual tourists to Rarotonga (electricity demand driver)</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030 (TAU / Cook Islands NDC)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Cook Islands electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">24 MW</div><div class="kpi-lbl">Installed capacity, IRENA (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">47.6 GWh</div><div class="kpi-lbl">Generation, national statistics (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">13.5%</div><div class="kpi-lbl">Solar share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">99.4%</div><div class="kpi-lbl">Households with electricity, census (2021)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>The Cook Islands — 15 inhabited islands across 2 million km² of the South Pacific, self-governing in free association with New Zealand — has one of the Pacific's more commercially developed electricity sectors, reflecting its tourism economy and the relative institutional maturity of <strong>Te Aponga Uira (TAU)</strong>, the state utility. Rarotonga (the main island, capital Avarua, population ~14,000) operates a hybrid grid combining run-of-river hydro from two small river systems (Avatiu and Tupapa rivers, approximately 2.5 MW combined — low-head, run-of-river, highly variable seasonally), utility-scale solar PV (approximately 3.5 MW across two farms developed 2018-2022), wind turbines (approximately 1 MW, two sites), and diesel/HFO backup (approximately 10 MW installed, ~4 MW average dispatch). Rarotonga's 2024 RE share: approximately 55%, making it one of the more advanced large Pacific island grids.</p>
-    <p>The outer islands (Northern Group: Penrhyn, Rakahanga, Manihiki, Pukapuka, Nassau; Southern Group: Aitutaki, Atiu, Mauke, Mitiaro, Mangaia, and smaller islands) each have independent small diesel generators or solar mini-grids managed by TAU outer island teams and community operators. <strong>Mangaia</strong> (southernmost Cook Island, population ~500, 2012 ADB solar project) is recognised as one of the world's first islands to operate a fully solar-powered community grid during daylight hours — an ADB and Cook Islands government landmark project that preceded similar programmes across the Pacific by several years. Aitutaki (second largest tourist destination, ~2,000 population): solar hybrid (~40% RE), with TAU-managed diesel backup. The Northern Group atolls (low-lying, remote, very small populations of 100-400) operate solar home systems and small community solar mini-grids.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Rarotonga grid generation mix (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (TAU Rarotonga Power Station)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Avatiu + Tupapa run-of-river)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (TAU solar farms)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Rarotonga turbines)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~55%</div>
-            <div class="chart-center-lbl">Rarotonga RE 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Rarotonga main grid only. Outer islands (Aitutaki, Mangaia, etc.) each independently managed. Source: TAU 2024; ADB Pacific Energy 2025; IRENA 2025; Cook Islands energy policy 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Mangaia (2012): the world's first 100% daytime solar island grid</strong>In 2012, ADB and the Cook Islands government commissioned a solar mini-grid on Mangaia island (population ~500, southernmost Cook Island) that replaced the island's diesel generator as the primary daytime power source — the first time an inhabited island in the world operated entirely on solar power during daylight hours at community grid scale. The Mangaia solar project (250 kW solar + battery) was technically modest but symbolically transformative: it demonstrated that Pacific island electrification could leapfrog diesel dependency entirely rather than just reducing it, and its completion in 2012 preceded Tuvalu, Tokelau (2012 — which also achieved 100%), and all subsequent Pacific outer island solar projects. ADB's subsequent Pacific outer island solar programme (20+ islands across the Pacific) explicitly cited Mangaia as proof-of-concept. Mangaia now operates at approximately 90% solar across the full day (BESS extended to cover early evening demand), with diesel only as overnight backup.</div>
-        <div class="stat-item"><strong>Tourism economy and electricity demand seasonality</strong>Rarotonga receives approximately 150,000-200,000 tourists annually (pre-COVID peak: 190,000 in 2019, recovered to ~180,000 by 2023-24). Tourism accommodation, restaurants, commercial services, and tourist transport account for approximately 35-45% of Rarotonga's electricity demand — significantly more than residential demand from the ~14,000 resident population. This creates a pronounced seasonality: peak electricity demand coincides with peak tourist season (June-August — southern winter, optimal beach weather), which also coincides with the period of lower solar generation (shorter days, more cloud cover in the South Pacific winter). Rarotonga's solar + diesel grid must be sized for peak tourist-season demand — which is substantially above annual average demand — and the solar harvest in peak demand months is below annual average. This seasonality argues for BESS investment specifically sized for peak season evening demand, not for average annual solar + storage optimisation.</div>
-        <div class="stat-item"><strong>NZ free association: citizenship, remittances, and energy financing</strong>Cook Islanders are New Zealand citizens by right (the Cook Islands-NZ free association agreement, 1965). Approximately 80,000 Cook Islanders live in New Zealand — nearly 5× the resident Cook Islands population of ~17,000. Remittances from the NZ diaspora are a significant household income source. For energy: the NZ-Cook Islands relationship shapes energy financing in several ways: (1) New Zealand MFAT (Ministry of Foreign Affairs and Trade) is a significant bilateral aid donor for Cook Islands energy; (2) Cook Islanders can migrate to NZ without restriction, which creates demographic pressure on the resident population (young people leave, older residents remain — reducing the human capital available for utility technical roles); (3) NZ technical expertise (e.g., powerco regulatory frameworks, grid engineering) is available to TAU through the NZ-Cook Islands relationship in a way not available to most Pacific utilities.</div>
-        <div class="stat-item"><strong>Run-of-river hydro: seasonal variability and Rarotonga's water-energy nexus</strong>Rarotonga's two hydro schemes (Avatiu ~1.5 MW, Tupapa ~1 MW) are run-of-river: no storage reservoir, generation tracks rainfall patterns. Rarotonga receives approximately 2,000 mm/year rainfall — well distributed but with drier periods May-October (southern winter). During dry months, hydro generation can drop to 30-40% of wet season output. This seasonal variability is inverse to tourist demand (tourists peak in the dry season when hydro is lowest). TAU's grid management must compensate: in the tourist peak/hydro low season, diesel and solar must fill the gap left by reduced hydro — requiring higher diesel backup capacity in the tourist season than annual average generation planning would suggest. The Avatiu and Tupapa catchments also supply Rarotonga's drinking water (the same rivers); during drought, water-energy competition is real, though the run-of-river turbines use water flow without significant consumptive use.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>The Cook Islands is a self-governing country of 15 islands in the South Pacific, in free association with New Zealand. The 2021 census counted 15,040 people, 10,898 of them on Rarotonga. Tourism accounts for about 70% of GDP, and visitor arrivals reached a record 187,018 in 2025. The country has no oil, gas or coal, and imported diesel produced 86% of its electricity in 2025. The 2011 Renewable Energy Chart aimed at 100% renewable electricity by 2020; grant-funded solar plants built since 2014 supply most power on the small islands, but less than a fifth on Rarotonga and Aitutaki, which use 95% of the electricity. In 2026 a fuel price shock raised costs while Te Aponga Uira (TAU), the utility on Rarotonga, began a 6 MW solar programme.</p>
 
-    <h2>Path to 100% RE and TAU's Institutional Capacity</h2>
-    <p>Cook Islands has an advantage over most Pacific SIDS: TAU is widely regarded as one of the more commercially capable Pacific island utilities, with a track record of completing RE projects on time, managing outer island operations, and maintaining financial accounts to audit standard. This institutional capacity — built partly through the NZ-Cook Islands relationship and partly through TAU's own long operating history — means that Cook Islands can absorb RE financing more efficiently than peers. TAU's path to 100% RE on Rarotonga by 2030 requires: approximately 2 MW additional solar, a 2 MW BESS upgrade (current BESS: ~500 kWh, insufficient for overnight diesel replacement), and potential phased diesel plant retirement. Total capital requirement: approximately NZ$20-25M (US$12-15M) — within ADB's standard Pacific Energy programme scope.</p>
-    <div class="callout">
-      Cook Islands sits in an unusual position among Pacific SIDS: it has one of the Pacific's most capable small island utilities, a tourism economy that generates both electricity revenue and seasonal demand complexity, a NZ relationship that provides both financing access and emigration pressure, and a set of outer island solar successes (Mangaia 2012) that were Pacific firsts. TAU's 100% RE 2030 target for Rarotonga is achievable — and getting there requires sustained BESS investment and seasonal demand management, not additional generation capacity.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>TAU is one of the Pacific's most institutionally capable small island utilities and should be recognised as a regional technical assistance resource — able to host attachment programmes for utility staff from FSM (Chuuk), Nauru, and outer Kiribati, where governance and technical capacity are acutely weak — as a form of Pacific-to-Pacific capacity building that ADB and NZ MFAT should explicitly support and fund.</strong> Pacific island utility capacity building is typically delivered by external consultants (Australian, NZ, Japanese) parachuted in for 2-week assignments that transfer little durable knowledge. TAU's track record — managing 15 outer island systems, completing ADB projects on time, maintaining commercial operations — makes it a credible host for extended attachments by utility staff from weaker Pacific peers. A TAU-hosted Pacific Utility Capacity Exchange Programme (funded by NZ MFAT at ~NZ$500,000/year) could deliver more durable capacity building than an equivalent amount spent on external consulting.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Rarotonga's peak electricity demand in the tourist season (June-August) coincides precisely with its lowest hydro generation period — creating a systematic demand-supply mismatch that TAU's current 500 kWh BESS cannot bridge, and that requires a tourist-season-specific BESS strategy (2-3 MW / 4-6 MWh) that is optimised for the June-August demand peak rather than for annual average solar + storage optimisation.</strong> Standard Pacific BESS design methodology optimises storage for maximum annual solar utilisation — an approach that works well for islands without seasonal demand variation. Rarotonga's tourism demand seasonality breaks this assumption: the "average year" BESS optimum is substantially smaller than the "worst-case tourist season" BESS requirement. TAU's next BESS procurement should use tourist-season demand curves as the design load, accept a lower annual capacity factor on the BESS investment in exchange for better peak-season diesel displacement, and model the June-August tourist peak explicitly in the financial analysis.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Mangaia's 2012 100% daytime solar achievement deserves formal documentation as a Pacific energy history milestone — the first inhabited island to operate a fully solar community grid during daylight hours — including the specific technical design choices, procurement lessons, community engagement process, and 12-year operational track record that have made it a durable success, because this knowledge has not been systematically captured and is at risk of being lost as the original project team disperses.</strong> The Mangaia solar project was a Pacific first that preceded 50+ subsequent Pacific outer island solar projects across 15 countries. Its technical choices (inverter sizing, BESS chemistry, community tariff structure, TAU remote monitoring setup) were later replicated across the region. But the original project documentation — the design reasoning, the community consultation process, the lessons from the first 18 months of operation — has not been comprehensively published. A 2024/2025 Mangaia 12-year operational retrospective, commissioned jointly by TAU and ADB, would be a genuinely valuable Pacific energy reference document.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Cook Islands diaspora in NZ (~80,000 people, 5× the resident population) creates both a remittance income stream that makes Cook Islands households more able to pay cost-reflective electricity tariffs than most Pacific peers, and a demographic drain on TAU's technical workforce pipeline — and TAU should address the workforce drain directly by offering technical career pathways for Cook Islanders that are competitive with NZ wages, funded by a tourism-sector electricity tariff premium.</strong> Cook Islands tourism accommodation pays commercial electricity tariffs that are higher than residential rates; a modest tourism sector surcharge (NZ$0.05/kWh above commercial rate) would generate approximately NZ$300,000-500,000 annually that could fund TAU technical staff salary supplements, training, and apprenticeships. This tariff structure — essentially a tourism development levy on electricity — is justifiable because tourists are the primary beneficiaries of Rarotonga's electricity-quality-dependent attractions (air conditioning, hot water, pool pumps, laundry services).</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Northern Group atolls (Penrhyn, Rakahanga, Manihiki, Pukapuka, Nassau) — low-lying, remote, very small populations — are the Cook Islands equivalent of Kiribati's outer Gilbert Islands: nearly 100% solar capable with minimal load, but chronically under-maintained, and the most climate-vulnerable communities in the Cook Islands, where electricity reliability for schools, health posts, and communications is the primary barrier to remaining viable communities rather than to migration to Rarotonga or NZ.</strong> Northern Group electricity: each atoll has a small TAU-managed solar/diesel system with populations of 100-400. Inter-atoll support (spare parts, technical visits) is costly given the remoteness of the Northern Group (Penrhyn is 1,300 km from Rarotonga). If TAU cannot maintain Northern Group electricity reliably, communities migrate to Rarotonga or NZ — compressing population onto Rarotonga and increasing its electricity demand while depopulating atolls that are the primary cultural homelands of Northern Group Cook Islanders. Energy maintenance in the Northern Group is therefore a demographic and cultural retention policy, not just an electricity access issue.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Te Aponga Uira (TAU) — Annual Report 2024 ·
-      ADB — Pacific Energy Programme (Mangaia 2012; Rarotonga solar); Pacific Energy Update 2025 ·
-      IRENA — Pacific energy statistics 2025 ·
-      Cook Islands government — Energy Policy 2016-2025; NDC 2022 ·
-      New Zealand MFAT — Cook Islands development cooperation ·
-      Cook Islands Tourism Corporation — visitor statistics 2024 ·
-      World Bank — Pacific energy access
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">24.1</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">47.6</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity at end-2025, from IRENA, IRENASTAT Electricity Statistics (2026), and generation in 2025, from the Cook Islands Statistics Office, Energy Statistics, December Quarter 2025 (2026, provisional).</p>
+<p>Ember publishes no series for the Cook Islands, so capacity comes from IRENA and generation from the Statistics Office, whose totals for 2023 and 2024 match IRENA's.</p>
+<ul>
+  <li>Oil and diesel (77% of capacity, 86% of generation): TAU's Avatiu power station produced 36.2 GWh in 2025 and the Aitutaki station 4.3 GWh.</li>
+  <li>Solar (23% of capacity, 13.5% of generation): IRENA's 5.6 MW has not changed since 2019. Rarotonga has a 1 MW airport plant (2014) and rooftop and private plants; the Southern Group has about 1.2 MW with batteries (2018–2019) and the Northern Group eight hybrid stations (2015).</li>
+  <li>Batteries: three systems on Rarotonga (2019–2022), 1 MW/4 MWh, 2 MW/8 MWh and a grid-support unit, paid for with about US$16 million of grants from the Green Climate Fund (GCF) and the Global Environment Facility (GEF), administered by the Asian Development Bank (ADB).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Electricity generation by source, 2017–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Electricity generation by source, all islands, 2017–2025 (2025 provisional). Source: Cook Islands Statistics Office, Energy Statistics, December Quarter 2025 (2026).</p>
+<p>Demand follows tourism: generation rose 27% between 2022 and 2025, and 2025 arrivals were 9% above the 2019 record of 171,550. Solar output reported for Rarotonga fell from 6.8 GWh in 2023 to 3.9 GWh in 2025; the bulletins give no reason. The 2021 census found 99.4% of households with electricity.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> TAU charges households NZ$0.53/kWh for the first 60 kWh and NZ$0.77–0.79/kWh above that, and businesses NZ$0.77/kWh. Its fuel surcharge, NZ$0.15/kWh from October 2022, ended on 1 March 2026. Aitutaki's tariffs rose 20% in September 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Each inhabited island has its own grid, and none is linked to another island or country. On Rarotonga TAU upgraded its SCADA system in 2025, tested a microgrid controller in August 2026 and plans a 13 km, 33 kV cable from the Avatiu power station to the Aroa substation.</p>
+<table>
+  <tr><th>Island grid</th><th>Operator</th><th>Generation 2025 (MWh)</th><th>Main plants</th></tr>
+  <tr><td><strong>Rarotonga</strong></td><td>TAU</td><td>40,065</td><td>Avatiu diesel station; 1 MW airport solar; three battery systems; rooftop and private solar</td></tr>
+  <tr><td><strong>Aitutaki</strong></td><td>TMU</td><td>5,194</td><td>Diesel station; solar (Stage 1)</td></tr>
+  <tr><td><strong>Atiu, Mauke, Mitiaro, Mangaia</strong></td><td>Island administrations</td><td>1,609</td><td>Solar-battery plants of about 1.2 MW in total (ADB, 2018–2019); diesel backup</td></tr>
+  <tr><td><strong>Penrhyn, Manihiki, Rakahanga, Pukapuka, Nassau, Palmerston</strong></td><td>Island administrations</td><td>735</td><td>Eight solar-diesel hybrid stations (New Zealand, 2015); batteries being replaced</td></tr>
+</table>
+<p class="fig-caption">Source: Cook Islands Statistics Office, Energy Statistics, December Quarter 2025 (2026, provisional); ADB, Renewable Energy Sector Project documents (2014–2019); RNZ (2025).</p>
+
+<h3>2.4 Fuel imports</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel supply <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Toa Petroleum and Triad Petroleum import diesel. Cargoes from Singapore are moved to another tanker in Fiji, and Toa buys 250–350 tonnes per five- to six-week voyage. When that tanker broke down in Fiji in November 2025, Toa ran out of stock and TAU expected its diesel to last only to the end of the month. The Price Tribunal sets maximum wholesale and retail prices for fuel.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel prices in 2026 <span class="trade-badge trade-badge-grey">Exposure</span></div>
+      <p class="trade-body">After the conflict in the Middle East closed the Strait of Hormuz, stocks fell to about 20 days in late March 2026, against about 45 days of storage, and a price order set fuel prices among the highest on record. The government gave Aitutaki's utility up to NZ$700,000 from its Energy Response Support Fund for fuel costs from April to July 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>TAU, a state-owned enterprise whose board is appointed by the Cook Islands Investment Corporation (CIIC), generates, distributes and sells electricity to about 6,000 customers on Rarotonga. Te Mana Uira o Araura (TMU), also in the CIIC portfolio, supplies Aitutaki, and island administrations run the other stations, with the Office of the Prime Minister (OPM) and the Ministry of Finance and Economic Management (MFEM) in charge of replacement projects. No regulator reviews electricity tariffs. A Utilities Regulation Bill, presented in 2024 and listed again in 2026, would give tariff approval to the Competition and Regulatory Authority (CRA), the telecommunications regulator since 2019. Purchases from independent power producers (IPPs) are left to negotiation with the utilities.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>OPM, Renewable Energy Development Division</strong></td><td>Energy policy, outer-island power</td><td>Government</td></tr>
+  <tr><td><strong>MFEM</strong></td><td>Budget, project procurement, Energy Response Support Fund, statistics</td><td>Government</td></tr>
+  <tr><td><strong>CIIC</strong></td><td>Holds state enterprises, appoints the TAU board</td><td>Government holding company</td></tr>
+  <tr><td><strong>CRA</strong></td><td>Telecommunications regulator; utility regulator under the bill</td><td>Statutory authority (2019 act)</td></tr>
+  <tr><td><strong>TAU</strong></td><td>Generation, network and retail on Rarotonga</td><td>State-owned enterprise</td></tr>
+  <tr><td><strong>TMU</strong></td><td>Power supply on Aitutaki</td><td>State-owned (CIIC portfolio)</td></tr>
+  <tr><td><strong>Island administrations</strong></td><td>Solar-diesel stations on ten outer islands</td><td>Island governments</td></tr>
+  <tr><td><strong>Solar IPPs</strong></td><td>Sell solar to TAU (20–1,200 kW plants)</td><td>Private</td></tr>
+  <tr><td><strong>Toa Petroleum, Triad Petroleum</strong></td><td>Diesel imports</td><td>Private</td></tr>
+  <tr><td><strong>Price Tribunal</strong></td><td>Maximum fuel prices</td><td>Government body</td></tr>
+  <tr><td><strong>ADB, GCF, GEF, EU</strong></td><td>Grants for solar and batteries</td><td>Multilateral</td></tr>
+  <tr><td><strong>New Zealand (MFAT)</strong></td><td>Northern Group stations, Infrastructure Trust Fund, budget support</td><td>Government of New Zealand</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Cook Islands electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: financiers, regulator, owner, ministries -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">ADB, GCF, GEF, EU, NZ</text>
+<rect x="190" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="265" y="34" text-anchor="middle" dominant-baseline="central">CRA</text>
+<text class="ns" x="265" y="54" text-anchor="middle" dominant-baseline="central">Utilities Bill (2026)</text>
+<rect x="360" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="435" y="34" text-anchor="middle" dominant-baseline="central">CIIC</text>
+<text class="ns" x="435" y="54" text-anchor="middle" dominant-baseline="central">State holding company</text>
+<rect x="560" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="640" y="34" text-anchor="middle" dominant-baseline="central">MFEM</text>
+<text class="ns" x="640" y="54" text-anchor="middle" dominant-baseline="central">Budget · project tenders</text>
+<rect x="750" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="825" y="34" text-anchor="middle" dominant-baseline="central">OPM (REDD)</text>
+<text class="ns" x="825" y="54" text-anchor="middle" dominant-baseline="central">Energy policy</text>
+
+<!-- mandate, ownership and funding arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="101" y="100">grants</text>
+<line x1="265" y1="70" x2="265" y2="118" class="arrd"/>
+<text class="lbl" x="271" y="100">proposed</text>
+<line x1="420" y1="70" x2="420" y2="118" class="arrd"/>
+<text class="lbl" x="426" y="100">owns TAU</text>
+<path d="M490 70 L490 92 L650 92 L650 238" class="arrd"/>
+<text class="lbl" x="570" y="86" text-anchor="middle">owns TMU</text>
+<path d="M705 70 L705 80 L800 80 L800 238" class="arrd"/>
+<text class="lbl" x="794" y="165" text-anchor="end">battery tenders</text>
+<line x1="880" y1="70" x2="880" y2="238" class="arrd"/>
+<text class="lbl" x="874" y="215" text-anchor="end">oversees</text>
+
+<!-- ROW 2: power chain on Rarotonga -->
+<rect x="20"  y="120" width="140" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="90"  y="145" text-anchor="middle" dominant-baseline="central">TAU generation</text>
+<text class="ns" x="90"  y="163" text-anchor="middle" dominant-baseline="central">Avatiu diesel, solar,</text>
+<text class="ns" x="90"  y="178" text-anchor="middle" dominant-baseline="central">three batteries</text>
+<line x1="160" y1="155" x2="178" y2="155" class="arr"/>
+<rect x="180" y="120" width="140" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="250" y="145" text-anchor="middle" dominant-baseline="central">TAU network</text>
+<text class="ns" x="250" y="163" text-anchor="middle" dominant-baseline="central">11 kV · 33 kV planned</text>
+<line x1="320" y1="155" x2="338" y2="155" class="arr"/>
+<rect x="340" y="120" width="140" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="410" y="145" text-anchor="middle" dominant-baseline="central">TAU retail</text>
+<text class="ns" x="410" y="163" text-anchor="middle" dominant-baseline="central">Tariffs · billing</text>
+<line x1="480" y1="155" x2="498" y2="155" class="arr"/>
+<rect x="500" y="120" width="110" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="555" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="555" y="163" text-anchor="middle" dominant-baseline="central">~6,000 accounts</text>
+<text class="ns" x="555" y="178" text-anchor="middle" dominant-baseline="central">Rarotonga</text>
+
+<!-- ROW 3: fuel, prices, IPPs, outer islands -->
+<rect x="20"  y="240" width="140" height="72" rx="6" fill="#4A5568"/>
+<text class="nt" x="90"  y="258" text-anchor="middle" dominant-baseline="central">Fuel importers</text>
+<text class="ns" x="90"  y="274" text-anchor="middle" dominant-baseline="central">Toa, Triad Petroleum</text>
+<text class="ns" x="90"  y="290" text-anchor="middle" dominant-baseline="central">tanker via Fiji</text>
+<line x1="90" y1="240" x2="90" y2="192" class="arr"/>
+<text class="lbl" x="96" y="222">diesel</text>
+<rect x="180" y="240" width="140" height="72" rx="6" fill="#4A5568"/>
+<text class="nt" x="250" y="258" text-anchor="middle" dominant-baseline="central">Price Tribunal</text>
+<text class="ns" x="250" y="274" text-anchor="middle" dominant-baseline="central">Caps fuel prices</text>
+<line x1="180" y1="290" x2="162" y2="290" class="arrd"/>
+<rect x="340" y="240" width="140" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="410" y="258" text-anchor="middle" dominant-baseline="central">Solar IPPs</text>
+<text class="ns" x="410" y="274" text-anchor="middle" dominant-baseline="central">NZ$0.25/kWh</text>
+<text class="ns" x="410" y="290" text-anchor="middle" dominant-baseline="central">20-year contracts</text>
+<path d="M410 240 L410 214 L290 214 L290 192" class="arr"/>
+<text class="lbl" x="350" y="208" text-anchor="middle">solar</text>
+<rect x="600" y="240" width="140" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="670" y="258" text-anchor="middle" dominant-baseline="central">TMU (Aitutaki)</text>
+<text class="ns" x="670" y="274" text-anchor="middle" dominant-baseline="central">Diesel, ~20% solar</text>
+<text class="ns" x="670" y="290" text-anchor="middle" dominant-baseline="central">+20% tariff (2026)</text>
+<rect x="760" y="240" width="140" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="830" y="258" text-anchor="middle" dominant-baseline="central">Pa Enua grids</text>
+<text class="ns" x="830" y="274" text-anchor="middle" dominant-baseline="central">10 islands, solar,</text>
+<text class="ns" x="830" y="290" text-anchor="middle" dominant-baseline="central">batteries, diesel</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid</text>
+<rect x="280" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="294" y="349">Generation</text>
+<rect x="370" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="384" y="349">Retail / distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Cook Islands electricity sector. Pa Enua: the outer islands other than Aitutaki. The CRA's role in electricity depends on the Utilities Regulation Bill.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Solar programme on Rarotonga</h3>
+<p>TAU plans to add 6 MW of solar in 2026–2027, for 30% renewable electricity on Rarotonga, and 8 MW more for 60% by 2030; ADB reports a government target of 100% by 2030. In 2026 a 2 MW private plant was under way, a 2 MW plant was planned at Nikao, a 4 MW community scheme had reopened and the first IPP was connected. TAU's 2025 call for IPPs of 20–1,200 kW offered NZ$0.25/kWh, the price of its first call in 2022, for 20 years. TAU says unmanaged solar would destabilise the grid, and its batteries and microgrid controller are meant to absorb the new plants. ADB reported in 2025 that the government continued to defer sovereign borrowing for energy projects.</p>
+
+<h3>4.2 Outer-island batteries</h3>
+<div class="chart-title">Solar share of generation by island, 2025 (%)</div>
+<div class="chart-wrap" style="height:260px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Solar output as a share of generation by island, 2025 (provisional). Penrhyn, Manihiki, Palmerston and Pukapuka (with Nassau) report no diesel output. Source: Cook Islands Statistics Office, Energy Statistics, December Quarter 2025 (2026).</p>
+<p>The batteries of the eight Northern Group stations, built in 2015 with NZ$20 million from New Zealand, reached the end of their life, and in April 2024 the OPM asked residents to conserve power. The Infrastructure Trust Fund, backed by New Zealand, approved NZ$12.9 million for replacement in March 2024, and MFEM signed with CBS Power Solutions in December 2025 for new batteries and more panels. Palmerston relied on its solar plant alone, from 7 am to 7 pm, from April 2025 because its diesel generator had failed, and a fire destroyed the Tauhunu station on Manihiki in October 2025. The Southern Group batteries are also near the end of their life, and site scoping for their replacement was planned for early 2026.</p>
+
+<h3>4.3 Fuel costs and public finances</h3>
+<p>TAU's landed diesel cost was still above pre-COVID levels in early 2026 because of exchange rates, freight, insurance and refinery costs. MFEM's worst case for the 2026 shock was a 5% fall in GDP, which had not happened by June 2026. Net government debt fell from 37.6% of GDP in FY2022 to 16.4% in FY2025. New Zealand, the largest donor, paused NZ$18.2 million of budget support in June 2025 after the Cook Islands signed a strategic partnership with China, and in November 2025 suspended about NZ$30 million of payments to the government, while project funding continued.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Diesel produced 86% of the 47.6 GWh generated in 2025, and Rarotonga, supplied by the state-owned TAU, used 84% of it.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar supplies most of the power on the small outer islands but about 10% on Rarotonga and 18% on Aitutaki.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>TAU plans 14 MW of new solar by 2030, partly from IPPs paid NZ$0.25/kWh, to reach 60% renewable electricity on Rarotonga.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Outer-island batteries installed in 2015–2019 are at or near the end of their life, and the Northern Group replacement was contracted in December 2025.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Diesel arrives by tanker via Fiji, and the 2026 price shock cut stocks to about 20 days.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Cook Islands Statistics Office (MFEM), Energy Statistics: December Quarter 2025 (2026) &nbsp;·&nbsp; Cook Islands Statistics Office, 2021 Census of Population and Dwellings: Report with Tables (2023) &nbsp;·&nbsp; IRENA, IRENASTAT Electricity Statistics by Country/area (2026) &nbsp;·&nbsp; IRENA, Energy Profile: Cook Islands (2025) &nbsp;·&nbsp; Te Aponga Uira, Transitioning to Renewables (2026) &nbsp;·&nbsp; Te Aponga Uira, TAU Removes Temporary Fuel Surcharge (2026) &nbsp;·&nbsp; Te Aponga Uira, Te Aponga Uira to progress renewable energy through partnerships (2025) &nbsp;·&nbsp; Te Aponga Uira, TAU looks to purchase 4MW privately generated solar energy (2022) &nbsp;·&nbsp; Te Aponga Uira, About us (2026) &nbsp;·&nbsp; CIIC, Te Aponga Uira o Tumu-te-Varovaro (TAU) (2026) &nbsp;·&nbsp; CIIC, Government and TMU agree pathway to sustainable electricity supply for Aitutaki (2026) &nbsp;·&nbsp; MFEM, Utilities Regulation Bill: addenda to consultation (2023) &nbsp;·&nbsp; MFEM, Northern Group Battery Project Update (2025) &nbsp;·&nbsp; Parliament of the Cook Islands, Bills (2026) &nbsp;·&nbsp; ADB, Pacific Renewable Energy Investment Facility: Annual Report 2024 (2025) &nbsp;·&nbsp; ADB, Cook Islands Renewable Energy Sector Project: project documents (2014–2019) &nbsp;·&nbsp; Cook Islands News, US$16m batteries store Sun's energy, reduce oil need (2022) &nbsp;·&nbsp; Cook Islands News, First solar panels installed at airport (2014) &nbsp;·&nbsp; RNZ, NZ company completes solar project in Cooks (2019) &nbsp;·&nbsp; RNZ, $12.9m approved for solar battery project, NZ confirms (2025) &nbsp;·&nbsp; RNZ, No solution in sight for power woes on remote Cook Islands atoll (2025) &nbsp;·&nbsp; RNZ, Cook Islands authorities mobilise resources after fire destroys Manihiki power station (2025) &nbsp;·&nbsp; RNZ, Fuel stock for electricity, flights and local supplier under pressure in Cook Islands (2025) &nbsp;·&nbsp; RNZ, Explainer: Why has New Zealand paused funding to the Cook Islands over China deal? (2025) &nbsp;·&nbsp; RNZ, Tourism in the Cook Islands bounces back from Covid (2025) &nbsp;·&nbsp; 1News, New Zealand suspends nearly $30m in aid to Cook Islands (2025) &nbsp;·&nbsp; PINA, Cook Islands down to just 20 days of fuel stock as local suppliers warn of significant price increases (2026) &nbsp;·&nbsp; 1News, Cook Islands faces fuel supply crunch as prices loom (2026) &nbsp;·&nbsp; PINA, Record visitors shield Cook Islands from global fuel crisis (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (TAU Rarotonga Power Station)', 'Hydro (Avatiu + Tupapa run-of-river)', 'Solar PV (TAU solar farms)', 'Wind (Rarotonga turbines)'],
-    datasets: [{ data: [45, 25, 25, 5], backgroundColor: ['#8B4513','#1B6CA8','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: IRENASTAT 2026 H2, installed capacity end-2025, MW
+legend('leg1',['Oil and diesel','Solar'],['#7A7068','#FFD700']);
+const L1=['Oil and diesel','Solar'];
+const C1=['#7A7068','#FFD700'];
+const D1=[18.52,5.57];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+
+// Fig. 2: Statistics Office, generation 2025 (provisional), GWh
+const L2=['Oil and diesel','Solar'];
+const C2=['#7A7068','#FFD700'];
+const D2=[41.15,6.45];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Statistics Office, generation by source 2017-2025, GWh (Tables 3 and 4)
+const yrs=['2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const oil=[31.04,31.80,29.34,25.98,26.62,30.34,34.18,39.63,41.15];
+const solar=[5.44,10.17,9.81,8.17,7.23,7.18,9.39,7.37,6.45];
+legend('leg3',['Oil and diesel','Solar'],['#7A7068','#FFD700']);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil and diesel',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: solar share of generation by island, 2025 (Tables 3 and 4), %
+const isl=['Rarotonga','Aitutaki','Mauke','Mitiaro','Atiu','Mangaia','Rakahanga','Penrhyn','Manihiki','Palmerston','Pukapuka, Nassau'];
+const share=[9.7,18.0,43.7,44.1,59.7,65.7,88.4,100,100,100,100];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:isl,datasets:[{label:'Solar share',data:share,backgroundColor:'#FFD700'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Solar: ${c.parsed.x}% of generation`}}},scales:{x:{min:0,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

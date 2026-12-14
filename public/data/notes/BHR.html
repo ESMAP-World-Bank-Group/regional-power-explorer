@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bahrain Electricity Sector — Briefing Note</title>
+<title>Bahrain Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,101 +63,296 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Bahrain</div>
-    <div class="doc-sub">~5 GW capacity · Gas dominant · EWA + BAPCO Energies · 69 MW renewables · 5% RE by 2025 target · 2 GW wind (Bapco, May 2024) · GCC interconnected · Aluminium smelter load</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~5 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">69 MW</div><div class="kpi-lbl">Renewable capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">5%</div><div class="kpi-lbl">RE target by 2025</div></div>
-    <div class="kpi"><div class="kpi-val">2 GW</div><div class="kpi-lbl">Bapco Energies wind agreement (2024)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Bahraini electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">9.4 GW</div><div class="kpi-lbl">Installed capacity, incl. Alba (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">38.0 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">4,017 MW</div><div class="kpi-lbl">Peak load, EWA grid (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">0.3%</div><div class="kpi-lbl">Solar share of generation (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Bahrain is the GCC's smallest electricity market — an island state of ~1.5 million people with approximately <strong>5 GW of installed capacity</strong>, almost entirely gas-fired. As Bahrain's domestic gas reserves are limited and declining (unlike its GCC neighbours), much of its gas is Saudi-supplied via the GASCO pipeline. Renewable capacity stands at only <strong>69 MW</strong> — principally the 5 MW Al Dur solar project and various small installations — making Bahrain the GCC's least renewable electricity market in percentage terms. The country has set a <strong>5% renewable target by 2025</strong> which it has not achieved. The most significant recent development is <strong>Bapco Energies' agreement to develop 2 GW of wind power</strong> (May 2024) — the first major offshore or large-scale onshore wind commitment in Gulf history. Bahrain is also fully integrated into the <strong>GCC Interconnection</strong>, allowing power exchange with Saudi Arabia in both directions.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + OCGT)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (nascent)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (nascent)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~5 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: BCC Research; Middle East Institute; MEI Renewable Power Policies; ORF Middle East</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>EWA (Electricity and Water Authority)</strong>State utility; generation + transmission + distribution; regulated monopoly; serves residential, commercial, government customers; IWPP model for power procurement</div>
-        <div class="stat-item"><strong>Bapco Energies: 2 GW wind (2024)</strong>Bahrain Petroleum Company energy subsidiary; agreement to develop 2,000 MW offshore/onshore wind; signed May 2024; most significant RE commitment in Bahraini energy history; financing and location details TBD</div>
-        <div class="stat-item"><strong>ALBA: dominant industrial consumer</strong>Aluminium Bahrain smelter; one of world's largest aluminium smelters (~1.5 million tonnes/year); consumes ~1.5 GW of electricity continuously; critical decarbonisation challenge — ALBA cannot run on intermittent solar/wind without massive storage</div>
-        <div class="stat-item"><strong>GCC interconnection: key buffer</strong>Bahrain connected to Saudi Arabia via GCCIA; can import during peaks and export during low demand; essential reliability backstop for small system with limited generation reserves</div>
-        <div class="stat-item"><strong>National RE Action Plan</strong>5% renewables by 2025; 10% by 2035; specific projects include rooftop solar, Al Dur IPP solar component, and now the Bapco 2 GW wind deal; NREAP framework established but lagging targets</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Bahrain is an archipelago of about 1.6 million people (2024) and the smallest economy in the Gulf Cooperation Council (GCC). Hydrocarbons provided about 58% of government revenue in 2024, when government debt reached 134% of GDP. For about 20 years new plants on the public grid have been built by private independent water and power producers (IWPPs), whose output the Electricity and Water Authority (EWA) buys. Non-associated gas output fell from 1.75 billion cubic feet a day in 2024 to 1.54 billion in 2025, and regular LNG imports began in 2025. The war that began on 28 February 2026 with United States and Israeli strikes on the Islamic Republic of Iran disrupted shipping through the Strait of Hormuz, damaged the Sitra refinery and cut output at the Alba aluminium smelter, the largest power user.</p>
 
-    <h2>Small State, Big Industrial Load</h2>
-    <p>Bahrain's electricity challenge is uniquely shaped by the Aluminium Bahrain (ALBA) smelter, which dominates the country's industrial electricity landscape:</p>
-    <ul>
-      <li>ALBA consumes approximately <strong>1.5 GW continuously</strong> — roughly 30% of Bahrain's total electricity. It is one of the world's largest single electricity consumers at a country scale.</li>
-      <li>Aluminium smelting requires <strong>24/7 uninterrupted power</strong> at precisely controlled voltages and frequencies. Any interruption causes the molten metal to solidify in the cells, requiring enormously costly rebuilds. This makes ALBA fundamentally incompatible with variable renewable energy without buffering.</li>
-      <li>Decarbonising ALBA's electricity — 1.5 GW of baseload demand — is Bahrain's most significant energy transition challenge. The options are: green hydrogen-powered generation, nuclear, or 24/7 power purchase agreements with carbon offsets.</li>
-      <li>Bapco Energies' 2 GW wind deal — if delivered — would supply more power than ALBA consumes. Managing the integration of 2 GW of variable wind with ALBA's inflexible load would require significant grid balancing infrastructure.</li>
-    </ul>
-
-    <div class="callout">
-      Bahrain's energy transition challenge is concentrated in one fact: the ALBA aluminium smelter consumes 30% of the country's electricity, 24 hours a day, 7 days a week, and cannot tolerate even brief interruptions. Decarbonising ALBA — through hydrogen, nuclear, or clean firm power — is the central question of Bahraini energy policy. The Bapco 2 GW wind deal is the first serious attempt to provide a clean energy supply capable of meeting ALBA's baseload, but the technical details (storage, balancing, grid code compliance) are far more complex than the headline GW number suggests.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>The Bapco Energies 2 GW wind agreement is the most significant single energy policy development in Bahrain in a decade — but the execution details will determine whether it is real or aspirational.</strong> 2 GW of offshore or large-scale onshore wind in Bahrain faces geographic constraints (small land area), offshore wind development complexity (Gulf sea conditions), and ALBA integration challenges. If Bapco and its partners can navigate these, the project would make Bahrain one of the first Gulf states with significant wind capacity. The 2024 agreement is a statement of intent; delivery requires 3–5 more years of development work.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>ALBA's decarbonisation is Bahrain's most important single climate action — and the hardest.</strong> ALBA is responsible for a disproportionate share of Bahrain's energy consumption and CO₂ emissions. Green aluminium — smelted with zero-carbon electricity — commands a price premium from European automotive and aerospace customers facing supply chain carbon requirements. The commercial case for decarbonising ALBA is increasingly real; the technical and infrastructure challenge of providing 1.5 GW of 24/7 clean electricity is the barrier.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Bahrain's declining domestic gas reserves create a growing import dependency that makes renewable development a fiscal imperative, not just an environmental one.</strong> Unlike Qatar (North Field), Saudi Arabia (vast reserves), or UAE (Abu Dhabi gas), Bahrain's gas production has been declining since the early 2000s. Gas must be purchased from Saudi Arabia via pipeline. As Saudi Arabia's own internal demand grows, Bahrain cannot assume unlimited Saudi gas supply at current prices indefinitely. Domestic renewable energy reduces this exposure.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Bahrain's size makes it uniquely suited for rapid national energy transformation if political will is present.</strong> With ~5 GW total capacity and ~750 km² of land, Bahrain can transform its entire electricity system with a relatively small number of large projects. The Bapco 2 GW wind deal, if executed, would represent 40% of total current capacity in a single project. Small states can move faster than large ones in energy transitions — the challenge is not scale but governance, institutional capacity, and financing.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Bahrain's full GCC interconnection is its most underappreciated energy asset.</strong> As Saudi Arabia builds hundreds of GW of solar (with massive midday surplus) and the broader GCC grid develops, Bahrain's strong connection to the Saudi grid allows it to import cheap solar electricity from the mainland during the day and export or reduce local generation accordingly. This makes Bahrain a potential net beneficiary of Saudi Arabia's solar buildout — accessing low-cost renewable energy via the GCCIA without having to build it domestically.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      BCC Research — Powering Progress: The Rise of Renewable Energy in the GCC ·
-      Middle East Institute — Renewable Power Policies in the Arab Gulf States ·
-      ORF Middle East — Energy Transitions in the Gulf: Realities, Risks, and the Road Ahead ·
-      Columbia University CGEP — Sunspot: The Rise of Renewables in the Gulf ·
-      Statista — GCC Installed Renewable Energy Capacity ·
-      KISR — Kuwait Energy Outlook (GCC regional context) ·
-      Ember — Middle East energy data
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">9.4</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">38.0</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>EWA reports 5,044 MW on the public grid (2025), and government data put generation for that grid at 19.0 TWh in 2024, about half of Ember's totals. Most of the rest is Alba's captive plants: Ember's capacity rose by 1,790 MW in 2019, when Alba's Power Station 5 (1,792 MW) entered service, and by 680 MW in 2024 with its Block 4 (681 MW).</p>
+<ul>
+  <li>Gas (99.3% of capacity, 99.7% of generation in 2024): IWPP combined-cycle plants Al Dur 2 (1,500 MW, 2022), Al Dur 1 (1,220 MW), Al Ezzel (940 MW) and Al Hidd (930 MW), plus Alba's Power Stations 1 to 5. EWA has retired its older Sitra and Riffa stations.</li>
+  <li>Solar (0.7% of capacity, 0.3% of generation): EWA counted 140 MW of distributed systems feeding the grid in July 2026, mostly on commercial and industrial sites. Capacity connected under net metering was 15.2 MW in 2023, 23 MW in 2024 and 43.4 MW in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-grid-3">
+  <div style="grid-column:1/3">
+    <div class="chart-legend" id="leg3"></div>
+    <div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+    <div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-legend" id="leg4"></div>
+    <div class="chart-title">EWA grid consumption by sector (2024)</div>
+    <div class="chart-wrap" style="height:160px">
+      <canvas id="c4"></canvas>
+      <div class="chart-center"><div class="chart-center-val">19.0</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer. Fig. 4. Consumption on the EWA grid by sector, 2024, which excludes Alba's own supply. Source: government data reported by the Daily Tribune (2025).</p>
+<p>Consumption on the EWA grid rose by 15% between 2015 and 2024, to about 19,000 GWh. Air conditioning drives the summer peak, which reached 3,819 MW in August 2023 and 4,017 MW in 2025.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> citizens pay 3 fils/kWh for the first 3,000 kWh a month on one home account, rising in bands to 32 fils above 7,000 kWh. Other homes pay 32 fils (29 fils until December 2025), businesses 22 to 32 fils.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EWA's network runs at 400, 220 and 66 kV, with 254 primary substations (2025). A new 400 kV station at Al Jasra, which connects Al Dur 2, was due in 2026, with the move of the GCC link from 220 kV to 400 kV.</p>
+<table>
+  <tr><th>Grid or link</th><th>Capacity</th><th>Main plants or route</th></tr>
+  <tr><td><strong>EWA public grid</strong></td><td>5,044 MW (2025)</td><td>Al Dur 1 and 2, Al Ezzel, Al Hidd (IWPPs). 140 MW of distributed solar (2026)</td></tr>
+  <tr><td><strong>Alba captive plants</strong></td><td>Most of the 4.3 GW Ember counts beyond EWA's figure</td><td>Power Stations 1 to 5. Block 4 (681 MW) added December 2024</td></tr>
+  <tr><td><strong>GCC link, Ghunan (Saudi Arabia) to Al-Jasra</strong></td><td>220 kV at Al-Jasra, in service since 2009</td><td>Overhead line and two 50 km submarine cables. Move to 400 kV planned</td></tr>
+  <tr><td><strong>Eastern Province solar (Saudi Arabia)</strong></td><td>Up to 2.8 GW with storage, planned</td><td>ACWA Power and Bapco Energies, December 2025. Route to Bahrain not published</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">GCC Interconnection <span class="trade-badge">Active</span></div>
+      <p class="trade-body">Bahrain joined the GCC Interconnection Authority (GCCIA) grid in December 2009, with Saudi Arabia, Kuwait and Qatar. The link provides emergency reserve and bilateral trade; Ember records net imports of 0.49 TWh in 2024, 1.3% of demand.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Gas supply and LNG <span class="trade-badge trade-badge-grey">Fuel</span></div>
+      <p class="trade-body">All plants burn gas, mostly from the Awali field, where total gas output fell 9% in 2025. The Bahrain LNG terminal at Hidd, part-owned by Bapco Energies, received eight cargoes in 2025 and one in 2026; its floating storage unit left in July 2026 after the war reduced industrial demand.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Saudi Arabia: solar imports <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">In December 2025 ACWA Power and Bapco Energies agreed to develop up to 2.8 GW of solar with battery storage in Saudi Arabia's Eastern Province, all of it for Bapco Energies' load centre in Bahrain. No transmission route, capacity or date had been published by December 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EWA, set up by a 2007 decree under the Minister of Electricity and Water Affairs, is the single buyer: it buys IWPP output under long-term power and water purchase agreements, owns the transmission and distribution networks, dispatches from its Hidd control centre and bills customers. There is no independent regulator, and the government sets tariffs. ACWA Power holds 60% of Al Dur 2 and, since buying Engie's stakes in December 2025, 45% of Al Dur 1 and Al Ezzel and 30% of Al Hidd. Alba generates its own power, and the state-owned Bapco Energies produces the gas.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Electricity and Water Affairs</strong></td><td>Sector policy, oversight of EWA</td><td>Government</td></tr>
+  <tr><td><strong>Cabinet</strong></td><td>Tariffs and subsidies</td><td>Government</td></tr>
+  <tr><td><strong>EWA</strong></td><td>Single buyer, transmission, distribution, dispatch, billing. Tenders IWPPs and solar IPPs</td><td>State authority (2007 decree)</td></tr>
+  <tr><td><strong>ACWA Power</strong></td><td>Al Dur 2 (60%), Al Dur 1 and Al Ezzel (45%), Al Hidd (30%). Lowest bidder for Sitra IWPP</td><td>Listed Saudi company</td></tr>
+  <tr><td><strong>Mitsui, Almoayyed</strong></td><td>Al Dur 2 (30% and 10%)</td><td>Private (Japan, Bahrain)</td></tr>
+  <tr><td><strong>Alba</strong></td><td>Smelter with captive gas plants</td><td>Listed, Mumtalakat 69%</td></tr>
+  <tr><td><strong>Bapco Energies</strong></td><td>Gas, Sitra refinery, stake in Bahrain LNG, Saudi solar project</td><td>State-owned</td></tr>
+  <tr><td><strong>GCCIA</strong></td><td>Regional grid, link to Al-Jasra</td><td>Six GCC states</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Bahraini electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, tariffs, law, proposed regulator -->
+<rect x="20"  y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="115" y="34" text-anchor="middle" dominant-baseline="central">Ministry</text>
+<text class="ns" x="115" y="54" text-anchor="middle" dominant-baseline="central">Electricity &amp; Water Affairs</text>
+<rect x="230" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="315" y="34" text-anchor="middle" dominant-baseline="central">Cabinet</text>
+<text class="ns" x="315" y="54" text-anchor="middle" dominant-baseline="central">Tariffs, subsidies</text>
+<rect x="420" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="505" y="34" text-anchor="middle" dominant-baseline="central">Parliament</text>
+<text class="ns" x="505" y="54" text-anchor="middle" dominant-baseline="central">Draft sector law, 2025</text>
+<rect x="620" y="18" width="190" height="52" rx="8" fill="#5B3FA0" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text class="nt" x="715" y="34" text-anchor="middle" dominant-baseline="central">EWRA (proposed)</text>
+<text class="ns" x="715" y="54" text-anchor="middle" dominant-baseline="central">Regulator in draft law</text>
+<line x1="590" y1="44" x2="618" y2="44" class="arrd"/>
+
+<!-- mandate arrows (dashed down) -->
+<path d="M190 70 L190 96 L260 96 L260 118" class="arrd"/>
+<text class="lbl" x="268" y="112">oversees EWA</text>
+<path d="M380 70 L380 100 L600 100 L600 118" class="arrd"/>
+<text class="lbl" x="490" y="94" text-anchor="middle">sets tariffs</text>
+<line x1="680" y1="70" x2="680" y2="118" class="arrd"/>
+<text class="lbl" x="687" y="100">would regulate</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">IWPPs</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ACWA Power, Mitsui,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Almoayyed, others</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EWA single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs, 21.7 fils/kWh</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EWA grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">400/220/66 kV</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Control centre, Hidd</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EWA distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Metering, billing</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">19.0 TWh (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Peak 4,017 MW (2025)</text>
+
+<!-- ROW 3: IWPP plants -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Al Dur 1, 2</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">2,720 MW</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">ACWA 45%, 60%</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Al Ezzel</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">940 MW</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">ACWA 45%</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Al Hidd</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">930 MW</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">ACWA 30%</text>
+
+<!-- ROW 3: gas supplier, regional grid, Alba -->
+<rect x="360" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="435" y="258" text-anchor="middle" dominant-baseline="central">Bapco Energies</text>
+<text class="ns" x="435" y="274" text-anchor="middle" dominant-baseline="central">Gas, LNG terminal</text>
+<text class="ns" x="435" y="290" text-anchor="middle" dominant-baseline="central">Saudi solar JDA</text>
+<line x1="360" y1="276" x2="338" y2="276" class="arr"/>
+<text class="lbl" x="348" y="268" text-anchor="middle">gas</text>
+<rect x="540" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="615" y="258" text-anchor="middle" dominant-baseline="central">GCCIA</text>
+<text class="ns" x="615" y="274" text-anchor="middle" dominant-baseline="central">Link to Saudi Arabia</text>
+<text class="ns" x="615" y="290" text-anchor="middle" dominant-baseline="central">Net imports 0.49 TWh</text>
+<path d="M570 240 L570 214 L480 214 L480 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="577" y="229">exchange</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Alba (captive)</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Power Stations 1–5</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">1.62 Mt aluminium (2024)</text>
+<line x1="810" y1="240" x2="810" y2="192" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text class="lbl" x="817" y="220">largest user</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator (proposed)</text>
+<rect x="285" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="299" y="349">Grid / single buyer</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="439" y="349">Generation</text>
+<rect x="515" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="529" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / gas</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">mandate / regulation</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Bahraini electricity sector. Plant capacities and stakes from ACWA Power (2025) and MEED (2024). EWRA would be created by the draft law and does not yet exist.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 War and industrial demand (2026)</h3>
+<p>Alba declared force majeure on 4 March 2026 and on 15 March began shutting reduction lines 1 to 3, about 19% of its 1.62 million tonne capacity, citing disrupted shipping through the Strait of Hormuz. Its production fell 41% to 709,395 tonnes in the first nine months of 2026, though third-quarter output recovered to 214,192 tonnes from 155,469 in the second quarter. Bapco Energies declared force majeure on 9 March after an Iranian drone attack damaged the Sitra refinery, which in November 2026 was still weeks from full capacity. Lower industrial use cut gas demand, and Bapco Energies has said LNG imports may resume in 2027.</p>
+
+<h3>4.2 Draft sector law and subsidies</h3>
+<p>The 88-article Electricity and Water Sector Regulation Law, sent to Parliament in October 2025, would dissolve EWA, create an Electricity and Water Regulatory Authority (EWRA) with tariff powers and a National Electricity and Water Company, and repeal the 1996 Electricity and Water Law. EWA says the plan does not involve privatisation; the bill was still before Parliament in October 2026, when an EWA worker said 700 jobs were at risk. EWA buys power at 21.7 fils/kWh on average and spends 7.5 fils/kWh on distribution (2025), against 3 to 16 fils in the first three citizen bands, and its subsidies cost BD161 million in 2023. The IMF, which put government debt at 145% of GDP in 2025, has urged full implementation of energy and utility price reforms.</p>
+
+<h3>4.3 New gas and solar capacity</h3>
+<p>Financial bids for the Sitra IWPP, a build-own-operate plant of about 1,200 MW and 30 million imperial gallons of water a day, opened in September 2026. ACWA Power offered the lowest first-year power tariff, BD17.1652/MWh (US$45.65), against BD17.4819 from TAQA, and the plant is due in 2029. The 2017 National Renewable Energy Action Plan set 255 MW of renewables by 2025 and 10% by 2035, a 2035 goal since raised to 20%. EWA's 100 MW Al Dur solar plant was due in the third quarter of 2026, and the 100 MW Bilaj Al Jazayer solar IPP was re-tendered with bids due on 20 December 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 99.7% of Bahrain's 38.0 TWh in 2024, about half of it outside the EWA grid, mainly in Alba's captive plants.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>EWA is the single buyer and network owner, and ACWA Power, which bought Engie's stakes in December 2025, holds the largest shares in the IWPPs.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Non-associated gas output fell 12% in 2025, and LNG imports fell from eight cargoes in 2025 to one in 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The war that began in February 2026 damaged the Sitra refinery and cut Alba's output by 41% in the first nine months of 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A draft law before Parliament since October 2025 would replace EWA with a regulator and a national utility.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Kingdom of Bahrain: IMF Executive Board Concludes 2025 Article IV Consultation, Press Release No. 26/023 (2026) &nbsp;·&nbsp; Electricity and Water Authority, The Electricity Network (2025) &nbsp;·&nbsp; Electricity and Water Authority, Tariff (2026) &nbsp;·&nbsp; GCC Interconnection Authority, Our Existing Network (2026) &nbsp;·&nbsp; ACWA Power, ACWA Power completes acquisition of major power and water desalination assets in Bahrain (2025) &nbsp;·&nbsp; Mitsubishi Power, Completion of Alba's Power Station 5 Block 4 combined cycle power plant project (2025) &nbsp;·&nbsp; Daily Tribune, Bahrain sees 14.8% rise in electricity consumption over past decade (2025) &nbsp;·&nbsp; Daily Tribune, Private power saves Bahrain BD99 million (2025) &nbsp;·&nbsp; Daily Tribune, Bahrain builds power backbone (2025) &nbsp;·&nbsp; Daily Tribune, Bahrain elevates infrastructure to new heights (2025) &nbsp;·&nbsp; Daily Tribune, Bahrain Government announces electricity and water tariff updates for 2026 (2025) &nbsp;·&nbsp; Daily Tribune, Solar output tops 230 GWh (2026) &nbsp;·&nbsp; Daily Tribune, Renewable energy projects in Bahrain reach 500MW (2026) &nbsp;·&nbsp; Gulf Daily News, Landmark utilities sector legislation in Parliament (2025) &nbsp;·&nbsp; The National, Acwa Power and Bapco to build 2.8GW solar plant for Bahrain (2025) &nbsp;·&nbsp; The National, Bahrain's Alba to cut 19% of aluminium production capacity amid Hormuz disruption (2026) &nbsp;·&nbsp; Argus Media, Bahrain's Bapco issues force majeure after refinery hit (2026) &nbsp;·&nbsp; Argus Media, Bahrain may resume LNG imports in 2027: Bapco (2026) &nbsp;·&nbsp; EnterpriseAM, The paradox behind Bahrain's shrinking LNG imports and persistent gas deficit (2026) &nbsp;·&nbsp; Daily Tribune, Alba discloses financial results for third quarter and 9 months (2026) &nbsp;·&nbsp; MEED, First-year tariffs emerge for Bahrain's Sitra IWPP (2026) &nbsp;·&nbsp; MEED, Developer refinances Al Dur 2 (2024) &nbsp;·&nbsp; Gulf News, Summer: Bahrain records its highest-ever electricity consumption rate (2023) &nbsp;·&nbsp; PV Tech, Bahrain has begun building 100MW Al Dur solar PV project (2025) &nbsp;·&nbsp; Saudi Gulf Projects, Bahrain re-tenders 100 MW Bilaj Al Jazayer solar IPP (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (CCGT + OCGT)', 'Solar PV (nascent)', 'Wind (nascent)'],
-    datasets: [{ data: [4931, 57, 12], backgroundColor: ['#C85020','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/BHR.json)
+legend('leg1',['Gas','Solar'],['#9A7040','#FFD700']);
+const L1=['Gas','Solar'];
+const C1=['#9A7040','#FFD700'];
+const D1=[9280,70];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[37850,100];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[28480,28510,29220,29540,33090,33360,33870,35600,37380,37850];
+const solar=[10,10,10,10,20,20,40,80,90,100];
+const dem=[28480,28500,29270,29750,33190,33160,33930,35710,37950,38440];
+legend('leg3',['Gas','Solar','Demand'],['#9A7040','#FFD700','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: EWA grid consumption by sector, 2024, GWh (Daily Tribune, June 2025)
+const L4=['Residential','Commercial','Industrial','Agriculture'];
+const C4=['#1B3A5C','#2E75B6','#EF9F27','#8A94A6'];
+const D4=[9321,6211,3427,50];
+const T4=D4.reduce((a,b)=>a+b,0);
+legend('leg4',L4,C4);
+new Chart(document.getElementById('c4'),{type:'doughnut',data:{labels:L4,datasets:[{data:D4,backgroundColor:C4,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T4).toFixed(1)}%)`}}}}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Belgium Electricity Sector — Briefing Note</title>
+<title>Belgium Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,115 +40,374 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
 </style>
-</head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Belgium</div>
-    <div class="doc-sub">~25 GW installed · Nuclear ~50% of generation · 4 GW nuclear → target 8 GW · Offshore 2.26 GW → 8 GW by 2040 · Nuclear ban repealed May 2025 · Nationalisation plan 2026 · Elia TSO · Princess Elisabeth Zone</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~25 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~50%</div><div class="kpi-lbl">Nuclear share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">2.26 GW</div><div class="kpi-lbl">Offshore wind operational (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">8 GW</div><div class="kpi-lbl">Nuclear target (from 4 GW today)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Belgian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">26.9 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">66.9 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">36%</div><div class="kpi-lbl">Nuclear share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">13.4 TWh</div><div class="kpi-lbl">Net imports (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Belgium's electricity system is anchored by <strong>nuclear power at roughly 50% of generation</strong> — from seven reactors at Doel (Antwerp) and Tihange (Liège) operated by Engie/Electrabel. After years of political debate over a nuclear phase-out, Belgium has definitively reversed course: <strong>parliament repealed the 2003 nuclear ban law in May 2025</strong>, and the government signed a letter of intent to nationalise the Belgian nuclear sector in <strong>April 2026</strong>, targeting an expansion from 4 GW to <strong>8 GW</strong> of nuclear capacity. The offshore wind fleet (2.26 GW, 399 turbines) provides ~10% of electricity. Belgium is a strongly interconnected market — Elia's grid connects to France, Netherlands, Germany, Luxembourg, and the UK (Nemo Link), making Belgium a critical European electricity transit hub.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9B59B6"></span>Nuclear (Doel + Tihange)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore + offshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / CHP</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~50%</div>
-            <div class="chart-center-lbl">nuclear share</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Elia; World Nuclear Association; Norton Rose Fulbright; Climact; Wikipedia Belgium electricity</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Elia — TSO and European grid key node</strong>Belgian TSO; 51% public, 49% private; operates 19,500 km of high-voltage grid; interconnects with France, Netherlands, Germany, Luxembourg, UK (Nemo Link 1,000 MW); European Centre for Infrastructure Studies based in Brussels; facilitates Belgium's role as transit country</div>
-        <div class="stat-item"><strong>Nuclear: 4 GW today → nationalisation + 8 GW target</strong>7 reactors (Doel 1–4, Tihange 1–3); Doel 4 and Tihange 3 extended to 2035; government signed April 2026 letter of intent to acquire Engie nuclear assets; plan to double capacity via new units (APR-1400 or SMR); ban law repealed May 2025</div>
-        <div class="stat-item"><strong>Princess Elisabeth Zone: 3.15–3.5 GW offshore</strong>New offshore wind zone in Belgian North Sea; 50 km² beyond existing wind farms; tender expected 2025-26; will push total Belgian offshore to ~5.5 GW; zone designed for direct DC coupling to shore and potentially to Norway/UK</div>
-        <div class="stat-item"><strong>Nemo Link: 1,000 MW Belgium–UK HVDC</strong>Operational since 2019; connects Zeebrugge to Canterbury; enables Belgian nuclear output to serve UK demand and UK offshore wind to serve Belgian market during high-generation periods; part of broader EU–UK electricity market coupling discussion post-Brexit</div>
-        <div class="stat-item"><strong>CRM (Capacity Remuneration Mechanism)</strong>Belgian auction system to secure supply adequacy; pays generators (including existing nuclear) for capacity availability; designed to address the nuclear phase-out gap; now repurposed to incentivise nuclear life extension and new investment; EC state aid approved</div>
-      </div>
+<h2>1. Energy context</h2>
+<p>Belgium has about 11.8 million people, a large chemical industry around the port of Antwerp-Bruges, and no fossil fuel production since its last coal mine closed in 1992. Seven reactors at Doel and Tihange, commissioned between 1975 and 1985, supplied about half of its electricity for four decades. A 2003 law set the closure of all seven by 2025, and five closed between September 2022 and November 2025. Solar, wind and imports filled the gap, and Belgium has been a net importer since 2023. The government formed in February 2025 repealed the phase-out law and opened talks to buy Engie's Belgian nuclear business.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">26.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>The Nuclear U-Turn: From Phase-Out to Nationalisation</h2>
-    <p>Belgium's nuclear policy reversal is one of Europe's most dramatic energy policy stories of the decade:</p>
-    <ul>
-      <li><strong>2003:</strong> Belgium passes law requiring nuclear phase-out by 2025 — all reactors to close, no new construction permitted.</li>
-      <li><strong>2022:</strong> Russia invades Ukraine; European energy crisis. Belgium announces Doel 4 and Tihange 3 will be extended 10 years to 2035 — first breach of the phase-out law.</li>
-      <li><strong>May 2025:</strong> Belgian parliament votes by large majority to repeal the 2003 nuclear ban law entirely. New nuclear construction is again legal.</li>
-      <li><strong>April 2026:</strong> Government signs letter of intent with Engie/Electrabel to acquire all nuclear assets — effectively nationalising the Belgian nuclear sector. Rationale: the state needs to control long-term nuclear investment decisions; private operators cannot take 60-year investment horizons commercially.</li>
-      <li><strong>Target:</strong> Double nuclear capacity from 4 GW to 8 GW through new units (design under evaluation) + SMR potential. Timeline: 2035–2040 for first new units optimistically.</li>
-    </ul>
-
-    <div class="callout">
-      Belgium's nationalisation of its nuclear fleet is the most significant European energy policy development of 2026 — and signals a broader truth: the clean energy transition cannot be delivered entirely by private capital with commercial time horizons. Nuclear's 60–80 year asset life, 15–20 year construction timeline, and exposure to political risk make it fundamentally incompatible with private financing on commercial terms. Belgium, like France (EDF), Finland (TVO as cooperative), and the UK (RAB model for Hinkley), has concluded that the state must own or guarantee nuclear to make it bankable. This is a structural lesson for any country planning new nuclear.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Belgium's nuclear reversal — from legislated phase-out in 2003 to nationalisation and capacity doubling in 2026 — is the most complete example of how energy security crises override long-standing political commitments to nuclear exit.</strong> The 2022 Ukraine shock compressed two decades of gradual policy evolution into two years of emergency decisions. What was politically impossible in 2021 (new nuclear) became the official state strategy by 2026. The lesson: nuclear policy reversals happen fast under crisis conditions, but delivery timelines (15+ years for new capacity) remain immune to political urgency.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Belgium's strategic position as Europe's electricity transit hub — interconnected to France, Netherlands, Germany, Luxembourg, and the UK — makes its supply adequacy a European problem, not just a Belgian one.</strong> During periods of French nuclear outage (which were severe in 2022), Belgium provided import cover. During Belgian nuclear maintenance seasons, France and Germany supply Belgium. Elia's cross-border flows run continuously in both directions across 5 borders. Any Belgian capacity shortfall (nuclear outage, delayed new build) propagates into neighbouring markets — making Belgium's nuclear investment decisions of European systemic importance.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Princess Elisabeth offshore zone (3.15–3.5 GW) represents Belgium's largest single RE development and its first step toward an offshore wind capacity that could eventually match nuclear in contribution.</strong> Belgium's North Sea zone is small compared to the UK or Denmark, but the Elisabeth zone is being designed with next-generation specifications: direct DC coupling, potential hybrid interconnection to Norway, and integration with hydrogen production. If fully realised, it pushes Belgian offshore to ~5.5 GW — covering ~15–20% of national consumption from offshore alone.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Belgium's capacity market (CRM) has become a model that other European countries are adopting — and demonstrates that energy-only markets cannot guarantee supply adequacy in systems with high variable RE shares.</strong> As dispatchable generators (nuclear, gas) cannot earn adequate revenues from volatile spot prices alone in high-RE systems, capacity payments become necessary to maintain the firm capacity that balances the system. Belgium introduced this mechanism in 2021; France, Germany, Poland, and others have followed or are following. The design details (auction structure, capacity testing, cross-border participation) are the critical policy challenge.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Belgium's plan to expand nuclear from 4 GW to 8 GW faces the same fundamental challenge as all new nuclear in Europe: who bears the construction risk and cost overrun exposure?</strong> The nationalisation decision is an implicit answer — the Belgian state will bear it. But the capital required (~€15–20B for new units) competes with offshore wind, grid investment, and social spending. Belgium's debt-to-GDP ratio (above 100%) limits fiscal headroom. The practical question is not whether Belgium will nationalise nuclear but whether it can finance 8 GW of nuclear without crowding out other transition investments or straining sovereign creditworthiness.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      World Nuclear Association — Nuclear Power in Belgium ·
-      Norton Rose Fulbright — Global Offshore Wind: Belgium ·
-      Climact — Belgium's nuclear shift: what does it mean? ·
-      Elia — Belgian electricity market monitoring reports ·
-      Lexology — Belgian energy policy 2025 (Federal, Flemish, Walloon) ·
-      NES 2024 — Belgian Energy Transition</div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">66.9</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Pumped storage is not included. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Nuclear (7.7% of capacity, 36.0% of generation in 2025): Doel 4 and Tihange 3, about 1 GW each. Doel 3 closed in 2022, Tihange 2 in 2023, and Doel 1, Tihange 1 and Doel 2 in 2025.</li>
+  <li>Gas (27.0% of capacity, 19.5% of generation): mostly combined-cycle plants. Engie's 875 MW Flémalle unit has run since 31 October 2025.</li>
+  <li>Wind (21.7%, 20.0%): 2,262 MW offshore in nine North Sea farms, which delivered 6.6 TWh in 2025, and about 3.6 GW onshore.</li>
+  <li>Solar (38.6%, 15.6%): 10.4 GW, with output up 22% on 2024.</li>
+  <li>Bioenergy (7.4% of generation), waste and hydro make up the rest. Engie's Coo-Trois-Ponts pumped-storage plant is not in these figures.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Demand fell after the 2022 price shock, and Elia put 2025 consumption at 80.1 TWh. Wholesale prices were negative in 6.1% of hours in 2025. Elia expects consumption could double by 2050 as heating, transport and industry electrify. World Bank data show that the whole population had access to electricity in 2024.</p>
+<div class="callout"><strong>Tariffs (H2 2025):</strong> Eurostat put the household price at €0.35/kWh including taxes, the third-highest in the EU after Ireland and Germany, against an EU average of €0.29/kWh. CREG sets transmission tariffs and the regional regulators set distribution tariffs.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Elia operates about 8,800 km of lines and cables from 30 kV to 380 kV. Belgium lies between the French, Dutch, German and British markets, so its borders carry transit flows as well as its own imports.</p>
+<table>
+  <tr><th>Border</th><th>Main links</th><th>Capacity and status</th></tr>
+  <tr><td><strong>France</strong></td><td>Avelgem–Avelin and other 380 kV and 220 kV AC lines</td><td>Avelgem–Avelin reconductored in 2022, raising its capacity from 3 GW to 6 GW</td></tr>
+  <tr><td><strong>Netherlands</strong></td><td>380 kV AC lines from Zandvliet (Antwerp) and Van Eyck (Limburg)</td><td>380 kV loop around the port of Antwerp completed in November 2020 (Brabo II)</td></tr>
+  <tr><td><strong>Germany</strong></td><td>ALEGrO HVDC, Lixhe–Oberzier, 90 km underground</td><td>1,000 MW, in service since November 2020</td></tr>
+  <tr><td><strong>United Kingdom</strong></td><td>Nemo Link HVDC, Zeebrugge–Richborough, subsea</td><td>1,000 MW, in service since January 2019</td></tr>
+  <tr><td><strong>United Kingdom (planned)</strong></td><td>Nautilus hybrid HVDC via Princess Elisabeth Island</td><td>1,400 MW, target 2032</td></tr>
+  <tr><td><strong>Denmark (planned)</strong></td><td>TritonLink hybrid HVDC with Energinet</td><td>Under development</td></tr>
+</table>
+<p class="fig-caption">Sources: Elia and RTE (2022), Elia and Amprion (2020), Elia (2024, 2025), Ofgem interconnector register (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Cross-border physical flows by border, 2015–2024 (GWh; imports above zero, exports below)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Physical imports and exports on Belgium's borders and net imports, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">SDAC · SIDC</span></div>
+      <p class="trade-body">Belgium, France and the Netherlands coupled their day-ahead markets in November 2006. Coupling extended to Central Western Europe in November 2010, moved to flow-based capacity calculation in May 2015 and to the larger Core region on 8 June 2022.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">France and the Netherlands <span class="trade-badge">Main imports</span></div>
+      <p class="trade-body">In 2024 Belgium imported 14.5 TWh from France and 7.7 TWh from the Netherlands. With both remaining reactors offline for most of 2026, net imports from 1 January to 7 December exceeded 23 TWh, against a previous record of nearly 21 TWh in 2015.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United Kingdom and Germany <span class="trade-badge trade-badge-grey">HVDC links</span></div>
+      <p class="trade-body">Exports went mainly through the two HVDC links in 2024: 5.2 TWh to the United Kingdom and 5.3 TWh to Germany. Since the United Kingdom left the EU market at the end of 2020, Nemo Link capacity has been sold in explicit day-ahead auctions.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Powers are split between the federal government (nuclear, offshore wind, transmission above 70 kV, wholesale market) and the three regions (distribution, onshore renewables, energy efficiency), each with its own regulator. Retail supply has been open to competition since 2003 in Flanders and 2007 in Wallonia and Brussels. Power is traded bilaterally and on the day-ahead and intraday markets of EPEX SPOT and Nord Pool, and Elia runs balancing and the capacity remuneration mechanism (CRM). Municipal companies run distribution: Fluvius in Flanders, ORES and RESA in Wallonia and Sibelga in Brussels.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Federal Minister of Energy</strong></td><td>Nuclear policy, CRM volumes, offshore tenders (with FPS Economy)</td><td>Federal government</td></tr>
+  <tr><td><strong>Regional governments</strong></td><td>Distribution rules, onshore renewables, energy efficiency</td><td>Flanders, Wallonia, Brussels-Capital</td></tr>
+  <tr><td><strong>CREG</strong></td><td>Federal regulator: transmission tariffs, wholesale market</td><td>Independent federal body</td></tr>
+  <tr><td><strong>VREG, CWaPE, Brugel</strong></td><td>Regional regulators: distribution tariffs, retail market</td><td>Regional bodies</td></tr>
+  <tr><td><strong>Elia Transmission Belgium</strong></td><td>TSO: 30–380 kV grid, balancing, CRM auctions, offshore grid</td><td>Elia Group, listed; NextGrid Holding (Publi-T, Fluxys) 44.75%</td></tr>
+  <tr><td><strong>EPEX SPOT, Nord Pool</strong></td><td>Day-ahead and intraday markets</td><td>EEX and Euronext groups</td></tr>
+  <tr><td><strong>Electrabel</strong></td><td>Doel 4, Tihange 3, gas plants, Coo pumped storage, closed reactors</td><td>Engie; Doel 4 and Tihange 3 in a 50:50 venture with the state</td></tr>
+  <tr><td><strong>Luminus</strong></td><td>Gas plants, onshore wind, supply</td><td>EDF group majority</td></tr>
+  <tr><td><strong>Offshore wind owners</strong></td><td>Nine farms, 2,262 MW</td><td>Private consortia</td></tr>
+  <tr><td><strong>Fluvius, ORES, RESA, Sibelga</strong></td><td>Distribution system operators</td><td>Municipal</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, market coupling rules, regulatory oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 480" role="img">
+<title>Belgian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulators and EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Energy Minister</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Federal · FPS Economy</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">CREG</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Federal regulator</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU codes and oversight</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">VREG·CWaPE·Brugel</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Regional regulators</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">Regional governments</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">Flanders, Wallonia, Brussels</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">CRM, tenders</text>
+<line x1="250" y1="70" x2="250" y2="118" class="arrd"/>
+<text class="lbl" x="243" y="106" text-anchor="end">regulates</text>
+<path d="M310 70 L310 96 L410 96 L410 118" class="arrd"/>
+<text class="lbl" x="360" y="90" text-anchor="middle">tariffs</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<text class="lbl" x="477" y="90">network codes</text>
+<line x1="610" y1="70" x2="610" y2="118" class="arrd"/>
+<text class="lbl" x="603" y="108" text-anchor="end">DSO tariffs</text>
+<path d="M760 70 L760 96 L670 96 L670 118" class="arrd"/>
+<text class="lbl" x="767" y="90">regional rules</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">nuclear, gas, wind,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">solar prosumers</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Power exchanges</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">EPEX SPOT, Nord Pool</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">day-ahead, intraday</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Elia</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 30–380 kV</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">balancing, CRM</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Fluvius, ORES,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">RESA, Sibelga</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">households, industry</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">free choice of supplier</text>
+
+<!-- ROW 3: main generators -->
+<path d="M95 190 L95 226 M75 226 L311 226 M75 226 L75 238 M193 226 L193 238 M311 226 L311 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">Electrabel</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">Engie group</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">nuclear, gas, Coo</text>
+<rect x="138" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="193" y="258" text-anchor="middle" dominant-baseline="central">Luminus</text>
+<text class="ns" x="193" y="274" text-anchor="middle" dominant-baseline="central">EDF group</text>
+<text class="ns" x="193" y="290" text-anchor="middle" dominant-baseline="central">gas, onshore wind</text>
+<rect x="256" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="311" y="258" text-anchor="middle" dominant-baseline="central">Offshore wind</text>
+<text class="ns" x="311" y="274" text-anchor="middle" dominant-baseline="central">nine farms</text>
+<text class="ns" x="311" y="290" text-anchor="middle" dominant-baseline="central">2,262 MW</text>
+
+<!-- ROW 3: Elia owner, neighbouring TSOs, suppliers -->
+<rect x="395" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="258" text-anchor="middle" dominant-baseline="central">NextGrid Holding</text>
+<text class="ns" x="470" y="274" text-anchor="middle" dominant-baseline="central">Publi-T, Fluxys</text>
+<text class="ns" x="470" y="290" text-anchor="middle" dominant-baseline="central">44.75% of Elia Group</text>
+<line x1="470" y1="240" x2="470" y2="192" class="arrd"/>
+<rect x="570" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="645" y="258" text-anchor="middle" dominant-baseline="central">Neighbour TSOs</text>
+<text class="ns" x="645" y="274" text-anchor="middle" dominant-baseline="central">RTE, TenneT, Amprion,</text>
+<text class="ns" x="645" y="290" text-anchor="middle" dominant-baseline="central">National Grid (Nemo)</text>
+<path d="M620 240 L620 212 L500 212 L500 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="560" y="206" text-anchor="middle">cross-border flows</text>
+<rect x="745" y="240" width="155" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="822" y="258" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="822" y="274" text-anchor="middle" dominant-baseline="central">Engie, Luminus,</text>
+<text class="ns" x="822" y="290" text-anchor="middle" dominant-baseline="central">TotalEnergies, others</text>
+<line x1="822" y1="240" x2="822" y2="192" class="arr"/>
+
+<!-- ROW 4: the state as nuclear shareholder -->
+<rect x="20"  y="345" width="200" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="120" y="361" text-anchor="middle" dominant-baseline="central">Belgian state</text>
+<text class="ns" x="120" y="377" text-anchor="middle" dominant-baseline="central">50% of Doel 4 and Tihange 3</text>
+<text class="ns" x="120" y="392" text-anchor="middle" dominant-baseline="central">talks to buy Engie's nuclear</text>
+<line x1="75" y1="345" x2="75" y2="314" class="arrd"/>
+<text class="lbl" x="82" y="333">stake, 2026 talks</text>
+
+<!-- Legend -->
+<rect x="20"  y="428" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="437">Ministry / state</text>
+<rect x="135" y="428" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="437">Regulator</text>
+<rect x="220" y="428" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="437">Grid / TSO</text>
+<rect x="310" y="428" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="324" y="437">Market / consumers</text>
+<rect x="445" y="428" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="459" y="437">Generation</text>
+<rect x="535" y="428" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="549" y="437">Distribution</text>
+<line x1="20"  y1="456" x2="42"  y2="456" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="460">power / money</text>
+<line x1="160" y1="456" x2="182" y2="456" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="460">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Belgian electricity sector. Federal and regional bodies share energy powers. Sources: Elia Group shareholder structure (2026), Engie (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Nuclear phase-out and its reversal</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Nuclear capacity (MW, line) and generation (GWh, bars), 2015–2025</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Nuclear capacity and generation, 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Agreements signed with Engie in 2023 extended Doel 4 and Tihange 3 to 2035, placed them in a venture owned equally by the state and Engie, and moved Engie's nuclear waste liabilities to the state for a fixed €15 billion. Parliament repealed the 2003 phase-out law on 15 May 2025 by 102 votes to 8, and the coalition agreement targets 4 GW of nuclear capacity. On 30 April 2026 the state, Engie and Electrabel signed a letter of intent on the state buying all of Engie's Belgian nuclear activities, including staff and decommissioning liabilities, and dismantling of the closed units was suspended. The target date for heads of terms moved from 1 October to 4 November and then to 12 December 2026, with the parties citing differences on valuation. Doel 4 and Tihange 3 were offline from April to early November 2026 for life-extension work, and similar outages are planned in 2027 and 2028.</p>
+
+<h3>4.2 Adequacy and the capacity mechanism</h3>
+<p>The CRM, approved by the European Commission in August 2021, pays plants, batteries and demand response for available capacity through auctions that Elia runs one to four years ahead. The first auction, in October 2021, selected two new Engie gas plants. Vilvoorde was dropped for lack of a building permit, and Flémalle (875 MW) entered service on 31 October 2025. In 2026 no new capacity was needed for 2027–28, while 1.6 GW was contracted for 2028–29 and 0.8 GW for 2030–31, including about 0.5 GW of new batteries in each. On 7 December 2026 Elia paid balancing prices of up to €14,400/MWh after a French demand forecast error.</p>
+
+<h3>4.3 Offshore wind and the Princess Elisabeth Zone</h3>
+<p>The first offshore zone has been complete since December 2020, and its farms met 8.2% of consumption in 2025. The Princess Elisabeth Zone is planned for 3.5 GW in three lots (700 MW and two of 1,400 MW), connected through an artificial energy island that Elia is building and that is also to host Nautilus. In February 2025 Elia postponed the HVDC contracts for the island because of higher prices, delaying the project by about three years, while the AC connection for the first two lots continues. The tender for the first lot was stopped in 2025 over legal, technical and financial concerns. After the European Commission approved €2.04 billion of support in November 2026, it is to be relaunched on 21 December 2026 with five years for construction instead of four.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Nuclear produced 36% of Belgium's electricity in 2025, but only two of seven reactors remain open.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The phase-out law was repealed in May 2025, and the state is negotiating to buy Engie's Belgian nuclear activities, with heads of terms due by 12 December 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Net imports, mainly from France and the Netherlands, passed 23 TWh by early December 2026 while the two remaining reactors were offline for works.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Elia's capacity auctions brought the 875 MW Flémalle gas plant into service in 2025 and contracted about 0.5 GW of new batteries in each of two 2026 auctions.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Offshore wind has stayed at 2.26 GW since 2020, and the first Princess Elisabeth Zone tender is relaunched on 21 December 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Connaissance des Énergies, Une année électrique en Belgique : que faut-il retenir de 2025 ? (Elia data, 2025) &nbsp;·&nbsp; Belgian Offshore Platform, Wind farms in the Belgian North Sea can look back on a decent year for wind in 2025 (2026) &nbsp;·&nbsp; The Brussels Times, Belgium's electricity prices among highest in Europe (Eurostat data, 2026) &nbsp;·&nbsp; Elia and RTE, Avelgem–Avelin project launch (2022) &nbsp;·&nbsp; Elia and Amprion, ALEGrO inauguration (2020) &nbsp;·&nbsp; Elia, Nemo Link 5th anniversary (2024) &nbsp;·&nbsp; Elia, 380-kV loop around the port of Antwerp enters service (2020) &nbsp;·&nbsp; Ofgem, Electricity interconnectors (2026) &nbsp;·&nbsp; Joint Allocation Office, Nemo Link explicit day-ahead auctions (2020) &nbsp;·&nbsp; EPEX SPOT, CWE flow-based market coupling go-live (2015) &nbsp;·&nbsp; Elia Group, Shareholder structure (2026) &nbsp;·&nbsp; World Nuclear News, Belgian nuclear power plant negotiations extended (2026) &nbsp;·&nbsp; S&amp;P Global, Belgian parliament approves new nuclear capacity, life extensions (2025) &nbsp;·&nbsp; NucNet, Belgium's new government revives nuclear energy plans, aims for 4 GW capacity (2025) &nbsp;·&nbsp; The Brussels Times, Belgian electricity imports at record high due to nuclear power plant maintenance (2026) &nbsp;·&nbsp; Engie, Mission accomplished: Engie's Flémalle power plant is now ready to support the grid (2025) &nbsp;·&nbsp; Elia, CRM auction results (2025) &nbsp;·&nbsp; pv magazine, Batteries to dominate Belgium's capacity remuneration mechanism (2026) &nbsp;·&nbsp; Elia, Elia temporarily postpones signing HVDC contracts for Princess Elisabeth Island (2025) &nbsp;·&nbsp; The Brussels Times, North Sea wind plot tender to be relaunched on 21 December (2026) &nbsp;·&nbsp; offshoreWIND.biz, Belgium to relaunch first Princess Elisabeth offshore wind farm tender as EU Commission approves EUR 2.04 billion CfD scheme (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Nuclear (Doel + Tihange)', 'Wind (onshore + offshore)', 'Solar PV', 'Natural gas (CCGT)', 'Biomass / CHP'],
-    datasets: [{ data: [50, 18, 10, 15, 7], backgroundColor: ['#9B59B6','#6AB0DE','#FFD700','#C85020','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const fmt=v=>v.toLocaleString('en-GB');
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/BEL.json)
+legend('leg1',['Nuclear','Gas','Wind','Solar','Bioenergy','Oil &amp; other fossil','Hydro','Other renewables'],['#C8A8F0','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#1E9AF5','#D4A820']);
+const L1=['Nuclear','Gas','Wind','Solar','Bioenergy','Oil & other fossil','Hydro','Other renewables'];
+const C1=['#C8A8F0','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#1E9AF5','#D4A820'];
+const D1=[2080,7260,5850,10400,520,500,110,210];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Nuclear','Gas','Wind','Solar','Bioenergy','Oil & other fossil','Hydro'];
+const C2=['#C8A8F0','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#1E9AF5'];
+const D2=[24110,13040,13390,10460,4980,410,490];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Nuclear':[26100,43520,42230,28600,43520,34430,50330,43880,32930,31250,24110],
+  'Gas':[22020,22070,23020,23990,25540,26780,22520,21950,18300,14170,13040],
+  'Coal':[2070,390,0,0,0,0,0,0,0,0,0],
+  'Oil & other fossil':[3800,4080,4290,4120,4180,3630,3800,4070,3440,3810,410],
+  'Wind':[5570,5420,6520,7570,9750,12810,12000,12350,15440,13870,13390],
+  'Solar':[3060,3100,3310,3900,4250,5110,5620,6880,7830,8560,10460],
+  'Bioenergy':[5490,5360,5700,5400,5150,5260,4710,4930,3790,3610,4980],
+  'Hydro':[320,370,270,290,300,270,420,270,400,550,490]
+};
+const gcol={'Nuclear':'#C8A8F0','Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068','Wind':'#44DAEC','Solar':'#FFD700','Bioenergy':'#52C860','Hydro':'#1E9AF5'};
+const dem=[89430,90490,91360,91200,90840,87960,91520,86800,83770,86160,80280];
+legend('leg3',['Nuclear','Gas','Coal','Oil &amp; other fossil','Wind','Solar','Bioenergy','Hydro','Demand'],[...Object.values(gcol),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...Object.keys(gen).map(f=>({label:f,data:gen[f],backgroundColor:gcol[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by border, 2015-2024, GWh (public/data/trade/BEL.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const imp={
+  'France':[9376.2,3987.3,2912.5,10153.7,6012.8,4603.9,4384.5,850.0,7587.0,14546.3],
+  'Netherlands':[12707.8,8744.0,9645.0,10142.9,5426.8,6467.9,5310.6,6231.1,6214.4,7738.4],
+  'Germany':[0,0,37.0,145.4,93.7,398.1,2633.9,3337.7,2511.6,1770.4],
+  'United Kingdom':[0,0,0,1.6,126.1,485.0,135.7,2523.7,984.5,891.2]
+};
+const exp={
+  'France':[971.5,4396.5,4458.9,1562.4,3228.8,3808.0,6981.5,10697.1,4597.5,1986.7],
+  'Netherlands':[310.8,1794.9,1559.3,1133.2,4498.5,2442.5,3226.0,2601.9,2202.9,1704.0],
+  'Germany':[0,0,10.0,223.3,185.6,389.3,2683.4,2615.5,3550.6,5269.9],
+  'United Kingdom':[0,0,0,1.4,5484.7,5503.7,7155.9,3304.6,4079.7,5193.3]
+};
+const bcol={'France':'#2E75B6','Netherlands':'#E08A2E','Germany':'#1B3A5C','United Kingdom':'#0F7B72'};
+const net=tyrs.map((_,i)=>Math.round(Object.keys(imp).reduce((s,k)=>s+imp[k][i]-exp[k][i],0)));
+legend('leg4',[...Object.keys(bcol),'Net imports'],[...Object.values(bcol),'#C0392B'],[0,0,0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  ...Object.keys(imp).map(k=>({label:'Imports from '+k,data:imp[k].map(Math.round),backgroundColor:bcol[k],stack:'flows'})),
+  ...Object.keys(exp).map(k=>({label:'Exports to '+k,data:exp[k].map(v=>-Math.round(v)),backgroundColor:bcol[k]+'99',stack:'flows'})),
+  {label:'Net imports',data:net,type:'line',stack:'net',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(Math.abs(c.parsed.y))} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: Ember nuclear capacity (MW) and generation (GWh), 2015-2025
+const ncap=[5910,5910,5920,5920,5930,5940,5940,4940,3930,3930,2080];
+const ngen=gen['Nuclear'];
+legend('leg5',['Generation (GWh)','Capacity (MW)'],['#C8A8F0','#5B3FA0'],[0,1]);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Generation',data:ngen,backgroundColor:'#C8A8F0',yAxisID:'y'},
+  {label:'Capacity',data:ncap,type:'line',borderColor:'#5B3FA0',backgroundColor:'#5B3FA0',borderWidth:2,pointRadius:3,tension:0,fill:false,yAxisID:'y1'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} ${c.dataset.yAxisID==='y'?'GWh':'MW'}`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,position:'left',ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y1:{beginAtZero:true,position:'right',ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{display:false},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

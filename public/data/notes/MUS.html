@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mauritius Electricity Sector — Briefing Note</title>
+<title>Mauritius Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,97 +63,302 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — AIMS (Indian Ocean)</div>
-    <div class="doc-title">Mauritius</div>
-    <div class="doc-sub">~900 MW installed · Coal ~45% + oil/diesel ~28% + bagasse ~13% + solar ~12% + wind ~2% · CEB (Central Electricity Board, state) + IPPs (Omnicane, Terra, ENGIE) · 1.3 million people · Upper-middle income (GDP/capita ~US$12,000) · Committed to no new coal; 60% RE by 2030 · Bagasse from sugar cane: seasonal (Jul–Nov) firm RE · Rodrigues Island: 600 km cable (ADB, commissioning ~2026) · Tourism + financial services electricity quality requirements · Just transition challenge: coal plant workforce · Indian Ocean hub strategy</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~27%</div><div class="kpi-lbl">RE share 2024 (bagasse + solar + wind)</div></div>
-    <div class="kpi"><div class="kpi-val">60% RE</div><div class="kpi-lbl">Target by 2030 (from ~27% today)</div></div>
-    <div class="kpi"><div class="kpi-val">No new coal</div><div class="kpi-lbl">CEB committed; existing coal to phase out 2030-2035</div></div>
-    <div class="kpi"><div class="kpi-val">Rodrigues</div><div class="kpi-lbl">600 km submarine cable to outer island (ADB, ~2026)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Mauritian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">970 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">3.55 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">17.8%</div><div class="kpi-lbl">Renewable share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">568 MW</div><div class="kpi-lbl">Peak demand, main island (Feb 2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Mauritius — a volcanic island of 2,040 km² in the Indian Ocean with a population of approximately 1.3 million and a GDP per capita of approximately US$12,000 (upper middle income) — is the most economically developed Indian Ocean SIDS and one of Africa's most prosperous economies. Its electricity sector reflects this relative development: a grid that functions at near-European reliability standards (less than 30 minutes average annual outage), a mix of state utility (CEB) and independent power producers (IPPs), and a generation portfolio that uniquely includes significant bagasse-fired cogeneration from the sugar cane industry. However, Mauritius also has one of the least RE-diversified electricity mixes of any upper-middle-income island state: approximately 45% of electricity comes from coal (entirely imported), and the transition from coal to RE is the defining challenge of Mauritius's energy sector in the 2025-2035 period.</p>
-    <p>The <strong>Central Electricity Board (CEB)</strong> is the state transmission and distribution utility; generation is split between CEB's own plants and IPPs. Coal: CEB's St. Louis Power Station (~110 MW) and IPP coal plants (Nicolay Power Station, operated by Terragen Holdings) supply approximately 45% of generation from coal imported from South Africa and Mozambique. <strong>Bagasse</strong> (sugar cane fibre residue): three sugar group cogeneration plants — Omnicane (Les Mares, Savannah), Terra (CIPREL), and ALTEO (Beau Plan) — supply approximately 13% of national generation during the crushing season (July-November), providing firm seasonal RE. Solar PV: a feed-in tariff (FIT) programme launched 2015 has driven approximately 120 MW of rooftop and ground-mounted solar installation; the first utility-scale solar tenders (50 MW + 50 MW BESS, 2023 tender) will commission 2025-2026. Wind: modest (~20 MW at Plaine des Roches and other sites). CEB is also constructing a 600 km submarine cable connecting Mauritius main island to Rodrigues Island (~40,000 people, currently diesel-dependent) — an ADB-financed project targeting commissioning in 2026.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Mauritius main island generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#4A4A4A"></span>Coal (CEB St. Louis + IPP Nicolay)</span>
-          <span><span class="lsq" style="background:#8B4513"></span>Oil / diesel (CEB Fort Victoria + IPPs)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Bagasse cogeneration (Omnicane, Terra, ALTEO — July-Nov)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (FIT rooftop + utility scale)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Plaine des Roches + other sites)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~27%</div>
-            <div class="chart-center-lbl">RE share 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Main island Mauritius only. Rodrigues (~40,000 people) currently diesel — ADB submarine cable targeting connection ~2026. Source: CEB 2024; Utility Regulator 2024; IRENA 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Bagasse: Mauritius's unique seasonal firm RE from the sugar cane industry</strong>Mauritius's sugar industry — which once dominated the economy and still accounts for approximately 60,000 hectares of cane cultivation — produces bagasse (the fibrous residue after juice extraction) as a by-product. Three sugar group energy subsidiaries (Omnicane Les Mares ~80 MW, Omnicane Savannah ~60 MW, Terra CIPREL ~70 MW, ALTEO Beau Plan ~40 MW) operate bagasse-fired cogeneration plants that supply electricity to the grid during the July-November crushing season. Bagasse cogeneration is genuinely firm and dispatchable during the season — unlike wind and solar, it can match demand in real time. Outside the crushing season, these plants operate on coal or imported biomass (woodchips). Total bagasse contribution: approximately 13% of annual generation, concentrated in five months. Mauritius's bagasse model is the clearest example in the Indian Ocean region of an agricultural by-product providing firm RE at utility scale — a model of interest to Fiji (FSC bagasse) and other sugar-growing SIDS.</div>
-        <div class="stat-item"><strong>Coal dependency and the just transition challenge</strong>Mauritius committed to "no new coal" in its 2022 NDC and 2023 Long-Term Low Emissions Development Strategy. CEB's St. Louis coal plant is operated by CEB; the IPP coal plants are operated under long-term power purchase agreements (PPAs) that expire 2028-2032. The just transition challenge: approximately 1,500-2,000 workers are employed directly or indirectly in coal-fired generation (CEB, Terragen, port handling, fuel procurement). These are well-paid, skilled jobs relative to Mauritian alternatives — the transition to solar and BESS creates fewer direct jobs per MW than coal plant operations. Mauritius's robust labour market (near full employment, significant Indian and Bangladeshi migrant workers in manufacturing) means coal worker transition is more manageable than in larger coal economies, but it still requires explicit transition support (retraining, early retirement schemes) to prevent opposition to the coal phase-out from this workforce constituency.</div>
-        <div class="stat-item"><strong>Financial services, tourism, and electricity reliability requirements</strong>Mauritius's economy rests on two pillars: financial services (IFC, offshore banking, fund administration — approximately 12% of GDP) and tourism (~1.5 million visitors/year, ultra-premium market, approximately 8% of GDP). Both sectors are electricity-quality-sensitive in ways that commodity-based economies are not. Financial services firms require sub-second power quality (UPS, generator backup) — a grid outage that causes an uninterruptible power supply to activate is a business disruption event. Premium resorts (Four Seasons, One&Only, Constance) with grid interruptions receive compensation claims and TripAdvisor complaints. CEB's high reliability (SAIDI <30 minutes/year) is therefore a competitive asset for the economy, not just a utility metric — and the RE transition must maintain or improve this reliability standard as coal plants are retired. The first 50 MW solar + 50 MW BESS tender (2023) explicitly specified grid-firming capability as a procurement requirement.</div>
-        <div class="stat-item"><strong>Rodrigues submarine cable: ending a 40,000-person island's diesel dependency</strong>Rodrigues Island (~40,000 people, 600 km east of Mauritius) has been electrically isolated from the main island, relying on a diesel plant (~10 MW) operated by CEB's Rodrigues branch. Diesel for Rodrigues is shipped by tanker — one of the Pacific-equivalent logistics premium situations in the Indian Ocean. CEB and ADB have financed a submarine cable connecting Rodrigues to the Mauritius main grid (600 km, 40 MW capacity — one of the longest island interconnection cables in the Indian Ocean; ADB loan ~US$200M, commissioning projected 2026). When commissioned, Rodrigues will receive electricity from Mauritius's main island grid — including the growing RE share — eliminating Rodrigues's diesel dependency entirely. The Rodrigues cable is the largest single investment in Mauritius's electricity infrastructure in decades and will transform both Rodrigues's energy cost (from diesel tariff to grid tariff, approximately 40% reduction) and its emissions profile.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Mauritius has 1.24 million people (2025) on the main island, Rodrigues and Agaléga, and no fossil fuels of its own: imports met 90.8% of primary energy needs in 2025. Electricity comes from heavy fuel oil engines of the state-owned Central Electricity Board (CEB) and from sugar-group plants, the largest built between 2000 and 2007, that burn bagasse in the cane harvest and imported coal the rest of the year. The renewable share of generation fell from 23.9% in 2020 to 17.8% in 2025. Peak demand rose 8.0% in 2025, and a break in fuel oil deliveries from the United Arab Emirates in March 2026 was followed by a tariff increase in May.</p>
 
-    <h2>Accelerating the 27%→60% RE Transition</h2>
-    <p>Mauritius's 60% RE target by 2030 — from 27% today, in six years — requires approximately 300-400 MW of additional RE plus 200 MW of grid-scale BESS: the most ambitious electricity transition among Indian Ocean SIDS by absolute MW. The pipeline: 100 MW solar + 100 MW BESS under 2023/2024 tenders; 100 MW additional solar (2025 tender, pre-development); offshore wind pre-feasibility assessment (2024, 200 MW conceptual) ongoing; expanded FIT rooftop solar; extended bagasse capacity (coal co-firing shifted to higher bagasse fraction). The binding constraints are not financial (Mauritius's investment grade sovereign rating enables EIB, ADB, and DFI financing) but land (2,040 km² island, significant land competition from agriculture, tourism, and housing) and grid management (rapid RE integration on a mid-size island grid without frequency collapse).</p>
-    <div class="callout">
-      Mauritius is the most economically advanced and electricity-sophisticated SIDS in this briefing series — a country with near-European grid reliability, IPP market development, a functioning regulatory framework, and an ambitious but achievable 60% RE 2030 target. Its transition challenge — phasing out imported coal while maintaining the premium power quality that its financial services and tourism economy requires — is a just transition and grid management problem more than a financing problem. Getting it right matters beyond Mauritius: it demonstrates to Indian Ocean peers and the broader middle-income SIDS group that coal phase-out and premium reliability are compatible.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Mauritius's bagasse cogeneration model — where sugar industry by-product provides approximately 13% of national electricity as firm, dispatchable, seasonal RE — is the Indian Ocean's most successful agro-industrial energy integration case study and should be formally documented and packaged by IRENA and ESMAP as a replication reference for other sugar-growing island economies (Fiji, St. Kitts, Guyana) that are not yet using bagasse at full potential for grid electricity.</strong> Mauritius's bagasse model works because of three conditions: (1) long-term PPAs between sugar groups and CEB that provide revenue certainty for the cogeneration investment; (2) a sugar industry large enough to produce consistent bagasse volumes at scale (~3 million tonnes cane/year); (3) regulatory willingness to value bagasse's dispatchability at a premium over solar (which is firm during daylight but not on demand). The bagasse PPA structure, interconnection standards, and dispatch protocol are replicable in Fiji (where FSC bagasse is currently underutilised for grid power) and in Caribbean sugar states with residual cane industries.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Rodrigues submarine cable (600 km, 40 MW, commissioning 2026) will be the Indian Ocean's most transformational island interconnection project — eliminating a 40,000-person community's 100% diesel dependency with no local RE installation required — and CEB and ADB should use the Rodrigues connection commissioning as an opportunity to redesign Rodrigues's electricity tariff to be cost-reflective from day one, avoiding the subsidy dependency that typically crystallises when island diesel tariffs are "bridged" to lower mainland-grid rates without a clear transition to cost-reflective pricing.</strong> Rodrigues currently receives electricity at a subsidy (CEB cross-subsidises Rodrigues from main island revenues). When the cable connects, Rodrigues's cost of supply drops dramatically (from ~US$0.35/kWh diesel equivalent to ~US$0.15/kWh grid equivalent). The opportunity: set the Rodrigues tariff at the true grid cost from commissioning, with a targeted low-income subsidy for households below a consumption threshold. This avoids locking in a new subsidy structure that is expensive to reform later and demonstrates to international partners that Mauritius's transition is fiscally coherent, not just technically ambitious.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Mauritius's coal PPA expiry schedule (2028-2032 for IPP coal plants) is the most important leverage point in its RE transition — because PPAs that expire without renewal automatically retire coal capacity without requiring active phase-out policy or compensation — and CEB and the government should resist any pressure to extend coal PPAs beyond their natural expiry, instead accelerating the solar + BESS pipeline to ensure adequate replacement capacity is commissioned before coal exits, rather than after.</strong> The temptation to extend coal PPAs to maintain supply security is the single greatest risk to Mauritius's 60% RE 2030 target. A 5-year PPA extension (say, 2028-2033) locks in 10 years of coal (the extension period plus the time to then commission replacement capacity) and makes the 60% RE target mathematically impossible by 2030. CEB's capital programming team and the Utility Regulator must jointly model the PPA expiry timeline against the solar + BESS commissioning pipeline and ensure the replacement capacity is committed (signed PPAs) at least 3-4 years before each coal plant's PPA expires.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Mauritius's financial services sector — managing ~US$1.4 trillion in administered funds (IFC-registered funds, offshore structures) — faces increasing ESG pressure from European and US institutional investors who require their portfolio managers to disclose and reduce Scope 2 electricity emissions, which means that Mauritius-based fund managers will increasingly seek green electricity certificates (GOs) or on-site solar to meet client reporting requirements, creating a commercial demand for RE certificates and corporate solar PPAs that does not currently exist in Mauritius's electricity market framework and that CEB and the Utility Regulator should enable through a GO issuance framework and direct corporate PPA licensing.</strong> Corporate RE PPAs and green certificates are standard in European and US electricity markets; Mauritius's financial sector clients expect the same. A Mauritius Renewable Energy Guarantee of Origin (MAREGO) framework — modelled on EU RECS (Renewable Energy Certificate System) — would allow CEB and solar IPPs to issue certificates for RE generation that financial services firms can use for Scope 2 reporting. This creates a revenue stream for RE generators (certificate premium above base tariff) and a compliance mechanism for financial services firms — a no-additional-cost RE incentive that benefits both sectors.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Agalega Islands (two islands in the Indian Ocean, ~300 km north of Mauritius, ~300 Mauritius residents) are hosting a major Indian military infrastructure project (airstrip, jetty, communications) that has significantly changed the electricity demand profile of these previously minimal-infrastructure islands — and Mauritius should explicitly plan for grid-quality electricity supply to Agalega (via submarine cable or large solar + BESS) as a sovereign infrastructure obligation now that the islands have permanent Indian military presence, rather than treating Agalega electricity as a secondary priority behind the Rodrigues cable.</strong> India's construction of a 3,000 m runway and deep-water jetty on Agalega (under a 2015 agreement, construction 2021-2023) has been controversial in Mauritius (sovereignty concerns, environmental impact) and internationally (India expanding Indian Ocean military footprint). The infrastructure has brought approximately 200-400 Indian military and civilian personnel to Agalega whose electricity needs (communications, logistics, accommodation) far exceed the existing small diesel generator. Mauritius, as the sovereign authority, is responsible for civilian electricity supply on Agalega — and should plan accordingly, ensuring the civilian Agalegan population has reliable electricity independent of the military's supply arrangements.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      CEB (Central Electricity Board, Mauritius) — Annual Report 2024 ·
-      Utility Regulator Mauritius — Energy Statistics 2024 ·
-      Omnicane / Terra / ALTEO — cogeneration data 2024 ·
-      ADB — Rodrigues Island cable project documentation ·
-      IRENA — Mauritius energy profile 2025 ·
-      Mauritius government — NDC 2022; LEDS 2023 ·
-      EIB — Mauritius solar finance ·
-      World Bank — Mauritius energy review 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">970</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3,410</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Statistics Mauritius reports 907 MW installed (815 MW effective) and 3,418 GWh in 2024; Ember splits the coal and bagasse plants between coal and bioenergy.</p>
+<ul>
+  <li>Oil (43% of 2024 generation): CEB fuel oil stations at Fort George (134 MW effective), St Louis (110 MW) and Fort Victoria (107 MW), and kerosene gas turbines at Nicolay (75 MW) for peaks.</li>
+  <li>Coal (39%): Omnicane's La Baraque (90 MW) and Saint-Aubin (35 MW, coal only), Terragen (70 MW) and Alteo (41 MW), which burn bagasse from about June to November.</li>
+  <li>Bioenergy (9%): bagasse in the same plants (298.8 GWh in 2024), 40% of Alteo's output but about 2% of Omnicane's, plus landfill gas.</li>
+  <li>Solar (5%): 230.8 GWh in 2025, up 30%, from private farms such as GreenYellow's at Arsenal (14 MW) and Solitude (16 MW), CEB plants and rooftops.</li>
+  <li>Hydro and wind (3.5%): ten CEB hydro plants (56.5 MW), whose output fell 26% in the dry year 2025, and the 9 MW Plaine des Roches wind farm.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Sales rose 4.7% in 2025 to 3,070 GWh: households took 38.2%, commercial users 38.0% and industry 22.4%. Demand peaks between 18:00 and 21:00 in the hot months from November to February, with air conditioning, and falls to about 450 MW in winter. The third Nationally Determined Contribution (NDC 3.0, 2025) expects generation of 5,254 GWh in 2035, 54% more than in 2024. Access was 100% in 2024.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> The average sales price was Rs 7.54/kWh in 2025 (households Rs 6.52, commercial Rs 9.02, industry Rs 6.57). Tariffs rose about 15% on 1 May 2026, except for the Social Register, the 110A social tariff and small businesses.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The CEB's 66 kV transmission network on the main island had 479 km of lines at the end of 2024, feeding 22 kV and 6.6 kV distribution. Losses were 6.1% in 2024, and 40 MW of batteries had been installed at six substations by 2025.</p>
+<table>
+  <tr><th>Island or grid</th><th>Operator</th><th>Capacity and main plants</th><th>Demand and supply</th></tr>
+  <tr><td><strong>Island of Mauritius</strong></td><td>CEB and IPPs</td><td>946 MW installed, 850 MW effective in 2025 (all islands). CEB: Fort George, St Louis, Fort Victoria, Nicolay, ten hydro plants. IPPs: four coal and bagasse plants, solar farms</td><td>Peak 567.9 MW (February 2025)</td></tr>
+  <tr><td><strong>Rodrigues</strong></td><td>CEB</td><td>12.3 MW of fuel oil engines at Pointe Monnier and Port Mathurin, 1.2 MW of wind (Grenade, Trèfles), 1.8 MW of solar (2024)</td><td>Peak 9.5 MW (March 2025). 93% from fuel oil (FY2023/24)</td></tr>
+  <tr><td><strong>Agaléga</strong></td><td>Outer Islands Development Corporation (OIDC)</td><td>Diesel generators. Tender (2026) for solar and battery mini-grids in three villages, financed by the Green Climate Fund</td><td>Not published</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>No link between the islands or to another country</td><td>None</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel oil <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">CEB stations burned 337,179 t of fuel oil in 2025, 17% more than in 2024. Deliveries from the United Arab Emirates stopped after 28 February 2026; a replacement cargo of 33,000 t from Singapore cost about Rs 1.2 billion, Rs 500 million more than the delayed one, and by May the CEB had bought three cargoes at close to twice the usual price.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Coal <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">The IPPs burned 652,841 t of coal in 2025, down from 740,065 t in 2024, mostly from South Africa, and coal imports cost Rs 3.6 billion c.i.f. In March 2026 the CEB asked them to burn more coal to save fuel oil.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Gas and interconnection <span class="trade-badge trade-badge-grey">Studies</span></div>
+      <p class="trade-body">There is no electricity link to another country. A liquefied natural gas (LNG) feasibility study was done in 2017 and a combined-cycle tender in 2018 stalled over financing; NDC 3.0 names LNG as a replacement for the ageing fuel oil plants.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The CEB, wholly owned by the government under the Ministry of Energy and Public Utilities, is the single buyer and the only transmission, dispatch and distribution company. It produced 54.1% of electricity in 2025 and bought the rest from independent power producers (IPPs) under power purchase agreements (PPAs). The Utility Regulatory Authority (URA) licenses the CEB and the IPPs under the Electricity Act 2005, approves PPAs and sets tariffs. New solar plants are awarded through CEB tenders, with a Government Support Agreement that commits the state to pay producers if the CEB defaults.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy and Public Utilities</strong></td><td>Energy policy, targets, oversight of the CEB</td><td>Government</td></tr>
+  <tr><td><strong>URA</strong></td><td>Licences, tariffs, PPA approval</td><td>Statutory body</td></tr>
+  <tr><td><strong>Mauritius Renewable Energy Agency (MARENA)</strong></td><td>Renewable energy schemes and strategy</td><td>Government agency</td></tr>
+  <tr><td><strong>CEB</strong></td><td>Generation (54.1% in 2025), single buyer, grid, dispatch, distribution, Rodrigues</td><td>State-owned parastatal</td></tr>
+  <tr><td><strong>Omnicane</strong></td><td>La Baraque (90 MW) and Saint-Aubin (35 MW), coal and bagasse</td><td>Private sugar group, Albioma as partner</td></tr>
+  <tr><td><strong>Terra (Terragen)</strong></td><td>70 MW, coal and bagasse</td><td>Private sugar group, Albioma as partner</td></tr>
+  <tr><td><strong>Alteo</strong></td><td>41 MW, coal and bagasse</td><td>Private sugar group</td></tr>
+  <tr><td><strong>Solar IPPs</strong></td><td>Qair (Stor'Sun, 60 MW with storage), GreenYellow and others</td><td>Private</td></tr>
+  <tr><td><strong>State Trading Corporation (STC)</strong></td><td>Fuel oil imports</td><td>State-owned company</td></tr>
+  <tr><td><strong>OIDC</strong></td><td>Power supply on Agaléga</td><td>State-owned corporation</td></tr>
+  <tr><td><strong>Green Climate Fund, UNDP</strong></td><td>US$28.2 million grant: batteries, grid control, rooftop solar</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Mauritian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: fuel supply, policy, agency, regulator -->
+<rect x="20" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95" y="34" text-anchor="middle" dominant-baseline="central">Fuel imports</text>
+<text class="ns" x="95" y="54" text-anchor="middle" dominant-baseline="central">Fuel oil (STC), coal</text>
+<rect x="195" y="18" width="175" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="282" y="34" text-anchor="middle" dominant-baseline="central">Energy ministry</text>
+<text class="ns" x="282" y="54" text-anchor="middle" dominant-baseline="central">Policy · 60% RE by 2035</text>
+<rect x="395" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="34" text-anchor="middle" dominant-baseline="central">MARENA</text>
+<text class="ns" x="470" y="54" text-anchor="middle" dominant-baseline="central">Renewable schemes</text>
+<rect x="570" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="645" y="34" text-anchor="middle" dominant-baseline="central">URA</text>
+<text class="ns" x="645" y="54" text-anchor="middle" dominant-baseline="central">Licences · tariffs</text>
+<line x1="370" y1="44" x2="393" y2="44" class="arrd"/>
+
+<!-- Row 1 to row 2 -->
+<line x1="95" y1="70" x2="95" y2="118" class="arr"/>
+<text class="lbl" x="101" y="100">fuel</text>
+<line x1="282" y1="70" x2="282" y2="118" class="arrd"/>
+<text class="lbl" x="288" y="100">owns CEB</text>
+<line x1="645" y1="70" x2="645" y2="118" class="arrd"/>
+<text class="lbl" x="651" y="100">licenses CEB and IPPs</text>
+
+<!-- ROW 2: power chain; CEB functions in the dashed frame -->
+<rect x="185" y="110" width="524" height="88" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="20" y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95" y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95" y="163" text-anchor="middle" dominant-baseline="central">CEB 54%, IPPs 46%</text>
+<text class="ns" x="95" y="178" text-anchor="middle" dominant-baseline="central">of output (2025)</text>
+<line x1="170" y1="155" x2="192" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="265" y="145" text-anchor="middle" dominant-baseline="central">CEB single buyer</text>
+<text class="ns" x="265" y="163" text-anchor="middle" dominant-baseline="central">PPAs with IPPs</text>
+<line x1="338" y1="155" x2="373" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="446" y="145" text-anchor="middle" dominant-baseline="central">CEB grid</text>
+<text class="ns" x="446" y="163" text-anchor="middle" dominant-baseline="central">66 kV · dispatch</text>
+<text class="ns" x="446" y="178" text-anchor="middle" dominant-baseline="central">40 MW of batteries</text>
+<line x1="519" y1="155" x2="555" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="628" y="145" text-anchor="middle" dominant-baseline="central">CEB distribution</text>
+<text class="ns" x="628" y="163" text-anchor="middle" dominant-baseline="central">22 kV and LV</text>
+<text class="ns" x="628" y="178" text-anchor="middle" dominant-baseline="central">losses 6.1% (2024)</text>
+<line x1="701" y1="155" x2="737" y2="155" class="arr"/>
+<rect x="738" y="120" width="160" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="818" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="818" y="163" text-anchor="middle" dominant-baseline="central">541,155 (2025)</text>
+<text class="ns" x="818" y="178" text-anchor="middle" dominant-baseline="central">100% access (2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M82 226 L380 226 M82 226 L82 238 M227 226 L227 238 M380 226 L380 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20" y="240" width="125" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="82" y="258" text-anchor="middle" dominant-baseline="central">CEB plants</text>
+<text class="ns" x="82" y="274" text-anchor="middle" dominant-baseline="central">Fuel oil, kerosene</text>
+<text class="ns" x="82" y="290" text-anchor="middle" dominant-baseline="central">and hydro</text>
+<rect x="155" y="240" width="145" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="227" y="258" text-anchor="middle" dominant-baseline="central">Sugar-group IPPs</text>
+<text class="ns" x="227" y="274" text-anchor="middle" dominant-baseline="central">Coal and bagasse</text>
+<text class="ns" x="227" y="290" text-anchor="middle" dominant-baseline="central">Omnicane, Terra, Alteo</text>
+<rect x="310" y="240" width="140" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="380" y="258" text-anchor="middle" dominant-baseline="central">Solar, wind IPPs</text>
+<text class="ns" x="380" y="274" text-anchor="middle" dominant-baseline="central">Qair, GreenYellow</text>
+<text class="ns" x="380" y="290" text-anchor="middle" dominant-baseline="central">and others</text>
+
+<!-- ROW 3: finance and outer islands -->
+<rect x="480" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="560" y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="560" y="274" text-anchor="middle" dominant-baseline="central">GCF, UNDP: storage</text>
+<text class="ns" x="560" y="290" text-anchor="middle" dominant-baseline="central">SBM, MCB: Qair loans</text>
+<line x1="480" y1="276" x2="452" y2="276" class="arr"/>
+<rect x="665" y="240" width="235" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="782" y="258" text-anchor="middle" dominant-baseline="central">Rodrigues, Agaléga</text>
+<text class="ns" x="782" y="274" text-anchor="middle" dominant-baseline="central">CEB: fuel oil, wind, solar</text>
+<text class="ns" x="782" y="290" text-anchor="middle" dominant-baseline="central">OIDC: diesel, solar tender</text>
+<line x1="690" y1="198" x2="690" y2="238" class="arrd"/>
+<text class="lbl" x="696" y="224">runs Rodrigues</text>
+
+<!-- Legend -->
+<rect x="20" y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34" y="349">Government, fuel, finance</text>
+<rect x="185" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="199" y="349">Regulator</text>
+<rect x="265" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="279" y="349">Grids</text>
+<rect x="325" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="339" y="349">Single buyer, consumers</text>
+<rect x="480" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="494" y="349">Generation</text>
+<rect x="565" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="579" y="349">Distribution</text>
+<line x1="20" y1="366" x2="42" y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power, fuel or money</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership, mandate or regulation</text>
+<rect x="405" y="360" width="22" height="12" rx="3" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4 4"/>
+<text class="lbl" x="433" y="370">run by the CEB</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Mauritian electricity sector. Sources: Statistics Mauritius (2026); CEB (2024–2026); Green Climate Fund (2026); L'Express (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Capacity at the evening peak</h3>
+<p>In 2025 the CEB's operating reserve fell at times from 30–35 MW to 20–25 MW. In June 2025 it invited bids for about 100 MW from a power barge burning heavy fuel oil, a project the government later dropped after press criticism of its environmental impact. For summer 2026–27 L'Express reported about 620 MW available at the end of October against an expected peak of 600 to 610 MW. The ministry bought a 20 MW battery for Rs 600 million to discharge between 18:00 and 21:00, and agreements with 43 large consumers, including hotels, can cut about 37.6 MW at peak.</p>
+
+<h3>4.2 Fuel costs and the 2026 tariff increase</h3>
+<p>Fuel oil and diesel produced 49.6% of electricity in 2025, against 42.5% in 2024, while coal fell from 39.1% to 31.4%. L'Express put the cost of higher fuel prices in 2026 at Rs 4.8 billion, of which Rs 3 billion is to be recovered through the 15% tariff rise and Rs 1.8 billion borne by the CEB; its director general said a rise of at least 25% would cover current costs. The IMF projects public debt of 88.4% of GDP in 2026, or 91.3% if the Middle East conflict lasts.</p>
+
+<h3>4.3 Coal phase-out and the renewable programme</h3>
+<p>Mauritius pledged in 2021 to end unabated coal power by 2030, the year also set for 60% renewables; NDC 3.0 (September 2025) moved both to 2035. Replacing the IPPs' coal, about 750,000 t a year, would take about 1.5 million t of biomass, of which local sources could supply 20%, and a two-year pilot aims to replace 15% of it with biomass. In April 2026 the government announced 405 MW of renewables over two to three years, including tenders for ten 10 MW and three 40 MW solar plants with batteries and a floating plant at Tamarind Falls. Qair's Stor'Sun plants (60 MW with 256 MWh of storage) raised Rs 7 billion from local banks, and a US$28.2 million Green Climate Fund grant pays for 18 MW of batteries and rooftop solar.</p>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Renewable share of electricity generation, 2018–2025 (%)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Share of bagasse, fuelwood, hydro, solar, wind and landfill gas in electricity generated, Republic of Mauritius; 2025 provisional. Source: Statistics Mauritius, Energy and Water Statistics 2025 (2026), Table 1.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Fuel oil, coal and kerosene generated 82.2% of electricity in 2025, and renewables, mostly bagasse and solar, 17.8%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Peak demand reached 567.9 MW in February 2025, 8.0% more than in 2024, and reserves fell at times to 20–25 MW.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>A break in fuel oil deliveries from the United Arab Emirates in March 2026 raised costs, and tariffs rose about 15% from 1 May 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>NDC 3.0 moved the targets of 60% renewable electricity and no coal in power from 2030 to 2035.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Tenders launched in 2026 cover 220 MW of solar plants with batteries, part of a 405 MW renewable programme.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; Statistics Mauritius, Energy and Water Statistics, Year 2025, Economic and Social Indicators No 1929 (2026) &nbsp;·&nbsp; Central Electricity Board, Production facts and figures, power station pages, grid fact sheet and Rodrigues facts and figures (2024–2025) &nbsp;·&nbsp; Central Electricity Board, Customer information: electricity tariffs (2026) &nbsp;·&nbsp; Central Electricity Board, Request for proposal RFP-CPR-2025-8770, purchase of electrical energy from power barge (2025) &nbsp;·&nbsp; Republic of Mauritius, Third Nationally Determined Contribution (NDC 3.0) (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: access to electricity (2026) &nbsp;·&nbsp; Green Climate Fund, FP033 Annual Performance Report 2025 (2026) &nbsp;·&nbsp; IMF, Mauritius: 2026 Article IV Consultation, Staff Report (2026) &nbsp;·&nbsp; US International Trade Administration, Mauritius Country Commercial Guide: Energy (2025) &nbsp;·&nbsp; IEA, Policies database: PPCA, Mauritius coal phase out (2021) &nbsp;·&nbsp; Utility Regulatory Authority, Electricity Tariffs (Temporary Charges) 2026, public notice (2026) &nbsp;·&nbsp; Albioma, Mauritius sites (2026) &nbsp;·&nbsp; Alteo, Cogeneration (2026) &nbsp;·&nbsp; Omnicane, Energy (2026) &nbsp;·&nbsp; Power Line, Qair secures MUR7 billion financing for Stor'Sun solar-plus-storage project in Mauritius (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Huile lourde retardée: plus de Rs 2 milliards en jeu pour le pays (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Le Conseil des ministres passe à l'action (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Production de 405 MW: le marché solaire ouvert à divers secteurs (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Agaléga se tourne vers l'énergie photovoltaïque (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Biomasse et transition énergétique: l'État détaille sa stratégie de sortie progressive du charbon (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Le CEB sonne l'alerte sur l'énergie et mobilise les citoyens (2026) &nbsp;·&nbsp; L'Express (via AllAfrica), Le pays au bord d'un été sous haute tension (2026) &nbsp;·&nbsp; WKO Aussenwirtschaft, Mauritius: Stromnetz (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Coal (CEB St. Louis + IPP Nicolay)', 'Oil / diesel (CEB Fort Victoria + IPPs)', 'Bagasse (Omnicane, Terra, ALTEO — Jul-Nov)', 'Solar PV (FIT rooftop + utility scale)', 'Wind (Plaine des Roches + other)'],
-    datasets: [{ data: [45, 28, 13, 12, 2], backgroundColor: ['#4A4A4A','#8B4513','#4CAF50','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/MUS.json)
+legend('leg1',['Oil &amp; other fossil','Coal','Bioenergy','Solar','Hydro','Wind'],['#7A7068','#808890','#52C860','#FFD700','#1E9AF5','#44DAEC']);
+const L1=['Oil & other fossil','Coal','Solar','Bioenergy','Hydro','Wind'];
+const C1=['#7A7068','#808890','#FFD700','#52C860','#1E9AF5','#44DAEC'];
+const D1=[460,190,160,90,60,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Coal','Bioenergy','Solar','Hydro','Wind'];
+const C2=['#7A7068','#808890','#52C860','#FFD700','#1E9AF5','#44DAEC'];
+const D2=[1460,1340,320,170,110,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[1130,1110,1180,1220,1360,1060,1100,1530,1600,1460];
+const coal=[1180,1270,1310,1260,1170,1140,1250,980,1100,1340];
+const bio=[530,520,480,460,460,410,370,300,320,320];
+const solar=[30,30,40,50,130,150,150,160,150,170];
+const hydro=[120,100,90,120,100,120,110,130,90,110];
+const wind=[0,20,10,10,10,20,10,20,10,10];
+const dem=[2990,3050,3110,3120,3230,2900,2990,3120,3270,3410];
+legend('leg3',['Oil &amp; other fossil','Coal','Bioenergy','Solar','Hydro','Wind','Demand'],['#7A7068','#808890','#52C860','#FFD700','#1E9AF5','#44DAEC','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: renewable share of generation, Statistics Mauritius Table 1 (2025 provisional)
+const ryrs=['2018','2019','2020','2021','2022','2023','2024','2025'];
+const rshare=[20.7,21.7,23.9,21.5,19.2,17.6,18.2,17.8];
+legend('leg4',['Renewable share of generation'],['#52C860'],[1]);
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:ryrs,datasets:[
+  {label:'Renewable share',data:rshare,borderColor:'#52C860',backgroundColor:'rgba(82,200,96,.15)',fill:true,borderWidth:2,pointRadius:3,pointBackgroundColor:'#52C860',tension:0.3}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:0,max:30,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false},title:{display:true,text:'% of generation',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

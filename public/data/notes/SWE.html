@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweden Electricity Sector — Briefing Note</title>
+<title>Sweden Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,335 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Sweden</div>
-    <div class="doc-sub">~52 GW installed · 99% clean electricity · Hydro 40% + Nuclear 25% + Wind 25% · 17 GW wind (2024) · 2.5 GW new nuclear by 2035 · Net exporter · Vattenfall · Nordpool</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~52 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">99%</div><div class="kpi-lbl">Clean electricity share (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">17 GW</div><div class="kpi-lbl">Wind installed (mid-2024)</div></div>
-    <div class="kpi"><div class="kpi-val">2.5 GW</div><div class="kpi-lbl">New nuclear target by 2035</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Swedish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">54.9 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">170.3 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">22.8%</div><div class="kpi-lbl">Wind share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">33.7 TWh</div><div class="kpi-lbl">Net exports, SCB (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Sweden operates one of Europe's cleanest and most stable electricity systems — nearly <strong>99% of generation comes from clean sources</strong> in 2025, with fossil fuels accounting for only ~1% (primarily backup gas). The mix is dominated by a trio: <strong>hydropower (~40%)</strong>, primarily large river systems in the north; <strong>nuclear (~25%)</strong>, from six reactors at Forsmark and Ringhals; and <strong>wind (~25%)</strong>, with 17 GW of onshore capacity and rapid offshore expansion underway. Sweden is a structural net electricity exporter within the Nordic market (Nordpool), with transmission links to Norway, Finland, Denmark, Poland, Lithuania, and Germany.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#9B59B6"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (nascent)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Fossil (backup gas)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~163 TWh</div>
-            <div class="chart-center-lbl">annual generation</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: IEA Sweden 2024; Energimyndigheten; LowCarbonPower.org 2025; Ember</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Vattenfall — state-owned, Europe-wide</strong>Swedish state utility; largest electricity producer in Sweden; operates major hydro and wind assets; owns heat networks in Germany, Netherlands; acquired European offshore wind projects; corporatised but 100% state-owned</div>
-        <div class="stat-item"><strong>Nuclear: 6 reactors, ageing but extended</strong>Forsmark (3 units), Ringhals (2 units); Ringhals 1 and 2 closed 2019-2020; remaining 6 units approved for long-term operation; government reversed nuclear ban in 2022; new nuclear target 2.5 GW by 2035</div>
-        <div class="stat-item"><strong>Wind: 17 GW onshore → offshore next</strong>Sweden has 17 GW onshore wind (mid-2024), highest in the Nordics; offshore pipeline: 100 GW of proposed projects; Swedish government aiming for large offshore zones in the Baltic and North Sea; Vattenfall and international developers competing</div>
-        <div class="stat-item"><strong>Net exporter — Nordpool integration</strong>Sweden exports electricity to Norway, Finland, Denmark, and Germany through the Nordpool market; price area structure (SE1–SE4) manages internal congestion; high exports in wet years (high hydro) depress Nordic prices</div>
-        <div class="stat-item"><strong>Industry: massive new clean electricity demand</strong>SSAB (green steel), Northvolt (batteries), HYBRIT hydrogen steel, H2 Green Steel — Sweden's industrial decarbonisation wave requires 100–150 TWh of new clean electricity by 2045; electricity demand may double</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Sweden's manufacturing industry, led by pulp and paper, steel and mining, used 44.9 TWh of electricity in 2025, a third of domestic use. The country produces no oil, gas or coal. Its power system rests on hydropower from the northern rivers and on twelve nuclear reactors commissioned in 1972–1985, six of which closed between 1999 and 2020 after a 1980 referendum on phasing out nuclear power. In 2023 the Riksdag changed the energy target from 100% renewable to 100% fossil-free electricity, and the government plans for at least 2,500 MW of new nuclear by 2035 and demand of at least 300 TWh by 2045. On 30 November 2026, after the September election, the Riksdag re-elected Ulf Kristersson to lead a minority government of the Moderates, Centre Party, Christian Democrats and Liberals.</p>
 
-    <h2>The Electrification Demand Surge</h2>
-    <p>Sweden faces a uniquely ambitious challenge: electrifying not just transport and heating (already advanced) but its core heavy industries. The scale of projected electricity demand growth is unlike anything in Europe:</p>
-    <ul>
-      <li><strong>HYBRIT / SSAB green steel:</strong> Hydrogen-based steel production replacing coking coal; pilot plant operational in Luleå; full SSAB transformation requires ~15 TWh/year of clean electricity — equivalent to adding a major nuclear unit's output.</li>
-      <li><strong>Northvolt battery gigafactory:</strong> Skellefteå; the largest single new electricity consumer in northern Sweden; 2–4 TWh/year of demand; facing financial difficulties in 2024 but strategically important for European battery supply chain.</li>
-      <li><strong>Data centres:</strong> Sweden's cheap, clean electricity and cold climate make it a preferred European data centre location; Google, Meta, Microsoft all expanding; each hyperscale campus adds 0.5–1 TWh/year of demand.</li>
-      <li><strong>Total demand forecast:</strong> Swedish Energy Agency forecasts electricity demand doubling to ~300 TWh by 2045, from ~163 TWh today. This requires adding nuclear, offshore wind, and significantly more grid capacity — especially north-to-south transmission through Norrland.</li>
-    </ul>
-
-    <div class="callout">
-      Sweden's electricity system is the cleanest large economy in Europe — 99% fossil-free in 2025 — yet faces its most complex infrastructure challenge in decades. The north-south transmission bottleneck (Norrland has surplus clean power; southern Sweden and industry have demand) cannot be resolved without either new high-voltage lines (politically and permitting-wise very slow in Sweden) or distributed generation and storage in the south. This internal congestion is Sweden's primary electricity system constraint and the key risk to its industrial decarbonisation ambitions.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Sweden's reversal on nuclear power in 2022 — after 40 years of a phase-out political consensus — reflects a pan-European reassessment of nuclear's role in deep decarbonisation.</strong> The original 1980 referendum decision to phase out nuclear was driven by safety concerns post-Three Mile Island and Chernobyl. By 2022, the security-of-supply concerns post-Ukraine invasion, combined with the electrification demand surge, made maintaining and expanding nuclear the pragmatic choice. Sweden now aims for 2.5 GW of new nuclear by 2035 and is considering SMRs. This policy reversal has been replicated in Finland, France, Poland, the Netherlands, and the UK.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The north-south grid transmission constraint is Sweden's most binding infrastructure bottleneck — more limiting than generation capacity itself.</strong> Sweden's hydro and wind wealth is in Norrland (north), while industrial and population demand centres are in the south (Stockholm, Gothenburg, Malmö). The SE3-SE4 price areas regularly trade at significant premiums over SE1-SE2. Building new high-voltage transmission through Swedish forests and fjälls requires 10–15 years of permitting and political consensus that is currently absent. This internal grid constraint limits Sweden's ability to monetise its clean energy surplus for decarbonising southern industries.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Sweden's offshore wind potential is enormous — 100+ GW in proposed projects — but the regulatory and military exclusion zone constraints mean less than 20 GW is realistically available by 2035.</strong> Swedish military authorities have blocked or limited several offshore wind zones for radar and defence reasons. The concession process is also slower than Denmark's or the UK's. The gap between pipeline (100 GW) and deliverable capacity (20 GW by 2030–35) reflects a planning and permitting problem, not a resource or cost problem.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Vattenfall's European footprint makes it a geopolitically significant energy company — its decisions in Germany (lignite exit, offshore wind) and the Netherlands (offshore wind pause) shape European energy policy beyond Sweden.</strong> As a state-owned company, Vattenfall's strategic choices are partly political. Its 2024 decisions to pause UK offshore wind projects and retreat from the Aberdeen offshore development reflect the broader cost inflation crisis in offshore wind — with implications for UK and European supply chains that go beyond Swedish interests.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Sweden's industrial electrification wave — green steel, batteries, hydrogen — represents the leading edge of what deep industrial decarbonisation looks like in practice, and its success or failure will set expectations for the rest of Europe.</strong> If HYBRIT-model steel and Northvolt-model battery manufacturing succeed at scale in Sweden, they validate the full electrification pathway for hard-to-abate industries. If they fail (as Northvolt's 2024 financial difficulties suggest is a real risk), it will cause a fundamental rethink of industrial decarbonisation timelines across Europe.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      IEA — Sweden Energy Policy Review 2024 ·
-      Energimyndigheten (Swedish Energy Agency) — Sweden's Energy System Overview ·
-      LowCarbonPower.org — Sweden generation mix 2025 ·
-      Ember — Sweden country page ·
-      The Progress Playbook — Wind's growing share of Sweden's fossil-free mix, Dec 2024 ·
-      World Nuclear Association — Nuclear Power in Sweden ·
-      Blackridge Research — Sweden Renewable Energy Market Outlook 2030
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">54.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">170.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>SCB puts 2025 production at 167.0 TWh, 2% below Ember, partly because it records 1.9 TWh less nuclear output.</p>
+<ul>
+  <li>Hydro (29.7% of capacity, 40.1% of generation in 2025): 16.3 GW, 82% of it in the northern zones SE1 and SE2.</li>
+  <li>Nuclear (12.8% and 27.4%): Forsmark 1–3, Ringhals 3–4 and Oskarshamn 3, all in SE3. Vattenfall plans 80 years of operation at Forsmark and Ringhals.</li>
+  <li>Wind (31.7% and 22.8%): 18.3 GW at the end of 2025 by Energiföretagen's count, almost all onshore.</li>
+  <li>Bioenergy (5.8% and 5.8%): combined heat and power (CHP) at pulp and paper mills and in district heating.</li>
+  <li>Solar (10.0% and 2.6%): 5.5 GW, 94% of it in SE3 and SE4.</li>
+  <li>Fossil fuels (9.2% and 1.2%): Ember includes waste and peat. Condensing plants and gas turbines (2.2 GW) serve mainly as reserves.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>SCB put domestic use at 133.3 TWh in 2025: manufacturing 44.9 TWh, services 41.9 TWh, households 32.6 TWh and losses 9.9 TWh. Electric heating, including heat pumps, raises winter demand; the peak hour, on 12 January 2026, reached 24,800 MWh/h. Northvolt's battery plant in Skellefteå went bankrupt in March 2025 and was bought by Lyten in February 2026.</p>
+<div class="callout"><strong>Tariffs (January 2026):</strong> an electrically heated house on a variable-price contract paid 177.9 öre/kWh including VAT, against 230.5 öre a year earlier: 40% taxes, 26% network fee and 34% energy. 70% of household contracts had variable prices.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Svenska kraftnät owns the transmission grid: about 15,000 km of 400 and 220 kV lines and cables and nearly 200 substations. Its 2026–2035 plan budgets SEK 225 billion, including about 2,900 km of new lines.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity or peak-hour flow</th></tr>
+  <tr><td><strong>Norway (SE1, SE2, SE3)</strong></td><td>AC lines at four zone borders, including Hasle (SE3–NO1)</td><td>1,080 MW imported from NO1 at the January 2026 peak hour</td></tr>
+  <tr><td><strong>Finland (SE1)</strong></td><td>400 kV AC lines. Aurora Line in service November 2025; Aurora Line 2 planned for 2036</td><td>1,220 MW exported at the January 2026 peak hour</td></tr>
+  <tr><td><strong>Fenno-Skan 1 and 2, Finland (SE3)</strong></td><td>HVDC subsea, 1989 and 2011. Replacement of Fenno-Skan 1 planned for 2038</td><td>400 MW + 800 MW</td></tr>
+  <tr><td><strong>Konti-Skan, Denmark (DK1)</strong></td><td>HVDC. 1,000 MW replacement dropped from the 2027–2029 plan in May 2026</td><td>715 MW</td></tr>
+  <tr><td><strong>Öresund, Denmark (DK2)</strong></td><td>AC subsea cables from SE4</td><td>In service</td></tr>
+  <tr><td><strong>Baltic Cable, Germany</strong></td><td>HVDC, 1994, owned by Baltic Cable AB. Hansa PowerBridge (700 MW) refused in June 2024</td><td>600 MW</td></tr>
+  <tr><td><strong>SwePol Link, Poland</strong></td><td>HVDC, 2000. Replacement planned for 2040</td><td>600 MW</td></tr>
+  <tr><td><strong>NordBalt, Lithuania</strong></td><td>HVDC, 2016</td><td>700 MW</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Net exports, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Net exports (generation minus demand), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. SCB reports 33,691 GWh for 2025.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">Nord Pool</span></div>
+      <p class="trade-body">Sweden's four bidding zones, created in November 2011, take part in EU day-ahead and intraday coupling. Nordic flow-based capacity calculation started on 29 October 2024, and day-ahead trading moved to 15-minute products on 1 October 2025. SCB records 38.9 TWh of exports and 5.2 TWh of imports in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Finland and the Baltic states <span class="trade-badge trade-badge-grey">Exports</span></div>
+      <p class="trade-body">In winter 2025/26 net exports were largest to Finland (4.9 TWh, up from 2.1 TWh after the Aurora Line opened), Denmark (2.8 TWh) and Lithuania (1.6 TWh). In May 2026 the government ordered an analysis of new cables to Finland.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Germany and Denmark <span class="trade-badge trade-badge-grey">On hold</span></div>
+      <p class="trade-body">The government refused Hansa PowerBridge in June 2024, saying Germany's single bidding zone would raise prices in southern Sweden. In March 2026 it said it would stop new or upgraded cables to continental Europe unless the EU grids package changed, and in May 2026 it removed the Konti-Skan renewal from Svenska kraftnät's plan.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The market was opened to competition in 1996. Generation and retail are competitive. Svenska kraftnät, a state enterprise, owns the transmission grid and operates the system, and the Swedish Energy Markets Inspectorate (Ei) caps the revenue of the regional and local grid monopolies; three companies own most of the regional grid. Vattenfall, wholly state-owned, is the largest generator; Uniper and Fortum, controlled by the German and Finnish states, co-own the nuclear plants. For winter 2025/26 Svenska kraftnät contracted a 350 MW strategic reserve, replacing a 562 MW peak load reserve that ended in March 2025.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Climate and Enterprise</strong></td><td>Energy policy, nuclear support, state companies</td><td>Government</td></tr>
+  <tr><td><strong>Ei</strong></td><td>Regulator: network revenue, line permits, market supervision</td><td>Government agency</td></tr>
+  <tr><td><strong>Swedish Energy Agency</strong></td><td>Statistics, forecasts, security of supply</td><td>Government agency</td></tr>
+  <tr><td><strong>SSM</strong></td><td>Radiation and nuclear safety</td><td>Government agency</td></tr>
+  <tr><td><strong>Svenska kraftnät</strong></td><td>TSO, system operator, interconnectors, strategic reserve</td><td>State enterprise</td></tr>
+  <tr><td><strong>Vattenfall</strong></td><td>Hydro, wind, Forsmark (66%), Ringhals (70.4%), regional and local grids</td><td>State 100%</td></tr>
+  <tr><td><strong>Uniper (Sydkraft)</strong></td><td>OKG (54.5%), Ringhals (29.6%), Forsmark, hydro</td><td>German state majority</td></tr>
+  <tr><td><strong>Fortum</strong></td><td>Hydro, OKG (45.5%), Forsmark through Mellansvensk Kraftgrupp</td><td>Finnish state 51.26%, listed</td></tr>
+  <tr><td><strong>Videberg Kraft</strong></td><td>Three Rolls-Royce SMRs planned at Ringhals</td><td>Vattenfall 80%, Industrikraft 20%; state to take 60%</td></tr>
+  <tr><td><strong>Ellevio, E.ON, Vattenfall Eldistribution</strong></td><td>Largest regional and local grid companies</td><td>Private and state</td></tr>
+  <tr><td><strong>Nord Pool</strong></td><td>Day-ahead and intraday exchange</td><td>Euronext 66%, Nordic and Baltic TSOs 34%</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network of TSOs, EU agency of regulators</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Swedish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Climate and Enterprise</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">SSM</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Nuclear safety</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+<rect x="555" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="630" y="34" text-anchor="middle" dominant-baseline="central">Ei</text>
+<text class="ns" x="630" y="54" text-anchor="middle" dominant-baseline="central">Energy regulator</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="740" y1="44" x2="707" y2="44" class="arrd"/>
+
+<!-- ownership, mandate and regulation (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="128" class="arrd"/>
+<text class="lbl" x="66" y="96">owns Vattenfall</text>
+<path d="M230 70 L230 110 L150 110 L150 128" class="arrd"/>
+<text class="lbl" x="236" y="96">safety</text>
+<line x1="441" y1="70" x2="441" y2="128" class="arrd"/>
+<text class="lbl" x="435" y="100" text-anchor="end">member</text>
+<path d="M580 70 L580 104 L495 104 L495 128" class="arrd"/>
+<line x1="650" y1="70" x2="650" y2="128" class="arrd"/>
+<text class="lbl" x="656" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">Vattenfall, Uniper,</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">Fortum, wind owners</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">Power exchange</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">Nord Pool · SE1–SE4</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">EU market coupling</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">Svenska kraftnät</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSO · 400/220 kV</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">State enterprise</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Ellevio, E.ON,</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">Vattenfall and others</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">133.3 TWh used (2025)</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">SCB figure</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 200 L95 232 M77 232 L323 232 M77 232 L77 248 M200 232 L200 248 M323 232 L323 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="115" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="77"  y="268" text-anchor="middle" dominant-baseline="central">Vattenfall</text>
+<text class="ns" x="77"  y="284" text-anchor="middle" dominant-baseline="central">State 100%</text>
+<text class="ns" x="77"  y="300" text-anchor="middle" dominant-baseline="central">Forsmark, Ringhals</text>
+<rect x="143" y="250" width="115" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="200" y="268" text-anchor="middle" dominant-baseline="central">Uniper, Fortum</text>
+<text class="ns" x="200" y="284" text-anchor="middle" dominant-baseline="central">OKG (Oskarshamn)</text>
+<text class="ns" x="200" y="300" text-anchor="middle" dominant-baseline="central">Hydro</text>
+<rect x="266" y="250" width="115" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="323" y="268" text-anchor="middle" dominant-baseline="central">Videberg Kraft</text>
+<text class="ns" x="323" y="284" text-anchor="middle" dominant-baseline="central">3 SMRs, Ringhals</text>
+<text class="ns" x="323" y="300" text-anchor="middle" dominant-baseline="central">State 60% planned</text>
+
+<!-- ROW 3: neighbours and retailers -->
+<rect x="400" y="250" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="495" y="268" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="495" y="284" text-anchor="middle" dominant-baseline="central">NO, FI, DK, DE, PL, LT</text>
+<text class="ns" x="495" y="300" text-anchor="middle" dominant-baseline="central">38.9 TWh out, 5.2 in (2025)</text>
+<line x1="470" y1="250" x2="470" y2="202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="476" y="230">cross-border flows</text>
+<rect x="720" y="250" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="268" text-anchor="middle" dominant-baseline="central">Retailers</text>
+<text class="ns" x="810" y="284" text-anchor="middle" dominant-baseline="central">70% of household</text>
+<text class="ns" x="810" y="300" text-anchor="middle" dominant-baseline="central">contracts variable (2026)</text>
+<line x1="810" y1="250" x2="810" y2="202" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Ministry / others</text>
+<rect x="140" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="359">Regulators</text>
+<rect x="230" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="359">Grid / market</text>
+<rect x="330" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="359">Generation</text>
+<rect x="420" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="359">Distribution</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate / regulation</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Swedish electricity sector. Ownership from Vattenfall, Uniper and the Government Offices of Sweden (2026); flows and use from SCB (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 New nuclear power</h3>
+<p>In 2023 the Riksdag removed the limit of ten reactors and the restriction to existing sites, and in May 2025 it approved state loans and two-way contracts for difference for up to about 5,000 MW of new nuclear. Videberg Kraft, owned by Vattenfall (80%) and Industrikraft (20%), a company of large electricity users, applied in December 2025 for about 1,500 MW at Ringhals and chose three Rolls-Royce SMR units in June 2026. On 9 June 2026 the Riksdag approved a state purchase of 60% of Videberg for up to SEK 1.8 billion. The share transfer and the European Commission's state aid decision are expected in the second half of 2027, and the investment decision in 2029. Blykalla, Studsvik and Nordic Baseload Power applied for support in June 2026.</p>
+
+<h3>4.2 North–south price differences</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Production by bidding zone, 2025 (TWh)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-title">Average day-ahead price by zone, 2025 (öre/kWh, excl. VAT)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c6"></canvas></div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 6–7. Production by bidding zone and source (Energiföretagen Sverige, Energiåret 2025, 2026). Average spot price by zone, outturn to mid-December (Bixia, reported by Placera, December 2025).</p>
+<p>Most hydro and wind output is in SE1 and SE2, while most demand is in SE3 and SE4. When the southbound corridors are full, southern prices move with those of Denmark, Germany, Poland and Lithuania. Svenska kraftnät aims to raise capacity from SE2 to SE3 from 7,300 MW to 10,500 MW by 2040, and expects its investment to grow from about SEK 9 billion in 2025 to about SEK 20 billion a year in 2027 and 2028. Between 2020 and September 2025 it received applications for 30.3 GW of new industrial load and 23.8 GW of other consumption, including data centres.</p>
+
+<h3>4.3 Offshore wind and defence</h3>
+<p>Svenska kraftnät received applications to connect 124.7 GW of offshore wind between 2020 and September 2025. The government rejected 13 Baltic Sea projects in November 2024, citing the risk to missile detection near Kaliningrad (Russian Federation), and 11 more in July 2026 on defence grounds. It approved Skyborn's Fyrskeppet (up to 2.8 GW) in the Bothnian Sea and Vattenfall's Vidar (up to 2 GW) in the Skagerrak, both due by 2036. Offshore wind has no state support: energy talks with the opposition failed in 2025 partly over this, and the government says it is moving towards auctions.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro, nuclear and wind produced 90% of Sweden's electricity in 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Sweden exported 33.7 TWh net in 2025, a fifth of its production.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Day-ahead prices in 2025 averaged about 20 öre/kWh in SE1 and SE2 and 52–69 öre in SE3 and SE4.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The state is to take 60% of Videberg Kraft, which plans three Rolls-Royce SMRs at Ringhals with an investment decision in 2029.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The government has refused 24 offshore wind projects on defence grounds since 2024 and put new cables to Germany and Denmark on hold.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Statistics Sweden (SCB), Tillförsel och användning av el 2001–2025 (2026) &nbsp;·&nbsp; Energiföretagen Sverige, Energiåret 2025 (2026) &nbsp;·&nbsp; Svenska kraftnät, Network development plan 2026–2035 (2025) &nbsp;·&nbsp; Svenska kraftnät, Kraftbalansen på den svenska elmarknaden, rapport vår 2026 (2026) &nbsp;·&nbsp; Svenska kraftnät, Konti-Skan Connect (2026) &nbsp;·&nbsp; Svenska kraftnät, Svenska kraftnät ends the Hansa PowerBridge project after the government's rejection (2024) &nbsp;·&nbsp; Nordic TSOs, Principles for determining the transfer capacities in the Nordic power market (2023) &nbsp;·&nbsp; Government Offices of Sweden, Government moves forward with assignment on international power cables (2026) &nbsp;·&nbsp; Government Offices of Sweden, Sweden takes next major step towards new nuclear power (2026) &nbsp;·&nbsp; Vattenfall, Videberg Kraft selects Rolls-Royce SMR as supplier for new nuclear power in Sweden (2026) &nbsp;·&nbsp; Vattenfall, Videberg Kraft applies for state aid for investment in new nuclear power (2025) &nbsp;·&nbsp; Vattenfall, Forsmark and Ringhals nuclear power plants aim for 80 years of operation of existing reactors (2024) &nbsp;·&nbsp; Uniper, Nuclear power in Sweden (2026) &nbsp;·&nbsp; American Nuclear Society, A flurry of nuclear developments in Sweden: state aid, SMR selections, legislation (2026) &nbsp;·&nbsp; World Nuclear Association, Nuclear Power in Sweden (2026) &nbsp;·&nbsp; World Nuclear News, Sweden plans 'massive' expansion of nuclear energy (2023) &nbsp;·&nbsp; Windtech International, Sweden approves two offshore wind farms and rejects 11 projects (2026) &nbsp;·&nbsp; S&amp;P Global, Swedish government denies 13 offshore wind permits over defense concerns (2024) &nbsp;·&nbsp; Sweden Herald, Svantesson confirms new nuclear power plans unaffected by election results (2025) &nbsp;·&nbsp; Placera, Låga svenska elpriser även 2026 (2025) &nbsp;·&nbsp; Affärsvärlden, Lytens köp av Northvolt är klart (2026) &nbsp;·&nbsp; Nord Pool, Successful go-live of the Nordic flow-based market coupling project (2024) &nbsp;·&nbsp; Riksdag, Ulf Kristersson (Mod) approved as Prime Minister (2026) &nbsp;·&nbsp; Euronews, Swedish lawmakers elect Ulf Kristersson to second term as prime minister (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Nuclear', 'Wind', 'Solar PV (nascent)', 'Fossil (backup gas)'],
-    datasets: [{ data: [40, 25, 25, 8, 2], backgroundColor: ['#1B6CA8','#9B59B6','#6AB0DE','#FFD700','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const FC={'Hydro':'#1E9AF5','Nuclear':'#C8A8F0','Wind':'#44DAEC','Bioenergy':'#52C860','Solar':'#FFD700','Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068','Other renewables':'#D4A820'};
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/SWE.json)
+legend('leg1',['Hydro','Nuclear','Wind','Bioenergy','Solar','Oil &amp; other fossil','Gas','Other renewables'],['#1E9AF5','#C8A8F0','#44DAEC','#52C860','#FFD700','#7A7068','#9A7040','#D4A820']);
+const L1=['Wind','Hydro','Nuclear','Solar','Oil & other fossil','Bioenergy','Other renewables','Gas'];
+const D1=[17380,16310,7000,5500,4780,3190,480,250];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:L1.map(l=>FC[l]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Nuclear','Wind','Bioenergy','Solar','Oil & other fossil','Gas'];
+const D2=[68240,46670,38900,9960,4430,1970,110];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:L2.map(l=>FC[l]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Hydro':[75310,62020,65140,62210,65370,72390,73890,69870,66190,64610,68240],
+  'Nuclear':[56350,63100,65700,68550,66130,49200,52970,51940,48470,50670,46670],
+  'Wind':[16320,15480,17610,16620,19850,27520,27250,33250,34250,40450,38900],
+  'Bioenergy':[10770,11490,12080,11910,13040,11180,13080,13130,11700,10180,9960],
+  'Solar':[100,140,230,410,680,1050,1530,1980,3110,4160,4430],
+  'Oil & other fossil':[2310,2720,2820,2940,2850,2340,2770,2730,2170,1970,1970],
+  'Gas':[450,680,330,380,290,100,290,150,160,110,110],
+  'Coal':[390,260,320,340,210,0,0,0,0,0,0]
+};
+const dem=[139400,144160,145240,146140,142260,138780,146210,139830,137560,138710,136700];
+const F3=Object.keys(gen);
+legend('leg3',[...F3.map(f=>f.replace('&','&amp;')),'Demand'],[...F3.map(f=>FC[f]),'#1B3A5C'],[...F3.map(()=>0),1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...F3.map(f=>({label:f,data:gen[f],backgroundColor:FC[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: Ember net exports (generation minus demand), 2015-2025, GWh
+const netx=yrs.map((_,i)=>F3.reduce((s,f)=>s+gen[f][i],0)-dem[i]);
+legend('leg4',['Net exports'],['#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs,datasets:[{label:'Net exports',data:netx,backgroundColor:'#2E75B6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: production by bidding zone, 2025, TWh (Energiforetagen, Energiaret 2025)
+const zones=['SE1','SE2','SE3','SE4'];
+const zp={
+  'Hydro':[19.6,37.2,10.8,0.9],
+  'Nuclear':[0,0,44.8,0],
+  'Wind':[6.5,16.1,10.8,5.5],
+  'Solar':[0.02,0.1,1.9,0.9],
+  'Other thermal (mostly bioenergy)':[0.7,2.2,6.1,2.6]
+};
+const ZC={'Hydro':'#1E9AF5','Nuclear':'#C8A8F0','Wind':'#44DAEC','Solar':'#FFD700','Other thermal (mostly bioenergy)':'#52C860'};
+legend('leg5',Object.keys(ZC),Object.values(ZC));
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:zones,datasets:Object.keys(zp).map(k=>({label:k,data:zp[k],backgroundColor:ZC[k],stack:'z'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y} TWh`}}},scales:axes('TWh')}});
+
+// Fig. 7: average day-ahead price by zone, 2025, ore/kWh excl. VAT (Bixia via Placera)
+new Chart(document.getElementById('c6'),{type:'bar',data:{labels:zones,datasets:[{label:'Price',data:[20,20,52,69],backgroundColor:['#1B3A5C','#1B3A5C','#2E75B6','#2E75B6']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y} öre/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'öre/kWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Poland Electricity Sector — Briefing Note</title>
+<title>Poland Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,354 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Poland</div>
-    <div class="doc-sub">~70 GW installed · Coal still ~60% of generation · Wind ~17 GW onshore · Solar ~20+ GW fastest-growing · First nuclear plant under construction (Pomerania, 2033+) · Baltic offshore 5.9 GW · PSE TSO · PGE/Orlen/Tauron utilities · EU's largest coal economy</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~70 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~60%</div><div class="kpi-lbl">Coal share of generation (2024, declining)</div></div>
-    <div class="kpi"><div class="kpi-val">~17 GW</div><div class="kpi-lbl">Onshore wind installed (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">2033+</div><div class="kpi-lbl">First nuclear unit target (Westinghouse AP1000)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Polish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">70.7 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">172.6 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">50.6%</div><div class="kpi-lbl">Coal share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">25.4 GW</div><div class="kpi-lbl">Solar capacity (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Poland is the EU's largest coal economy and the bloc's most challenging energy transition case. Coal (hard coal from Silesia and lignite from Turów, Bełchatów, and Pątnów) still accounts for approximately <strong>60% of electricity generation in 2024</strong>, down from 75% in 2015 but still the highest share of any EU member state. The country has no nuclear power, no significant hydro, and a historically slow approach to renewables investment — driven by the mining industry's political influence and concerns about energy security and employment in coal communities. However, <strong>wind and solar have accelerated dramatically since 2020</strong>: onshore wind reached ~17 GW and solar grew from near zero to 20+ GW in five years, the fastest solar deployment rate in the EU relative to starting base. The PSE TSO operates the transmission grid; dominant utilities are state-owned <strong>PGE</strong>, <strong>Tauron</strong>, and <strong>Enea</strong>, joined by Orlen (the oil refiner that acquired Energa and is now Poland's largest energy conglomerate).</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024, estimated)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#4A4A4A"></span>Hard coal + lignite</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~60%</div>
-            <div class="chart-center-lbl">coal 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: PSE (Polish TSO) operational data 2024; Ember Europe 2025; Agora Energiewende Poland; IEA Poland</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Nuclear: Pomerania plant (Westinghouse AP1000)</strong>Poland selected Westinghouse (US) to build its first nuclear plant in 2022 — a decision driven partly by energy security after Russia's invasion of Ukraine. Site: Lubiatowo-Kopalino (Pomeranian coast). 3 × AP1000 units, total ~3,450 MW. FID (Final Investment Decision) expected 2025-26; first unit commissioning target 2033-35. Full 3-unit plant by 2040-42. Cost estimate: €20-25B. Government commitment was backed by US strategic partnership; contracts with Westinghouse and Bechtel signed 2024.</div>
-        <div class="stat-item"><strong>Baltic offshore: Orlen/Equinor Baltic Power</strong>Poland's Baltic Sea has ~22 GW of offshore wind potential in Polish waters. First round of permits awarded: Baltic Power (600 MW, Orlen + Equinor, commissioning 2026), Bałtyk II (720 MW, Ørsted/PGE) and Bałtyk III (720 MW). Government target: 5.9 GW offshore by 2030, 18 GW by 2040. Baltic offshore is seen as Poland's most credible path to rapid decarbonisation given wind onshore permitting constraints (10× turbine height distance regulation).</div>
-        <div class="stat-item"><strong>Solar: from zero to 20+ GW in 5 years</strong>Poland's prosumer solar boom (2019-2024) was one of Europe's fastest — driven by net metering subsidies (My Electricity programme), rising electricity prices, and EU funds. Households and SMEs installed ~15 GW; utility-scale added ~5 GW. PSE faces midday curtailment challenges as solar output exceeds demand in spring/autumn. Grid upgrades lagging behind connection requests by 2-3 years.</div>
-        <div class="stat-item"><strong>EU ETS: €80+/tonne pressure on coal</strong>Poland's coal power plants are the largest source of CO₂ in the EU electricity sector — ~100 Mt CO₂/year. EU ETS carbon price (€60-100/tonne in 2024-25) has made coal uneconomical vs. gas and rapidly vs. RE. PGE, Tauron, and Enea each face billions in stranded asset write-downs as coal plants approach end-of-life before being repaid. Government capacity market payments have prolonged coal life; EU is challenging some of these subsidies as state aid.</div>
-        <div class="stat-item"><strong>Energy security: no Russian gas dependency since 2022</strong>Poland terminated its Russian gas contract (Yamal contract with Gazprom) in 2022 — one of the first EU members to do so voluntarily. Now supplied via Baltic Pipe (Norway→Denmark→Poland, 10 BCM/year, operational Oct 2022), LNG terminal at Świnoujście (8.3 BCM), and Lithuanian LNG connection. Poland's energy security posture is now fully Western-aligned.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Poland joined the European Union in 2004 and is its sixth-largest member by population. Its power system was built on hard coal from Upper Silesia and lignite from open-pit mines at Bełchatów and Turów; hard coal output was 43.0 million tonnes in 2025, and Poland is now the EU's only hard coal producer. Coal produced 50.6% of electricity in 2025, against 79.4% in 2015, as solar, wind and gas grew. Four groups in which the State Treasury is the main shareholder, PGE, Enea, Orlen and Tauron, own most coal plants. The first offshore wind farm delivered power in July 2026, and the first nuclear plant is due by 2036.</p>
 
-    <h2>Coal Transition: The EU's Hardest Decarbonisation Challenge</h2>
-    <p>Poland's coal sector is not just an energy issue — it is a social and political economy issue of EU-wide significance:</p>
-    <ul>
-      <li><strong>Silesian coal mining employment:</strong> ~80,000 miners employed in Upper Silesia, with 3-4× that in indirect employment. The Polish government signed the Silesian coal agreement (2021) committing to keep mines open until 2049 — later challenged by the European Commission as incompatible with EU state aid rules. The timeline was revised, but Poland's coal phase-out date remains the EU's latest.</li>
-      <li><strong>Bełchatów: Europe's largest emitter:</strong> The Bełchatów lignite power complex (5,102 MW) is Europe's single largest CO₂ source — emitting ~30 Mt/year. PGE operates it; phase-out target revised to 2036-38 (previously 2049). The lignite mine feeding it will be exhausted by the early 2030s regardless — creating a forced closure timeline that market forces may accelerate.</li>
-      <li><strong>Capacity market payments:</strong> Poland's capacity market, approved by the EU, makes payments to coal plants to remain available for winter peak demand. Critics argue this prolongs uneconomical coal operation; supporters argue it's necessary while nuclear and offshore wind are built. The capacity market is scheduled to end (or be reformed) by 2028-2030.</li>
-      <li><strong>Just Transition Fund:</strong> Poland is the largest recipient of EU Just Transition Fund (JTF) resources — €3.85B — targeting Silesia, Łódź (Bełchatów), and Lower Silesia (Turów). These funds are intended to reskill miners, attract new industries, and rehabilitate coal-affected landscapes. Delivery progress has been slow due to governance complexity and political resistance to acknowledging that the coal era is ending.</li>
-    </ul>
-
-    <div class="callout">
-      Poland is the EU energy transition's most consequential open question. A country of 38 million that generates more electricity than the Netherlands, Belgium, and Austria combined — and still does so predominantly from coal — cannot decarbonise gradually. The EU's 2035 clean power target effectively mandates Polish coal exit within a decade. The combination of nuclear (2033+), Baltic offshore wind, and solar provides a credible technical pathway. The question is whether Poland can execute on all three simultaneously, while managing the political economy of coal communities, and within the EU's ETS and state aid framework.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Poland's energy transition is the EU's single largest decarbonisation challenge by absolute CO₂ volume — and its success or failure will materially affect whether the EU meets its 2030 and 2035 climate targets.</strong> Poland's electricity sector emits ~100 Mt CO₂/year — roughly the combined electricity emissions of France, Sweden, Austria, and Norway. A five-year delay in Poland's coal exit adds ~500 Mt to EU cumulative emissions. Brussels understands this arithmetic: Poland receives more climate transition funding than any other member state, and the European Commission has been willing to grant timeline flexibility in exchange for credible decarbonisation commitments.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Poland's selection of Westinghouse AP1000 for its first nuclear plant was as much a geopolitical statement as an energy procurement — and the US strategic partnership that underpins the deal is now a structural pillar of Poland's energy security architecture.</strong> Poland chose between Westinghouse (US), EDF (France), and KHNP (Korea). Choosing Westinghouse aligned with Poland's deepening US military relationship (largest US military presence in Europe), gave access to US Export-Import Bank financing, and publicly aligned Poland's energy security with Western suppliers rather than the Korean KHNP track. EDF was eliminated partly due to Flamanville's cost overruns demonstrating French nuclear execution risk.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Poland's solar deployment — from near zero to 20+ GW in five years — is the fastest solar scale-up in EU history relative to starting base, and demonstrates that prosumer-led RE deployment can dramatically outpace utility-scale planning timelines.</strong> Most of this growth was not planned by PSE or the energy ministry — it emerged from household investment decisions responding to net metering incentives and rising electricity prices. The grid consequence (midday curtailment, connection queue backlogs) was not anticipated. Poland's solar boom is both a success story and a warning: rapid RE deployment without concurrent grid investment creates integration problems that add cost and delay.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Bełchatów lignite complex — Europe's largest single source of greenhouse gas emissions — will effectively force itself offline by the early 2030s as the Bełchatów lignite deposit nears exhaustion, regardless of government policy.</strong> This is an underappreciated fact in Polish energy debates: the forced closure of Bełchatów is a physical certainty, not a political choice. PGE must plan for the closure of 5 GW of baseload generation by ~2033-2036. Nuclear (Pomerania Unit 1 ~2033-35) is being timed partly to replace Bełchatów. If nuclear is delayed, Poland will face a significant generation gap that gas and imports would need to fill.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Poland's Baltic offshore wind programme — 5.9 GW by 2030, led by Orlen/Equinor Baltic Power — represents the country's fastest credible path to RE baseload, and Orlen's transformation from oil refiner to renewables developer is one of Central Europe's most significant corporate energy transitions.</strong> Orlen absorbed Energa (2020), PGNiG gas company (2022), and PKN Orlen's own refining assets to become Poland's largest company. Its offshore wind joint venture with Equinor gives it a world-class development partner; its acquisition of Energa gave it grid distribution assets; its planned green hydrogen production at refineries uses renewable offshore electricity. Orlen is, in effect, the instrument through which Poland's state will execute its energy transition — making its commercial decisions and governance as consequential as government policy itself.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      PSE (Polskie Sieci Elektroenergetyczne) — operational data and annual report 2024 ·
-      Ember — Poland electricity data 2025 ·
-      Agora Energiewende — Poland energy monitor ·
-      IEA — Poland energy policy review ·
-      PGE — Annual report 2024 ·
-      Orlen — Annual report 2024 ·
-      URE (Energy Regulatory Office) — Poland energy statistics ·
-      European Commission — State aid decisions on Polish capacity market
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">70.7</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">172.6</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The Energy Regulatory Office (URE), using PSE data, counts 77.3 GW at the end of 2025; Ember's figures leave out pumped storage.</p>
+<ul>
+  <li>Coal (38.6% of capacity, 50.6% of generation in 2025): Forum Energii counts 63% of 2025 coal-fired output from hard coal and 37% from lignite. The largest plants are Bełchatów, Turów and Opole (PGE), Kozienice and Połaniec (Enea) and Jaworzno (Tauron).</li>
+  <li>Solar (36.0% and 11.3%): the Energy Market Agency (ARE) counts 3.6 GW added in 2025, just under 1 GW of it in systems below 50 kW.</li>
+  <li>Wind (15.0% and 13.9%): all onshore until July 2026; 0.5 GW was added in 2025.</li>
+  <li>Gas (7.0% and 14.4%): PGE's Dolna Odra combined-cycle plant (1,366 MW) entered service in late 2024.</li>
+  <li>Bioenergy (4.9% of generation), oil and other fossil fuels (3.7%) and hydro (1.0%).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>URE puts gross consumption at 167.5 TWh in 2025, down 0.9%, while GDP grew by 3.6%. Peak demand was 27,550 MW in 2025, and PSE recorded a new high of 29.2 GW gross on 9 January 2026. Access to electricity was 100% in 2024.</p>
+<div class="callout"><strong>Household tariffs (2026):</strong> a statutory cap of PLN 500/MWh net on the energy price ended on 31 December 2025. URE approved an average energy price of PLN 495.16/MWh for 2026; with distribution charges up 9.4%, it expects a typical household bill to rise by about 3%.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>PSE operated 16,520 km of 400 kV and 220 kV lines and 112 substations at the end of 2025.</p>
+<table>
+  <tr><th>Border</th><th>Main lines</th><th>Notes</th></tr>
+  <tr><td><strong>Germany</strong></td><td>Krajnik–Vierraden; Mikułowa–Hagenwerder (400 kV)</td><td>Phase-shifting transformers at Mikułowa (2016) and Vierraden</td></tr>
+  <tr><td><strong>Czechia</strong></td><td>Dobrzeń–Albrechtice; Wielopole–Nošovice (400 kV)</td><td>Core capacity calculation region</td></tr>
+  <tr><td><strong>Slovak Republic</strong></td><td>Krosno Iskrzynia–Lemešany (400 kV)</td><td>Core capacity calculation region</td></tr>
+  <tr><td><strong>Sweden</strong></td><td>SwePol, 450 kV DC subsea cable, 254 km</td><td>600 MW; PSE owns 127 km</td></tr>
+  <tr><td><strong>Lithuania</strong></td><td>LitPol Link, Ełk–Alytus (400 kV, 163 km)</td><td>Baltic states synchronous with continental Europe since 9 February 2025. Harmony Link (700 MW, overland) planned for about 2030</td></tr>
+  <tr><td><strong>Ukraine</strong></td><td>Rzeszów–Khmelnytska (750 kV); Zamość–Dobrotvir (220 kV, radial)</td><td>Capacity set separately for each line</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Market coupling <span class="trade-badge">EU</span></div>
+      <p class="trade-body">TGE, the Polish Power Exchange, has taken part in EU day-ahead coupling since 2015 and in intraday coupling since 2019, and Core flow-based allocation started on 8 June 2022. Balancing moved to 15-minute settlement in June 2024 and the day-ahead market in October 2025. TGE's average day-ahead price was PLN 445.27/MWh in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Germany, Czechia and Slovak Republic <span class="trade-badge trade-badge-grey">Through flows</span></div>
+      <p class="trade-body">Physical flows enter mainly from Germany and leave towards Czechia and the Slovak Republic. URE counts commercial net imports of 1.0 TWh in 2025: exports rose by 18% to 13.9 TWh and imports by 3.5% to 14.9 TWh.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Sweden, Lithuania and Ukraine <span class="trade-badge trade-badge-grey">DC and eastern links</span></div>
+      <p class="trade-body">SwePol carries mostly imports from Sweden. PSE and Litgrid agreed in July 2024 to build Harmony Link as an overland line, after bids for a subsea cable exceeded the budget.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity exports (above zero) and imports (below zero) by neighbour, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows by neighbour, with net exports (line), 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation, trading and supply are open to competition; transmission and distribution are regulated monopolies. In 2025 PGE fed 35.0% of the electricity entering the grid, Enea 12.9%, Orlen 10.3% and Tauron 6.7%. Each of these groups owns one of the five large distribution companies; the fifth, Stoen Operator in Warsaw, belongs to E.ON, and there are 187 smaller operators. URE approves network tariffs and default suppliers' household tariffs, on which 60% of households bought power at the end of 2025. PSE runs the capacity market, whose auctions for 2021–2030 have contracted about 18.9 GW of new plants and storage. The Ministry of Energy, created in 2025, sets energy policy, and the Ministry of State Assets holds the state's shares in the utilities.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Energy policy, nuclear programme, mining</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of State Assets</strong></td><td>State shareholder in listed utilities</td><td>Government</td></tr>
+  <tr><td><strong>URE</strong></td><td>Licences, network and household tariffs, offshore wind auctions</td><td>Independent regulator</td></tr>
+  <tr><td><strong>PAA</strong></td><td>Nuclear safety and licensing</td><td>State agency</td></tr>
+  <tr><td><strong>PSE</strong></td><td>Transmission, dispatch, balancing, capacity market</td><td>State Treasury, 100%</td></tr>
+  <tr><td><strong>TGE</strong></td><td>Power exchange (NEMO): day-ahead and intraday markets</td><td>Warsaw Stock Exchange group</td></tr>
+  <tr><td><strong>PGE</strong></td><td>Largest generator: Bełchatów, Turów, Opole, Dolna Odra; Baltica offshore projects; PGE Dystrybucja</td><td>State Treasury majority; listed</td></tr>
+  <tr><td><strong>Enea</strong></td><td>Kozienice and Połaniec plants; Enea Operator</td><td>State Treasury majority; listed</td></tr>
+  <tr><td><strong>Orlen</strong></td><td>Generation through Energa; Baltic Power (51%); Energa-Operator</td><td>State Treasury largest shareholder; listed</td></tr>
+  <tr><td><strong>Tauron</strong></td><td>Jaworzno plant; Tauron Dystrybucja</td><td>State Treasury 30%, KGHM 10%; listed</td></tr>
+  <tr><td><strong>Stoen Operator</strong></td><td>Distribution in Warsaw</td><td>E.ON (Germany)</td></tr>
+  <tr><td><strong>PEJ</strong></td><td>Developer of the first nuclear plant</td><td>State Treasury, 100%</td></tr>
+  <tr><td><strong>Westinghouse, Bechtel</strong></td><td>AP1000 design and construction</td><td>US companies</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU association of TSOs; EU agency of energy regulators</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Polish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation and the EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">PAA</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Nuclear safety</text>
+<rect x="190" y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="272" y="34" text-anchor="middle" dominant-baseline="central">State Assets</text>
+<text class="ns" x="272" y="54" text-anchor="middle" dominant-baseline="central">Ministry · state stakes</text>
+<rect x="375" y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="457" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="457" y="54" text-anchor="middle" dominant-baseline="central">Policy, nuclear, mining</text>
+<rect x="560" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="635" y="34" text-anchor="middle" dominant-baseline="central">URE</text>
+<text class="ns" x="635" y="54" text-anchor="middle" dominant-baseline="central">Licences, tariffs</text>
+<rect x="730" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="815" y="34" text-anchor="middle" dominant-baseline="central">ACER · ENTSO-E</text>
+<text class="ns" x="815" y="54" text-anchor="middle" dominant-baseline="central">EU regulators, TSOs</text>
+<line x1="730" y1="44" x2="712" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="67" y="100">licensing</text>
+<path d="M230 70 L230 96 L130 96 L130 118" class="arrd"/>
+<text class="lbl" x="180" y="89" text-anchor="middle">stakes</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">policy</text>
+<line x1="640" y1="70" x2="640" y2="118" class="arrd"/>
+<path d="M640 96 L495 96 L495 118" class="arrd"/>
+<text class="lbl" x="647" y="88">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Coal, solar, wind, gas</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">70.7 GW (Ember, 2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">TGE</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Power exchange (NEMO)</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">PSE</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO, capacity market</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">16,520 km of lines</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Five large DSOs</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">PGE, Tauron, Enea,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Energa, Stoen</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">60% of households on</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">URE-approved tariffs</text>
+
+<!-- ROW 3: generator owners and the nuclear developer -->
+<path d="M95 190 L95 226 M66 226 L480 226 M66 226 L66 238 M166 226 L166 238 M266 226 L266 238 M366 226 L366 238 M480 226 L480 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="92" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="66"  y="258" text-anchor="middle" dominant-baseline="central">PGE</text>
+<text class="ns" x="66"  y="274" text-anchor="middle" dominant-baseline="central">35.0%</text>
+<text class="ns" x="66"  y="290" text-anchor="middle" dominant-baseline="central">Bełchatów</text>
+<rect x="120" y="240" width="92" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="166" y="258" text-anchor="middle" dominant-baseline="central">Enea</text>
+<text class="ns" x="166" y="274" text-anchor="middle" dominant-baseline="central">12.9%</text>
+<text class="ns" x="166" y="290" text-anchor="middle" dominant-baseline="central">Kozienice</text>
+<rect x="220" y="240" width="92" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="266" y="258" text-anchor="middle" dominant-baseline="central">Orlen</text>
+<text class="ns" x="266" y="274" text-anchor="middle" dominant-baseline="central">10.3%</text>
+<text class="ns" x="266" y="290" text-anchor="middle" dominant-baseline="central">Baltic Power</text>
+<rect x="320" y="240" width="92" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="366" y="258" text-anchor="middle" dominant-baseline="central">Tauron</text>
+<text class="ns" x="366" y="274" text-anchor="middle" dominant-baseline="central">6.7%</text>
+<text class="ns" x="366" y="290" text-anchor="middle" dominant-baseline="central">Jaworzno</text>
+<rect x="420" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="480" y="258" text-anchor="middle" dominant-baseline="central">PEJ</text>
+<text class="ns" x="480" y="274" text-anchor="middle" dominant-baseline="central">3 × AP1000</text>
+<text class="ns" x="480" y="290" text-anchor="middle" dominant-baseline="central">First power 2036</text>
+
+<!-- ROW 3: neighbours -->
+<rect x="570" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="665" y="258" text-anchor="middle" dominant-baseline="central">Neighbours</text>
+<text class="ns" x="665" y="274" text-anchor="middle" dominant-baseline="central">DE, CZ, SK (Core region)</text>
+<text class="ns" x="665" y="290" text-anchor="middle" dominant-baseline="central">SE, LT, UA</text>
+<path d="M640 240 L640 214 L505 214 L505 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="572" y="208" text-anchor="middle">flows</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state body</text>
+<rect x="170" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="184" y="349">Regulator</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid / market</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Polish electricity sector, 2026. Percentages are shares of electricity fed into the grid in 2025 (URE, 2026); grid length from PSE (end of 2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Coal plants and the capacity market</h3>
+<p>Since 1 July 2025, EU rules have barred capacity payments to units emitting more than 550 g of CO<sub>2</sub> per kWh. A Commission decision of 11 August 2025 lets Poland pay such units under contracts of up to one year until the end of 2028, and a September 2025 auction contracted 7,580 MW for 2026 at PLN 346.37/kW a year. In July 2025 the Ministry of State Assets dropped NABE, an agency meant to take over the state utilities' coal plants, after putting its funding gap at PLN 54 billion for 2025–2040. A 2021 plan of the Łódź region closes Bełchatów's units between 2030 and 2036. The state agency ARP put the mining sector's 2025 losses at more than PLN 8 billion.</p>
+
+<h3>4.2 First nuclear plant</h3>
+<p>Polskie Elektrownie Jądrowe (PEJ), a state company, is developing three AP1000 units (3,750 MW) at Lubiatowo-Kopalino in Pomerania, with Westinghouse and Bechtel as contractors. In December 2025 the Commission approved state aid: about €14 billion of equity (30% of costs), state guarantees on all of PEJ's debt and a 40-year contract for difference. The US Export-Import Bank signed a first credit agreement in February 2026, and PEJ applied to the National Atomic Energy Agency (PAA) for a construction licence in March 2026. The main terms of the construction contract were agreed in September 2026, with signature targeted by the end of the year. First nuclear concrete is planned for 2028 and first power by 2036, at an estimated cost of €42–46 billion.</p>
+
+<h3>4.3 Solar curtailment and wind</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Installed capacity by source, 2015–2025 (MW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Installed capacity by source, 2015–2025; pumped storage is not included. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>About 1.4 TWh of renewable output was curtailed in 2025, twice the 2024 amount, 97.8% of it for balancing rather than grid limits, and day-ahead prices were negative in close to 400 hours. A 2016 law kept turbines ten times their height from homes; the minimum is now 700 m, and in August 2025 President Karol Nawrocki vetoed a bill cutting it to 500 m. Offshore, Baltic Power (Orlen and Northland Power, 76 turbines of 15 MW) delivered first power on 10 July 2026. Baltica 2 (PGE and Ørsted, 1.5 GW) and Bałtyk 2 and 3 (Equinor and Polenergia, 1.44 GW) are under construction. URE's first offshore auction, in December 2025, awarded 25-year contracts for difference to three projects of 3.4 GW, due to start in 2032.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Coal produced 50.6% of Poland's electricity in 2025, against 79.4% in 2015, while solar capacity grew to 25.4 GW.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Four groups with the State Treasury as main shareholder, PGE, Enea, Orlen and Tauron, produce most of the power and own four of the five large distribution companies.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Coal units can receive capacity payments until the end of 2028 under an EU derogation, after the plan to move them into NABE was dropped in July 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The first nuclear plant (three AP1000 units, 3,750 MW) has EU state aid approval and targets first power by 2036, with the construction contract still to be signed.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Offshore wind began supplying the grid in July 2026, after about 1.4 TWh of renewable output was curtailed in 2025.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-border physical flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; URE, Raport krajowy Prezesa URE 2026 (2026) &nbsp;·&nbsp; URE, The President of URE has approved the tariffs for 2026 (2026) &nbsp;·&nbsp; URE, Offshore: First auction for offshore wind farms concluded (2025) &nbsp;·&nbsp; PSE, System in general (2026) &nbsp;·&nbsp; PSE, Estonian, Latvian and Lithuanian power systems successfully synchronised with Continental Europe (2025) &nbsp;·&nbsp; PSE, PSE and Litgrid signed cooperation agreement to build Harmony Link interconnector as overland line (2024) &nbsp;·&nbsp; PSE, Installation of phase shifting transformers at Mikułowa substation (2016) &nbsp;·&nbsp; 50Hertz, Interconnectors and phase shifters (2026) &nbsp;·&nbsp; Ministry of Energy (Lithuania), Electricity link LitPol Link (2025) &nbsp;·&nbsp; TGE, TGE celebrates the anniversary of the European spot market (2024) &nbsp;·&nbsp; TGE, TGE implements new solutions on the electricity spot market (2024) &nbsp;·&nbsp; TGE, 15-min MTU on the DAM: TGE implements new solutions (2025) &nbsp;·&nbsp; Forum Energii, 2025 wrapped: a rapid review of the most interesting power-sector data from 2025 (2026) &nbsp;·&nbsp; pv magazine, Poland adds 3.6 GW of solar in 2025 (2026) &nbsp;·&nbsp; Power Magazine, Poland brings country's largest gas-fired power plant online (2024) &nbsp;·&nbsp; Money.pl, Mamy nowy rekord. Gigantyczne zapotrzebowanie na prąd (2026) &nbsp;·&nbsp; Ministry of Energy (Poland), O ministerstwie (2025) &nbsp;·&nbsp; European Commission, Decision (EU) 2026/341 granting Poland a derogation from Article 22(4)(b) of Regulation (EU) 2019/943 (2026) &nbsp;·&nbsp; Enerdata, Poland abandons plans to regroup coal-fired plants in a single entity (2025) &nbsp;·&nbsp; Mysteel, Poland's coal output drops for 3rd straight year in 2025 (2026) &nbsp;·&nbsp; Notes from Poland, Poland to become EU's last remaining producer of hard coal as Czech mine closes (2026) &nbsp;·&nbsp; Polskie Radio, Poland becomes EU's last hard coal producer as sector struggles to stay profitable (2026) &nbsp;·&nbsp; Euronews, Poland's Łódź region publishes draft plans to close massive Bełchatów power plant by 2036 (2021) &nbsp;·&nbsp; World Nuclear News, EU approves Polish state aid for nuclear plant (2025) &nbsp;·&nbsp; American Nuclear Society, Credit agreement advances Westinghouse-Poland partnership (2026) &nbsp;·&nbsp; Nuclear Engineering International, Key EPC terms agreed for Poland's NPP (2026) &nbsp;·&nbsp; Notes from Poland, Poland's new president vetoes bill loosening wind turbine law, freezing energy prices (2025) &nbsp;·&nbsp; WindEurope, Offshore wind delivers first electricity to Polish grid (2026) &nbsp;·&nbsp; Government of Poland, Baltica 2 enters the offshore construction phase (2025) &nbsp;·&nbsp; Polenergia, Bałtyk 2&amp;3 turbine foundations halfway complete (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hard coal + lignite', 'Wind (onshore)', 'Solar PV', 'Natural gas', 'Biomass + other'],
-    datasets: [{ data: [60, 14, 11, 8, 7], backgroundColor: ['#4A4A4A','#6AB0DE','#FFD700','#C85020','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/POL.json)
+legend('leg1',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Other renewables'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820']);
+const L1=['Coal','Solar','Wind','Gas','Bioenergy','Hydro','Oil & other fossil','Other renewables'];
+const C1=['#808890','#FFD700','#44DAEC','#9A7040','#52C860','#1E9AF5','#7A7068','#D4A820'];
+const D1=[27260,25420,10600,4930,1020,990,270,190];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Coal','Gas','Wind','Solar','Bioenergy','Oil & other fossil','Hydro','Other renewables'];
+const C2=['#808890','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#1E9AF5','#D4A820'];
+const D2=[87400,24810,23980,19550,8480,6430,1700,230];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[130520,130320,131160,130560,118140,107400,127570,124730,98850,93500,87400];
+const gas=[6390,7830,10030,12630,14800,17290,15820,11360,16490,20460,24810];
+const oil=[4700,5040,4590,4620,4820,4230,4840,4820,4320,4550,6430];
+const hydro=[1830,2140,2560,1970,1960,2120,2340,1970,2410,2110,1700];
+const wind=[10860,12590,14910,12800,15110,15800,16230,19780,24180,25890,23980];
+const solar=[60,120,170,300,710,1960,3930,8310,11110,17660,19550];
+const bio=[9940,7960,6490,6550,7680,8350,8060,7630,8160,7950,8480];
+const oth=[0,0,0,0,0,0,0,0,0,0,230];
+const dem=[163970,168000,172200,175120,173840,170420,179680,176920,169260,174090,173620];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Other renewables','Demand'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Other renewables',data:oth,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E cross-border physical flows (A11) by neighbour, 2015-2024, GWh (public/data/trade/POL.json)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const tr=[
+  ['Germany','#2E75B6',[17,270,226,22,20,12,325,305,702,707],[10709,9094,7578,7058,10084,11234,8733,8392,8177,9514]],
+  ['Czechia','#C0392B',[9089,6806,5400,3430,2939,2855,7910,8736,4966,5313],[47,105,38,155,201,534,45,15,368,565]],
+  ['Slovak Republic','#5B3FA0',[4910,4187,4372,3236,3245,3155,4627,6009,3626,3601],[0,3,0,28,27,92,78,15,269,183]],
+  ['Sweden','#B7770D',[20,176,150,376,188,13,210,111,254,390],[3512,2764,3125,3098,3077,3789,3432,3900,4043,3015]],
+  ['Lithuania','#0F7B72',[64,440,494,717,385,381,696,943,998,1647],[14,1034,1537,1615,2280,2159,1684,1732,1530,682]],
+  ['Ukraine','#8A94A6',[0,0,0,0,0,0,0,0,0,673],[0,0,172,1410,1377,1484,829,1130,38,273]]
+];
+const net=[-181,-1121,-1807,-5585,-10270,-12878,-1034,920,-3878,-1902];
+legend('leg4',[...tr.map(t=>t[0]),'Net exports'],[...tr.map(t=>t[1]),'#1B3A5C'],[0,0,0,0,0,0,1]);
+const ds4=[];
+tr.forEach(([n,col,ex,im])=>{
+  ds4.push({label:n,dir:'Exports to',data:ex,backgroundColor:col,stack:'f'});
+  ds4.push({label:n,dir:'Imports from',data:im.map(v=>-v),backgroundColor:col,stack:'f'});
 });
+ds4.push({label:'Net exports',data:net,type:'line',stack:'net',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:ds4},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.dir?` ${c.dataset.dir} ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`:` Net exports: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: Ember installed capacity by fuel, 2015-2025, MW
+const cCoal=[28760,28580,29060,29210,30300,29410,29140,29070,28620,27930,27260];
+const cGas=[910,910,1620,2250,2250,2700,3190,3190,3190,4680,4930];
+const cOil=[270,270,270,270,270,270,270,270,270,270,270];
+const cHyd=[960,970,970,970,970,980,970,980,990,990,990];
+const cWind=[4890,5750,5760,5770,5840,6300,6970,8150,9340,10150,10600];
+const cSol=[100,180,270,530,1430,3660,7090,11060,15920,21720,25420];
+const cBio=[840,820,780,800,820,830,920,1020,980,960,1020];
+const cOth=[120,160,190,200,200,220,180,200,190,190,190];
+legend('leg5',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Other renewables'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:cCoal,backgroundColor:'#808890',stack:'cap'},
+  {label:'Gas',data:cGas,backgroundColor:'#9A7040',stack:'cap'},
+  {label:'Oil & other fossil',data:cOil,backgroundColor:'#7A7068',stack:'cap'},
+  {label:'Hydro',data:cHyd,backgroundColor:'#1E9AF5',stack:'cap'},
+  {label:'Wind',data:cWind,backgroundColor:'#44DAEC',stack:'cap'},
+  {label:'Solar',data:cSol,backgroundColor:'#FFD700',stack:'cap'},
+  {label:'Bioenergy',data:cBio,backgroundColor:'#52C860',stack:'cap'},
+  {label:'Other renewables',data:cOth,backgroundColor:'#D4A820',stack:'cap'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
 </script>
 </body>
 </html>

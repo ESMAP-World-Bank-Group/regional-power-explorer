@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qatar Electricity Sector — Briefing Note</title>
+<title>Qatar Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,99 +63,295 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Qatar</div>
-    <div class="doc-sub">~13 GW capacity · 99.7% gas-fired · KAHRAMAA · Al Kharsaah 800 MW solar · 2.55 GW solar 2025 · 4.75 GW target 2030 · QNV 2030 · IWPP model · LNG anchor</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~13 GW</div><div class="kpi-lbl">Total system capacity</div></div>
-    <div class="kpi"><div class="kpi-val">99.7%</div><div class="kpi-lbl">Gas share of generation (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">2.55 GW</div><div class="kpi-lbl">Solar PV installed (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">4.75 GW</div><div class="kpi-lbl">Solar target by 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Qatari electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">14.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">56.2 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">95.9%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">10.2 GW</div><div class="kpi-lbl">Peak load, KAHRAMAA (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Qatar's electricity system has approximately <strong>13 GW of contracted capacity</strong> (10,573 MW IWPP thermal + 2.55 GW solar), powering a summer peak load of ~10,220 MW for 3 million residents and a massive industrial complex. Natural gas supplied <strong>99.7% of electricity</strong> generated in 2024 — Qatar burns North Field gas to power desalination and air conditioning for one of the world's wealthiest populations. Solar capacity reached <strong>2.55 GW</strong> in 2025, led by the Al Kharsaah Solar PV Plant (800 MW, TotalEnergies + Marubeni, commissioned 2022) and expanding with the Mesaieed-Ras Laffan project (875 MW, co-located with petrochemical and LNG facilities). Qatar's National Renewable Energy Strategy (QNRES) targets <strong>4.75 GW by 2030</strong> and 4,200 MW of large-scale solar overall.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (IWPP thermal)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~13 GW</div>
-            <div class="chart-center-lbl">total capacity</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: KAHRAMAA; TotalEnergies Al Kharsaah; Mordor Intelligence; Peninsula Qatar; Farmonaut 2026 Outlook</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>KAHRAMAA: regulator + grid operator</strong>Qatar General Electricity &amp; Water Corporation; owns and operates transmission and distribution; offtakes from IWPPs and solar IPPs; mandated renewable procurement under QNRES</div>
-        <div class="stat-item"><strong>Al Kharsaah Solar: 800 MW</strong>TotalEnergies + Marubeni; 49% QEWC; commissioned 2022; provides ~5% of Qatar electricity; 30-year PPA with KAHRAMAA; Qatar's first large-scale RE project</div>
-        <div class="stat-item"><strong>Mesaieed–Ras Laffan: 875 MW</strong>Co-located with Qatar's industrial and LNG hubs; minimises transmission loss; serves base industrial load; second major solar project after Al Kharsaah</div>
-        <div class="stat-item"><strong>Dukhan Solar: 2 GW (pipeline)</strong>Co-located with onshore oil fields; massive scale to serve western Qatar industrial loads; part of QNRES 4,200 MW large-scale programme; under procurement</div>
-        <div class="stat-item"><strong>IWPP model: 10,573 MW thermal</strong>Independent Water and Power Producers; gas-fired combined cycle; QEWC equity stakes; long-term PPAs; Ras Laffan Power Company, Mesaieed, Ras Girtas etc.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Qatar has about 3.1 million people and shares with Iran the offshore gas field it calls the North Field and Iran calls South Pars. Before 2026 its plants at Ras Laffan could produce 77 million tonnes of LNG a year, and the state company QatarEnergy also supplies all the gas burned in Qatar's power and desalination plants. In 2000 the former Ministry of Electricity and Water was split: generation and desalination went to the Qatar Electricity and Water Company (QEWC) and later to independent water and power producers (IWPPs), while a new state corporation, KAHRAMAA, kept the networks and the customers. In March 2026 Iranian drones and missiles hit Ras Laffan and Mesaieed, stopping LNG output for weeks and putting two of Qatar's 14 LNG trains out of service until 2029.</p>
 
-    <h2>Qatar's Gas Paradox</h2>
-    <p>Qatar is the world's largest LNG exporter, sitting above the North Field — the world's largest natural gas reservoir. This creates a unique energy policy paradox:</p>
-    <ul>
-      <li>Domestic gas is essentially free at the margin for power generation; burning it domestically costs Qatar nothing in direct terms but forgoes LNG export revenue at $10–15/MMBtu.</li>
-      <li>Unlike most countries, Qatar's case for solar is not about cost savings (gas is cheap domestically) but about <strong>freeing additional LNG for export</strong> as global demand grows — particularly as Qatar expands LNG capacity by 85% through the North Field expansion projects (adding 48 MTPA by 2027).</li>
-      <li>Solar co-location with the Mesaieed and Ras Laffan industrial zones directly powers petrochemical loads that previously consumed gas, making those plants more carbon-competitive in European markets imposing carbon border adjustments.</li>
-      <li>KAHRAMAA's peak system load of 10,220 MW in summer 2025 will grow substantially as population and industrial activity increase; solar can absorb daytime cooling load growth without expanding gas capacity.</li>
-    </ul>
-
-    <div class="callout">
-      Qatar's energy transition is driven by LNG export revenue optimisation, not decarbonisation per se. Every GWh of solar deployed domestically is a unit of gas liberated for export at $10–15/MMBtu. The North Field expansion adds 48 MTPA of LNG capacity by 2027 — a massive increase that requires every domestic efficiency gain. Qatar's 4.75 GW solar programme is essentially an LNG export revenue maximisation strategy dressed in clean energy language. This does not make it less real — it just requires understanding the actual motivation.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Qatar's solar programme is uniquely well-structured by co-locating with industrial load centres.</strong> Placing solar adjacent to Mesaieed (petrochemicals) and Ras Laffan (LNG) reduces transmission losses, serves stable industrial baseload, and reduces the integration challenges that variable solar creates in residential grids. This co-location model — pioneered in Qatar — is a template for solar deployment in industrial-heavy electricity systems worldwide.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The 4.75 GW solar target by 2030 is achievable at Qatar's pace and resource levels.</strong> Unlike Saudi Arabia's heroic scale ambitions, Qatar's 4.75 GW target requires adding ~2.2 GW from 2025 to 2030 — roughly 440 MW/year, a pace already demonstrated by Al Kharsaah and Mesaieed. The Dukhan 2 GW project alone, when procured, would deliver most of the remaining target. This is a credible, well-financed programme with a clear procurement pathway.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Qatar's blue hydrogen and blue ammonia strategy positions it as a transitional clean fuel exporter even as LNG demand peaks.</strong> Qatar has committed $1B+ to blue hydrogen projects (gas + CCS) at Ras Laffan. As European customers face carbon border adjustments on LNG and seek lower-emissions gas derivatives, Qatar's ability to produce blue ammonia at scale gives it a competitive advantage over LNG exporters without CCS infrastructure.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>KAHRAMAA's water-electricity nexus is one of the most acute system coupling challenges globally.</strong> Nearly all of Qatar's fresh water comes from energy-intensive desalination; desalination plants are co-located with power plants under the IWPP model. The efficiency of the power-water system is extraordinary, but it also means power sector decarbonisation must account for desalination's gas-fired thermal component — not just electricity generation. Green desalination (solar-powered RO) is a growing focus.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Qatar's 2022 FIFA World Cup sustainability commitments — broadly criticised as greenwashing — have nonetheless accelerated its RE infrastructure.</strong> Al Kharsaah was fast-tracked in part to power the World Cup with renewable energy. The reputational pressure of hosting a major international event under climate scrutiny forced Qatar to accelerate procurement timelines by 2–3 years. The infrastructure is real, even if the sustainability marketing was overstated. High-profile international events can be meaningful renewable energy catalysts in Gulf states precisely because reputational stakes are high.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      TotalEnergies — Al Kharsaah Solar Power Plant, Qatar·
-      Peninsula Qatar — Qatar expands solar power capacity to meet QNV 2030 goals (Aug 2025) ·
-      Farmonaut — Power Generation in Qatar &amp; Saudi Arabia: 2026 Outlook ·
-      Mordor Intelligence — Qatar Solar Energy Market ·
-      Energy Digital — Qatar's first large-scale solar power plant starts operation ·
-      Power Technology — Al Kharsaah Solar Power Project
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">14.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">56.2</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>KAHRAMAA had 10,573 MW of gas-fired capacity under contract at the end of 2024. Ember counts 12.6 GW of gas plant, about 2 GW more; KAHRAMAA's figure covers only plants that sell to it, not captive plants at industrial sites.</p>
+<ul>
+  <li>Gas (88% of capacity, 95.9% of generation in 2025): Ras Girtas (2,730 MW under contract), Umm Al Houl (2,520 MW), Mesaieed (1,989 MW), Ras Laffan B (1,025 MW), Ras Laffan A (756 MW) and QEWC's Ras Abu Fontas B, B1 and B2 (1,553 MW). Most also desalinate seawater.</li>
+  <li>Solar (12% of capacity, 3.8% of generation in 2025): Al Kharsaah (800 MW, 2022), Ras Laffan (458 MW) and Mesaieed (417 MW), both opened in April 2025. Ember shows the same solar output for 2025 as for 2024, although capacity doubled.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-grid-3">
+  <div style="grid-column:1/3">
+    <div class="chart-legend" id="leg3"></div>
+    <div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+    <div class="chart-wrap" style="height:210px"><canvas id="c3"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-title" style="margin-top:27px">Peak load (MW)</div>
+    <div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Fig. 4. System peak load, 2019–2024. Source: KAHRAMAA, Annual Statistics Report 2023 and Electricity Sector page (2024).</p>
+<p>Cooling sets the load curve: in 2023 the system peaked at 9,805 MW on 26 August and fell to 3,270 MW in January. District cooling plants had 1.2 million refrigeration tons of capacity at 72 stations in 2025. Of the 50.3 TWh KAHRAMAA delivered in 2023, bulk industrial customers took 12.1 TWh, network losses were about 6% of the energy injected, and delivery per person was 18,811 kWh.</p>
+<div class="callout"><strong>Tariffs:</strong> Qatari nationals pay no electricity or water charges for their homes. Other customers pay by category; the September 2015 schedule set rates of QR0.08/kWh up to 2,000 kWh a month, QR0.09 up to 4,000 kWh and QR0.10 above.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>In May 2024 KAHRAMAA operated 415 primary substations, 3,900 km of transmission cable and 2,200 km of overhead transmission line at 400, 220, 132 and 66 kV. Qatar's only power link abroad is the grid of the GCC Interconnection Authority (GCCIA).</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Logistic Zone Super (Qatar)–Salwa (Saudi Arabia)</strong></td><td>2 × 400 kV circuits, GCCIA, in service since 2009</td><td>Emergency reserve, occasional bilateral sales</td></tr>
+  <tr><td><strong>Salwa–Ghunan–Al-Fadhili (Saudi Arabia)</strong></td><td>400 kV GCCIA backbone, about 913 km of double-circuit line in all</td><td>Route to Kuwait and Bahrain; converter station to the 60 Hz Saudi grid</td></tr>
+  <tr><td><strong>Salwa–Al-Sila (UAE)</strong></td><td>400 kV, GCCIA</td><td>Route to the UAE and, through its grid, Oman</td></tr>
+  <tr><td><strong>Al-Sila–Ibri (Oman direct link)</strong></td><td>GCCIA, construction launched February 2026</td><td>1,700 MW gross, 1,200 MW net. Qatar Fund for Development loans of US$121.5 million</td></tr>
+  <tr><td><strong>Dolphin pipeline, Ras Laffan–Taweelah (UAE)</strong></td><td>Gas, 48-inch, 364 km subsea, since 2007</td><td>About 2 bcf/d for power and desalination plants in the UAE and Oman</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">GCC Interconnection Authority <span class="trade-badge">Reserve</span></div>
+      <p class="trade-body">KAHRAMAA uses the link mainly as emergency reserve, and Ember records no net imports from 2015 to 2025. In June 2024 Qatar supplied 200 MW to Kuwait through the GCCIA during Kuwait's summer shortage. KAHRAMAA's president took the chair of the GCCIA board for three years in March 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">LNG exports <span class="trade-badge trade-badge-grey">Disrupted</span></div>
+      <p class="trade-body">QatarEnergy declared force majeure on LNG deliveries in March 2026 and has extended it periodically while shipping through the Strait of Hormuz stays restricted; contracts with buyers in China, South Korea, Italy and Belgium are under long-term force majeure. Kpler data put November 2026 loadings at about 3.3 million tonnes, against more than 6.5 million tonnes a month before the war.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Qatar has a single-buyer model. KAHRAMAA, a state corporation, buys the output of the IWPPs and of Al Kharsaah under long-term purchase agreements, owns and operates the transmission and distribution networks, dispatches the system from its National Control Centre and is the only retail supplier. QatarEnergy is the sole supplier of gas to the IWPPs. There is no separate regulator: KAHRAMAA forecasts demand, runs IWPP and renewable tenders, issues renewable energy licences and since 2025 also regulates district cooling. Its president reports to the Minister of State for Energy Affairs, Saad Sherida Al-Kaabi, who also heads QatarEnergy.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Minister of State for Energy Affairs</strong></td><td>Energy policy; oversees KAHRAMAA</td><td>Government</td></tr>
+  <tr><td><strong>KAHRAMAA</strong></td><td>Single buyer, grid owner and operator, sole retailer, tenders and licensing</td><td>State corporation (2000)</td></tr>
+  <tr><td><strong>QatarEnergy</strong></td><td>Sole gas supplier to power plants; owns 875 MW of solar, builds Dukhan (2,000 MW)</td><td>State-owned</td></tr>
+  <tr><td><strong>QEWC</strong></td><td>Ras Abu Fontas plants (1,553 MW); stakes in most IWPPs, Siraj Energy and Facility E</td><td>Listed company, privatised in 2000</td></tr>
+  <tr><td><strong>IWPP companies</strong></td><td>Ras Laffan A, B and C, Mesaieed, Umm Al Houl: 9,020 MW under contract</td><td>QEWC with foreign and state partners</td></tr>
+  <tr><td><strong>Siraj 1</strong></td><td>Al Kharsaah solar (800 MW), 25-year PPA</td><td>Siraj Energy (QEWC, QatarEnergy) 60%, TotalEnergies and Marubeni 40%</td></tr>
+  <tr><td><strong>Ras Abu Fontas Power Company</strong></td><td>Facility E (about 2,400 MW, 110 MIGD), due 2029</td><td>QEWC 55%, Sumitomo 17%, Shikoku 11%, KOSPO 6%, KIND 6%, QatarEnergy 5%</td></tr>
+  <tr><td><strong>GCCIA</strong></td><td>Regional grid; link to Salwa</td><td>Six GCC states; Qatar 11.7%</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Qatari electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, gas supplier, regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">QatarEnergy</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Gas · 875 MW solar</text>
+<rect x="240" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="330" y="34" text-anchor="middle" dominant-baseline="central">Minister of State</text>
+<text class="ns" x="330" y="54" text-anchor="middle" dominant-baseline="central">for Energy Affairs</text>
+<rect x="490" y="18" width="200" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="590" y="34" text-anchor="middle" dominant-baseline="central">KAHRAMAA</text>
+<text class="ns" x="590" y="54" text-anchor="middle" dominant-baseline="central">Regulation · IWPP tenders</text>
+<line x1="240" y1="44" x2="192" y2="44" class="arrd"/>
+<text class="lbl" x="215" y="37" text-anchor="middle">heads</text>
+<line x1="420" y1="44" x2="488" y2="44" class="arrd"/>
+<text class="lbl" x="455" y="37" text-anchor="middle">oversees</text>
+
+<!-- gas supply and KAHRAMAA functions -->
+<line x1="95" y1="70" x2="95" y2="118" class="arr"/>
+<text class="lbl" x="102" y="100">gas</text>
+<path d="M590 70 L590 96 M270 96 L620 96" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="270" y1="96" x2="270" y2="118" class="arrd"/>
+<line x1="445" y1="96" x2="445" y2="118" class="arrd"/>
+<line x1="620" y1="96" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="357" y="90" text-anchor="middle">one corporation</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">IWPPs, solar plants</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">14.3 GW (2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">KAHRAMAA · PWPAs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">KAHRAMAA · 400–66 kV</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">National Control Centre</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">KAHRAMAA · retail</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">504,685 meters (2023)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Qatari homes exempt</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L394 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238 M394 226 L394 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">QEWC</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">1.55 GW own</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">+ IWPP stakes</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">IWPPs</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">9.0 GW gas</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">5 companies</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Solar</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">1.68 GW</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">3 plants</text>
+<rect x="344" y="240" width="100" height="72" rx="6" fill="#0F7B72" fill-opacity="0.6"/>
+<text class="nt" x="394" y="258" text-anchor="middle" dominant-baseline="central">Facility E</text>
+<text class="ns" x="394" y="274" text-anchor="middle" dominant-baseline="central">2.4 GW gas</text>
+<text class="ns" x="394" y="290" text-anchor="middle" dominant-baseline="central">due 2029</text>
+
+<!-- ROW 3: regional grid -->
+<rect x="480" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="565" y="258" text-anchor="middle" dominant-baseline="central">GCCIA</text>
+<text class="ns" x="565" y="274" text-anchor="middle" dominant-baseline="central">2 × 400 kV to Salwa</text>
+<text class="ns" x="565" y="290" text-anchor="middle" dominant-baseline="central">Qatar holds 11.7%</text>
+<line x1="500" y1="238" x2="500" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="507" y="218">reserve, trade</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / gas / money</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Qatari electricity sector. Contracted gas capacity from KAHRAMAA (end-2024); solar capacity from QatarEnergy (2025). Facility E is shown lighter because it is under construction.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 War damage at Ras Laffan and Mesaieed</h3>
+<p>On 2 March 2026 an Iranian drone hit a water tank at a power plant in Mesaieed and another hit a QatarEnergy facility at Ras Laffan, and QatarEnergy halted LNG production. Missiles on 18 and 19 March damaged LNG Trains 4 and 6 and a gas-to-liquids plant at Ras Laffan, removing 12.8 million tonnes a year, about 17% of export capacity. Restart work began after the April ceasefire. On the night of 21 June an explosion at the Barzan gas plant, which can supply 1.4 bcf/d to power and desalination plants and local industry, killed 13 workers two days after the plant restarted, in what the minister called an accident. On 5 December he said repairs to Trains 4 and 6 would take three years and that the first North Field East train, the first step in raising LNG capacity from 77 to 142 million tonnes a year, would start in the first half of 2027 instead of mid-2026.</p>
+
+<h3>4.2 Solar programme</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Large-scale solar capacity in service and under construction, 2022–2030 (MW)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Large-scale solar capacity by plant, end of year; Dukhan as scheduled (1,000 MW by end-2028, 2,000 MW by mid-2029). Sources: TotalEnergies (2022), pv magazine (2025), PV Tech (2025).</p>
+<p>KAHRAMAA's Qatar National Renewable Energy Strategy, launched in April 2024, aims for about 4 GW of large-scale renewable capacity and 18% of generation by 2030, plus about 200 MW of distributed solar. QatarEnergy owns the Ras Laffan and Mesaieed plants, built by Samsung C&amp;T, and in September 2025 signed with the same firm for the 2,000 MW Dukhan plant, 80 km west of Doha. In February 2026 KAHRAMAA put solar at 13–15% of peak demand.</p>
+
+<h3>4.3 Facility E</h3>
+<p>Facility E at Ras Abu Fontas is the next gas-fired IWPP after Umm Al Houl. KAHRAMAA first tendered it in 2019 and in November 2024 awarded it to the only bidder, a group led by Sumitomo. The plant will sell about 2,400 MW of combined-cycle capacity and 110 million imperial gallons a day of desalinated water to KAHRAMAA for 25 years, with commercial operation planned for 2029. In January 2026 the Japan Bank for International Cooperation (JBIC) signed a loan of up to US$990 million, part of about US$2.97 billion of debt that also comes from Korean lenders and commercial banks.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 95.9% of Qatar's electricity in 2025, sold by IWPPs to KAHRAMAA, which also owns the grid and is the only retail supplier.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Peak load rose from 8,475 MW in 2019 to 10,220 MW in 2024, and the 2.4 GW Facility E plant is due in 2029.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar capacity reached about 1.7 GW in April 2025 and should reach 3.7 GW when the Dukhan plant is complete in 2029, against a target of about 4 GW by 2030.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Qatar's only power link abroad is the GCCIA grid, used mainly as reserve, with occasional sales such as 200 MW to Kuwait in 2024.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Iranian strikes in March 2026 removed about 17% of Qatar's LNG export capacity until about 2029 and pushed the first North Field East train to the first half of 2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; KAHRAMAA, Annual Statistics Report 2023 (2024) &nbsp;·&nbsp; KAHRAMAA, Electricity Sector (2024) &nbsp;·&nbsp; KAHRAMAA, Customer Services Manual, issue 4.0 (2025) &nbsp;·&nbsp; KAHRAMAA, Tariff categories (2026) &nbsp;·&nbsp; Qatar News Agency, Kahramaa launches Qatar National Renewable Energy Strategy (2024) &nbsp;·&nbsp; The Peninsula, Renewable energy will produce 18% of Qatar's power generation by 2030: Kahramaa (2024) &nbsp;·&nbsp; Qatar News Agency, Kahramaa reports accomplishing strategic operational milestones throughout 2025 (2026) &nbsp;·&nbsp; Gulf Times, Kahramaa hikes water, electricity tariffs (2015) &nbsp;·&nbsp; Oxford Business Group, Full tank: vast natural gas reserves and utilisation of emerging technologies position the sector for long-term growth, The Report: Qatar (2025) &nbsp;·&nbsp; GCC Interconnection Authority, Our Existing Network (2026) &nbsp;·&nbsp; GCC Interconnection Authority, Shareholders (2026) &nbsp;·&nbsp; The Peninsula, Qatar to chair GCC Interconnection Authority for next three years (2026) &nbsp;·&nbsp; Qatar News Agency, QFFD announces additional USD 21.5 million loan to the GCC Interconnection Authority (2026) &nbsp;·&nbsp; MEES, Kuwait imports Qatar power (2024) &nbsp;·&nbsp; Asharq Al-Awsat, Kuwait to buy 500MW of power through GCC Interconnection Authority (2024) &nbsp;·&nbsp; Dolphin Energy, Company website (2026) &nbsp;·&nbsp; TotalEnergies, Al Kharsaah: a pioneering solar power plant in Qatar (2022) &nbsp;·&nbsp; pv magazine, QatarEnergy switches on 875 MW of solar (2025) &nbsp;·&nbsp; PV Tech, QatarEnergy, Samsung C&amp;T ink EPC contract for 2GW solar PV project in Qatar (2025) &nbsp;·&nbsp; MEED, Kahramaa awards Facility E contract (2024) &nbsp;·&nbsp; JBIC, Project financing for Facility E natural gas-fired power generation and desalination project in Qatar (2026) &nbsp;·&nbsp; Qatar News Agency, Defence Ministry says two Iranian drones target state facilities (2026) &nbsp;·&nbsp; Khaleej Times, Iran attack wipes out 17% of Qatar's LNG capacity for up to five years (2026) &nbsp;·&nbsp; Al Jazeera, QatarEnergy declares force majeure on some LNG contracts due to Iran war (2026) &nbsp;·&nbsp; Bloomberg, Qatar begins work to resume LNG production after ceasefire (2026) &nbsp;·&nbsp; Al Jazeera, Explosion at Qatar's Ras Laffan LNG facility kills at least 13 (2026) &nbsp;·&nbsp; QatarEnergy LNG, Domestic market: Barzan Gas (2026) &nbsp;·&nbsp; The National, Qatar LNG exports hit highest level since war began despite disruption in Strait of Hormuz (2026) &nbsp;·&nbsp; Qatar News Agency, Minister of State for Energy Affairs: first North Field East LNG train will begin production in first half of 2027 (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (IWPP thermal)', 'Solar PV'],
-    datasets: [{ data: [10573, 2550], backgroundColor: ['#C85020','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/QAT.json)
+legend('leg1',['Gas','Solar','Bioenergy','Other renewables'],['#9A7040','#FFD700','#52C860','#D4A820']);
+const L1=['Gas','Solar','Other renewables'];
+const C1=['#9A7040','#FFD700','#D4A820'];
+const D1=[12580,1680,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Solar','Bioenergy'];
+const C2=['#9A7040','#FFD700','#52C860'];
+const D2=[53900,2150,130];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gas=[41500,42310,45560,47910,49870,49260,51640,54030,54370,54400,53900];
+const solar=[10,10,10,10,10,10,10,590,1880,2150,2150];
+const bio=[120,120,130,140,120,130,140,130,130,130,130];
+const dem=[41630,42440,45700,48060,50000,49400,51790,54750,56380,56680,56180];
+legend('leg3',['Gas','Solar','Bioenergy','Demand'],['#9A7040','#FFD700','#52C860','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: KAHRAMAA system peak load, MW (2019-2023 Annual Statistics Report 2023; 2024 Electricity Sector page)
+const pyrs=['2019','2020','2021','2022','2023','2024'];
+const peak=[8475,8600,8875,9400,9805,10220];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:pyrs,datasets:[{label:'Peak load',data:peak,backgroundColor:'#2E75B6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:7000,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: large-scale solar by plant, MW, end of year; Dukhan as scheduled
+const syrs=['2022','2023','2024','2025','2026','2027','2028','2029','2030'];
+const kh=[800,800,800,800,800,800,800,800,800];
+const rlm=[0,0,0,875,875,875,875,875,875];
+const duk=[0,0,0,0,0,0,1000,2000,2000];
+legend('leg5',['Al Kharsaah (Siraj 1)','Ras Laffan and Mesaieed (QatarEnergy)','Dukhan (QatarEnergy, under construction)'],['#FFD700','#B7770D','#F2E3A0']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:syrs,datasets:[
+  {label:'Al Kharsaah',data:kh,backgroundColor:'#FFD700'},
+  {label:'Ras Laffan and Mesaieed',data:rlm,backgroundColor:'#B7770D'},
+  {label:'Dukhan',data:duk,backgroundColor:'#F2E3A0'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
 </script>
 </body>
 </html>

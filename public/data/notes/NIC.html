@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nicaragua Electricity Sector — Briefing Note</title>
+<title>Nicaragua Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,119 +64,294 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Nicaragua</div>
-    <div class="doc-sub">SIEPAC member · MEM / ENATREL state transmission · ~75% renewable generation · Geothermal + wind flagship · Diesel overcapacity · SIEPAC net importer</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Nicaraguan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~1.9 GW</div><div class="kpi-lbl">Installed capacity (est.)</div></div>
-    <div class="kpi"><div class="kpi-val">~75%</div><div class="kpi-lbl">Renewable generation share</div></div>
-    <div class="kpi"><div class="kpi-val">~200 MW</div><div class="kpi-lbl">Geothermal (Momotombo + SJT)</div></div>
-    <div class="kpi"><div class="kpi-val">~290 MW</div><div class="kpi-lbl">Wind capacity</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.65 GW</div><div class="kpi-lbl">Installed capacity, INE (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">61.2%</div><div class="kpi-lbl">Renewable share of generation, INE (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">88.7%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1.0 TWh</div><div class="kpi-lbl">Imports from the regional market (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Nicaragua has approximately <strong>1.9 GW</strong> of installed capacity, with a distinctive split between a large legacy diesel/HFO fleet (which dominates installed capacity at ~54%) and a growing renewable generation base that contributes approximately <strong>75% of actual electricity output</strong>. The gap between installed capacity share and generation share reflects the low capacity factors of diesel plants, which run primarily as backup. Nicaragua has been one of Central America's most ambitious renewable energy developers, building geothermal, wind, hydro, and biomass capacity over the 2010s to break a historic diesel dependency.</p>
+<h2>1. Energy context</h2>
+<p>Nicaragua has 6.9 million people and an economy that grew 3.6% in 2024, with remittances equal to 26.6% of GDP. It produces no oil, gas or coal, and its volcanic Pacific belt holds an estimated 1,519 MW of geothermal potential in 12 areas. In 2006 the grid had 754 MW of plants for a peak of about 500 MW, renewables supplied about a quarter of electricity and 54% of homes had service. Private wind, geothermal and sugar-mill plants, state hydro plants and imports through the regional SIEPAC line have since cut the share of oil-fired generation to 38.8% in 2024. The government is now contracting Chinese firms for solar, wind and battery projects, while a 300 MW gas plant that New Fortress Energy finished in 2021 has not entered service.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Oil / Diesel (installed)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#E07020"></span>Geothermal</span>
-          <span><span class="lsq" style="background:#5CB85C"></span>Biomass</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1.9 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Wikipedia Electricity sector in Nicaragua; GEM Wiki; IEA Nicaragua</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Geothermal: ~200 MW</strong>Momotombo (77.5 MW, 1983–2003, Managua dept.) + San Jacinto-Tizate (~120 MW, Chinandega); among the best geothermal resources in CA; 1,500+ MW estimated total potential</div>
-        <div class="stat-item"><strong>Wind: ~290 MW</strong>Amayo I (40 MW) + Amayo II (23 MW) + Blue Power (40 MW) + Eolo (44 MW) + Gecsa (~143 MW); Pacific coastal ridge; among highest wind resources in CA</div>
-        <div class="stat-item"><strong>Biomass: ~270 MW</strong>Sugarcane bagasse cogeneration; seasonal (harvest period); significant baseload contribution</div>
-        <div class="stat-item"><strong>Hydro: ~150 MW</strong>Small-to-medium plants; Larreynaga (17 MW), Centroamérica (50 MW), Carlos Fonseca (50 MW) among key plants</div>
-        <div class="stat-item"><strong>Oil/diesel fleet: ~1,020 MW installed</strong>High installed capacity, low utilisation; oil-fired plants serve as reserve/peakers; historically Nicaragua's backbone, now being progressively displaced by renewables</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.2</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>Market Structure &amp; Governance</h2>
-    <p>Nicaragua's electricity sector is more state-controlled than Guatemala's liberalised market but has successfully attracted private renewable IPPs through concession arrangements:</p>
-    <ul>
-      <li><strong>MEM (Ministerio de Energía y Minas):</strong> Energy policy, concessions, and planning; created in 2007; close alignment with government economic priorities.</li>
-      <li><strong>ENATREL (Empresa Nacional de Transmisión Eléctrica):</strong> State-owned transmission company; manages national grid and SIEPAC border points with Costa Rica and Honduras.</li>
-      <li><strong>DISNORTE / DISSUR (Union Fenosa / Gas Natural):</strong> Two private distribution companies serving north and south of the country respectively; Spanish-owned; ongoing tariff tensions with regulator.</li>
-      <li><strong>INE (Instituto Nicaragüense de Energía):</strong> Electricity regulator; sets tariffs; technically challenged institution.</li>
-      <li><strong>Albanisa:</strong> Joint venture between state oil company PETRONIC and Venezuelan PDVSA (historically); involved in power generation projects and fuel supply; opaque governance.</li>
-    </ul>
-
-    <div class="callout">
-      Nicaragua's renewable energy transformation is one of the most dramatic in the Western Hemisphere. In 2007, Nicaragua imported expensive oil for ~75% of its electricity; by 2020, renewables were producing ~75% of electricity. This reversal — driven by geothermal, wind, biomass, and hydro IPPs — was achieved despite limited institutional capacity and challenging governance, demonstrating the power of resource endowment when combined with even modest regulatory openness.
-    </div>
-
-    <h2>Geothermal — Nicaragua's Strategic Advantage</h2>
-    <p>Nicaragua's position on the Central American volcanic arc gives it geothermal resources unmatched outside Costa Rica in the region:</p>
-    <ul>
-      <li><strong>Momotombo (77.5 MW):</strong> One of the oldest geothermal plants in the Americas (first unit 1983); sits at the base of the Momotombo volcano on Lake Managua; national landmark and flagship renewable asset.</li>
-      <li><strong>San Jacinto-Tizate (~120 MW):</strong> In Chinandega department; developed by Polaris Energy (now RAM Power); expanded in stages; largest geothermal plant in Central America.</li>
-      <li><strong>Untapped potential: 1,500+ MW</strong> across multiple volcanic fields — if developed, could make Nicaragua a major geothermal electricity exporter to the MER.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Nicaragua's renewable transition is a success story overshadowed by governance challenges.</strong> The move from 75% fossil to 75% renewable generation in ~15 years is an extraordinary achievement. But the same political environment that enabled rapid concession-based development also creates investor risk: opaque Albanisa linkages, regulatory uncertainty, and the post-2018 political crisis that has reduced foreign investment across all sectors including energy.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Nicaragua's geothermal potential (1,500+ MW) is its most underdeveloped strategic resource.</strong> With only ~200 MW developed against 1,500+ MW of estimated potential, geothermal expansion is Nicaragua's highest-value energy opportunity. Geothermal provides firm, 24/7, carbon-free, low-variable-cost baseload — a combination increasingly valuable as the region adds more variable wind and solar. Attracting the specialised capital and expertise needed for geothermal exploration requires improved investor confidence.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The oversized diesel fleet represents a structural inefficiency that inflates system costs.</strong> ~1,020 MW of diesel/HFO capacity sitting at low utilisation factors (~10–15%) incurs fixed O&amp;M costs without proportionate energy value. A systematic decommissioning plan — replacing diesel backup with battery storage and grid-scale wind/solar firming — would reduce system costs and improve the economic case for further renewable investment.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Nicaragua is chronically a SIEPAC net importer — primarily from Costa Rica — despite strong renewable resources.</strong> The combination of growing demand, seasonal hydro weakness, and inadequate peaking capacity means Nicaragua regularly relies on cross-border purchases. Developing 200–300 MW of additional geothermal would likely shift Nicaragua to a net exporter position and reduce its exposure to volatile MER spot prices.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The political risk premium on Nicaragua is now the binding constraint on energy investment.</strong> Post-2018 political developments, the reduced US diplomatic presence, and asset nationalisation risks in other sectors have all raised the perceived investment risk in Nicaragua. Renewable energy — especially geothermal — requires long-horizon, capital-intensive investment that is extremely sensitive to political risk. Until the investment climate improves, Nicaragua's geothermal potential will remain largely latent.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Wikipedia — Electricity sector in Nicaragua ·
-      GEM Wiki — Energy Profile: Nicaragua ·
-      IEA — Nicaragua Countries &amp; Regions ·
-      Climatescope 2024 — Nicaragua ·
-      ThinkGeoEnergy — Nicaragua geothermal potential and utilisation ·
-      Energypedia — Nicaragua Energy Situation ·
-      IADB — Renewable Energy Experiences in Nicaragua ·
-      Alliance for Global Justice — Nicaragua top 25 for renewable energy ·
-      IRENA — Nicaragua Statistical Profile
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">4.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity (2023) and generation by source (2024). Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>The regulator, the Instituto Nicaragüense de Energía (INE), reports 1,650 MW and 4,923 GWh of gross generation in 2024. Ember lists about 450 MW of oil-fired capacity against INE's 884 MW, and its generation figures by fuel are the same for 2023 and 2024. The shares below are INE's for 2024.</p>
+<ul>
+  <li>Oil (884 MW, 38.8% of generation): fuel oil and diesel engines, 756 MW of them private and 123 MW owned by the state company ENEL.</li>
+  <li>Bagasse (218 MW, 18.8%): cogeneration at sugar mills, mostly during the harvest.</li>
+  <li>Geothermal (165 MW, 15.1%): San Jacinto-Tizate (72 MW, Polaris Energy Nicaragua) and Momotombo (77 MW, first unit 1983), which ENEL says now produces 20–25 MW.</li>
+  <li>Hydro (158 MW, 14.7%): mainly ENEL's Centroamérica and Carlos Fonseca plants (50 MW each) in Jinotega and Matagalpa, and Larreynaga (17 MW).</li>
+  <li>Wind (186 MW, 11.5%): five farms in Rivas department, including Eolo (44 MW) and Amayo I and II.</li>
+  <li>Solar (37 MW, 1.1%): 23 MW was added in 2024.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Demand includes net imports. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Peak demand rose 5.8% to 855 MW in 2024, and the minister of energy gave 940 MW in April 2026. Sales reached 4,078 GWh in 2024 for 1.39 million customers: households took 36%, industry 25% and commerce 22%. Transmission and distribution losses were 23.4% of supply in 2023. World Bank WDI puts access at 88.7% in 2024 (100% urban, 72.2% rural). ENATREL's coverage index gives 99.6%.</p>
+<div class="callout"><strong>Tariffs (June 2025):</strong> Disnorte and Dissur charged households 11.5 US cents/kWh at 50 kWh a month, 18.5 cents at 200 kWh and 23.2 cents at 750 kWh, before taxes and after subsidies. The average regulated price was 19.6 cents/kWh in 2022, the latest year published.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The state company ENATREL owns the transmission grid and runs the national dispatch centre (CNDC). Regional transfer capacity is 300 MW, and the government plans US$45 million of works to raise it to 450 MW.</p>
+<table>
+  <tr><th>Link or grid</th><th>Voltage and status</th><th>Notes</th></tr>
+  <tr><td><strong>Agua Caliente–Sandino (Honduras)</strong></td><td>230 kV SIEPAC, in service</td><td>Second circuit tendered by EPR, BCIE loan (2025)</td></tr>
+  <tr><td><strong>Ticuantepe–La Virgen–Cañas (Costa Rica)</strong></td><td>230 kV SIEPAC, in service</td><td>Second circuit La Virgen–Fortuna in the same project</td></tr>
+  <tr><td><strong>Amayo–Liberia (Costa Rica)</strong></td><td>230 kV, in service</td><td>Bilateral line from the Rivas wind area</td></tr>
+  <tr><td><strong>Isolated systems</strong></td><td>7.8 MW (5.4 MW diesel, 2.4 MW solar), 2024</td><td>Run by ENATREL since December 2020 (Law 1056)</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Regional Electricity Market (MER) <span class="trade-badge">Net importer</span></div>
+      <p class="trade-body">Nicaragua bought 1,009 GWh through the MER in 2024 and sold 32 GWh, all in January and February. Imports equalled about 17% of the electricity available in the country that year, and the minister put the share at 27% in 2026. Monthly imports were highest from July to December 2024, at 100–134 GWh a month.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">SIEPAC second circuit <span class="trade-badge trade-badge-grey">Financed</span></div>
+      <p class="trade-body">In April 2025 the Central American Bank for Economic Integration (BCIE) committed US$37.2 million and the line owner EPR US$9.2 million for 301.8 km of 230 kV lines between Honduras, Nicaragua and Costa Rica. The project is to raise minimum exchange capacity on both borders by 300 MW.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The Electricity Industry Law of 1998 (Law 272) separated generation, transmission and distribution and set up a wholesale market of contracts and spot trade, run by the CNDC. Private companies owned 80% of capacity in 2024 and ENEL the rest. Gas Natural Fenosa sold 84% of the two distributors, Disnorte and Dissur, to the TSK-Melfosur consortium in 2013, and the state holds the other 16%. In February 2020 the newspaper Confidencial reported that TSK-Melfosur had sold its shares to an undisclosed private buyer and that Albanisa held financial control. INE sets tariffs, the Ministry of Energy and Mines (MEM) sets policy and grants licences, and the minister, Salvador Mansell, also heads ENATREL.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MEM</strong></td><td>Energy policy, planning, licences</td><td>Government</td></tr>
+  <tr><td><strong>INE</strong></td><td>Regulator: tariffs, distribution, statistics</td><td>State institute</td></tr>
+  <tr><td><strong>ENATREL</strong></td><td>Transmission, CNDC dispatch and market, isolated systems, rural electrification</td><td>State company</td></tr>
+  <tr><td><strong>ENEL</strong></td><td>324 MW: hydro, Momotombo geothermal, oil plants</td><td>State company</td></tr>
+  <tr><td><strong>Private generators</strong></td><td>1,318 MW: oil engines, wind, sugar-mill cogeneration, San Jacinto-Tizate</td><td>Private, local and foreign</td></tr>
+  <tr><td><strong>Disnorte and Dissur</strong></td><td>Distribution and supply to most of 1.39 million customers</td><td>State 16%, majority buyer undisclosed (reported 2020)</td></tr>
+  <tr><td><strong>Albanisa</strong></td><td>Oil product imports; its funds bought generation plants (US Treasury, 2018)</td><td>PDVSA 51%, Petronic 49%</td></tr>
+  <tr><td><strong>New Fortress Energy</strong></td><td>300 MW gas plant at Puerto Sandino, not in service</td><td>US company</td></tr>
+  <tr><td><strong>EOR, CRIE, EPR</strong></td><td>Regional market operator, regulator and SIEPAC line owner</td><td>Bodies of the six SIEPAC countries</td></tr>
+  <tr><td><strong>BCIE, CCCC</strong></td><td>Loans for the SIEPAC second circuit (BCIE) and for wind and solar plants (CCCC)</td><td>Regional bank; Chinese state company</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Nicaraguan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, Albanisa -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Albanisa</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">PDVSA 51%, Petronic 49%</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">MEM</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · licences</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">INE</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+
+<!-- ownership and mandate arrows (dashed down) -->
+<line x1="50" y1="70" x2="50" y2="118" class="arrd"/>
+<text class="lbl" x="56" y="100">funds plants</text>
+<path d="M230 70 L230 96 L145 96 L145 118" class="arrd"/>
+<text class="lbl" x="188" y="90" text-anchor="middle">licences</text>
+<path d="M310 70 L310 96 L420 96 L420 118" class="arrd"/>
+<text class="lbl" x="365" y="90" text-anchor="middle">heads ENATREL</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ENEL + private</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">1,650 MW (INE, 2024)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Wholesale market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Contracts + spot</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">US$166/MWh (2024)</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ENATREL</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Grid · CNDC dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Disnorte · Dissur</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">State 16%</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">1.39 million (2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L301 226 M70 226 L70 238 M183 226 L183 238 M301 226 L301 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">ENEL</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">324 MW, state</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">hydro, geo, oil</text>
+<rect x="128" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="183" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="183" y="274" text-anchor="middle" dominant-baseline="central">1,318 MW</text>
+<text class="ns" x="183" y="290" text-anchor="middle" dominant-baseline="central">oil, wind, bagasse</text>
+<rect x="246" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="301" y="258" text-anchor="middle" dominant-baseline="central">New Fortress</text>
+<text class="ns" x="301" y="274" text-anchor="middle" dominant-baseline="central">300 MW gas</text>
+<text class="ns" x="301" y="290" text-anchor="middle" dominant-baseline="central">not in service</text>
+
+<!-- ROW 3: regional market, financiers, isolated systems -->
+<rect x="380" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">EOR · CRIE · EPR</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">SIEPAC line, MER</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">imports 1.0 TWh (2024)</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="220">imports / exports</text>
+<rect x="590" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="675" y="258" text-anchor="middle" dominant-baseline="central">BCIE · CCCC</text>
+<text class="ns" x="675" y="274" text-anchor="middle" dominant-baseline="central">SIEPAC 2nd circuit,</text>
+<text class="ns" x="675" y="290" text-anchor="middle" dominant-baseline="central">wind and solar loans</text>
+<line x1="590" y1="276" x2="552" y2="276" class="arrd"/>
+<rect x="780" y="240" width="120" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="840" y="258" text-anchor="middle" dominant-baseline="central">Isolated grids</text>
+<text class="ns" x="840" y="274" text-anchor="middle" dominant-baseline="central">ENATREL</text>
+<text class="ns" x="840" y="290" text-anchor="middle" dominant-baseline="central">7.8 MW (2024)</text>
+<line x1="840" y1="240" x2="840" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="135" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="349">Regulator</text>
+<rect x="220" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="349">Grid / market</text>
+<rect x="325" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="339" y="349">Generation</text>
+<rect x="415" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="429" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / loans</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Nicaraguan electricity sector. Capacity by owner from INE (2024), via CEPAL. Ownership of Disnorte and Dissur as reported by Confidencial (2020).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Imports and the spot price</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity imports and exports through the MER, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Electricity imports and exports through the Regional Electricity Market, 2015–2024. Source: EOR data in CEPAL, Estadísticas del subsector eléctrico de los países del SICA, 2024 (2025).</p>
+<p>Nicaragua's spot price averaged US$165.6/MWh in 2024, against US$105–123/MWh in Panama, El Salvador, Guatemala and the Dominican Republic, and it has been the highest of these five markets every year since 2020. In 2024 Nicaragua took 37% of all electricity imported between SIEPAC countries. INE's 1,650 MW of capacity is almost twice the 2024 peak, but 884 MW of it burns imported fuel oil or diesel.</p>
+
+<h3>4.2 Solar, wind, batteries and gas</h3>
+<p>Diplomatic relations with China resumed in December 2021, and most new solar plants are contracted with Chinese companies. The state contractor CCCC lent 502.3 million yuan (about US$70.6 million) in October 2024 for a solar plant in Masaya and 487.5 million yuan (US$69.1 million) in February 2025 for the 55.2 MW El Barro wind farm in Estelí. In April 2026 the minister listed 165 MW of solar for 2026–2028 and 109 MW of wind for 2027. The first 30 MW of Huawei batteries are being installed at the San Benito and Masaya substations, and MEM targets 100 MW by June 2027. New Fortress Energy's 300 MW Puerto Sandino plant, which holds a 25-year PPA signed with Disnorte and Dissur in February 2020, does not appear in the government's plans. The company now expects to start it in the first half of 2027 while it restructures its debt, and its LNG terminal and pipeline are unfinished.</p>
+
+<h3>4.3 Ownership and sanctions</h3>
+<p>In July 2018 the US Treasury said that Albanisa, 51% owned by Venezuela's PDVSA and 49% by the state oil company Petronic, imported Venezuelan oil products and that officials had used its funds to buy electricity generation plants. PDVSA was placed under US sanctions in January 2019. The buyer of the distributors' majority stake and the price in the New Fortress PPA, reported at about US$110/MWh, have not been published.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Oil-fired engines make up 54% of INE's 1,650 MW and produced 38.8% of 2024 generation, with bagasse, geothermal, hydro and wind producing most of the rest.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Nicaragua imported 1,009 GWh through the MER in 2024, 37% of all SIEPAC imports, and its spot price of US$165.6/MWh was the highest of the region's five spot markets.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The SIEPAC second circuit, financed by BCIE and EPR (US$46.4 million), is to add at least 300 MW of exchange capacity with Honduras and Costa Rica.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Most new solar plants, the El Barro wind farm and the first batteries come from Chinese firms, while the 300 MW New Fortress gas plant, finished in 2021, has not generated.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Disnorte and Dissur, 16% state-owned, serve most customers, and the buyer of their majority stake has not been disclosed since TSK-Melfosur's exit reported in 2020.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+CEPAL (E. Torijano), Estadísticas del subsector eléctrico de los países del Sistema de la Integración Centroamericana (SICA), 2024, with INE, ENATREL, CNDC and EOR data (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, IMF Executive Board Concludes 2025 Article IV Consultation with Nicaragua (2026) &nbsp;·&nbsp; N. Reyes Susano, The Path of Direct Uses of Geothermal Energy in Nicaragua, Stanford Geothermal Workshop (2024) &nbsp;·&nbsp; BCIE, En beneficio de 50 millones de centroamericanos, BCIE fortalece la integración energética regional con el financiamiento del Segundo Circuito SIEPAC (2025) &nbsp;·&nbsp; US Department of the Treasury, Treasury Sanctions Three Nicaraguan Individuals for Serious Human Rights Abuse and Corrupt Acts (2018) &nbsp;·&nbsp; US Department of the Treasury, Treasury Targets Finances of Nicaraguan President Daniel Ortega's Regime (2019) &nbsp;·&nbsp; Confidencial, Spanish Consortium TSK-Melfosur Withdraws from Disnorte-Dissur (2020) &nbsp;·&nbsp; La Prensa, Transformación de la matriz energética de Nicaragua ya no contempla el gas natural (2026) &nbsp;·&nbsp; La Prensa, New Fortress Energy Delays Nicaragua Gas Power Plant Until 2027 (2026) &nbsp;·&nbsp; pv magazine, Nicaragua targets 100 MW of battery storage capacity by June 2027 (2026) &nbsp;·&nbsp; Bloomberg Línea, Nicaragua obtiene otro préstamo con China para proyecto de energía eólica (2025) &nbsp;·&nbsp; Bloomberg Línea, Nicaragua incorporará baterías de Huawei a su red eléctrica en medio de presiones de EE.UU. (2026) &nbsp;·&nbsp; ANDRITZ Hydro, Nicaragua: Centroamérica and Carlos Fonseca (2016) &nbsp;·&nbsp; MIGA, Eolo Wind Farm (2012)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Oil / Diesel', 'Wind', 'Geothermal', 'Biomass', 'Hydro', 'Solar PV'],
-    datasets: [{ data: [1020, 290, 200, 270, 150, 70], backgroundColor: ['#C85020','#6AB0DE','#E07020','#5CB85C','#1E9AF5','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember, capacity 2023 (MW) and generation 2024 (GWh), public/data/supply/NIC.json
+// Ember "Other Renewables" is geothermal in Nicaragua; "Other Fossil" / "Oil & Other Fossil" is oil.
+legend('leg1',['Oil &amp; other fossil','Bioenergy','Geothermal','Hydro','Wind','Solar'],['#7A7068','#52C860','#D4A820','#1E9AF5','#44DAEC','#FFD700']);
+const L1=['Oil & other fossil','Bioenergy','Wind','Geothermal','Hydro','Solar'];
+const C1=['#7A7068','#52C860','#44DAEC','#D4A820','#1E9AF5','#FFD700'];
+const D1=[450,220,190,170,160,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Bioenergy','Geothermal','Hydro','Wind','Solar'];
+const C2=['#7A7068','#52C860','#D4A820','#1E9AF5','#44DAEC','#FFD700'];
+const D2=[1700,890,690,650,560,30];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[2290,2190,1990,1920,1970,1140,1300,1550,1700,1700];
+const bio=[460,530,670,700,840,730,890,890,890,890];
+const geo=[680,710,750,800,780,770,730,690,690,690];
+const hydro=[290,430,470,410,230,570,600,600,650,650];
+const wind=[870,730,630,800,730,550,660,560,560,560];
+const solar=[0,0,10,20,30,30,30,30,30,30];
+const dem=[4600,4780,4850,4850,5010,4860,5210,5380,5340,5420];
+legend('leg3',['Oil &amp; other fossil','Bioenergy','Geothermal','Hydro','Wind','Solar','Demand'],['#7A7068','#52C860','#D4A820','#1E9AF5','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Geothermal',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: MER imports and exports, GWh (EOR via CEPAL, Cuadro 17)
+const yrs5=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const imp=[33.5,204.8,326.6,201.1,434.4,1070.7,1005.2,1062.2,817.2,1008.9];
+const exp=[21.5,17.9,1.0,0.2,0.2,0,0,0,0,32.2];
+legend('leg4',['Imports','Exports'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs5,datasets:[
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

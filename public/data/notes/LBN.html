@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lebanon Electricity Sector — Briefing Note</title>
+<title>Lebanon Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,101 +63,289 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Lebanon</div>
-    <div class="doc-sub">EDL &lt;2 hrs/day · Total blackout Aug 2024 · 1,200–1,300 MW distributed solar (10× since 2021) · Diesel generator cartels · ERA appointed Sept 2025 · Three-tier system</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">&lt;2 hrs</div><div class="kpi-lbl">EDL supply per day (avg)</div></div>
-    <div class="kpi"><div class="kpi-val">~1,250 MW</div><div class="kpi-lbl">Distributed solar installed (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">10×</div><div class="kpi-lbl">Solar growth since 2021</div></div>
-    <div class="kpi"><div class="kpi-val">$1.7B</div><div class="kpi-lbl">EDL accumulated losses (est.)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Lebanese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">4.1 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">5.3 TWh</div><div class="kpi-lbl">Generation, excl. private diesel (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1.5 GW</div><div class="kpi-lbl">Solar capacity, IRENA (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">~50%</div><div class="kpi-lbl">Supply from private generators (early 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>The Three-Tier Electricity System</h2>
-    <p>Lebanon no longer has a functioning national electricity system in the conventional sense. What exists is a <strong>three-tier de facto system</strong> that has evolved through crisis:</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity supply sources (est. 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Private diesel generators</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Distributed solar PV</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>EDL (state utility)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~3.5 GW</div>
-            <div class="chart-center-lbl">de facto total</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: HRW (Aug 2024 blackout); MERIP; The Century Foundation; Arab Reform Initiative</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Tier 1: EDL (state utility) — near-zero</strong>Électricité du Liban; avg &lt;2 hrs/day nationwide; Aug 17 2024: complete nationwide blackout (ran out of fuel); max output ~1,600 MW when operational; $320/month for premium Beirut generator service</div>
-        <div class="stat-item"><strong>Tier 2: Private diesel generators — dominant</strong>Neighbourhood-level generator "mafias" supplying 18–20 hrs/day at $0.40–0.50/kWh; ~$2B/year market; politically protected cartel; perverse incentive against EDL reform</div>
-        <div class="stat-item"><strong>Tier 3: Distributed solar — fastest-growing</strong>1,200–1,300 MW installed 2024 (from ~100 MW pre-2021); households and businesses self-financing solar + battery; eliminating generator dependence for daytime hours; Lebanon's accidental solar revolution</div>
-        <div class="stat-item"><strong>EDL's Zouk &amp; Jieh plants</strong>Oil-fired thermal plants; chronic maintenance failures; fuel procurement subject to political interference and foreign exchange shortages; source of the Aug 2024 total blackout</div>
-        <div class="stat-item"><strong>ERA appointed Sept 2025</strong>Lebanon's Electricity Regulatory Authority finally constituted after years of political deadlock; first step toward sector restructuring; conditions set by IMF and international donors</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Lebanon produces no oil, gas or coal; the first offshore well, drilled in Block 9 by a TotalEnergies-led consortium in 2023, found no commercial gas. Électricité du Liban (EDL), the state utility, burns imported fuel oil in ageing plants and kept tariffs below cost for over two decades, with Treasury transfers to it averaging 3.8% of GDP in 2010–2020. The financial collapse of 2019 ended those transfers, EDL's output fell from 15.4 TWh in 2018 to 3.4 TWh in 2023, and consumers turned to neighbourhood diesel generators and rooftop solar. In 2025 the cabinet appointed the Electricity Regulatory Authority (ERA), provided for in 2002, and Lebanon stopped buying Iraqi fuel over unpaid debt. Fighting between Israel and Hezbollah resumed in March 2026, and the closure of the Strait of Hormuz nearly doubled the price of EDL's fuel.</p>
 
-    <h2>The 2024 Blackout &amp; Political Economy</h2>
-    <p>Lebanon's electricity crisis is inseparable from its political economy crisis. On <strong>August 17, 2024</strong>, EDL's last operational power plant shut down entirely after the company ran out of fuel — a complete nationwide blackout that left even the airport, prisons, and water pumping stations without power. The root causes are systemic:</p>
-    <ul>
-      <li><strong>Tariff trap:</strong> Lebanese electricity tariffs have been set at prices that do not cover EDL's fuel costs — a political decision to maintain cheap electricity as a patronage instrument. The gap between tariffs and costs accumulates as EDL debt, which the Treasury covers — until the financial system collapsed in 2019.</li>
-      <li><strong>Generator cartel:</strong> Private diesel generator operators have an explicit financial interest in EDL's failure — every hour EDL provides power is an hour their customers don't pay generator fees. This cartel has systematically blocked EDL reform through political connections.</li>
-      <li><strong>Hezbollah electricity:</strong> In southern Lebanon and parts of Beirut, Hezbollah operates parallel electricity networks independent of EDL, supplied partly via Syria (Assad-era agreements). These survive political transitions better than the state grid.</li>
-      <li><strong>The IMF path:</strong> EDL reform — cost-reflective tariffs, anti-corruption procurement, private sector participation — is an explicit IMF conditionality for any Lebanon rescue programme. No EDL reform, no IMF deal. No IMF deal, no international financial support for the broader economic recovery.</li>
-    </ul>
-
-    <div class="callout">
-      Lebanon's solar revolution — 1,200+ MW of distributed solar installed in three years by households and businesses responding to blackouts — is the accidental prototype for resilient electricity provision in failed-state conditions. Lebanese consumers, unable to rely on any state institution, have privately financed the equivalent of a utility-scale solar fleet. This bottom-up energy transition is real, functional, and expanding without any government programme. But it cannot address industrial electricity needs, grid infrastructure, or equitable access for low-income households who cannot afford upfront solar investment.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Lebanon's electricity crisis is a proof of concept for distributed solar resilience — and an indictment of what state failure does to infrastructure.</strong> The 1,200 MW of household and commercial solar installed since 2021 is a testament to Lebanese ingenuity under duress, not a policy success. It provides electricity for those who can afford panels; it does nothing for the elderly, the poor, or industrial energy users. Lebanon's solar revolution is equitable nowhere and adequate nowhere — it is just less bad than the alternative.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The diesel generator cartel is the primary political economy obstacle to Lebanon's electricity reform.</strong> Generator operators collect $2B+/year from Lebanese consumers — more than EDL's entire revenue. They are embedded in local politics, financially sponsor political patrons, and have consistently blocked EDL tariff reform, fuel procurement transparency, and private utility licensing. Any real electricity reform will disrupt a $2B/year rent economy, which is why every previous reform attempt has failed.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Electricity Regulatory Authority (ERA, Sept 2025) is necessary but insufficient for real sector reform.</strong> Appointing a regulator is the prerequisite for everything that follows — licensing private utilities, setting transparent tariffs, enforcing procurement rules. But Lebanon has a long history of creating institutions without empowering them. The ERA's effectiveness depends entirely on whether the political conditions that blocked its establishment for 15 years have genuinely changed — which the post-war context with a new president suggests is possible, but not certain.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Lebanon's electricity reconstruction is the largest unmet financing need in the country's recovery agenda.</strong> EDL needs $5B+ in capital investment over a decade — new generation, transmission upgrades, metering, billing systems — just to return to unreliable state. International donors (World Bank, AFD, EIB) have offered financing conditional on governance reform. Lebanon's inability to meet those conditions has kept the financing locked. This is a deliberate political equilibrium maintained by those who profit from the current dysfunction.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Lebanon's offshore gas potential (Qana block, Block 9) could transform the electricity equation — but is years from production and dependent on geopolitical resolution.</strong> Lebanon's EEZ contains proven hydrocarbon resources; TotalEnergies and ENI are the licensed operators. If production commences (earliest realistic date: 2028–2030), associated gas could fuel domestic power generation, reducing fuel import costs and potentially enabling EDL restructuring. But Lebanese domestic politics, boundary disputes with Israel, and the complexity of offshore development mean this is aspirational, not a near-term electricity sector solution.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Human Rights Watch — Lebanon: Nationwide Electricity Blackout (Aug 2024) ·
-      The Century Foundation — The Future of Lebanon's Unlikely Solar Revolution ·
-      MERIP — Off the Grid: Why Solar Won't Solve Lebanon's Electricity Crisis (2024) ·
-      Arab Reform Initiative — Stakeholder Mapping for Electricity Sector Reform in Lebanon ·
-      New Arab — Lebanon's electricity crisis: Generator cartels vs. solar energy ·
-      Libnanews — Electricity in Lebanon: EDL, generators and solar ·
-      Arab Reform Initiative — Unlocking Solar Energy Access in Lebanon
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">4.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">5.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember leaves out private diesel generators, which supplied 51.5% of electricity in 2023 according to the Lebanese Center for Energy Conservation (LCEC).</p>
+<ul>
+  <li>Oil (48% of capacity, 56% of generation in 2024): seven EDL thermal plants of about 2,000 MW, led by Deir Ammar and Zahrani (975 MW together). Two of the seven were running in October 2026.</li>
+  <li>Gas (18% of capacity): 740 MW classed as gas-fired, with no output in 2015–2024. The 465 MW Deir Ammar plant, which burns fuel oil, would take the pipeline gas described in 2.4.</li>
+  <li>Solar (27% of capacity, 30% of generation): mostly rooftop systems with batteries, which spread after diesel subsidies ended in 2021. IRENA counts 1,505 MW at the end of 2025.</li>
+  <li>Hydro (7% of capacity, 13% of generation): 280 MW, of which 192 MW belongs to the Litani River Authority (LRA).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Demand is generation plus net imports and leaves out private generators. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>The World Bank put total demand, including generator supply, at about 24,000 GWh in 2021. Ember records net imports of 800 GWh in 2021 and none since 2022. In December 2025 the energy minister said existing plants could supply 8 to 10 hours a day at best, about a third of demand; Beirut received two to four hours a day in November 2026.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> EDL charges about 10 US cents/kWh for the first 100 kWh a month and 27 US cents above, since the 2022–23 increase, the first since 1994. Ministry-set generator prices rose almost 60% over six months in 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EDL owns and operates the 220 kV grid. Its control centre was destroyed in the Beirut port explosion of August 2020, and Israeli strikes damaged southern substations in 2024 and 2026.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Syria (Ksara, Bekaa)</strong></td><td>400 kV, in service since 2010</td><td>About 150 MW of imports proposed in the ministry's July 2026 policy paper</td></tr>
+  <tr><td><strong>Syria (older lines)</strong></td><td>One 230 kV line (1977), two 66 kV lines (1972)</td><td>No recent flows published</td></tr>
+  <tr><td><strong>Jordan via Syria</strong></td><td>Agreement of January 2022</td><td>Up to 250 MW. Never started</td></tr>
+  <tr><td><strong>Cyprus</strong></td><td>Submarine cable, feasibility study backed by the World Bank</td><td>Talks on hold until the study is published (2026)</td></tr>
+  <tr><td><strong>Arab Gas Pipeline (gas)</strong></td><td>Syria–Deir Ammar section being rehabilitated (2026)</td><td>Fuel for the 465 MW Deir Ammar plant</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Syria and Jordan <span class="trade-badge">Under negotiation</span></div>
+      <p class="trade-body">A January 2022 agreement for up to 250 MW of Jordanian power through Syria waited on World Bank financing and US sanctions clearance and never started. In July 2026 the energy minister said a contract to import power from Syria was almost ready, without giving a volume.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Arab Gas Pipeline <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">A June 2022 deal with Egypt and Syria for 650 million cubic metres of gas a year did not take effect. Lebanon and Egypt signed a contract in May 2026 to rehabilitate the pipeline and supply gas through Jordan and Syria, and Jordan approved the transit of LNG regasified at Aqaba in September 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel imports <span class="trade-badge trade-badge-grey">Iraq, Kuwait</span></div>
+      <p class="trade-body">Under a 2021 swap deal, Iraq supplied fuel for EDL, up to 2 million tonnes a year from 2022. Lebanon stopped the purchases in November 2025, when the minister said the latest contract had added about US$1.2 billion of debt, and agreed four shipments with Kuwait, two of them donated.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EDL, a public establishment under the Ministry of Energy and Water (MoEW), owns the thermal plants and the grid, dispatches the system, buys fuel and bills consumers, while three private distribution service providers (DSPs) run distribution and collection under EDL contracts. Law 462 of 2002 provides for unbundling, private generation and a regulator, but the ERA board was appointed only in September 2025. Generator operators sell directly to subscribers, and a December 2023 law allows net metering for distributed renewables. The ministry's July 2026 policy paper, not yet approved by the cabinet, would split distribution into eight regions tendered to private operators.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Council of Ministers</strong></td><td>Approves plans and tariffs, appoints EDL and ERA boards</td><td>Government</td></tr>
+  <tr><td><strong>MoEW</strong></td><td>Policy, tutelage over EDL, generator prices, fuel agreements</td><td>Government</td></tr>
+  <tr><td><strong>ERA</strong></td><td>Regulator: tariffs, licences, IPP tenders</td><td>Independent authority (Law 462/2002), board since 2025</td></tr>
+  <tr><td><strong>EDL</strong></td><td>Thermal plants, transmission, dispatch, fuel purchases, billing</td><td>State-owned public establishment</td></tr>
+  <tr><td><strong>Litani River Authority</strong></td><td>192 MW of hydro on the Litani</td><td>Public authority</td></tr>
+  <tr><td><strong>DSPs (Butec, ACC, Debbas)</strong></td><td>Distribution operation, metering, collection</td><td>Private, under EDL contracts</td></tr>
+  <tr><td><strong>Generator operators</strong></td><td>Neighbourhood diesel supply, about half of use (2026)</td><td>Private</td></tr>
+  <tr><td><strong>LCEC</strong></td><td>Energy efficiency and renewable energy data</td><td>Affiliated with MoEW</td></tr>
+  <tr><td><strong>World Bank, IFC</strong></td><td>US$250 million loan (2024); adviser on an 825 MW gas plant PPP</td><td>Multilateral</td></tr>
+  <tr><td><strong>Kuwait; Iraq (to 2025)</strong></td><td>Fuel for EDL plants</td><td>Foreign governments</td></tr>
+  <tr><td><strong>Qatar</strong></td><td>Draft offer of two plants and 20 years of LNG (2026)</td><td>State of Qatar, QatarEnergy</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Lebanese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Council of Ministers</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · appointments</text>
+<rect x="200" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="275" y="34" text-anchor="middle" dominant-baseline="central">ERA</text>
+<text class="ns" x="275" y="54" text-anchor="middle" dominant-baseline="central">Regulator · board 2025</text>
+<rect x="375" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="450" y="34" text-anchor="middle" dominant-baseline="central">MoEW</text>
+<text class="ns" x="450" y="54" text-anchor="middle" dominant-baseline="central">Policy · fuel · LCEC</text>
+<line x1="180" y1="44" x2="198" y2="44" class="arrd"/>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="240" y1="70" x2="240" y2="118" class="arrd"/>
+<text class="lbl" x="247" y="100">regulates</text>
+<path d="M410 70 L410 104 L320 104 L320 118" class="arrd"/>
+<text class="lbl" x="365" y="98" text-anchor="middle">tutelage</text>
+<path d="M500 70 L500 92 L815 92 L815 118" class="arrd"/>
+<text class="lbl" x="660" y="86" text-anchor="middle">sets generator prices</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EDL thermal, LRA hydro</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">about 2,300 MW</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EDL</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Transmission · dispatch</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">fuel · billing</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">DSPs</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Butec, ACC, Debbas</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">EDL contracts</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">EDL 31% of supply</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">early 2026</text>
+<rect x="730" y="120" width="170" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="815" y="145" text-anchor="middle" dominant-baseline="central">Generator operators</text>
+<text class="ns" x="815" y="163" text-anchor="middle" dominant-baseline="central">Neighbourhood diesel</text>
+<text class="ns" x="815" y="178" text-anchor="middle" dominant-baseline="central">about 50% of supply</text>
+<line x1="730" y1="155" x2="697" y2="155" class="arr"/>
+
+<!-- ROW 3: fuel, imports, finance, self-supply -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">Fuel suppliers</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Iraq until Nov 2025</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">Kuwait from 2025</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arr"/>
+<text class="lbl" x="102" y="220">fuel</text>
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">Syria, Jordan, Egypt</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">Power imports, gas</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">planned (2026)</text>
+<line x1="270" y1="240" x2="270" y2="192" class="arr"/>
+<text class="lbl" x="277" y="220">planned</text>
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">World Bank, IFC</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">US$250m loan (2024)</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">gas plant PPP adviser</text>
+<path d="M400 240 L400 216 L330 216 L330 192" class="arrd"/>
+<text class="lbl" x="365" y="210" text-anchor="middle">finance</text>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">1,505 MW (2025)</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">homes and firms</text>
+<line x1="620" y1="240" x2="620" y2="192" class="arr"/>
+<text class="lbl" x="627" y="220">self-supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / external</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Regulator</text>
+<rect x="230" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="349">Grid / utility</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / fuel / money</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">mandate / finance</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Lebanese electricity sector. Supply shares from LCEC (early 2026); capacity from the World Bank (2024) and IRENA (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 EDL finances and fuel</h3>
+<p>EDL lost about 40% of the electricity entering its network in 2023, including 25% to theft, and collects about 60% of what it is owed. On 17 August 2024 its last running plant ran out of fuel, cutting all EDL supply. Since late 2025 EDL has paid for fuel from its own collections. In August 2026 public institutions, municipalities and hospitals owed it about US$258 million, of which 10% had been recovered, and in November the ministry cut power to about 100 public bodies. The energy minister has boycotted cabinet meetings since October 2026 over these bills and fuel costs.</p>
+
+<h3>4.2 Diesel generators and rooftop solar</h3>
+<div class="chart-title">Households using each source besides the grid, Nov 2022 to Jan 2023 (%)</div>
+<div class="chart-wrap" style="height:190px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Share of 1,660 surveyed households using each source; several answers possible. Source: World Bank household survey, reported in the Lebanon Renewable Energy and System Reinforcement Project appraisal document (2024).</p>
+<p>LCEC estimates that at the start of 2026 private generators supplied about 50% of electricity, EDL 31% and solar 19%. Beirut has about 9,300 generators, and many operators neither install meters nor follow the ministry's prices; the median bill among households interviewed by The National in August 2026 was US$310 a month. Israeli strikes destroyed an estimated 150–200 MW of solar in 2024. Interim rules of September 2026 let systems below 1.5 MW be installed without ministry approval.</p>
+
+<h3>4.3 New plants and gas supply</h3>
+<p>The ministry plans two 825 MW combined-cycle plants at Deir Ammar and Zahrani, at about US$1 billion each, fed with LNG through a floating regasification unit; the IFC advises on one as a public-private partnership, and the minister said in October 2026 that investors want guarantees. A draft programme prepared with Qatar in October 2026, not yet approved, would have Qatar build both plants within three years and supply LNG for 20 years, with 800 MW of solar, 440 MW of wind and 300 MW of imports from Syria. In July 2026 the ERA launched its first tender, for 350 MW of solar with 1 GWh of batteries. None of the 11 solar licences (165 MW) granted in 2022 was producing in 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>In early 2026 EDL supplied about 31% of the electricity used, private diesel generators about 50% and solar 19%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar capacity rose from 90 MW in 2020 to 1,505 MW at the end of 2025, mostly on rooftops.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Since the Iraqi fuel deal ended in November 2025, EDL has bought fuel from its own revenue, with network losses of about 40%.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The ERA, provided for in 2002, was appointed in September 2025 and launched a 350 MW solar tender in July 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Power imports from Syria, pipeline gas and two 825 MW gas plants were all still at the agreement or planning stage in December 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Lebanon Renewable Energy and System Reinforcement Project: Project Appraisal Document (2024) &nbsp;·&nbsp; Ministry of Energy and Water (The Beiruter), Minister Joe Saddi's power sector reset (2025) &nbsp;·&nbsp; The National, Lebanon's power failure: diesel generators, $300-a-month bills (2026) &nbsp;·&nbsp; The National, Lebanon inches closer to electricity import deal with Syria (2026) &nbsp;·&nbsp; The National, Lebanon turns to Egyptian gas to ease electricity shortages (2025) &nbsp;·&nbsp; The National, Lebanon's state electricity company runs out of fuel (2024) &nbsp;·&nbsp; The National, Strait of Hormuz closure inflicts more financial woes on Lebanon's generator users (2026) &nbsp;·&nbsp; Al Majalla, The 7-point plan to tackle Lebanon's electricity crisis (2026) &nbsp;·&nbsp; Pipeline &amp; Gas Journal (Reuters), Qatari electricity lifeline for Lebanon includes two power plants, LNG supply deal (2026) &nbsp;·&nbsp; pv magazine, Lebanon tenders 350 MW of solar (2026) &nbsp;·&nbsp; pv magazine, Lebanon issues new provisions for solar up to 1.5 MW (2026) &nbsp;·&nbsp; pv magazine, Israeli strikes destroy 150-200 MW of solar in Lebanon (2024) &nbsp;·&nbsp; Shafaq News, Lebanon-Iraq oil deal: cash payments replace barter (2025) &nbsp;·&nbsp; Shafaq News, Lebanon halts Iraqi fuel imports over $1B debt (2025) &nbsp;·&nbsp; LBCI, Lebanon's electricity authority starts cutting power over $258 million in unpaid bills (2026) &nbsp;·&nbsp; Al Jazeera, Lebanon cuts power to public bodies as electricity crisis deepens (2026) &nbsp;·&nbsp; Reuters, Lebanon to receive Jordan electricity via Syria, deal signed (2022) &nbsp;·&nbsp; Enerdata, Jordan will supply Lebanon 250 MW of power via Syria (2022) &nbsp;·&nbsp; The New Arab, Lebanon signs deal with Egypt, Syria to supply Beirut with natural gas (2022) &nbsp;·&nbsp; Lebanon Businessnews, Marwan Jamal to chair Electricity Regulatory Authority (2025) &nbsp;·&nbsp; Maritime Executive (Reuters), After first well comes up dry, Lebanon asks TotalEnergies to drill again (2023) &nbsp;·&nbsp; Associated Press, What to know about the ongoing war between Israel and Hezbollah in Lebanon (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Private diesel generators', 'Distributed solar PV', 'EDL (state utility)'],
-    datasets: [{ data: [1900, 1250, 350], backgroundColor: ['#C85020','#FFD700','#3A3A3A'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/LBN.json)
+legend('leg1',['Oil &amp; other fossil','Gas','Solar','Hydro','Wind','Bioenergy'],['#7A7068','#9A7040','#FFD700','#1E9AF5','#44DAEC','#52C860']);
+const L1=['Oil & other fossil','Gas','Solar','Hydro','Bioenergy'];
+const C1=['#7A7068','#9A7040','#FFD700','#1E9AF5','#52C860'];
+const D1=[1950,740,1080,280,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Solar','Hydro','Bioenergy','Wind'];
+const C2=['#7A7068','#FFD700','#1E9AF5','#52C860','#44DAEC'];
+const D2=[3000,1600,700,30,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[18140,18980,20770,20810,20470,17020,9380,2380,4140,3000];
+const hydro=[470,380,410,340,960,1050,610,690,700,700];
+const solar=[20,40,60,90,120,140,310,1260,1400,1600];
+const wind=[10,10,10,10,10,10,10,10,10,10];
+const bio=[0,0,0,30,30,30,30,30,30,30];
+const dem=[18910,19480,21780,21290,21680,18250,11140,4370,6280,5340];
+legend('leg3',['Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy','Demand'],['#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: World Bank household survey, Nov 2022 to Jan 2023, % of households (several answers possible)
+const L4=['Subscription diesel generator','Home solar system','Batteries','Torches','Own generator'];
+const D4=[59.7,36,10,6,4.6];
+const C4=['#7A7068','#FFD700','#2E75B6','#B0B8C4','#7A7068'];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:L4,datasets:[{data:D4,backgroundColor:C4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x}% of households`}}},scales:{x:{beginAtZero:true,max:70,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}},y:{ticks:{color:tc,font:{size:11}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

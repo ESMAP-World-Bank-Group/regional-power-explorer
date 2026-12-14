@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Venezuela Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Venezuela Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,99 +63,297 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Venezuela</div>
-    <div class="doc-sub">~35 GW nameplate &middot; Guri 10,235 MW &middot; availability far below capacity &middot; chronic blackouts &middot; CORPOELEC state monopoly &middot; collapsed thermal fleet</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~35 GW</div><div class="kpi-lbl">Nameplate capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~80%</div><div class="kpi-lbl">Hydro share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">~65 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~99%</div><div class="kpi-lbl">Nominal access rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Venezuelan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">34.1 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">91%</div><div class="kpi-lbl">Hydro share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">&lt;13 GW</div><div class="kpi-lbl">Available capacity, Reuters (Aug 2026)</div></div>
+  <div class="kpi"><div class="kpi-val">16.0 GW</div><div class="kpi-lbl">Peak demand, ministry (Sep 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Venezuela has one of the largest hydroelectric endowments in the world and one of the least reliable power systems. The <strong>Guri dam (10,235 MW)</strong> on the Caron&iacute; River, together with Caruachi and Macagua, forms the Lower Caron&iacute; complex that supplies the large majority of national electricity. On paper the country has roughly 35 GW of capacity against a demand that has fallen sharply.</p>
-    <p>In practice available capacity is a fraction of nameplate. Years of underinvestment, deferred maintenance, loss of technical staff and a collapse in domestic refining have left much of the thermal fleet inoperable and the transmission network fragile. The <strong>March 2019 national blackout</strong>, which left most of the country without power for days, was the most visible episode in a pattern of rolling outages that continues in much of the interior.</p>
-    <p>Access statistics remain nominally near universal because connections exist. That figure is misleading: the operative constraint is <strong>hours of supply and voltage quality</strong>, not connection. Many states outside Caracas experience daily scheduled and unscheduled interruptions, and self-generation by those who can afford it has become widespread.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Nameplate capacity by source (approximate)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Oil-fired thermal</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind (largely non-operational)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~35 GW</div>
-            <div class="chart-center-lbl">nameplate</div>
-          </div>
-        </div>
-        <p class="fig-caption">Nameplate capacity; available capacity is substantially lower. Source: CORPOELEC; OLADE; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Guri: 10,235 MW</strong>Formally Central Hidroel&eacute;ctrica Sim&oacute;n Bol&iacute;var; among the largest hydroelectric plants in the world and the single asset on which Venezuelan electricity supply depends</div>
-        <div class="stat-item"><strong>Lower Caron&iacute; complex</strong>Guri, Caruachi and Macagua together account for the overwhelming majority of generation; the concentration means a fault at Guri or on its 765 kV outgoing lines is a national event</div>
-        <div class="stat-item"><strong>765 kV corridor</strong>The transmission spine carrying Caron&iacute; power to the centre and west of the country; vegetation management, substation fires and protection failures on this corridor have triggered repeated system collapses</div>
-        <div class="stat-item"><strong>Thermal fleet</strong>Large nominal gas and oil-fired capacity exists but availability is low, constrained by maintenance backlogs, spare parts and fuel supply from a refining system operating well below capacity</div>
-        <div class="stat-item"><strong>Data availability</strong>Official operational statistics have been published irregularly for years; figures here are approximate and drawn from international compilations rather than current national reporting</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Venezuela's economy rests on oil, but output fell from about 3.2 million barrels a day around 2000 to 1.2 million in August 2026. The power sector, run by state and private utilities until it was nationalised in 2007 and merged into Corpoelec, has had little investment since, and most thermal plants are out of service. Supply depends on hydro plants on the lower Caroní river, and the grid suffered national blackouts in March 2019 and August 2024. After a US military operation captured President Nicolás Maduro in January 2026, the acting government of Delcy Rodríguez signed repair agreements with GE Vernova and IMPSA and, in November 2026, opened the sector to private investment.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>CORPOELEC:</strong> The Corporaci&oacute;n El&eacute;ctrica Nacional, created in 2007 by merging the previously separate utilities including EDELCA and EDC, is a single vertically integrated state monopoly covering generation, transmission and distribution.</li>
-      <li><strong>No wholesale market:</strong> There is no competitive market, no independent system operator and no independent regulator in any functional sense. Dispatch, tariffs and investment are administrative decisions.</li>
-      <li><strong>Tariffs:</strong> Regulated tariffs have been nominal for years, recovering a negligible share of cost. Without cost recovery, maintenance and network investment depend entirely on fiscal allocation, which has not been available at the scale required.</li>
-      <li><strong>Sanctions and equipment:</strong> International sanctions and the country's financial position have complicated procurement of turbines, transformers and control systems, compounding the maintenance backlog.</li>
-      <li><strong>Interconnections:</strong> Links exist to Colombia at Cuestecitas&ndash;Cuatricentenario and to Brazil at the 230 kV line from Guri to Boa Vista in Roraima. The Brazil link, which supplied Roraima for years, was interrupted and Roraima now relies on its own thermal generation.</li>
-    </ul>
-
-    <div class="callout">
-      Venezuela is the region's cautionary case. Hydroelectric resources that should make electricity abundant and clean sit behind an institutional and maintenance collapse that no amount of installed capacity compensates for. Recovery is primarily a question of governance, cost recovery and technical capacity rather than of new generation, and any rehabilitation programme would start with transmission and thermal availability.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Available capacity, not installed capacity, is the only meaningful metric here.</strong> Standard databases record roughly 35 GW. Operational reality is far below that, so any planning or comparison that uses nameplate figures for Venezuela will be wrong by a wide margin.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Extreme concentration on one river makes the system structurally fragile.</strong> With the large majority of generation on the Lower Caron&iacute; and a single high voltage corridor carrying it, both drought at Guri and a fault on the 765 kV lines translate directly into national outages.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The access statistic conceals the actual service deficit.</strong> Near-universal connection alongside daily multi-hour interruptions means conventional access indicators do not describe this country. Reliability metrics, where they exist, are the relevant measure.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Rehabilitation would begin with transmission and thermal availability, not new build.</strong> The cheapest megawatts available are the ones already installed and not running. Restoring thermal availability and network integrity would deliver more energy per dollar than any greenfield project.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Regional reintegration would be consequential but requires institutional recovery first.</strong> A restored Venezuelan system with functioning Caron&iacute; output could supply Colombia and northern Brazil. Until cost recovery and technical capacity are rebuilt, interconnection adds little, because there is no reliable surplus to trade.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      CORPOELEC &middot; OLADE &mdash; Panorama Energ&eacute;tico de Am&eacute;rica Latina y el Caribe &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity. Note: national operational statistics have been published irregularly, and figures should be treated as indicative.
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">34.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">80.1</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<ul>
+  <li>Hydro (49.6% of capacity, 91.1% of generation in 2024): Guri, Caruachi and Macagua on the lower Caroní. Guri, rated at about 10 GW, was producing about half its design output in September 2026, according to the US Energy Secretary. Tocoma, started in 2006, has never entered service.</li>
+  <li>Gas and oil (50.1% of capacity, 8.9% of generation): plants include Planta Centro in Carabobo and units in Zulia. Nearly 90% of thermal capacity was out of service in 2026, according to analyst Nelson Hernández.</li>
+  <li>Wind and bioenergy: 50 MW and 60 MW in Ember's data. The Machango solar park in Zulia is planned.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Recorded demand fell with the economic contraction of the late 2010s and is held down by rationing. On 18 September 2026 the Ministry of Electric Energy reported a peak of 16,030 MW, the highest in nine years, and blamed the heat. Industry experts put output at about 12 GW in November 2026, and one analyst estimates that the oil industry alone needs about 1,600 MW.</p>
+<div class="callout"><strong>Tariffs (since January 2024):</strong> registered households pay monthly charges of US$1.16 (social), US$2.17 (general) and US$4.34 (high consumption). The November 2026 law adds a cost-based tariff, with the subsidy shown on each bill.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Corpoelec owns the transmission grid, whose 765 kV lines carry power from the Caroní plants to the centre and west. The earthquakes of 24 June 2026 damaged transmission and distribution lines, and in October 2026 the ministry was installing a 400/230 kV autotransformer at Planta Centro and building a substation in Portuguesa.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Cuatricentenario–Cuestecitas (Colombia)</strong></td><td>230 kV, Zulia to La Guajira. Not operational (ISA, 2022)</td><td>150 MW. Last large transfer April 2008</td></tr>
+  <tr><td><strong>El Corozo–San Mateo (Colombia)</strong></td><td>230 kV, Táchira to Norte de Santander. ISA bay unused since October 2013</td><td>140 MW. Record 154 GWh in 2009</td></tr>
+  <tr><td><strong>La Fría–Tibú (Colombia)</strong></td><td>115 kV. Status not reported</td><td>Not reported</td></tr>
+  <tr><td><strong>Puerto Páez–Puerto Carreño (Colombia)</strong></td><td>Low voltage, from 2004. Poor condition (2022), settlement signed April 2026</td><td>Supplied Puerto Carreño from Venezuela</td></tr>
+  <tr><td><strong>Santa Elena de Uairén–Boa Vista (Brazil)</strong></td><td>230 kV. Supply stopped 2019, resumed February 2025, none received by November 2025</td><td>15 MW contracted in 2025</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Colombia <span class="trade-badge trade-badge-grey">Idle</span></div>
+      <p class="trade-body">XM, Colombia's grid operator, recorded only 0.3 GWh of exports to Venezuela in 2018, and by 2022 towers on the Venezuelan side had been dismantled. In April 2026 Colombia's IPSE and Corpoelec signed a US$3.48 million settlement of past obligations, and in July 2026 Colombia issued exchange rules that put domestic supply first. ISA stopped signing connection contracts for the San Mateo line in July 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazil (Roraima) <span class="trade-badge trade-badge-grey">Suspended</span></div>
+      <p class="trade-body">The line from Guri supplied Roraima, then outside Brazil's national grid, until 2019. Imports resumed on 14 February 2025 with 15 MW contracted by the trader Bolt Energy. Roraima joined Brazil's grid on 10 September 2025, and in November 2025 its utility said no power was being received from Venezuela.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Corpoelec generates, transmits, distributes and sells almost all electricity, and there is no wholesale market. The reform of the Organic Law of the Electric System and Service, published on 19 November 2026, lets private and mixed companies into all segments under concessions of up to 25 years, required for plants above 50 MW. It creates a Superintendency to set a cost-based tariff and issue licences, and assigns dispatch and settlement to a National Centre for Electric System Management (CNG) under the ministry, which must publish weekly data. Caroní hydro, strategic transmission and national dispatch stay with the state. The implementing regulation is due within 180 days.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Electric Energy (MPPEE)</strong></td><td>Policy, concessions, user tariffs. Minister Ricardo Gómez since 8 December 2026</td><td>Government</td></tr>
+  <tr><td><strong>Superintendency of the National Electric System</strong></td><td>Regulator: cost-based tariff, licences, sanctions. Headed by Rolando Alcalá from December 2026</td><td>Autonomous institute attached to the ministry (2026 law)</td></tr>
+  <tr><td><strong>CNG</strong></td><td>Dispatch and settlement, weekly data</td><td>Ministry body (2026 law)</td></tr>
+  <tr><td><strong>Corpoelec</strong></td><td>Generation, grid, distribution, sales. President Juan Crisóstomo Fernández since August 2026</td><td>State-owned (2007)</td></tr>
+  <tr><td><strong>PDVSA</strong></td><td>Oil and gas, fuel for thermal plants, own power for oil fields. Alliance with GE Vernova (September 2026)</td><td>State-owned</td></tr>
+  <tr><td><strong>GE Vernova</strong></td><td>Repairs, then 1 GW of new capacity in 24 months and 5 GW over four more years</td><td>Private (United States)</td></tr>
+  <tr><td><strong>IMPSA</strong></td><td>Tocoma and Macagua: 672 MW within 24 months</td><td>Private (Argentina)</td></tr>
+  <tr><td><strong>Siemens Energy</strong></td><td>Hydro and thermal recovery, equipment</td><td>Private (Germany)</td></tr>
+  <tr><td><strong>IPSE, ISA (Colombia)</strong></td><td>Border links, April 2026 settlement</td><td>Colombian state and majority state-owned</td></tr>
+  <tr><td><strong>CAF, IDB, World Bank, IMF</strong></td><td>CAF financing for Tocoma; others resuming relations in 2026</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Venezuelan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulator, owner, contractors -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MPPEE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · concessions</text>
+<rect x="225" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="310" y="34" text-anchor="middle" dominant-baseline="central">Superintendency</text>
+<text class="ns" x="310" y="54" text-anchor="middle" dominant-baseline="central">Regulator (Nov 2026)</text>
+<line x1="170" y1="44" x2="223" y2="44" class="arrd"/>
+<text class="lbl" x="197" y="37" text-anchor="middle">attached</text>
+<rect x="420" y="18" width="160" height="52" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="500" y="34" text-anchor="middle" dominant-baseline="central">Corpoelec</text>
+<text class="ns" x="500" y="54" text-anchor="middle" dominant-baseline="central">State utility, owner</text>
+<rect x="640" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="730" y="34" text-anchor="middle" dominant-baseline="central">GE Vernova, IMPSA</text>
+<text class="ns" x="730" y="54" text-anchor="middle" dominant-baseline="central">Siemens Energy · 2026 deals</text>
+<line x1="640" y1="44" x2="582" y2="44" class="arrd"/>
+<text class="lbl" x="610" y="37" text-anchor="middle">repairs</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="66" y="108">concessions</text>
+<path d="M140 70 L140 94 L260 94 L260 118" class="arrd"/>
+<text class="lbl" x="200" y="88" text-anchor="middle">ministry body</text>
+<line x1="385" y1="70" x2="385" y2="118" class="arrd"/>
+<text class="lbl" x="378" y="100" text-anchor="end">regulates</text>
+<line x1="480" y1="70" x2="480" y2="118" class="arrd"/>
+<line x1="565" y1="70" x2="565" y2="118" class="arrd"/>
+<text class="lbl" x="522" y="100" text-anchor="middle">owns</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Corpoelec plants</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">+ self-generation</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">CNG</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · settlement</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Corpoelec grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">765/400/230 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Corpoelec</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">US$1.16–4.34 a month</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(registered homes)</text>
+
+<!-- ROW 3: generation by type -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Caroní hydro</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">Guri, Caruachi,</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">Macagua</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Allowed by</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">Nov 2026 law</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Thermal</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">17 GW gas, oil</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">mostly idle</text>
+
+<!-- ROW 3: neighbours and oil sector -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Colombia, Brazil</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">230 kV links</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">little or no trade</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">PDVSA</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Fuel for thermal plants</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Oil-field load ~1.6 GW</text>
+<line x1="810" y1="190" x2="810" y2="238" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / dispatch</text>
+<rect x="340" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="354" y="349">Generation</text>
+<rect x="430" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="444" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Venezuelan electricity sector after the November 2026 reform. Thermal capacity from Ember (2024); oil-field load is an estimate by Nelson Hernández (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Hydro dependence and idle thermal plants</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Capacity factor of hydro and of gas and oil plants, 2015–2024 (%)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Generation divided by the output of installed capacity running all year, 2015–2024. Source: computed from Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Reuters reported in August 2026 that available capacity was below 13,000 MW of 36,000 MW installed, and that supply was more than 1,500 MW short of demand. El Niño droughts forced rationing in 2009–2013 and 2015–2016, and NOAA gave a 90% chance of a very strong El Niño for late 2026. Public offices have worked reduced schedules since 10 August 2026, and users in Táchira, Barinas and Aragua reported cuts of up to 12 hours a day. A survey by ANOVA Policy Research found daily cuts in 62.8% of households in 2026, against 37.1% in 2024.</p>
+
+<h3>4.2 Repair contracts and new capacity</h3>
+<div class="chart-title">Capacity announced in 2026 for return to service or addition (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Announced targets, not capacity in service. Sources: US Department of Energy (2026), Americas Quarterly (2026), Bloomberg Línea (2026), Reuters (2026).</p>
+<p>GE Vernova signed a framework with Corpoelec in June 2026 and, on 2 September, an agreement witnessed by the US Energy Secretary covering thermal and hydro plants, the grid and substations, starting with 6 to 12 months of repairs. PDVSA signed a separate alliance with GE Vernova for power for oil operations. IMPSA, which holds Tocoma's equipment contract, signed in June 2026, but CAF financing depends on an amended contract. Planta Centro unit 6 (600 MW) and seven units in Zulia make up most of the ministry's plan for late 2026. Estimates of the investment needed range from US$15 billion to US$40 billion.</p>
+
+<h3>4.3 Tariffs, the 2026 law and lenders</h3>
+<p>Analysts quoted by NPR link the supply gap to the tariff freeze, which left Corpoelec unable to raise money. The National Assembly passed the reform in June and November 2026, and its president, Jorge Rodríguez, said tariffs would be indexed to the strongest currency. Private supply targets large consumers such as industry and shopping centres, low-income households keep subsidies through a fund, and oil producers must secure their own supply. The World Bank and the IMF resumed dealings with Venezuela in April 2026, and the IDB, which stopped lending in May 2018 because of arrears, was drafting a two-year plan with electricity among its priorities in September 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro plants on the lower Caroní produced 91% of electricity in 2024, while gas and oil plants with half the capacity produced 9%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Available capacity was below 13 GW in August 2026 against a record peak of 16,030 MW in September, and cuts reached 12 hours a day in some states.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The November 2026 reform opens all segments to private and mixed companies and creates a regulator, but keeps Caroní hydro and dispatch with the state.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Deals signed in 2026 with GE Vernova and IMPSA target about 1.7 GW within two years and 5 GW more over the following four years.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The links to Colombia and Brazil carry little or no power, and Roraima joined Brazil's grid in September 2025.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; US Department of Energy, Fact Sheet: Delivering on President Trump's Promise to Unleash Prosperity and Security for the United States and Venezuela (2026) &nbsp;·&nbsp; Finanzas Digital, Venezuela fija concesiones de 25 años en el sector eléctrico (2026) &nbsp;·&nbsp; Cleary Gottlieb, Venezuela's Electricity Reform: Takeaways for Investors (2026) &nbsp;·&nbsp; Reuters, Beaten Venezuelans brace for more severe power, water cuts as El Niño looms (2026) &nbsp;·&nbsp; Reuters, IDB drafts two-year Venezuela plan, says electricity and social needs are key (2026) &nbsp;·&nbsp; Bloomberg Línea, Venezuela abre la puerta al capital privado en el negocio eléctrico mientras busca recuperar su red (2026) &nbsp;·&nbsp; Americas Quarterly, Reinventing Venezuela's struggling electricity sector (2026) &nbsp;·&nbsp; Americas Quarterly, Venezuela's overwhelming electricity crisis (2026) &nbsp;·&nbsp; Al Jazeera, 'Desperate': How Venezuela's power cuts fuel growing public anger (2026) &nbsp;·&nbsp; NPR, Venezuela's power cuts threaten economic recovery and leave residents sleepless (2026) &nbsp;·&nbsp; El Diario, Gobierno reporta que demanda eléctrica en Venezuela alcanzó su nivel más alto en nueve años (2026) &nbsp;·&nbsp; El Diario, Jorge Rodríguez: tarifas eléctricas estarán indexadas (2026) &nbsp;·&nbsp; El Diario, Ricardo Gómez, nuevo ministro de Energía Eléctrica (2026) &nbsp;·&nbsp; El Diario, Qué se sabe del supuesto aumento de tarifas de Corpoelec (2025) &nbsp;·&nbsp; Inspenet, IMPSA and Venezuela negotiate hydroelectric projects totaling 672 MW (2026) &nbsp;·&nbsp; Mongabay, El complejo Guri y la cascada Caroní (2023) &nbsp;·&nbsp; El Espectador, Interconexión eléctrica con Venezuela, una apuesta costosa (2022) &nbsp;·&nbsp; Cambio, ISA desmiente acuerdos con Venezuela (2025) &nbsp;·&nbsp; La República, Firma de acuerdo por US$3,48 millones marca avance en relación energética con Venezuela (2026) &nbsp;·&nbsp; Portafolio, Expiden nuevas reglas para el intercambio de energía con Venezuela y Ecuador (2026) &nbsp;·&nbsp; ISTOÉ Dinheiro, Brasil inicia importação de energia da Venezuela (2025) &nbsp;·&nbsp; Agência Gov, Lula conecta Roraima ao sistema elétrico nacional (2025) &nbsp;·&nbsp; Agência Pública, Nota Roraima Energia (2025) &nbsp;·&nbsp; World Bank, World Bank Group announces resumption of dealings with Venezuela (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Natural gas', 'Oil-fired thermal', 'Wind (largely non-operational)', 'Solar PV'],
-    datasets: [{ data: [16000, 10000, 8500, 80, 50], backgroundColor: ['#1E9AF5', '#9A7040', '#7A7068', '#44DAEC', '#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/VEN.json)
+legend('leg1',['Hydro','Gas','Oil &amp; other fossil','Wind','Solar','Bioenergy'],['#1E9AF5','#9A7040','#7A7068','#44DAEC','#FFD700','#52C860']);
+const L1=['Hydro','Gas','Oil & other fossil','Bioenergy','Wind'];
+const C1=['#1E9AF5','#9A7040','#7A7068','#52C860','#44DAEC'];
+const D1=[16910,12410,4660,60,50];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Gas','Oil & other fossil','Wind','Solar'];
+const C2=['#1E9AF5','#9A7040','#7A7068','#44DAEC','#FFD700'];
+const D2=[73000,3600,3500,20,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[74900,62960,60510,58150,49640,62510,65680,64510,64980,73000];
+const gas=[32660,35950,25960,24950,21300,11660,11780,12110,3690,3600];
+const oil=[19860,17930,17230,16560,14140,6310,5440,5710,3260,3500];
+const wind=[90,90,90,40,60,20,20,20,20,20];
+const solar=[10,10,10,10,10,10,10,10,10,10];
+const dem=[126550,115830,102740,98690,84280,79860,82930,82360,71960,80130];
+legend('leg3',['Hydro','Gas','Oil &amp; other fossil','Wind','Solar','Demand'],['#1E9AF5','#9A7040','#7A7068','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: capacity factor = generation / (capacity x 8,760 h), from the same Ember series
+const cfHydro=[56.5,42.7,41.0,39.3,33.7,42.4,44.3,43.5,43.9,49.3];
+const cfFossil=[39.2,38.3,30.5,28.2,24.1,12.2,11.7,12.1,4.6,4.7];
+legend('leg4',['Hydro','Gas and oil'],['#1E9AF5','#9A7040'],[1,1]);
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:cfHydro,borderColor:'#1E9AF5',backgroundColor:'#1E9AF5',borderWidth:2,pointRadius:3,tension:0.3,fill:false},
+  {label:'Gas and oil',data:cfFossil,borderColor:'#9A7040',backgroundColor:'#9A7040',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,max:70,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'%',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: capacity announced in 2026, MW (targets, not in service)
+const L5=['Restoration promised by end-2026','Ministry plan, Q4 2026','IMPSA: Tocoma, Macagua (24 months)','GE Vernova: first 24 months','GE Vernova: following 4 years'];
+const D5=[4800,1300,672,1000,5000];
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:L5,datasets:[{data:D5,backgroundColor:'#2E75B6'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString('en-GB')} MW`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

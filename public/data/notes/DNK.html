@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Denmark Electricity Sector — Briefing Note</title>
+<title>Denmark Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,305 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Denmark</div>
-    <div class="doc-sub">~17 GW installed · 92%+ low-carbon 2025 · Wind 60% share · 4 GW solar (2024) · 100% RE target 2030 · Thor 1 GW offshore · Viking Link (UK) · Nordpool · Energinet TSO</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~17 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">92%+</div><div class="kpi-lbl">Low-carbon electricity share (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">4 GW</div><div class="kpi-lbl">Solar installed (end 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">2030</div><div class="kpi-lbl">Target: 100% renewable electricity</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Danish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">16.7 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">34.5 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">58.7%</div><div class="kpi-lbl">Wind share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">7.4 TWh</div><div class="kpi-lbl">Net imports (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Denmark is one of the world's most advanced wind energy systems — the country generates approximately <strong>60% of its electricity from wind</strong>, with biomass/bioenergy at ~19% and a rapidly growing solar contribution (~14%) making up most of the remainder. In 2025, <strong>more than 92% of Denmark's electricity came from low-carbon sources</strong>, one of the highest shares among large European economies. Fossil fuel use in power generation has fallen to near zero. Denmark has set a legally binding target of <strong>100% renewable electricity by 2030</strong> and a solar target of <strong>20 GW by 2030</strong>, up from 4 GW at end-2024.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore + offshore)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Bioenergy / biomass</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#A0C4FF"></span>Other (hydro, imports)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Fossil (gas, residual)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">92%+</div>
-            <div class="chart-center-lbl">low-carbon</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Energinet; IEA Denmark 2023; LowCarbonPower.org 2025; State of Green</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Energinet — TSO + market operator</strong>State-owned TSO for electricity and gas; operates the Danish grid; runs the Nordpool-connected balancing market; manages offshore grid connections; publishes real-time data portal (energidataservice.dk)</div>
-        <div class="stat-item"><strong>Ørsted — offshore wind global leader</strong>Danish state-linked company; world's largest offshore wind developer; operates Hornsea (UK), Borssele (NL), Gode Wind (DE) among others; recently restructured after offshore cost pressures (2023-24) but remains dominant</div>
-        <div class="stat-item"><strong>Thor offshore wind: 1 GW (2027–28)</strong>Largest Danish offshore wind project to date; 833 MW to 1 GW; located 22 km off Thyborøn; developer: RWE; will push Denmark past its 2030 target years ahead</div>
-        <div class="stat-item"><strong>Viking Link: 700 MW UK–DK HVDC</strong>Operational since December 2023; direct HVDC cable connecting Jutland to Lincolnshire; enables Danish wind export to UK and UK import cover in low-wind periods; 1,400 km of cable</div>
-        <div class="stat-item"><strong>Solar: 4 GW (2024) → 20 GW (2030)</strong>Extraordinary growth trajectory; 545 MW added in 2024 alone (75% utility-scale); government NECP target 20 GW solar by 2030; agrivoltaics and ground-mounted large-scale projects driving growth</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Denmark is an EU member of about 6 million people. It has produced North Sea oil and gas since 1972 and decided in 2020 to end extraction by 2050. After the oil crises of the 1970s its power stations moved from oil to coal, and the first offshore wind farm opened at Vindeby in 1991. Over the 2010s most large combined heat and power (CHP) plants, which also supply district heating, switched from coal to biomass. The 2020 Climate Act sets a 70% cut in greenhouse gas emissions by 2030 from 1990. Demand is now rising with heat pumps, electric cars and data centres, and grid capacity limits new connections.</p>
 
-    <h2>The Wind-First Energy Model</h2>
-    <p>Denmark's energy model is built around onshore wind as baseload, offshore wind as growth driver, and strong European interconnection for balancing. The system routinely exports electricity during high-wind periods and imports during low-wind periods — net exporter in most years:</p>
-    <ul>
-      <li><strong>Onshore wind (~12.5 GW):</strong> Mature, highly efficient fleet; most turbines modern (5–10 MW); feed-in premium system phased out in favour of market contracts; community ownership model (vindmøllelaug) remains prevalent.</li>
-      <li><strong>Offshore wind (~3.5 GW operational):</strong> Vesterhav Nord and Sud (350 MW, 2023), Kriegers Flak (605 MW), Horns Rev III (407 MW); Thor (1 GW) under construction targeting 2027-28; Danish government aiming for 35 GW offshore by 2050.</li>
-      <li><strong>Interconnectors as a core asset:</strong> Denmark connects to Norway, Sweden, Germany, and now the UK (Viking Link). These connections allow Denmark to balance variable wind output through Norwegian hydro (pumped storage equivalent) and the broader European market.</li>
-      <li><strong>District heating integration:</strong> Denmark's uniquely high district heating penetration (~63% of buildings) means electricity and heat markets are tightly coupled; heat pumps and CHP plants serve as flexible demand that absorbs wind surplus.</li>
-    </ul>
-
-    <div class="callout">
-      Denmark demonstrates that 100% renewable electricity is not a theoretical target but an engineering reality in a market economy. The system already exceeds 92% clean electricity in 2025, with the remaining 8% covered by backup gas and biomass during prolonged low-wind periods. The 2030 target of 100% RE is achievable with the Thor offshore project alone — the challenge is not generation but balancing and cross-border integration with neighbouring grids that are less flexible.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Denmark is the world's clearest proof of concept for a wind-dominant electricity system at scale — 60% wind share in a market economy with no blackouts and competitive prices.</strong> This is not achieved through autocratic planning or massive subsidy distortions, but through decades of technology learning, grid investment, interconnector development, and market design. Denmark's experience is the primary reference case for countries planning 40–70% variable RE shares — the critical lesson being that interconnection and demand flexibility matter as much as generation capacity.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The solar buildout from 4 GW to 20 GW by 2030 is the next major policy bet — and represents an entirely different deployment challenge from offshore wind.</strong> Offshore wind is utility-scale, well-understood in Denmark, and planned by the state. Reaching 20 GW of solar in 6 years requires permitting hundreds of smaller projects, managing land-use conflicts in a flat agricultural country, and upgrading distribution networks not designed for bi-directional power flows. The bottleneck will be permitting and grid connection speed, not technology cost.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Viking Link (700 MW to the UK) is a template for the next generation of European offshore interconnectors — and Denmark is well-positioned to benefit from UK decarbonisation.</strong> The UK's offshore wind buildout creates periods of massive surplus that, without interconnectors, are either curtailed or create negative prices. Viking Link provides an export route from Danish offshore surplus to UK demand — particularly valuable during UK winter peaks when UK offshore wind generation often falls short. Denmark stands to be a net electricity exporter to the UK for decades.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Ørsted's financial difficulties in 2023-24 (US project write-downs, cost overruns) reflect a sector-wide cost problem for offshore wind — not a Danish policy failure.</strong> The company's retreat from some US projects does not undermine the domestic Danish offshore programme, which benefits from shorter supply chains, established port infrastructure, and a government-backed long-term investment framework. Ørsted remains the world's dominant offshore developer and its difficulties highlight the global supply chain constraints that all offshore wind markets will face in the 2025-2030 period.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Denmark's green hydrogen ambitions — aiming to produce 4–6 GW of electrolysis capacity by 2030 — depend entirely on whether surplus offshore wind can be converted competitively.</strong> The business case requires very low-cost, high-utilisation electricity. Denmark's geography (North Sea access), existing gas infrastructure (potential for repurposing), and European pipeline connections (to Germany and the Netherlands) make it structurally well-suited for export-oriented green hydrogen production. The 2030 timeline is ambitious but the fundamentals are stronger than in most European countries.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Energinet — Danish electricity market annual data ·
-      IEA — Denmark Energy Policy Review 2023 ·
-      State of Green — Denmark's energy mix 2024 ·
-      LowCarbonPower.org — Denmark generation mix 2025 ·
-      Strategic Energy Europe — Denmark reaches 4 GW solar 2024 ·
-      Forsyningstilsynet — National Report 2024 (electricity markets) ·
-      Danish Energy Agency (DEA) — NECP 2030 targets
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">16.7</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">34.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Wind (45.2% of capacity, 58.7% of generation): 2.65 GW of the 7.6 GW at the end of 2024 was offshore, mainly Vattenfall's Kriegers Flak (605 MW) and Horns Rev 3 (407 MW) and Ørsted's Anholt (400 MW). RWE's Thor (1.1 GW) is being commissioned.</li>
+  <li>Solar (30.2% of capacity, 13.4% of generation): 5.1 GW at the end of 2025.</li>
+  <li>Bioenergy (10.7% of capacity, 22.1% of generation): wood and straw in CHP plants such as Ørsted's Avedøre and Studstrup and HOFOR's Amager plant.</li>
+  <li>Fossil fuels (12.8% of capacity, 5.8% of generation): Nordjyllandsværket (410 MW), the last coal unit, is due to close in 2028. Gas, oil and non-renewable waste make up the rest.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand above generation is met by net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Consumption rose 5.5% in 2024 to 38.1 TWh, and Energinet reported a further rise of about 5% in 2025. In 2024 the number of heat pumps in buildings grew by 15.9% and new electric car registrations by 42.3%.</p>
+<div class="callout"><strong>Tariffs (2024–2026):</strong> the average household price was 36.7 euro cents/kWh in 2024, of which 31% was taxes and VAT. The electricity tax, 72 øre/kWh in 2025, is 0.8 øre/kWh for households in 2026 and 2027, the EU minimum.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Denmark has two bidding zones: DK1 (Jutland and Funen), synchronous with continental Europe, and DK2 (Zealand), synchronous with the Nordic system, joined by the Great Belt HVDC cable. Import capacity was about 9.3 GW in 2025. The West Coast Line to Niebüll, due in late 2026, raises Jutland–Germany capacity to 3,500 MW from early 2027 and lets Viking Link run at 1,400 MW.</p>
+<table>
+  <tr><th>Link</th><th>Zones and type</th><th>Capacity, import / export (MW)</th></tr>
+  <tr><td><strong>Skagerrak 1–4 (Norway)</strong></td><td>DK1–NO2, HVDC</td><td>1,632 / 1,632</td></tr>
+  <tr><td><strong>Konti-Skan 1–2 (Sweden)</strong></td><td>DK1–SE3, HVDC</td><td>715 / 715</td></tr>
+  <tr><td><strong>Jutland–Germany</strong></td><td>DK1–DE, four AC lines</td><td>2,500 / 2,500, rising to 3,500 from early 2027</td></tr>
+  <tr><td><strong>COBRAcable (Netherlands)</strong></td><td>DK1–NL, HVDC, 2019</td><td>700 / 700</td></tr>
+  <tr><td><strong>Viking Link (United Kingdom)</strong></td><td>DK1–GB, HVDC, December 2023</td><td>1,400 / 1,400, full use guaranteed from late 2026</td></tr>
+  <tr><td><strong>Øresund (Sweden)</strong></td><td>DK2–SE4, two AC systems</td><td>1,300 / 1,700</td></tr>
+  <tr><td><strong>Kontek (Germany)</strong></td><td>DK2–DE, HVDC</td><td>600 / 585</td></tr>
+  <tr><td><strong>Kriegers Flak (Germany)</strong></td><td>DK2–DE, AC via offshore wind farms</td><td>400 / 400</td></tr>
+  <tr><td><strong>Great Belt (internal)</strong></td><td>DK1–DK2, HVDC</td><td>600 / 590</td></tr>
+</table>
+<p class="fig-caption">Source: Danish Energy Agency, Analyseforudsætninger til Energinet 2025: Eltransmissionsforbindelser til udlandet (2025).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">Day-ahead and intraday</span></div>
+      <p class="trade-body">Both zones are in EU single day-ahead and intraday coupling, in which exchanges such as Nord Pool clear prices and cross-border flows together, and a Nordic flow-based capacity method started in October 2024. Day-ahead prices averaged EUR 70.6/MWh in DK1 and EUR 70.9/MWh in DK2 in 2024.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Norway and Sweden <span class="trade-badge trade-badge-grey">Net imports</span></div>
+      <p class="trade-body">Energinet's figures show net imports of 9.2 TWh from Sweden and 6.4 TWh from Norway in 2024. Danish prices follow Nordic hydro reservoir levels as well as wind output.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Germany, Netherlands and United Kingdom <span class="trade-badge trade-badge-grey">Net exports</span></div>
+      <p class="trade-body">Net exports in 2024 were 7.4 TWh to Germany, 3.8 TWh to the United Kingdom and 0.6 TWh to the Netherlands. Viking Link, owned by Energinet and National Grid, is outside EU coupling and sells its capacity in explicit auctions.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical imports and exports by neighbouring country, 2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows, 2024, without flows between DK1 and DK2. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. These flows give net imports of 0.2 TWh, against 3.7 TWh in Energinet's figures, mainly because of lower flows on the Swedish border.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The market is liberalised and unbundled under EU law. Energinet, a non-profit enterprise owned by the Ministry of Climate, Energy and Utilities, is the transmission system operator for electricity and gas and runs the DataHub for meter data. Under the supplier-centric model, about 64 suppliers bill customers for energy and grid charges, and 10.8% of customers switched supplier in 2024. Distribution grids are regional monopolies under revenue caps set by Forsyningstilsynet, and the largest belong to the consumer cooperatives Andel and Norlys. Ørsted, 50.1% state-owned, raised DKK 59.6 billion in new shares in October 2025 after a US stop-work order on its Revolution Wind project.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Climate, Energy and Utilities</strong></td><td>Energy policy, owner of Energinet</td><td>Government</td></tr>
+  <tr><td><strong>Danish Energy Agency (DEA)</strong></td><td>Offshore wind tenders, licences, approval of Energinet investments, statistics</td><td>Agency under the ministry</td></tr>
+  <tr><td><strong>Forsyningstilsynet (DUR)</strong></td><td>Revenue caps for Energinet and DSOs, method approval, market monitoring</td><td>Independent regulator</td></tr>
+  <tr><td><strong>Energinet</strong></td><td>TSO for electricity and gas, system operation, DataHub, interconnectors</td><td>State-owned, non-profit</td></tr>
+  <tr><td><strong>Nord Pool and other exchanges</strong></td><td>Day-ahead and intraday trading under EU coupling</td><td>Private</td></tr>
+  <tr><td><strong>Ørsted</strong></td><td>Offshore wind, biomass CHP</td><td>Listed, Danish state 50.1%</td></tr>
+  <tr><td><strong>Vattenfall, RWE</strong></td><td>Offshore wind: Kriegers Flak, Horns Rev 3, Thor, 1.8 GW awarded in 2026</td><td>Swedish state; listed (Germany)</td></tr>
+  <tr><td><strong>Radius, Cerius (Andel), N1 (Norlys) and other DSOs</strong></td><td>Distribution grids</td><td>Mostly consumer cooperatives and municipalities</td></tr>
+  <tr><td><strong>Electricity suppliers</strong></td><td>Retail sale and billing, about 64 in 2024</td><td>Private and cooperative</td></tr>
+  <tr><td><strong>ENTSO-E, ACER, Nordic RCC</strong></td><td>Network codes, regulatory cooperation, Nordic operational planning</td><td>EU bodies; RCC owned by the Nordic TSOs</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Danish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, EU layer and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Energy Agency</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Tenders · licences</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">EU rules · coupling</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Ministry (KEFM)</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Climate and energy</text>
+<rect x="545" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="630" y="34" text-anchor="middle" dominant-baseline="central">Forsyningstilsynet</text>
+<text class="ns" x="630" y="54" text-anchor="middle" dominant-baseline="central">Regulator (DUR)</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">rules</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns</text>
+<path d="M565 70 L565 104 L500 104 L500 118" class="arrd"/>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">revenue caps</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">wind, solar, CHP</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Nord Pool · SDAC</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">DK1 and DK2 zones</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Energinet</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · DataHub</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Grid companies</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">regional DSOs</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">about 64 suppliers</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L298 226 M72 226 L72 238 M185 226 L185 238 M298 226 L298 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Ørsted</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">state 50.1%</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">offshore, CHP</text>
+<rect x="133" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="185" y="258" text-anchor="middle" dominant-baseline="central">Vattenfall</text>
+<text class="ns" x="185" y="274" text-anchor="middle" dominant-baseline="central">RWE and others</text>
+<text class="ns" x="185" y="290" text-anchor="middle" dominant-baseline="central">offshore wind</text>
+<rect x="246" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="298" y="258" text-anchor="middle" dominant-baseline="central">Co-ops, IPPs</text>
+<text class="ns" x="298" y="274" text-anchor="middle" dominant-baseline="central">onshore wind,</text>
+<text class="ns" x="298" y="290" text-anchor="middle" dominant-baseline="central">solar parks</text>
+
+<!-- ROW 3: interconnectors and DSO owners -->
+<rect x="380" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="258" text-anchor="middle" dominant-baseline="central">Interconnectors</text>
+<text class="ns" x="475" y="274" text-anchor="middle" dominant-baseline="central">NO, SE, DE, NL, UK</text>
+<text class="ns" x="475" y="290" text-anchor="middle" dominant-baseline="central">9.3 GW import (2025)</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="222">imports / exports</text>
+<rect x="610" y="240" width="150" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="685" y="258" text-anchor="middle" dominant-baseline="central">Andel, Norlys</text>
+<text class="ns" x="685" y="274" text-anchor="middle" dominant-baseline="central">consumer co-ops</text>
+<text class="ns" x="685" y="290" text-anchor="middle" dominant-baseline="central">own the largest DSOs</text>
+<line x1="640" y1="240" x2="640" y2="192" class="arrd"/>
+<text class="lbl" x="647" y="222">owns</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency / EU</text>
+<rect x="165" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="179" y="349">Regulator</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid / market</text>
+<rect x="345" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="359" y="349">Generation</text>
+<rect x="435" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="449" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Danish electricity sector. Forsyningstilsynet regulates Energinet and the grid companies. Suppliers bill consumers for energy and grid charges.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Offshore wind tenders</h3>
+<p>A 3 GW North Sea tender, offered without subsidy and with a 20% state stake in each project, received no bids in December 2024. The Danish Energy Agency relaunched three sites in November 2025 with two-sided contracts for difference (CfDs) and a payment ceiling of DKK 55.2 billion. In August 2026 Vattenfall won North Sea Mid (at least 1 GW) at EUR 67.6/MWh and Hesselø (at least 0.8 GW) at EUR 72.7/MWh, with 20-year CfDs and generation due in 2032. Bids for North Sea South (1 GW) close in October 2028. RWE's Thor (1.1 GW) first fed power in March 2026 and is due in full operation in 2027. In January 2026 Denmark and Germany agreed to share support for 3 GW linked to both grids through Bornholm Energy Island, which has EUR 645 million of EU funding.</p>
+
+<h3>4.2 Grid connection queue</h3>
+<p>On 2 March 2026 Energinet paused new grid connection agreements for three months, with about 60 GW of new consumption in the queue against a national peak of about 7 GW. Data centres were among the large projects. On 29 June 2026 the government and most parties agreed an emergency plan that replaces first come, first served with four categories: protected and critical needs first, then electrification, renewables, CCS and PtX, then storage, and certain large consumers last. Projects that load the grid less move up within their category. The bill followed in August 2026, for use on large requests from the autumn. Energinet's 2024 plan foresees about 2,700 km of new transmission lines by 2030.</p>
+
+<h3>4.3 Imports in low-wind periods</h3>
+<p>Wind output fell in 2025, a low-wind year, while consumption rose, and net imports reached a record 7.4 TWh, above the 6.9 TWh of 2020. Plants burning biomass, gas, oil, waste and coal totalled about 3.9 GW in 2025, against a peak of about 7 GW. On 12 December 2024, with little wind or sun, the daily day-ahead price reached about EUR 395/MWh in both zones, while 2024 also had 650 hours of negative prices.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Wind produced 58.7% and bioenergy 22.1% of electricity in 2025, and the last coal unit is due to close in 2028.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Import capacity of about 9.3 GW exceeds the 7 GW peak, and net imports reached a record 7.4 TWh in 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>After a subsidy-free tender drew no bids in 2024, a CfD tender awarded Vattenfall 1.8 GW in 2026 for operation in 2032.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>About 60 GW of connection requests led to a pause in March 2026 and an emergency plan that puts certain large consumers last.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The household electricity tax fell from 72 øre/kWh in 2025 to 0.8 øre/kWh for 2026 and 2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; Forsyningstilsynet, The Danish Electricity and Natural Gas Markets 2024: National Report (2025) &nbsp;·&nbsp; Danish Energy Agency, Analyseforudsætninger til Energinet 2025: Eltransmissionsforbindelser til udlandet (2025) &nbsp;·&nbsp; Danish Energy Agency, North Sea offshore wind tendering procedure: The Danish Energy Agency has not received any bids (2024) &nbsp;·&nbsp; IEA Wind TCP, Annual Report 2025: Denmark (2026) &nbsp;·&nbsp; Ministry of Climate, Energy and Utilities, Vattenfall Vindkraft A/S to build offshore wind farms in the North Sea and Kattegat (2026) &nbsp;·&nbsp; Ministry of Climate, Energy and Utilities, Denmark and Germany conclude bilateral agreement to invest in Bornholm Energy Island (2026) &nbsp;·&nbsp; Ministry of Climate, Energy and Utilities, Bred politisk opbakning til akutplan for elnettet (2026) &nbsp;·&nbsp; Energinet, press release on a temporary pause in new grid connections, via Ritzau (2026) &nbsp;·&nbsp; RWE, Thor: all turbines installed at Denmark's largest offshore wind farm (2026) &nbsp;·&nbsp; Ørsted, company announcements on the DKK 60 billion rights issue (2025) &nbsp;·&nbsp; Skatteministeriet, Faktaark om lempelse af elafgift (2025) &nbsp;·&nbsp; Offshorewind.biz, Vattenfall wins Danish tender for two new offshore wind sites (2026) &nbsp;·&nbsp; Enerdata, Denmark introduces emergency law to reform grid access (2026) &nbsp;·&nbsp; DK Havenergi, Danmark satte rekord i elimport i 2025 (2026) &nbsp;·&nbsp; Balkan Green Energy News, Denmark ends using coal as UK is set to complete its exit (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore + offshore)', 'Bioenergy / biomass', 'Solar PV', 'Other (hydro, imports)', 'Fossil (gas, residual)'],
-    datasets: [{ data: [60, 19, 14, 3, 4], backgroundColor: ['#6AB0DE','#4CAF50','#FFD700','#A0C4FF','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/DNK.json)
+legend('leg1',['Wind','Solar','Bioenergy','Gas','Oil &amp; other fossil','Coal','Other renewables','Hydro'],['#44DAEC','#FFD700','#52C860','#9A7040','#7A7068','#808890','#D4A820','#1E9AF5']);
+const L1=['Wind','Solar','Bioenergy','Gas','Oil & other fossil','Coal','Other renewables','Hydro'];
+const C1=['#44DAEC','#FFD700','#52C860','#9A7040','#7A7068','#808890','#D4A820','#1E9AF5'];
+const D1=[7550,5050,1790,1080,650,410,170,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Wind','Bioenergy','Solar','Oil & other fossil','Coal','Gas','Hydro'];
+const C2=['#44DAEC','#52C860','#FFD700','#7A7068','#808890','#9A7040','#1E9AF5'];
+const D2=[20280,7630,4610,1710,150,130,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const wind=[14130,12780,14780,13900,16150,16330,16050,19020,19390,20600,20280];
+const solar=[600,740,750,950,960,1180,1310,2380,3660,3780,4610];
+const bio=[4180,4850,6250,5890,5940,5920,8720,7020,6210,7060,7630];
+const coal=[7110,8870,6210,6570,3310,3060,4370,4430,2530,1750,150];
+const gas=[1820,2260,2020,2070,2100,1180,1540,1020,1000,910,130];
+const oil=[920,880,870,820,890,890,910,1280,1080,1130,1710];
+const hydro=[20,20,20,10,20,20,20,10,20,20,20];
+const dem=[34690,35460,35460,35430,35180,35460,37790,36520,37020,38960,41940];
+legend('leg3',['Wind','Solar','Bioenergy','Coal','Gas','Oil &amp; other fossil','Hydro','Demand'],['#44DAEC','#FFD700','#52C860','#808890','#9A7040','#7A7068','#1E9AF5','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by neighbour, 2024, GWh (public/data/trade/DNK.json, DK1-DK2 flows left out)
+const partners=['Norway','Sweden','Germany','Netherlands','United Kingdom'];
+const imp=[8119,3313,2566,1712,1404];
+const exp=[1653,791,6998,2310,5146];
+legend('leg4',['Imports','Exports'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:partners,datasets:[
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

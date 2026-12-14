@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peru Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Peru Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,101 +63,306 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Peru</div>
-    <div class="doc-sub">~16 GW installed &middot; hydro and Camisea gas &middot; COES system operator &middot; structural overcapacity &middot; low tariffs &middot; rural access gap</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~16 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~55%</div><div class="kpi-lbl">Hydro share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">~59 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~96%</div><div class="kpi-lbl">Electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Peruvian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">16.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">60.4 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">63.6%</div><div class="kpi-lbl">Renewable share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">96.5%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Peru's power system rests on two pillars: Andean hydropower and the <strong>Camisea</strong> gas fields in the Amazon basin, whose output reaches the coast by pipeline and fuels the combined-cycle cluster at Chilca south of Lima. Between them they supply almost all generation, with hydro around <strong>55%</strong> and gas most of the remainder.</p>
-    <p>The system's distinguishing feature is <strong>persistent overcapacity</strong>. Capacity was contracted on demand projections, largely mining-driven, that did not materialise, leaving installed capacity far above peak demand and depressing wholesale prices. That is comfortable for consumers and difficult for generators, and it has all but stopped new investment outside distributed and small renewables.</p>
-    <p>Non-conventional renewables remain a small share despite exceptional solar resource in the southern highlands and strong coastal wind. The RER auction scheme that brought the first projects has run infrequently, and with spot prices low there is little merchant case. Meanwhile roughly <strong>4% of Peruvians</strong>, concentrated in rural Andean and Amazonian communities, still lack access.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Diesel and residual oil</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~16 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: COES-SINAC; Osinergmin; MINEM; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Camisea</strong>Blocks 88 and 56 in Cusco supply the gas that fuels the Chilca and Kallpa plants near Lima; the 2004 start-up reshaped the Peruvian power sector and displaced oil-fired generation almost entirely</div>
-        <div class="stat-item"><strong>Chilca / Kallpa cluster</strong>Several GW of combined-cycle capacity south of Lima, the thermal core of the system and the reason coastal demand is served reliably</div>
-        <div class="stat-item"><strong>Mantaro complex: ~1,000 MW</strong>Sant&iacute;ago Antunez de Mayolo and Restituci&oacute;n on the Mantaro River; the largest hydro complex and historically the backbone of the interconnected system</div>
-        <div class="stat-item"><strong>Overcapacity</strong>Installed capacity substantially exceeds peak demand, holding spot prices low and pushing generators to rely on regulated contracts; several proposed plants have been cancelled or postponed as a result</div>
-        <div class="stat-item"><strong>Rural access</strong>National access is about 96%, but the remaining gap is rural, dispersed and expensive to reach; the FISE fund and off-grid solar concessions have been the main instruments</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Peru is an upper-middle-income country of about 34 million people whose exports are led by copper and gold. Its power comes from Andean rivers and from natural gas from the Camisea fields in Cusco, piped to the coast since 2004. The 1992 Electricity Concessions Law split generation, transmission and distribution and opened them to private investors, and Law 28832 of 2006 added long-term supply tenders. Gas sold to power plants at a regulated price led to a build-up of combined-cycle plants south of Lima, and in September 2025 the national grid had 14.2 GW of effective capacity for a peak of 7.9 GW in March. Since 2023 most new capacity has been solar and wind.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>MINEM:</strong> The Ministry of Energy and Mines sets policy and awards concessions; electrification policy for rural areas sits here as well.</li>
-      <li><strong>Osinergmin:</strong> The regulator, setting regulated tariffs and supervising quality and safety across electricity and hydrocarbons.</li>
-      <li><strong>COES-SINAC:</strong> Dispatches the national interconnected system on audited variable cost and administers the short-term market. Like Chile and Brazil, Peru is cost-based rather than bid-based.</li>
-      <li><strong>Regulated and free clients:</strong> Large consumers, principally mines, contract directly; the mining sector's load is large enough that its investment cycle drives national demand growth.</li>
-      <li><strong>Private generation, mixed distribution:</strong> Generation is largely private after the 1990s reforms; distribution mixes state companies such as Distriluz with private utilities in Lima.</li>
-      <li><strong>Interconnections:</strong> A modest 220 kV link to Ecuador exists but operates in isolated mode most of the time because of frequency and regulatory mismatch. Peru is, in practice, close to an electrical island despite sitting between Ecuador, Bolivia and Chile.</li>
-    </ul>
-
-    <div class="callout">
-      Peru has the opposite problem to most of the region: too much capacity, too cheap, and therefore no investment signal. Low prices mask the fact that the fleet is ageing, that renewables are barely present despite world-class resource, and that the rural access gap will not close on commercial terms. Fixing the investment signal without raising consumer prices is the central regulatory puzzle.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Overcapacity has frozen the generation investment cycle.</strong> With spot prices below the cost of new entry, nothing gets built without a regulated contract. That is stable in the short run and risky over a decade, because it defers the replacement of an ageing thermal fleet.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Camisea concentration is a single-point dependency.</strong> One field complex and one pipeline supply most thermal generation. The 2010s pipeline incidents demonstrated the exposure, and the long-proposed southern gas pipeline that would have diversified it has not been built.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Renewable potential is large and almost entirely unused.</strong> Solar irradiance in Moquegua and Tacna rivals the Atacama, and coastal wind is strong. Without regular auctions or a merchant case, that resource stays undeveloped while the region around Peru decarbonises.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The access gap is now a service quality and off-grid problem.</strong> The remaining 4% are in terrain where grid extension costs exceed any plausible tariff recovery. Progress depends on subsidised off-grid solar and on sustaining operation and maintenance, which is where similar programmes usually fail.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Peru is the missing link in an Andean corridor.</strong> A functioning Peru&ndash;Ecuador interconnection and an eventual Peru&ndash;Chile link would join the Andean market to the Southern Cone. The obstacles are regulatory harmonisation and political will rather than distance or cost.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      COES-SINAC &mdash; Estad&iacute;stica Anual de Operaciones &middot; Osinergmin &mdash; Reporte de An&aacute;lisis Econ&oacute;mico Sectorial &middot; MINEM &mdash; Anuario Estad&iacute;stico de Electricidad &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">16.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">60.4</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>COES reported 14.2 GW for the national grid (SEIN) in September 2025, below Ember's figure, because it counts only tested capacity connected to the SEIN.</p>
+<ul>
+  <li>Hydro (35.5% of capacity, 56.1% of generation): Electroperú's Mantaro complex, Cerro del Águila (Kallpa) and Chaglla produced 35% of hydro output in 2024.</li>
+  <li>Gas (30.2% and 36.1%): combined-cycle plants at Chilca, south of Lima, run by Kallpa, Engie and Fenix on Camisea gas, priced for generators at US$1.00–1.80 per million BTU in 2025.</li>
+  <li>Wind (8.2% and 3.5%): coastal farms, mostly in Ica, such as Wayra (Orygen) and Punta Lomitas (Engie).</li>
+  <li>Solar (6.3% and 3.0%): MINEM counted 1,241 MW in 22 plants in November 2026, 97% of it in Arequipa, Moquegua and Ica, including Kallpa's Sunny (204 MW, 2025) and Rubí (144 MW).</li>
+  <li>Oil (18.3% and 0.2%): reserve diesel and dual-fuel units, including the Puerto Bravo (Kallpa) and Ilo (Engie) plants built for a southern gas pipeline that was never finished.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Mines and large industry drive demand. Free clients, above 2,500 kW or between 200 and 2,500 kW by choice, have bought more than half of the energy since 2016, according to the central bank. Production grew 2.2% in January–October 2025, according to COES, and 4.4% in the first half of 2026, according to MINEM. Rural access was 82.1% in 2024 against 99.0% in urban areas, and MINEM's rural programme connected 169,000 people in 2025 for S/ 544 million.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> Osinergmin resets regulated generation prices each May. Residential tariffs on the SEIN fell 8.13% in 2025, mainly because the exchange rate fell 10.7%, and rose 2.68% in May 2026. The FOSE cross-subsidy lowers bills for households using up to 100 kWh a month.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Much of the Amazon is served by isolated systems, and Iquitos, the largest city off the SEIN, depends on oil-fired plants. ISA of Colombia, through Consorcio Transmantaro and ISA REP, owns most of the 500 kV backbone, built under concessions tendered by ProInversión.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Zorritos–Machala (Ecuador)</strong></td><td>220 kV (230 kV on the Ecuadorian side), in service</td><td>About 80 MW (IDB). Emergency transfers only</td></tr>
+  <tr><td><strong>Piura Nueva–Frontera (Peru section)</strong></td><td>500 kV, about 270 km. Concession signed with Celeo Redes in October 2023</td><td>IDB Invest loan of US$56.5 million pending approval (2026)</td></tr>
+  <tr><td><strong>Chorrillos–Pasaje–Frontera (Ecuador section)</strong></td><td>500 kV, 285 km. Contract awarded by CELEC in November 2026</td><td>About 600 MW of exchange. Operation planned for 2029</td></tr>
+  <tr><td><strong>Chile, Bolivia, Brazil, Colombia</strong></td><td>No link in service</td><td>Trade with Colombia would pass through Ecuador</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ecuador <span class="trade-badge">Emergency support</span></div>
+      <p class="trade-body">Ember records net imports of about 30 GWh a year in 2023–2025, under 0.1% of demand. After drought caused blackouts of up to 14 hours a day in Ecuador in late 2024, Ecuador sent 16–21 MW to Peru on 24–25 February 2025 at the request of COES. The IDB and the European Investment Bank lend US$125 million each for Ecuador's US$324.6 million section of the 500 kV line.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Andean Community <span class="trade-badge trade-badge-grey">Rules adopted</span></div>
+      <p class="trade-body">Decision 816 of 2017 sets the framework for a short-term regional market between Colombia, Ecuador and Peru, and Resolution 2402 of May 2024 adopted its operating and commercial rules. Peru has until the 500 kV line to Ecuador enters service to adapt its national rules.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation is competitive and mostly private, while transmission and distribution are regulated concessions. COES, a non-profit body of generators, transmitters, distributors and free clients, dispatches the SEIN on audited variable costs, not bids, and settles the short-term market. Distributors buy for regulated customers through long-term tenders and bilateral contracts capped at Osinergmin's bus-bar prices, and free clients contract directly. Law 32249 of January 2025 allows tenders by hourly block, with energy and capacity sold separately and contracts of up to 15 years, but its regulation was still in draft in October 2026. Through FONAFE the state owns Electroperú and most distributors outside Lima.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MINEM</strong></td><td>Policy, concessions, rural electrification</td><td>Government</td></tr>
+  <tr><td><strong>Osinergmin</strong></td><td>Tariffs, supervision of electricity and gas</td><td>Public regulator</td></tr>
+  <tr><td><strong>COES</strong></td><td>Dispatch, short-term market, transmission plan</td><td>Non-profit body of market members</td></tr>
+  <tr><td><strong>ProInversión</strong></td><td>Tenders for transmission concessions</td><td>Government agency</td></tr>
+  <tr><td><strong>FONAFE</strong></td><td>Holding for state power companies</td><td>Government</td></tr>
+  <tr><td><strong>Electroperú</strong></td><td>Mantaro hydro complex (about 1 GW)</td><td>State (FONAFE)</td></tr>
+  <tr><td><strong>Kallpa Generación</strong></td><td>Gas at Chilca, Cerro del Águila hydro, Sunny solar</td><td>Inkia Energy: I Squared Capital, CPP Investments (50% sale agreed 2026)</td></tr>
+  <tr><td><strong>Engie Energía Perú</strong></td><td>Gas at Chilca, Ilo plant, Punta Lomitas wind</td><td>Engie group, listed in Lima</td></tr>
+  <tr><td><strong>Orygen Perú</strong></td><td>Former Enel Generación Perú: hydro, gas, wind, solar</td><td>Actis (Niagara Energy) since 2024</td></tr>
+  <tr><td><strong>ISA (Transmantaro, ISA REP)</strong></td><td>Main 500 kV and 220 kV lines</td><td>ISA, Colombia (Ecopetrol-controlled)</td></tr>
+  <tr><td><strong>Pluz Energía Perú</strong></td><td>Distribution in Lima and Callao, 1.6 million customers</td><td>China Southern Power Grid International since 2024</td></tr>
+  <tr><td><strong>Luz del Sur</strong></td><td>Distribution in southern Lima</td><td>China Three Gorges since 2020</td></tr>
+  <tr><td><strong>Distriluz and regional distributors</strong></td><td>Distribution in the north, centre, south and Amazon</td><td>State (FONAFE)</td></tr>
+  <tr><td><strong>Camisea consortium, TGP</strong></td><td>Gas production (Block 88) and transport to the coast</td><td>Private, Pluspetrol operates the fields</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Peruvian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, state ownership -->
+<rect x="20"  y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="102" y="34" text-anchor="middle" dominant-baseline="central">MINEM</text>
+<text class="ns" x="102" y="54" text-anchor="middle" dominant-baseline="central">Policy · concessions</text>
+<rect x="205" y="18" width="165" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="287" y="34" text-anchor="middle" dominant-baseline="central">Osinergmin</text>
+<text class="ns" x="287" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · supervision</text>
+<rect x="390" y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="472" y="34" text-anchor="middle" dominant-baseline="central">ProInversión</text>
+<text class="ns" x="472" y="54" text-anchor="middle" dominant-baseline="central">Transmission tenders</text>
+<rect x="575" y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="657" y="34" text-anchor="middle" dominant-baseline="central">FONAFE</text>
+<text class="ns" x="657" y="54" text-anchor="middle" dominant-baseline="central">State company holding</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="101" y="100">concessions</text>
+<line x1="280" y1="70" x2="280" y2="118" class="arrd"/>
+<text class="lbl" x="286" y="100">regulates</text>
+<line x1="455" y1="70" x2="455" y2="118" class="arrd"/>
+<text class="lbl" x="461" y="100">tenders</text>
+<line x1="630" y1="70" x2="630" y2="118" class="arrd"/>
+<text class="lbl" x="636" y="100">owns Distriluz</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Kallpa, Engie, Orygen,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Electroperú, others</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">COES</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · spot market</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">ISA (Transmantaro,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">ISA REP), others</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Pluz, Luz del Sur,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Distriluz, regional</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Regulated users</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Households, small firms</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Osinergmin tariffs</text>
+
+<!-- ROW 3: specific players -->
+<rect x="20"  y="245" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="95"  y="263" text-anchor="middle" dominant-baseline="central">Free clients</text>
+<text class="ns" x="95"  y="279" text-anchor="middle" dominant-baseline="central">Mines, large industry</text>
+<text class="ns" x="95"  y="295" text-anchor="middle" dominant-baseline="central">Bilateral contracts</text>
+<line x1="95" y1="190" x2="95" y2="243" class="arr"/>
+<text class="lbl" x="89" y="222" text-anchor="end">supply</text>
+
+<rect x="195" y="245" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="263" text-anchor="middle" dominant-baseline="central">Camisea gas</text>
+<text class="ns" x="270" y="279" text-anchor="middle" dominant-baseline="central">Block 88 · TGP pipeline</text>
+<text class="ns" x="270" y="295" text-anchor="middle" dominant-baseline="central">Regulated gas price</text>
+<path d="M230 245 L230 215 L150 215 L150 192" class="arr"/>
+<text class="lbl" x="190" y="209" text-anchor="middle">gas</text>
+
+<rect x="370" y="245" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="263" text-anchor="middle" dominant-baseline="central">Ecuador (CENACE)</text>
+<text class="ns" x="445" y="279" text-anchor="middle" dominant-baseline="central">220 kV link today</text>
+<text class="ns" x="445" y="295" text-anchor="middle" dominant-baseline="central">500 kV planned, 2029</text>
+<line x1="445" y1="243" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="451" y="222">exchanges</text>
+
+<rect x="545" y="245" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="263" text-anchor="middle" dominant-baseline="central">Chinese owners</text>
+<text class="ns" x="620" y="279" text-anchor="middle" dominant-baseline="central">CSGI: Pluz (2024)</text>
+<text class="ns" x="620" y="295" text-anchor="middle" dominant-baseline="central">CTG: Luz del Sur (2020)</text>
+<line x1="620" y1="245" x2="620" y2="192" class="arrd"/>
+<text class="lbl" x="626" y="222">owns</text>
+
+<rect x="720" y="245" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="263" text-anchor="middle" dominant-baseline="central">Rural electrification</text>
+<text class="ns" x="810" y="279" text-anchor="middle" dominant-baseline="central">MINEM grid extension</text>
+<text class="ns" x="810" y="295" text-anchor="middle" dominant-baseline="central">and solar home kits</text>
+<line x1="810" y1="245" x2="810" y2="192" class="arrd"/>
+<text class="lbl" x="816" y="222">access</text>
+
+<!-- Legend -->
+<rect x="20"  y="345" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="354">Ministry / agency</text>
+<rect x="140" y="345" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="354">Regulator</text>
+<rect x="225" y="345" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="354">Grid / market</text>
+<rect x="330" y="345" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="354">Generation</text>
+<rect x="420" y="345" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="354">Distribution</text>
+<line x1="20"  y1="371" x2="42"  y2="371" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="375">power / money / fuel</text>
+<line x1="180" y1="371" x2="202" y2="371" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="375">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Peruvian electricity sector. FONAFE also owns the generator Electroperú. Free clients buy from generators and pay grid charges to transmission and distribution companies.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Camisea gas supply</h3>
+<p>On 1 March 2026 a deflagration during valve maintenance on the TGP pipelines at Megantoni, Cusco, cut gas reaching the coast from about 800 to about 70 million cubic feet a day. Almost all gas plants in Lima stopped and diesel units replaced them until gas for power resumed on 14 March. Free clients paid the higher spot prices, while regulated households were covered by long-term contracts. The president of Osinergmin has proposed a second pipeline along the 200 km jungle section and an LNG import terminal at Melchorita. The Southern Peruvian Gas Pipeline stopped at 38% built in 2017, when the concession of Odebrecht, Enagás and Graña y Montero was terminated. In November 2025 the head of COES said no one was planning new gas plants because of doubts over gas supply.</p>
+
+<h3>4.2 Solar growth and wholesale prices</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Production from non-conventional renewables, January–June (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Production from non-conventional renewables, first half of 2025 and 2026 (GWh, national total). Source: MINEM, Principales Indicadores del Sector Eléctrico a Nivel Nacional (2026), via Energiminas.</p>
+<p>Non-conventional renewables gave 10.4% of national production in the first half of 2026, up from 9.0% a year earlier. In November 2025 COES counted about 1,000 MW of solar under construction or about to start in the south, and said the cost of balancing variable output would pass to regulated users. The short-term price was about US$30/MWh in late 2025, against about US$180/MWh in the 2023 drought, when diesel plants ran more. Gas-fired capacity fell 7.1% in 2025, and COES projected prices of up to US$240/MWh in dry seasons from late 2026.</p>
+
+<h3>4.3 Ownership changes since 2024</h3>
+<p>Enel sold its Peruvian businesses in 2024. China Southern Power Grid International bought 83.15% of Enel Distribución Perú, now Pluz Energía, for US$2.92 billion, financed mostly by a US$2.3 billion loan from the Export-Import Bank of China. Actis, through Niagara Energy, bought Enel Generación Perú, now Orygen, with 2.2 GW of plants, for about US$1.36 billion. China Three Gorges has owned Luz del Sur since 2020, so Chinese state companies now control both Lima distributors.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro produced 56% and gas 36% of Peru's 60.4 TWh in 2025, and wind and solar 6.5%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The gas plants near Lima depend on the Camisea pipelines, whose failure in March 2026 forced a two-week switch to diesel.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar reached 1.24 GW in November 2026, mostly in Arequipa and Moquegua, and Law 32249 of 2025 allows tenders by hourly block.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The only link abroad is a 220 kV line to Ecuador, and a 500 kV line of about 600 MW is planned for 2029.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Access was 96.5% in 2024 but 82.1% in rural areas.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; MINEM, Prospectiva del sector eléctrico, octubre 2025 (2025) &nbsp;·&nbsp; Energiminas, Producción eléctrica con energías renovables no convencionales creció 20% en primer semestre (2026) &nbsp;·&nbsp; Andina, La producción de energía eléctrica en Perú creció 3% en 2024 (2025) &nbsp;·&nbsp; Gestión, Capacidad de generación eléctrica con gas natural retrocede pero aumenta con plantas solares (2025) &nbsp;·&nbsp; Gestión, Generación con solares y eólicas no deja de crecer: lo que dice COES sobre futuro de las RER (2025) &nbsp;·&nbsp; Gestión, Tarifas eléctricas registrarán este mes su mayor alza (2026) &nbsp;·&nbsp; El Peruano, Tarifa eléctrica residencial se redujo en 8% durante el 2025 (2026) &nbsp;·&nbsp; El Peruano, Osinergmin: lo ocurrido en Camisea es una lección que no debemos olvidar (2026) &nbsp;·&nbsp; ProActivo, Reanudación del gas de Camisea permite bajar el costo marginal del sistema eléctrico (2026) &nbsp;·&nbsp; Bloomberg Línea, CIADI falla a favor de Enagás y ordena a Perú pagarle US$194 millones (2025) &nbsp;·&nbsp; pv magazine, Peru hits 1.24 GW of installed solar capacity across 22 plants (2026) &nbsp;·&nbsp; pv magazine, Peru's Kallpa Generación starts operating 204 MW solar plant (2025) &nbsp;·&nbsp; Congreso de la República, Ley N° 32249 (2025) &nbsp;·&nbsp; Infobae, Cambiar todo para que nada cambie (2026) &nbsp;·&nbsp; Banco Central de Reserva del Perú, Revista Moneda 193 (2023) &nbsp;·&nbsp; Andina, Minem llevó electricidad a más de 169,000 peruanos rurales en 2025 (2026) &nbsp;·&nbsp; ProInversión, PROINVERSIÓN adjudica interconexión eléctrica Perú – Ecuador a española Celeo Redes (2023) &nbsp;·&nbsp; IDB Invest, Celeo Transmission Assets: Financing Peru-Ecuador Power Interconnection, project 15378-01 (2025) &nbsp;·&nbsp; Primicias, Perú será una nueva fuente de electricidad para Ecuador desde 2029 (2026) &nbsp;·&nbsp; Primicias, Ecuador exportó 37,15 MW de electricidad a Perú, entre el 24 y 25 de febrero (2025) &nbsp;·&nbsp; El Comercio (Ecuador), Así será la conexión eléctrica de 500 kV entre Ecuador y Perú (2026) &nbsp;·&nbsp; Comunidad Andina, Decisión 816 (2017) and Resolución 2402 (2024) &nbsp;·&nbsp; IEA, China's Official Energy Finance in Emerging and Developing Economies (2025) &nbsp;·&nbsp; Gestión, Actis toma control de Enel Generación Perú (2024) &nbsp;·&nbsp; Forbes Perú, CPPIB de Canadá anunció la compra de 50% del operador de Kallpa Generación (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Natural gas', 'Diesel and residual oil', 'Solar PV', 'Wind', 'Biomass'],
-    datasets: [{ data: [5800, 6300, 2600, 400, 600, 100], backgroundColor: ['#1E9AF5', '#9A7040', '#7A7068', '#FFD700', '#44DAEC', '#52C860'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/PER.json)
+legend('leg1',['Hydro','Gas','Oil &amp; other fossil','Wind','Solar','Bioenergy','Coal'],['#1E9AF5','#9A7040','#7A7068','#44DAEC','#FFD700','#52C860','#808890']);
+const L1=['Hydro','Gas','Oil & other fossil','Wind','Solar','Bioenergy'];
+const C1=['#1E9AF5','#9A7040','#7A7068','#44DAEC','#FFD700','#52C860'];
+const D1=[5770,4910,2980,1340,1020,240];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Gas','Wind','Solar','Bioenergy','Oil & other fossil','Coal'];
+const C2=['#1E9AF5','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#808890'];
+const D2=[33880,21830,2110,1830,650,130,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[23710,24160,29060,30720,31450,30500,31890,29730,29730,32000,33880];
+const gas=[21730,23560,19870,20680,21730,18670,21170,26020,27440,23230,21830];
+const wind=[600,1060,1070,1500,1650,1810,1820,1930,1930,2090,2110];
+const solar=[230,240,290,750,780,790,800,840,840,950,1830];
+const bio=[910,560,470,420,550,540,580,590,600,600,650];
+const oil=[680,1060,1190,420,550,540,590,620,290,420,130];
+const coal=[410,990,760,130,160,140,140,170,40,0,10];
+const dem=[48220,51610,52730,54640,56930,53030,57030,59940,60900,59320,60470];
+legend('leg3',['Hydro','Gas','Wind','Solar','Bioenergy','Oil &amp; other fossil','Coal','Demand'],['#1E9AF5','#9A7040','#44DAEC','#FFD700','#52C860','#7A7068','#808890','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: MINEM, non-conventional renewables, January-June, GWh (national total)
+const rer=['Solar','Wind','Bagasse and biogas'];
+const h25=[771,1877,267];
+const h26=[1442,1750,315];
+legend('leg4',['January–June 2025','January–June 2026'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:rer,datasets:[
+  {label:'January–June 2025',data:h25,backgroundColor:'#B0B8C4'},
+  {label:'January–June 2026',data:h26,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

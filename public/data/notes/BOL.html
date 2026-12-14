@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolivia Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Bolivia Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,101 +63,299 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Bolivia</div>
-    <div class="doc-sub">~3.6 GW installed &middot; gas-dominated &middot; ENDE vertically reintegrated &middot; declining gas reserves &middot; export ambitions unrealised &middot; lithium prospects</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~3.6 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~65%</div><div class="kpi-lbl">Gas share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">~11 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~99%</div><div class="kpi-lbl">Electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Bolivian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.7 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">62%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">96.6%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">&minus;54%</div><div class="kpi-lbl">Gas production, 2025 vs 2014</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Bolivia's electricity has been cheap because its gas has been cheap. Roughly <strong>two thirds of generation</strong> comes from thermal plants burning domestic natural gas sold to the power sector at regulated prices well below export parity, with hydropower supplying most of the rest. The result is among the lowest generation costs in South America and a tariff structure that depends on that input price holding.</p>
-    <p>It is not holding. <strong>Gas production has been declining</strong> for a decade as the large fields discovered in the 1990s deplete without replacement, export volumes to Brazil and Argentina have fallen sharply, and Bolivia has moved from being a regional gas supplier toward importing fuels. The fiscal and energy consequences reach the power sector directly.</p>
-    <p>The state's response has been a large hydro and transmission programme, including combined-cycle conversions of the existing gas turbines and projects such as <strong>Misicuni</strong> and <strong>San Jos&eacute;</strong>, explicitly framed around becoming an <strong>energy exporter</strong> to Brazil and Argentina. Little of that export ambition has materialised, and the country now has more capacity than domestic demand requires.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Diesel (isolated systems)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~3.6 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: CNDC; AETN; Ministerio de Hidrocarburos y Energ&iacute;as; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Combined-cycle conversions</strong>The open-cycle gas turbines at Warnes, Entre R&iacute;os and Del Sur were converted to combined cycle, adding several hundred MW without additional fuel; the single most efficient investment the sector has made</div>
-        <div class="stat-item"><strong>Misicuni and San Jos&eacute;</strong>Recent hydro additions near Cochabamba, modest in size but significant for a system of this scale and part of the diversification away from gas</div>
-        <div class="stat-item"><strong>Gas decline</strong>Output has fallen well below the peak of the 2010s, contractual export volumes to Brazil and Argentina have been cut, and the fiscal revenue that underwrote subsidised domestic energy has eroded with it</div>
-        <div class="stat-item"><strong>Export ambition</strong>Transmission to the Brazilian and Argentine borders has been planned and partly built, but firm export contracts have not followed; the surplus capacity therefore sits idle</div>
-        <div class="stat-item"><strong>Lithium</strong>The Uyuni salt flat holds one of the world's largest lithium resources; industrialisation attempts have repeatedly stalled, but any serious processing industry would be a large new electricity consumer</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Bolivia, a landlocked country of about 12 million people, has relied since the early 2000s on gas exports to Brazil and Argentina. Gas output fell from 59.6 million m³ a day in 2014 to 27.3 million m³ a day in 2025, and exports from 48.3 to 10.8 million m³ a day. The 1994 reforms brought in private owners, but the 2009 Constitution reserved the electricity chain to the state, and from 2010 the state took over the main generators, the transmission company and the largest distributors. Regulated gas prices have kept tariffs low, and combined-cycle expansions in 2019 left the interconnected grid with about twice its peak demand in capacity. President Rodrigo Paz, in office since November 2025, has raised fuel prices, opened cross-border trade to private firms and prepared a new electricity law.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>ENDE:</strong> Empresa Nacional de Electricidad was renationalised from 2010 and is now a vertically integrated state group covering most generation, transmission and much distribution. Bolivia reversed the 1990s unbundling more completely than any of its neighbours.</li>
-      <li><strong>CNDC:</strong> The Comit&eacute; Nacional de Despacho de Carga dispatches the national interconnected system (SIN) and settles the wholesale market that remains.</li>
-      <li><strong>AETN:</strong> The Autoridad de Fiscalizaci&oacute;n y Control Social de Electricidad y Tecnolog&iacute;a Nuclear regulates tariffs and supervises the sector.</li>
-      <li><strong>Subsidised gas to power:</strong> The transfer price of gas to generators is administratively set far below export parity. It is the main reason Bolivian electricity is cheap and the main reason the sector's economics are not transferable to a future where gas is imported.</li>
-      <li><strong>Isolated systems:</strong> Parts of Pando, Beni and rural Santa Cruz remain outside the SIN, served by diesel; extending the interconnected system to these areas has been a continuing public investment priority.</li>
-      <li><strong>Interconnections:</strong> Physical links to Brazil and Argentina are limited and operate marginally; the planned export corridors have not converted into commercial trade.</li>
-    </ul>
-
-    <div class="callout">
-      Bolivia built a power system for an export market that never opened, funded by gas rents that are now disappearing. It has surplus capacity, near universal access and some of the lowest tariffs in the region, all resting on an input price that cannot survive the transition from gas exporter to gas importer. That adjustment, rather than any generation project, is the sector's defining issue.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>The subsidised gas price is the hidden foundation of the whole tariff structure.</strong> Every comparison showing Bolivian electricity as cheap is really a comparison of fuel transfer prices. As domestic gas gives way to imports at market prices, either tariffs rise sharply or the fiscal transfer grows, and neither is politically easy.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Surplus capacity without export contracts is a stranded asset.</strong> Capacity was added on the premise of selling to Brazil and Argentina. Without firm offtake, the country is paying capital costs for plants that run at low utilisation while domestic demand grows slowly.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Gas decline is an energy security problem, not only a fiscal one.</strong> A system two thirds dependent on domestic gas becomes import-dependent for its core fuel. Bolivia is landlocked, so LNG is not a straightforward substitute, and pipeline imports would come from the same neighbours it hoped to sell to.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Renewables are the cheapest available hedge and are barely deployed.</strong> Bolivia has excellent highland solar resource and under 200 MW of solar. Building it would directly displace gas the country can no longer afford to burn, which makes the case unusually clear-cut.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Lithium industrialisation would change the demand picture entirely.</strong> Processing at scale is electricity-intensive and would absorb the existing surplus. It has been announced repeatedly and delivered marginally, so it should be treated as an option rather than a plan.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      CNDC &mdash; Memoria Anual &middot; AETN &mdash; Anuario Estad&iacute;stico &middot; Ministerio de Hidrocarburos y Energ&iacute;as &middot; YPFB &mdash; Bolet&iacute;n Estad&iacute;stico &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.7</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">13.6</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The CNDC's figures for the interconnected grid (SIN), which leave out isolated systems and most self-generation, are 3,531 MW of effective capacity and 11.8 TWh generated in 2025, 66% of it thermal.</p>
+<ul>
+  <li>Gas (64% of capacity, 62% of generation): ENDE Andina's combined-cycle plants at Warnes, Entre Ríos and Del Sur, expanded by about 1 GW in 2019, ENDE Guaracachi and the 153 MW Bulo Bulo plant.</li>
+  <li>Hydro (19%, 28%): ENDE Corani's Corani, Santa Isabel and San José plants, COBEE's Zongo valley plants and Misicuni.</li>
+  <li>Solar and wind (9%, 5%): the Uyuni (60 MW) and Oruro (100 MW) solar plants and 135 MW at four wind farms.</li>
+  <li>Bioenergy (7%, 3%): bagasse at Santa Cruz sugar mills such as Guabirá and Aguaí. Diesel (1%, 1.5%) supplies isolated systems in Pando and Beni.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source, 2015–2025. Ember puts demand equal to generation in every year. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Effective capacity and peak demand on the SIN, 2016–2025 (MW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Effective capacity by source (bars) and annual peak demand (line) on the interconnected grid. Source: CNDC, historical statistics (2026).</p>
+<p>In 2023 CRE, the Santa Cruz cooperative, took 38% of the energy withdrawn from the SIN, DELAPAZ 19%, ELFEC in Cochabamba 14% and large users buying directly from the wholesale market 5.6%. Heat drives the peaks in Santa Cruz, and on 20 November 2026 generation reached a record 2,036 MW.</p>
+<div class="callout"><strong>Tariffs (2023):</strong> the average final tariff on the SIN was 11.0 US cents/kWh before VAT. Households using up to 70 kWh a month get a 25% discount (Tarifa Dignidad, since 2006).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The main grid (STI) had 7,027 km of lines at 500, 230, 115 and 69 kV in 2023, 89% owned by ENDE and ENDE Transmisión and the rest by the private TESA and ISABOL. It reaches eight of the nine departments; Pando and parts of Beni are not connected.</p>
+<table>
+  <tr><th>Link</th><th>Status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Yaguacua–Tartagal (Argentina)</strong></td><td>132 kV, 120 km, in service since March 2023</td><td>120 MW. Exports to Argentina</td></tr>
+  <tr><td><strong>Germán Busch–Corumbá (Brazil)</strong></td><td>Agreement of March 2026. Studied with Brazil's EPE</td><td>About 420 MW, with a frequency converter on the Brazilian side</td></tr>
+  <tr><td><strong>Cobija–Acre, Riberalta and Guayaramerín–Rondônia (Brazil)</strong></td><td>IDB financing approved July 2026</td><td>Supply to northern towns now on diesel</td></tr>
+  <tr><td><strong>Chile</strong></td><td>Study of options started August 2022, financed by the IDB</td><td>No line</td></tr>
+  <tr><td><strong>Paraguay</strong></td><td>Talks between the two governments, July 2026</td><td>No line</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Argentina <span class="trade-badge">Exports</span></div>
+      <p class="trade-body">ENDE began selling to Argentina in March 2023 over the 132 kV line to Tartagal, starting at 60 MW. Sales reached 188.6 GWh in 2024 at about US$95/MWh. Official trade data put export earnings at US$11.6 million in 2025 and US$1.5 million in January–April 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazil <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">An agreement signed during President Paz's visit in March 2026 provides for exchanges, mainly in emergencies, over a link of about 420 MW between Germán Busch in Santa Cruz and Corumbá. Each country finances and builds the works on its own territory.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Northern Amazon towns <span class="trade-badge trade-badge-grey">Financed</span></div>
+      <p class="trade-body">In July 2026 the IDB approved US$204.2 million, including US$60 million from the Clean Technology Fund, to link Cobija to the grid of Acre and Riberalta and Guayaramerín to that of Rondônia, and to install solar plants with batteries in remote communities of Beni and Pando.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The 1994 Electricity Law (Law 1604) separated generation, transmission and distribution on the SIN and set up a wholesale market (MEM) priced at marginal cost, which the CNDC still runs. Generators receive node prices for energy and capacity, and the AETN sets price caps for transmission and distribution every four years. After the nationalisations, ENDE Corporación controls most of the chain: in 2023 public or majority-state companies held 89% of SIN capacity, and ENDE Andina alone 42%. ENDE subsidiaries distribute in La Paz, Cochabamba, Oruro and Beni, and other companies, led by the CRE cooperative, serve Santa Cruz, Chuquisaca, Potosí and Tarija.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MHE</strong></td><td>Ministry of Hydrocarbons and Energies: policy, planning, Vice-Ministry of Electricity</td><td>Government</td></tr>
+  <tr><td><strong>AETN</strong></td><td>Regulator: tariffs, licences, Tarifa Dignidad</td><td>Public authority under the MHE</td></tr>
+  <tr><td><strong>CNDC</strong></td><td>Dispatch and settlement of the wholesale market</td><td>Public body</td></tr>
+  <tr><td><strong>ENDE Corporación</strong></td><td>Holding: generation, ENDE Transmisión, DELAPAZ, ELFEC, ENDE Oruro, ENDE Beni; exports</td><td>State-owned</td></tr>
+  <tr><td><strong>ENDE Andina</strong></td><td>Largest generator: 1,578 MW of gas plants (2023)</td><td>ENDE subsidiary (mixed company)</td></tr>
+  <tr><td><strong>YPFB</strong></td><td>Gas supply to power plants; Bulo Bulo plant through YPFB Chaco</td><td>State-owned</td></tr>
+  <tr><td><strong>COBEE, Hidroeléctrica Boliviana</strong></td><td>Hydro: 213 MW and 94 MW (2023)</td><td>Private</td></tr>
+  <tr><td><strong>CRE R.L.</strong></td><td>Largest distributor (Santa Cruz)</td><td>Consumer cooperative</td></tr>
+  <tr><td><strong>SEPSA, CESSA, SETAR</strong></td><td>Distribution in Potosí, Sucre and Tarija</td><td>Outside ENDE</td></tr>
+  <tr><td><strong>IDB</strong></td><td>Loans for the Amazon links and for sector reform (2026)</td><td>Multilateral bank</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Bolivian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: gas supplier, policy, trade partners, regulator -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">YPFB</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">State gas company</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">MHE</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · planning</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Argentina, Brazil</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Cross-border trade</text>
+<rect x="545" y="18" width="175" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="632" y="34" text-anchor="middle" dominant-baseline="central">AETN</text>
+<text class="ns" x="632" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+
+<!-- ROW 1 to ROW 2 -->
+<line x1="95" y1="70" x2="95" y2="118" class="arr"/>
+<text class="lbl" x="102" y="100">gas at US$1.25/MMBtu</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">oversees</text>
+<line x1="445" y1="72" x2="445" y2="118" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="100">exports</text>
+<line x1="632" y1="70" x2="632" y2="118" class="arrd"/>
+<text class="lbl" x="639" y="100">tariffs, licences</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ENDE subsidiaries,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">COBEE, Bulo Bulo</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">CNDC</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · MEM</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">marginal-cost prices</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ENDE Transmisión</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">STI: 7,027 km (2023)</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">+ TESA, ISABOL</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distributors</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">CRE, DELAPAZ, ELFEC,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">SEPSA, CESSA, SETAR</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Regulated tariffs</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Tarifa Dignidad</text>
+
+<!-- ROW 3: owners (dashed up) -->
+<rect x="20"  y="240" width="500" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">ENDE Corporación (state)</text>
+<text class="ns" x="270" y="276" text-anchor="middle" dominant-baseline="central">Generation: ENDE Andina, Guaracachi, Valle Hermoso, Corani</text>
+<text class="ns" x="270" y="294" text-anchor="middle" dominant-baseline="central">ENDE Transmisión · DELAPAZ, ELFEC, ENDE Oruro, ENDE Beni</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arrd"/>
+<line x1="445" y1="240" x2="445" y2="192" class="arrd"/>
+<path d="M505 240 L505 222 L600 222 L600 192" class="arrd"/>
+<text class="lbl" x="270" y="222" text-anchor="middle">ENDE ownership</text>
+<rect x="560" y="240" width="340" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="730" y="258" text-anchor="middle" dominant-baseline="central">Other owners</text>
+<text class="ns" x="730" y="276" text-anchor="middle" dominant-baseline="central">CRE cooperative · SEPSA, CESSA, SETAR</text>
+<text class="ns" x="730" y="294" text-anchor="middle" dominant-baseline="central">COBEE, Hidroeléctrica Boliviana, Bulo Bulo</text>
+<line x1="660" y1="240" x2="660" y2="192" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state owner</text>
+<rect x="185" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="199" y="349">Regulator</text>
+<rect x="275" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="289" y="349">Grid / market</text>
+<rect x="390" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="404" y="349">Generation</text>
+<rect x="485" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="499" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / gas</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Bolivian electricity sector. Ownership from AETN data for 2023 (UDAPE). Exports run over the 132 kV line to Argentina.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas supply and the gas price for power</h3>
+<div class="chart-legend" id="leg6"></div>
+<div class="chart-title">Wholesale marginal cost and average purchase price on the SIN, 2016–2025 (US$/MWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c6"></canvas></div>
+<p class="fig-caption">Fig. 6. Annual average marginal cost of energy and average (monomic) price paid by buyers, which adds capacity and other charges. Source: CNDC, historical statistics (2026).</p>
+<p>Power plants used 36% of the gas sold in Bolivia in 2025, at a regulated US$1.25/MMBtu, while Brazil paid about US$6–7/MMBtu. With marginal costs near US$17/MWh, wind, solar and hydro plants are paid premiums set by decree (DS 2048 of 2014, DS 4408 of 2022) rather than through contracts or auctions, at costs of about US$77/MWh for the Oruro solar plant and US$58/MWh for Uyuni. In October 2026 the vice-minister of hydrocarbons put the start of gas imports at about 2029, and decree DS 5755 authorised gas and LNG imports for domestic use and power generation. ENDE's 290 MW Ivirizu hydro project in Cochabamba began filling its reservoir in December 2024 and was still filling in mid-2026.</p>
+
+<h3>4.2 Fuel prices and electricity tariffs</h3>
+<p>Decree DS 5503 of December 2025 raised regulated petrol prices by 86% and diesel by 162%, and sent 60% of large consumers' electricity payments to isolated-system distributors to cover the dearer diesel. DS 5647 of July 2026 raised the cap on monthly changes in the average electricity tariff from 3% to 5%, and DS 5750 of October 2026 made the tariff formulas use a monthly average exchange rate. About 40% of the tariff structure follows the US dollar and 60% the consumer price index, and the regulator expected September 2026 bills to rise by 1.33–1.55%.</p>
+
+<h3>4.3 Market rules and the draft electricity law</h3>
+<p>DS 5549 of February 2026 set rules for distributed generation of 1–6 MW, against a ceiling of 350 kW before, and DS 5598 of March 2026 ended ENDE's exclusive right to international interconnections and trade. On 7 May 2026 the MHE sent a draft Electricity and Renewable Energy Law to replace Law 1604. It would add retailers and bilateral contracts, give auctions, long-term contracts and storage a legal basis, and replace the AETN with an autonomous regulator; the Legislative Assembly had not passed it by September 2026. In December 2026 the IDB approved a US$250 million policy-based loan supporting long-term auctions, storage, sector planning and regional integration.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas generated 62% of electricity in 2025 and is sold to power plants at a regulated US$1.25/MMBtu.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Gas production fell 54% from 2014 to 2025, and the government expects to import gas from about 2029.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The interconnected grid had 3,531 MW of effective capacity for a 2025 peak of 1,760 MW, and its only foreign link, to Argentina, earned US$11.6 million in 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>ENDE Corporación controls most generation, the main grid and four distributors, but lost its exclusive right to cross-border trade in March 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A May 2026 draft law would add retailers, auctions and an autonomous regulator, and 2026 decrees capped monthly tariff changes at 5%.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Comité Nacional de Despacho de Carga (CNDC), Estadísticas históricas del SIN (2026) &nbsp;·&nbsp; UDAPE, Diagnósticos sectoriales: Electricidad, with AETN data (2023) &nbsp;·&nbsp; Lamby, Venturi, Hernández and Hausmann, Harvard Growth Lab, Bolivia's Economic Pivot: Reviving the Energy Sector (2026) &nbsp;·&nbsp; Siemens, Three expanded power plants deliver additional 1 GW to Bolivia (2019) &nbsp;·&nbsp; LexLatin, Bolivia redefine su mercado eléctrico: nueva ley busca atraer inversión privada y acelerar la integración regional (2026) &nbsp;·&nbsp; Correo del Sur, Paz elimina subsidio a los carburantes (2025) &nbsp;·&nbsp; Ferrere, Cambios estructurales en el régimen de precios de combustibles, gas natural y energía (2025) &nbsp;·&nbsp; Correo del Sur, Gobierno confirma previsión de alza de hasta 1,55% en facturas de luz (2026) &nbsp;·&nbsp; Correo del Sur, Gobierno prevé importar gas a partir de 2029 (2026) &nbsp;·&nbsp; Correo del Sur, Generación eléctrica superó por primera vez los 2.000 MW en Bolivia (2026) &nbsp;·&nbsp; ABC Color, Bolivia exporta electricidad a valores cercanos a US$ 100/MWh (2025) &nbsp;·&nbsp; IBCE, Cifras 1.427: Exportación de energía eléctrica, INE data (2026) &nbsp;·&nbsp; O Liberal, Brasil e Bolívia assinam acordo de interconexão elétrica com intercâmbio durante emergências (2026) &nbsp;·&nbsp; Los Tiempos, En mayo acabará estudio de la red eléctrica a Brasil (2025) &nbsp;·&nbsp; Ministerio de Energía de Chile, Inicio de estudio de alternativas de interconexión entre Chile y Bolivia (2022) &nbsp;·&nbsp; La Razón, Bolivia y Paraguay avanzan en entendimientos para interconexión eléctrica binacional (2026) &nbsp;·&nbsp; ESS News, Bolivia secures $204.2 million for Brazil grid links and storage (2026) &nbsp;·&nbsp; Energía Estratégica, BID aprueba un financiamiento de USD 250 millones para cambios clave en energía y minería de Bolivia (2026) &nbsp;·&nbsp; Prensa Latina, Optimismo en Bolivia por próxima arrancada de hidroeléctrica (2025) &nbsp;·&nbsp; Los Tiempos, El embalse de la presa Sehuencas crece a un ritmo de 0,75 metros diarios de forma segura (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas', 'Hydropower', 'Wind', 'Solar PV', 'Biomass', 'Diesel (isolated systems)'],
-    datasets: [{ data: [2100, 800, 130, 170, 100, 250], backgroundColor: ['#9A7040', '#1E9AF5', '#44DAEC', '#FFD700', '#52C860', '#7A7068'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/BOL.json)
+const L1=['Gas','Hydro','Bioenergy','Solar','Wind','Oil & other fossil'];
+const C1=['#9A7040','#1E9AF5','#52C860','#FFD700','#44DAEC','#7A7068'];
+legend('leg1',['Gas','Hydro','Bioenergy','Solar','Wind','Oil &amp; other fossil'],C1);
+const D1=[2350,720,260,190,140,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[8510,3800,440,400,280,200];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Gas':[6260,7270,7090,6790,6330,6330,6450,7270,8180,8730,8510],
+  'Hydro':[2440,1700,2210,2610,3250,2940,3240,2850,2970,3300,3800],
+  'Bioenergy':[200,180,130,170,240,330,460,530,420,420,440],
+  'Solar':[0,10,10,130,190,330,350,350,350,400,400],
+  'Wind':[10,40,60,60,70,60,130,440,440,480,280],
+  'Oil & other fossil':[90,100,90,280,290,280,240,230,190,200,200]
+};
+legend('leg3',['Gas','Hydro','Bioenergy','Solar','Wind','Oil &amp; other fossil'],C1);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:L1.map((l,i)=>({label:l,data:gen[l],backgroundColor:C1[i],stack:'gen'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: CNDC effective capacity of the SIN by source and annual peak demand, 2016-2025, MW
+const yrs4=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const cap={
+  'Thermal':[1438,1431,1433,2222,2249,2496,2474,2468,2467,2388],
+  'Hydro':[483,603,665,735,735,735,735,735,716,716],
+  'Biomass':[30,44,47,51,51,66,116,135,129,125],
+  'Solar':[0,2,65,115,115,165,165,165,165,168],
+  'Wind':[27,27,27,27,27,128,131,135,135,135]
+};
+const C4=['#9A7040','#1E9AF5','#52C860','#FFD700','#44DAEC'];
+const peak=[1434,1459,1511,1512,1566,1574,1658,1752,1752,1760];
+legend('leg4',['Thermal','Hydro','Biomass','Solar','Wind','Peak demand'],[...C4,'#1B3A5C'],[0,0,0,0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs4,datasets:[
+  ...Object.keys(cap).map((l,i)=>({label:l,data:cap[l],backgroundColor:C4[i],stack:'cap'})),
+  {label:'Peak demand',data:peak,type:'line',stack:'peak',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
+
+// Fig. 6: CNDC marginal cost and monomic price, 2016-2025, US$/MWh
+const cmg=[16.7,17.5,16.7,18.8,19.2,15.8,16.2,16.3,16.5,17.0];
+const mono=[47.1,51.8,55.0,58.5,58.5,51.9,54.3,55.7,56.7,59.3];
+legend('leg6',['Average purchase price','Marginal cost of energy'],['#2E75B6','#9A7040'],[1,1]);
+new Chart(document.getElementById('c6'),{type:'line',data:{labels:yrs4,datasets:[
+  {label:'Average purchase price',data:mono,borderColor:'#2E75B6',backgroundColor:'#2E75B6',borderWidth:2,pointRadius:3,tension:0.3,fill:false},
+  {label:'Marginal cost of energy',data:cmg,borderColor:'#9A7040',backgroundColor:'#9A7040',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: US$${c.parsed.y.toFixed(1)}/MWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'US$/MWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

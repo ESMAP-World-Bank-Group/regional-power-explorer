@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Montenegro Electricity Sector — Briefing Note</title>
+<title>Montenegro Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -69,218 +64,316 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Montenegro</div>
-    <div class="doc-sub">EU accession candidate · ~60% hydro in good years · Monita undersea cable to Italy · Pljevlja coal phase-out challenge</div>
-  </div>
-
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~1 100 MW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">3 447 GWh</div><div class="kpi-lbl">Generation 2024 (−15%)</div></div>
-    <div class="kpi"><div class="kpi-val">225 MW</div><div class="kpi-lbl">Pljevlja coal (sole thermal)</div></div>
-    <div class="kpi"><div class="kpi-val">Monita cable</div><div class="kpi-lbl">Adriatic link to Italy</div></div>
-  </div>
-
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div class="body">
-
-    <h2>Generation Mix (2024)</h2>
-    <p>Montenegro is a small system — approximately 396,000 customers and ~3,000 GWh annual demand — that oscillates between net exporter and net importer depending on hydrological conditions. In 2024, unfavourable rainfall reduced hydro output significantly: total generation fell 15% to 3,447 GWh. In a good hydro year, hydropower can supply 60–70% of generation; the sole coal plant (Pljevlja, 225 MW) provides thermal baseload, and wind and small hydro contribute the rest.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro (large)</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal (Pljevlja)</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#6EC8F0"></span>Small hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1 100 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EPCG, CGES, Energy Community IR 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Perućica HPP: 307 MW</strong>Run-of-river and storage on the Zeta River; EPCG-owned; primary flexible resource</div>
-        <div class="stat-item"><strong>Piva HPP: 342 MW</strong>High-head storage plant on the Piva River; largest single generator; together with Perućica accounts for 92% of hydropower capacity</div>
-        <div class="stat-item"><strong>Pljevlja TPP: 225 MW</strong>Montenegro's only coal plant; lignite-fuelled; reliable baseload; planned lifetime extension or repowering under debate. Generated 1,338 GWh in 2024 — its best annual performance</div>
-        <div class="stat-item"><strong>Krnovo Wind: 72 MW</strong>Montenegro's first utility-scale wind farm; operational since 2016; Dinaric highlands resource</div>
-        <div class="stat-item"><strong>Hydropower potential</strong>Montenegro has the highest hydro density per km² in the Western Balkans; several rivers (Morača, Komarnica) with development-ready projects pending environmental decisions</div>
-      </div>
-    </div>
-
-    <h2>Market Structure &amp; Key Actors</h2>
-    <p>Montenegro's electricity sector is centred on EPCG, the state-controlled utility, with Italian utility A2A holding a significant minority stake. The sector has been formally unbundled with CGES as independent TSO, and Montenegro operates within the Energy Community framework as an EU accession candidate.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> REGAGEN (Energy Regulatory Agency) — sets tariffs, issues licences, oversees Energy Community compliance; reports to parliament.</li>
-      <li><strong>EPCG (Elektroprivreda Crne Gore):</strong> State-controlled utility (~55% state, ~45% A2A Italia); owns Piva, Perućica, Pljevlja, and most small hydro; also the main supplier.</li>
-      <li><strong>CGES:</strong> Montenegrin Transmission System Operator — state-owned; manages 220/400 kV grid; operates the Monita interconnector and all cross-border lines; ENTSO-E full member.</li>
-      <li><strong>A2A (Italian utility):</strong> ~45% stake in EPCG; provides operational expertise, access to Italian and Central European market connections, and is a key stakeholder in any Monita cable commercial arrangements.</li>
-      <li><strong>Wholesale market:</strong> Montenegro has a functioning bilateral OTC market; CGES operates the balancing mechanism; market coupling with Serbia and the broader SEEPEX platform is evolving.</li>
-    </ul>
-
-    <div class="callout">
-      Montenegro's partnership with A2A and the Monita undersea cable together represent a coherent strategy: sell hydro-surplus green electricity to Italy (and the broader EU) via a dedicated transmission link, while using Pljevlja as backup for dry years. If Monita reaches full capacity (2 × 500 MW), Montenegro could become a net electricity exporter to the EU for much of the year.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-        <rect x="0" y="0" width="760" height="280" fill="#F4F5F7" rx="8"/>
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600">REGULATION</text>
-        <text x="12" y="82" font-size="9.5" fill="#8A94A6" font-weight="600">TRANSMISSION</text>
-        <text x="12" y="152" font-size="9.5" fill="#8A94A6" font-weight="600">GENERATION</text>
-        <text x="12" y="232" font-size="9.5" fill="#8A94A6" font-weight="600">SUPPLY / EXPORT</text>
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="95" x2="760" y2="95" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="175" x2="760" y2="175" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="250" x2="760" y2="250" stroke="#E2E6EA" stroke-width="1"/>
-
-        <rect x="300" y="42" width="160" height="38" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="57" text-anchor="middle" fill="white" font-weight="600" font-size="12">REGAGEN</text>
-        <text x="380" y="72" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy Regulatory Agency</text>
-
-        <rect x="300" y="103" width="160" height="38" rx="5" fill="#2E75B6"/>
-        <text x="380" y="118" text-anchor="middle" fill="white" font-weight="600" font-size="12">CGES</text>
-        <text x="380" y="133" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO (ENTSO-E member)</text>
-
-        <!-- EPCG Hydro -->
-        <rect x="60" y="183" width="185" height="60" rx="5" fill="#1E9AF5" opacity="0.85"/>
-        <text x="152" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">EPCG — Hydro</text>
-        <text x="152" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">Piva (342 MW) + Perućica (307 MW)</text>
-        <text x="152" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">State 55% / A2A 45%</text>
-
-        <!-- EPCG Pljevlja -->
-        <rect x="260" y="183" width="185" height="60" rx="5" fill="#808890" opacity="0.85"/>
-        <text x="352" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">EPCG — Pljevlja TPP</text>
-        <text x="352" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">225 MW lignite; baseload</text>
-        <text x="352" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">Phase-out timeline unresolved</text>
-
-        <!-- Wind + RE IPPs -->
-        <rect x="460" y="183" width="185" height="60" rx="5" fill="#44DAEC" opacity="0.8"/>
-        <text x="552" y="200" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">Wind + Solar IPPs</text>
-        <text x="552" y="215" text-anchor="middle" fill="#1B3A5C" font-size="9.5">Krnovo wind 72 MW + growing solar</text>
-        <text x="552" y="229" text-anchor="middle" fill="#1B3A5C" font-size="9">RE pipeline accelerating</text>
-
-        <!-- Export / Monita -->
-        <rect x="120" y="258" width="200" height="16" rx="3" fill="#1B3A5C" opacity="0.8"/>
-        <text x="220" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">EPCG Supply (~396k customers)</text>
-        <rect x="340" y="258" width="230" height="16" rx="3" fill="#0F7B72" opacity="0.8"/>
-        <text x="455" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">Monita Export Cable → Italy (500 MW cable 1)</text>
-
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/></marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#808890"/></marker>
-        </defs>
-        <line x1="380" y1="80" x2="380" y2="102" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <line x1="152" y1="183" x2="330" y2="141" stroke="#1E9AF5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="352" y1="183" x2="370" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="552" y1="183" x2="420" y2="141" stroke="#44DAEC" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-      </svg>
-    </div>
-    <p class="fig-caption">EPCG (state + A2A) dominates generation; CGES is independent TSO and Monita cable operator.</p>
-
-    <!-- MONITA CABLE -->
-    <h2>The Monita Undersea Cable — A Strategic Asset</h2>
-    <p>The Monita interconnector is Montenegro's most strategically significant energy infrastructure project. The submarine HVDC cable crosses the Adriatic Sea to connect the Montenegro transmission grid (at Lastva Grbaljska) to the Italian grid (at Villanova, Puglia), enabling direct electricity trade between the Balkans and Italy — the first such link of its kind in the Adriatic.</p>
-
-    <ul>
-      <li><strong>Cable 1:</strong> 500 MW capacity; operational. The first cable enabled market coupling between Montenegro and Italy and provided a route for Western Balkans RE exports to reach Italy's premium-price market.</li>
-      <li><strong>Cable 2:</strong> A deal to install the second cable within the Monita interconnector (adding another 500 MW, for 1,000 MW total) was signed in October 2025. The second cable would double export capacity.</li>
-      <li><strong>Commercial logic:</strong> Montenegro's hydropower is dispatchable and in principle "green"; Italian power prices are historically higher than Balkan markets. CGES and EPCG/A2A can monetise surplus hydro into the Italian market at premium prices.</li>
-      <li><strong>Regional significance:</strong> Monita is not just a Montenegro project — it creates a transit pathway for other Western Balkans RE (Serbian wind, Albanian solar) to reach EU markets, subject to transmission capacity on the overland links feeding into Montenegro.</li>
-    </ul>
-
-    <div class="callout">
-      Monita is the Western Balkans' most important electricity export infrastructure and a proof of concept for the region's green electricity export thesis. With Cable 2 under development, Montenegro has a credible path to becoming a net green exporter to the EU, provided Pljevlja coal can be replaced by 2035 without a supply gap.
-    </div>
-
-    <!-- INTERCONNECTIONS -->
-    <h2>Cross-Border Interconnections</h2>
-    <table>
-      <thead>
-        <tr><th>Neighbour / Route</th><th>Capacity</th><th>Notes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Italy (Monita cable)</strong></td><td>500 MW (→1 000 MW)</td><td>HVDC submarine; primary strategic link; market coupling active</td></tr>
-        <tr><td><strong>Serbia</strong></td><td>~600 MW</td><td>ENTSO-E synchronous; import source in dry years; EPCG ↔ EPS flows</td></tr>
-        <tr><td><strong>Bosnia &amp; Herzegovina</strong></td><td>~600 MW</td><td>Southern BIH ↔ Montenegro; secondary route</td></tr>
-        <tr><td><strong>Albania</strong></td><td>~400 MW</td><td>Bilateral; OST–CGES link; green export potential</td></tr>
-        <tr><td><strong>Kosovo</strong></td><td>~200 MW</td><td>Smaller bilateral; import source when needed</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>Monita is Montenegro's most consequential energy asset — and the Western Balkans' best export route to the EU.</strong> With Cable 2 under development, Montenegro has a credible path to exporting 1,000 MW of green electricity directly into the Italian market. This changes the economics of any RE investment in the country — and potentially in neighbouring Albania and Serbia as well.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>The Pljevlja coal phase-out is the defining domestic energy decision of the next decade.</strong> The plant is essential for dry-year security and north Montenegro employment, but incompatible with EU accession environmental obligations. A managed closure — with a replacement (wind + storage, or a modest gas bridge) in place — is achievable but requires political commitment not yet visible.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>Montenegro's hydrology is its greatest asset and greatest risk.</strong> The 2024 drought cut generation by 15% and pushed the system toward imports. Climate projections for the Dinaric Alps suggest declining average rainfall. Diversifying beyond hydro — particularly into wind in the northern highlands — is a climate adaptation imperative, not just an energy transition aspiration.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>The A2A partnership gives EPCG access to Italian market expertise and capital.</strong> A2A's ~45% stake aligns Italian commercial interests with Montenegro's grid development — particularly relevant for Monita commercial operations, RE project finance, and market coupling. This is one of the most productive foreign utility partnerships in the Western Balkans.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>Montenegro is disproportionately important to Western Balkans regional integration.</strong> As the only country in the region with a direct HVDC link to the EU (Italy), Montenegro's transmission capacity decisions ripple through the entire regional grid. CGES's role as a transit hub — for Albanian and Serbian power toward Italy, and for EU market price signals flowing east — will grow as the region integrates.</div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EPCG (Elektroprivreda Crne Gore) — Annual Reports ·
-      CGES (Montenegrin Transmission System Operator) — grid and interconnector data ·
-      Energy Community Secretariat — Montenegro Annual Implementation Report 2024 ·
-      Energetski Portal — Montenegro's 2024 Energy Balance ·
-      Bankwatch — Energy sector in Montenegro ·
-      U.S. Commercial Service — Montenegro Energy Guide ·
-      Balkan Green Energy News — Monita cable coverage ·
-      OECD — Energy Prices and Subsidies in Montenegro ·
-      CdM — Monita undersea cable regional benefits article
-    </div>
-
-  </div>
-
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Montenegrin electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.14 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">2.5 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">1.0 TWh</div><div class="kpi-lbl">Net imports (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">600 MW</div><div class="kpi-lbl">Monita cable to Italy (2019)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="body">
+
+<h2>1. Energy context</h2>
+<p>Montenegro has about 620,000 people (2023 census), uses the euro and has been negotiating EU accession since 2012. Its own energy resources are hydropower and lignite mined at Pljevlja; it has no oil or gas production and no gas network. The state utility Elektroprivreda Crne Gore (EPCG) built Perućica (1960), Piva (1976) and Pljevlja (1982), which still produce most of its power, and private wind farms followed from 2017. The Monita cable has linked the grid to Italy since 2019. In 2025 the Pljevlja coal plant was shut for eight months for an environmental reconstruction, and since January 2026 electricity exported to the EU has been subject to the EU Carbon Border Adjustment Mechanism (CBAM).</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.14</div><div class="chart-center-lbl">GW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">2.46</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Hydro (61% of capacity, 59% of generation in 2025): EPCG's Piva (342 MW) storage plant and Perućica (307 MW), plus small private plants. A 58.5 MW eighth unit at Perućica, financed by a €40 million KfW loan, is due in 2027.</li>
+  <li>Coal (19% and 24%): the 225 MW Pljevlja plant, fed by the EPCG-owned Pljevlja lignite mine.</li>
+  <li>Wind (11% and 11%): the private Krnovo (72 MW) and Možura (46 MW) farms. EPCG's Gvozd (54.6 MW) began trial operation in May 2026.</li>
+  <li>Solar (9% and 6%): mostly rooftop. EPCG's programmes had installed about 100 MW on more than 10,000 homes by May 2026.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Households took 55.3% of final consumption in 2024, commerce and public services 38.5% and industry 5.4% (MONSTAT). Industrial use fell after the Podgorica aluminium smelter (KAP) stopped production at the end of 2021, when EPCG asked €183/MWh for 2022, against €38.9/MWh under its 2017 contract. Load peaks in winter and on the coast in summer; the 2025 peak was 652 MW (CGES). Distribution losses were 471 GWh in 2024, 17% of final consumption. Access was 100% in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs (2026):</strong> REGAGEN's network charges for 2026 raise the average household bill by about 2%. EPCG's energy component, about 40% of the bill, is not regulated and has not been raised in 15 years (EPCG).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>CGES manages 1,587 km of overhead lines at 400, 220 and 110 kV (2025). The 400 kV Čevo–Pljevlja line (122 km), part of the Trans-Balkan Corridor from Monita towards Serbia and Bosnia and Herzegovina, was still under construction in 2025, and in March 2026 CGES signed a €15 million EBRD loan to upgrade the 220 kV line linking Bosnia and Herzegovina, Montenegro and Albania. On 21 June 2024 a near-simultaneous outage of 400 kV lines in Montenegro and Albania triggered a blackout in Montenegro, Bosnia and Herzegovina, Albania and parts of Croatia.</p>
+<table>
+  <tr><th>Neighbour</th><th>Lines</th><th>Physical flows 2025, GWh (in / out)</th></tr>
+  <tr><td><strong>Bosnia and Herzegovina</strong></td><td>400 kV Lastva–Trebinje; 220 kV Perućica–Trebinje and Piva–Sarajevo; two 110 kV lines</td><td>2,979 / 592</td></tr>
+  <tr><td><strong>Serbia</strong></td><td>220 kV Pljevlja 2–Bajina Bašta and Pljevlja 2–Požega; 110 kV Pljevlja 1–Potpeć</td><td>383 / 458</td></tr>
+  <tr><td><strong>Kosovo</strong></td><td>400 kV Ribarevine–Peć</td><td>660 / 844</td></tr>
+  <tr><td><strong>Albania</strong></td><td>400 kV Podgorica 2–Tirana; 220 kV Podgorica 1–Koplik</td><td>910 / 1,117</td></tr>
+  <tr><td><strong>Italy</strong></td><td>Monita HVDC cable, Lastva–Cepagatti, 600 MW (2019)</td><td>933 / 1,823</td></tr>
+</table>
+<p class="fig-caption">Source: CGES, 2025 Operating Statement (2026). Flows include transit.</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Italy <span class="trade-badge">HVDC</span></div>
+      <p class="trade-body">Terna and CGES put the first 600 MW pole of Monita (445 km, about €1.1 billion) into service in November 2019. Since 2026 capacity on the Italian and Serbian borders has been allocated through the Joint Allocation Office (JAO).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Western Balkan neighbours <span class="trade-badge trade-badge-grey">Transit</span></div>
+      <p class="trade-body">Power from Bosnia and Herzegovina and Albania crosses Montenegro towards Italy and EU markets. CGES recorded 4,563 GWh of transit in 2025, a decline it attributes to more renewable output in the region. Capacity on these borders is auctioned through the SEE CAO platform.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Power exchange <span class="trade-badge trade-badge-grey">Day-ahead</span></div>
+      <p class="trade-body">BELEN, the Montenegrin Power Exchange (MEPX), 41% owned by CGES, opened its day-ahead market in April 2023 and traded 773 GWh in 2025.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Exports (above zero) and imports (below zero) on three borders, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows with Albania, Serbia, and Bosnia and Herzegovina, 2015–2024. Flows with Italy and Kosovo are not in this dataset, so the bars do not show the national balance. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>CGES was spun off from EPCG in 2009, and the state market operator COTEE has held its licence since 2011. EPCG, in which the Italian utility A2A held a stake from 2009 until a buy-back that began in 2018, owns the main plants, the Pljevlja mine and the distribution operator CEDIS. The retail market is open, but EPCG was the only active supplier in 2024 (Energy Community). The Energy and Water Regulatory Agency (REGAGEN) issues licences and sets network tariffs. In December 2025 the government adopted the first National Energy and Climate Plan (NECP) and a law on cross-border exchange of electricity and gas, and in February 2026 the Energy Community reported that Montenegro had transposed the EU Electricity Integration Package.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy and Mining</strong></td><td>Energy policy, NECP</td><td>Government</td></tr>
+  <tr><td><strong>REGAGEN</strong></td><td>Licences, network tariffs</td><td>Independent regulator</td></tr>
+  <tr><td><strong>EPCG</strong></td><td>Piva, Perućica, Pljevlja, Gvozd; Pljevlja coal mine; sole active supplier</td><td>State (88.65% in 2022)</td></tr>
+  <tr><td><strong>CEDIS</strong></td><td>Distribution grid</td><td>EPCG subsidiary</td></tr>
+  <tr><td><strong>CGES</strong></td><td>Transmission, dispatch, cross-border capacity, Monita (Montenegrin side)</td><td>State 55.4%, Terna 22.1%, EMS (Serbia) 15% (2025)</td></tr>
+  <tr><td><strong>COTEE</strong></td><td>Market operator</td><td>Government</td></tr>
+  <tr><td><strong>BELEN (MEPX)</strong></td><td>Day-ahead market since April 2023</td><td>CGES 41%</td></tr>
+  <tr><td><strong>Private producers</strong></td><td>Krnovo and Možura wind farms, small hydro, rooftop solar</td><td>Private</td></tr>
+  <tr><td><strong>Terna</strong></td><td>Italian TSO, Monita (Italian side)</td><td>Listed, state-controlled (Italy)</td></tr>
+  <tr><td><strong>Energy Community Secretariat</strong></td><td>Monitors transposition of EU energy law</td><td>International organisation</td></tr>
+  <tr><td><strong>EBRD, KfW</strong></td><td>Loans for Gvozd, Perućica unit 8 and transmission lines</td><td>Development banks</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Montenegrin electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, ownership, regulation, EU rules -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">and Mining · NECP</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Owner of EPCG, CGES</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">REGAGEN</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Regulator · network tariffs</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">EU energy law</text>
+<line x1="575" y1="44" x2="552" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="118" class="arrd"/>
+<text class="lbl" x="67" y="100">policy</text>
+<path d="M230 70 L230 92 L130 92 L130 118" class="arrd"/>
+<text class="lbl" x="180" y="86" text-anchor="middle">owns EPCG</text>
+<path d="M310 70 L310 96 L410 96 L410 118" class="arrd"/>
+<text class="lbl" x="360" y="90" text-anchor="middle">owns 55%</text>
+<line x1="500" y1="70" x2="500" y2="118" class="arrd"/>
+<path d="M500 100 L610 100 L610 118" class="arrd"/>
+<text class="lbl" x="507" y="88">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EPCG, private IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Wholesale market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">BELEN day-ahead,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">bilateral · COTEE</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">CGES</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">400/220/110 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">CEDIS</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">EPCG subsidiary</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">445,700 (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">EPCG sole supplier</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 238 M95 226 L255 226 L255 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">EPCG plants</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Piva, Perućica hydro</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">Pljevlja coal, Gvozd</text>
+<rect x="180" y="240" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="255" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="255" y="274" text-anchor="middle" dominant-baseline="central">Krnovo, Možura wind</text>
+<text class="ns" x="255" y="290" text-anchor="middle" dominant-baseline="central">Small hydro</text>
+
+<!-- ROW 3: interconnections and prosumers -->
+<rect x="370" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="455" y="258" text-anchor="middle" dominant-baseline="central">Italy (Terna)</text>
+<text class="ns" x="455" y="274" text-anchor="middle" dominant-baseline="central">Monita HVDC, 600 MW</text>
+<text class="ns" x="455" y="290" text-anchor="middle" dominant-baseline="central">In service 2019</text>
+<line x1="420" y1="240" x2="420" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<rect x="565" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="258" text-anchor="middle" dominant-baseline="central">Neighbours</text>
+<text class="ns" x="650" y="274" text-anchor="middle" dominant-baseline="central">BiH, Serbia,</text>
+<text class="ns" x="650" y="290" text-anchor="middle" dominant-baseline="central">Albania, Kosovo</text>
+<path d="M600 240 L600 214 L490 214 L490 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="545" y="207" text-anchor="middle">AC lines, transit</text>
+<rect x="755" y="240" width="145" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="827" y="258" text-anchor="middle" dominant-baseline="central">Prosumers</text>
+<text class="ns" x="827" y="274" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="827" y="290" text-anchor="middle" dominant-baseline="central">~100 MW (2026)</text>
+<line x1="827" y1="240" x2="827" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state body</text>
+<rect x="170" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="184" y="349">Regulator</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid / market</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Montenegrin electricity sector. Customer numbers from the Energy Community (2024); CGES ownership from CGES (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Pljevlja reconstruction and closure date</h3>
+<div class="chart-legend" id="leg6"></div>
+<div class="chart-title">Generation by plant connected to the transmission grid, 2024 and 2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c6"></canvas></div>
+<p class="fig-caption">Fig. 6. Generation of plants connected to the transmission grid; small hydro and solar on the distribution grid are not included. Source: CGES, 2025 Operating Statement (2026).</p>
+<p>In June 2020 EPCG signed a contract of more than €54 million with a consortium led by Dongfang Electric of China for the environmental reconstruction of Pljevlja; works began in 2022. The plant stopped on 31 March 2025 and stayed off for eight months. EPCG bought 1,611 GWh through trading in 2025 and lost €92.1 million, after a €10.2 million profit in 2024. In October 2026 EPCG reported the works complete, with sulphur dioxide emissions down 98.4%. The NECP envisages closing the plant in 2041; the Low-Carbon Development Strategy gave 2035. A draft Just Transition Plan financed by the World Bank, under consultation in December 2026, treats both dates as planning scenarios and links about 4,000 jobs in Pljevlja to the mine and the plant.</p>
+
+<h3>4.2 Monita and the CBAM</h3>
+<p>In the first quarter of 2026 the day-ahead price averaged €85.8/MWh in Montenegro and €130.3/MWh in central-southern Italy. Under the CBAM, imports from Montenegro carry a default emission factor of 0.979 tCO2/MWh, which cost €66.8/MWh in that quarter, more than the €43/MWh spread. Scheduled flows to Italy fell by over 2,100 MWh a day compared with a year earlier (Energy Community), and CGES expects lower congestion revenue in 2026. In October 2025 Montenegro and Italy signed a memorandum on market coupling that also prepares a second Monita cable, valued at €500 million, to double capacity to 1,200 MW by 2031.</p>
+
+<h3>4.3 New wind, solar and hydro</h3>
+<p>The NECP targets a renewable share of at least 50% by 2030. EPCG says it built 150 MW in the four years to May 2026, including Gvozd (eight Nordex turbines, €82 million, part-financed by the EBRD). A second phase of about 21 MW, contracted with Nordex in March 2026, would take Gvozd to 75.6 MW. The 172 MW Komarnica hydro plant, under concession to EPCG, was still awaiting the evaluation of its environmental impact assessment in February 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Two EPCG hydro plants and the Pljevlja coal plant produce most of the country's electricity, so output depends on rainfall and on Pljevlja.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Pljevlja's eight-month shutdown cut generation to 2.5 TWh in 2025, raised net imports to about 1.0 TWh and left EPCG with a €92.1 million loss.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Monita made Italy the main export market, but since January 2026 CBAM charges have exceeded the price spread and reduced scheduled exports.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>EPCG owns the main plants and the distribution operator and is the only active supplier, while CGES (state 55%, Terna 22%, EMS 15%) runs the grid.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The NECP targets at least 50% renewables by 2030 and envisages closing Pljevlja in 2041, with Gvozd wind and rooftop solar the main additions in 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-border physical flows (2025) &nbsp;·&nbsp; CGES, 2025 Operating Statement and annual shareholder meeting material (2026) &nbsp;·&nbsp; MONSTAT, Balance of electricity 2024 (2025) &nbsp;·&nbsp; Energy Community Secretariat, Montenegro: 2025 implementation performance (2025) &nbsp;·&nbsp; Energy Community Secretariat, CBAM Quarterly Report 2026/1 (2026) &nbsp;·&nbsp; Energy Community Secretariat, Montenegro completes transposition of the Electricity Integration Package (2026) &nbsp;·&nbsp; Balkan Green Energy News, Italy-Montenegro undersea power interconnector put in operation (2019) &nbsp;·&nbsp; Balkan Green Energy News, EPCG signs agreement on TPP Pljevlja environmental overhaul (2020) &nbsp;·&nbsp; Balkan Green Energy News, Montenegro's EPCG secures loan for new unit in HPP Perućica (2024) &nbsp;·&nbsp; Balkan Green Energy News, Montenegro, Italy sign memorandum on electricity market coupling (2025) &nbsp;·&nbsp; Balkan Green Energy News, Montenegro's EPCG starts trial run of its first wind park Gvozd (2026) &nbsp;·&nbsp; Balkan Green Energy News, Montenegro's EPCG records EUR 92 million loss in 2025 (2026) &nbsp;·&nbsp; Balkan Green Energy News, Montenegro prepares just transition plan for Pljevlja coal region (2026) &nbsp;·&nbsp; Biznis.rs, Gubitak Elektroprivrede Crne Gore skoro 60 miliona evra veći nego lane (2025) &nbsp;·&nbsp; Biznis.rs, TE Pljevlja smanjila emisije sumpor-dioksida za preko 98 odsto (2026) &nbsp;·&nbsp; Montenegro Business News, Regulator approves temporary electricity prices, causing 2% increase for households (2025) &nbsp;·&nbsp; bne IntelliNews, Montenegro's biggest industrial producer KAP shuts down after energy price hike (2022) &nbsp;·&nbsp; bne IntelliNews, Montenegro adopts key energy and climate reforms to advance EU alignment (2025)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Piva HPP', 'Perućica HPP', 'Pljevlja TPP', 'Wind (Krnovo+)', 'Small hydro', 'Solar'],
-    datasets: [{ data: [342, 307, 225, 120, 80, 40], backgroundColor: ['#1E9AF5','#2EAAFF','#808890','#44DAEC','#6EC8F0','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }
-    }},
-    layout: { padding: 4 }
-  }
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/MNE.json)
+legend('leg1',['Hydro','Coal','Wind','Solar'],['#1E9AF5','#808890','#44DAEC','#FFD700']);
+const L1=['Hydro','Coal','Wind','Solar'];
+const C1=['#1E9AF5','#808890','#44DAEC','#FFD700'];
+const D1=[700,220,120,100];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Coal','Wind','Solar'];
+const C2=['#1E9AF5','#808890','#44DAEC','#FFD700'];
+const D2=[1440,600,280,140];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh (wind not reported before 2017)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[1490,1840,1020,2110,1630,1450,2010,1440,2220,1770,1440];
+const coal=[1510,1300,1360,1550,1500,1620,1440,1550,1640,1430,600];
+const wind=[null,null,100,140,300,320,320,320,310,270,280];
+const solar=[0,0,0,0,0,0,0,0,20,60,140];
+const dem=[3520,3440,3600,3600,3680,3470,3600,3180,3320,3370,3490];
+legend('leg3',['Hydro','Coal','Wind','Solar','Demand'],['#1E9AF5','#808890','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E cross-border physical flows (A11) by neighbour, 2015-2024, GWh (public/data/trade/MNE.json; no Italy or Kosovo series)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const tr=[
+  ['Bosnia and Herzegovina','#2E75B6',[527,619,309,1105,228,152,599,912,610,453],[1593,1735,1796,1232,3736,4542,2760,2297,3574,3818]],
+  ['Serbia','#C0392B',[228,420,155,818,783,1076,491,1403,511,751],[851,454,994,434,524,499,197,207,768,629]],
+  ['Albania','#B7770D',[1372,1227,1388,695,2181,2627,435,446,656,952],[236,350,149,738,16,24,1199,1181,827,774]]
+];
+legend('leg4',tr.map(t=>t[0]),tr.map(t=>t[1]));
+const ds4=[];
+tr.forEach(([n,col,ex,im])=>{
+  ds4.push({label:n,dir:'Exports to',data:ex,backgroundColor:col,stack:'f'});
+  ds4.push({label:n,dir:'Imports from',data:im.map(v=>-v),backgroundColor:col,stack:'f'});
 });
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:ds4},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.dir} ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 6: CGES, generation of transmission-connected plants, 2024 and 2025, GWh
+const pl=['Perućica (hydro)','Piva (hydro)','Pljevlja (coal)','Krnovo (wind)','Možura (wind)'];
+legend('leg6',['2024','2025'],['#B0B8C4','#1B3A5C']);
+new Chart(document.getElementById('c6'),{type:'bar',data:{labels:pl,datasets:[
+  {label:'2024',data:[855,746,1338,173,119],backgroundColor:'#B0B8C4'},
+  {label:'2025',data:[714,554,525,173,125],backgroundColor:'#1B3A5C'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

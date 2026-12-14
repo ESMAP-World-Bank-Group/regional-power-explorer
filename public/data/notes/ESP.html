@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spain Electricity Sector — Briefing Note</title>
+<title>Spain Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,332 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Spain</div>
-    <div class="doc-sub">142.5 GW installed (2025) · RE 55.5% generation · Wind #1 technology · Solar PV leads on capacity (31.7 GW) · 76.8% emission-free 2024 · Nuclear phase-out 2027–2035 · 81% RE target 2030 · REE · Iberdrola</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">142.5 GW</div><div class="kpi-lbl">Total installed capacity (end 2025)</div></div>
-    <div class="kpi"><div class="kpi-val">55.5%</div><div class="kpi-lbl">Renewable electricity share (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">31.7 GW</div><div class="kpi-lbl">Solar PV — leading technology by capacity</div></div>
-    <div class="kpi"><div class="kpi-val">81%</div><div class="kpi-lbl">RE electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Spanish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">137.7 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">288 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">55.9%</div><div class="kpi-lbl">Renewable share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">13.0 TWh</div><div class="kpi-lbl">Net exports, REE (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Spain is Europe's fastest-growing large-scale renewable energy market, reaching <strong>55.5% renewable electricity generation in 2025</strong> (56.6% including estimated self-consumption). Wind leads the generation mix for the third consecutive year at 21.6%, followed by nuclear (19%), solar PV (18.4%), combined cycle gas (16.8%), and hydro (12.4%). In 2025, Spain added <strong>10 GW of new renewable capacity</strong> — the highest annual addition ever — bringing total installed capacity to 142.5 GW (7.3% increase). Solar PV surpassed wind on installed capacity for the first time in 2024 (31.7 GW solar vs. ~30 GW wind), driven by a utility-scale solar boom in Extremadura, Castilla-La Mancha, Aragón, and Murcia. Spain's emission-free electricity share (including nuclear) reached <strong>76.8% in 2024</strong>. The target is <strong>81% renewable by 2030</strong> with 179 GW of renewable capacity.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#9B59B6"></span>Nuclear (7 reactors, phase-out 2027–35)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C85020"></span>Combined cycle gas</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Other RE (biomass, CSP, wind offshore)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">55.5%</div>
-            <div class="chart-center-lbl">renewable 2025</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Red Eléctrica de España (REE) — Spanish Electricity System 2025; Ember Spain; Statista; SOFAMEL</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>REE (Red Eléctrica de España) — TSO + data</strong>State-linked TSO; operates 44,000 km of high-voltage grid; transparent real-time data portal (esios.ree.es); publishes annual electricity system reports; Spain is a peninsula — only weak interconnection to France (3 GW) and Portugal (MIBEL market coupling); effectively an electricity island within Europe</div>
-        <div class="stat-item"><strong>Iberdrola — global RE giant, Spanish HQ</strong>World's largest wind energy company (onshore + offshore); 100+ GW global portfolio; heavy investor in UK (Scottish Power), US (Avangrid), Brazil, Mexico; growing offshore wind in Baltic and Atlantic; headquartered in Bilbao; significant Spanish solar and wind owner</div>
-        <div class="stat-item"><strong>Solar boom: 31.7 GW by 2024, +10 GW in 2025</strong>Ground-mounted utility-scale solar dominant; Extremadura, La Mancha, Murcia lead in installed GW; permitting relatively fast vs. northern Europe; strong irradiance (2,000–2,800 kWh/m²/year); Spain becoming Europe's solar manufacturing and project hub</div>
-        <div class="stat-item"><strong>Nuclear phase-out: 2027–2035 (7 reactors)</strong>Government-mandated staged closure of 7 reactors (7.4 GW); Almaraz 1 closing 2027, rest by 2035; RE growth must replace ~80 TWh/year of firm zero-carbon power; raises questions about winter adequacy when solar is low and wind is weak</div>
-        <div class="stat-item"><strong>Iberian Exception (2022–24): gas price decoupling</strong>EU granted Spain and Portugal temporary exemption from full European gas-linked electricity pricing during 2022-24 crisis; capped gas price at €50/MWh for electricity generation; lowered electricity bills significantly but also reduced renewable build incentive; expired 2024</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Spain has about 49 million people and imports almost all the oil and gas it uses, but has strong solar and wind resources and large hydropower reservoirs. The 1997 Electricity Sector Law opened generation and retail supply to competition, and Spain and Portugal have shared a wholesale market (MIBEL) since July 2007. Wind grew from the 2000s and solar PV from 2019, while coal output fell from 51 TWh in 2015 to under 1 TWh in 2025. The energy and climate plan (PNIEC 2023–2030, updated in September 2024) aims for 81% renewable generation in 2030, with 76 GW of solar PV, 62 GW of wind and 22.5 GW of storage. Since the blackout of 28 April 2025, policy has turned to voltage control, storage and firm capacity.</p>
 
-    <h2>The Iberian Peninsula as a Renewable Energy Leader</h2>
-    <p>Spain and Portugal together form one of Europe's most advanced renewable electricity systems — and the most geographically isolated (the Pyrenees and Atlantic limit interconnection):</p>
-    <ul>
-      <li><strong>Best resources in Europe:</strong> Spain has Europe's best solar irradiance (mainland), excellent onshore wind (Galicia, Castilla y León, Navarra), and significant hydropower (Ebro, Tagus, Douro). Portugal complements with exceptional Atlantic wind. Together, the Iberian Peninsula can theoretically generate 100%+ of its electricity from renewables on most days of the year.</li>
-      <li><strong>The interconnection bottleneck:</strong> Only ~3 GW of France-Spain interconnection exists (vs. 100+ GW of Iberian generation potential). This means Iberian RE surplus cannot easily be exported to Central Europe during peak generation periods — driving negative prices, curtailment, and lost economic value. The EU Mid-Continental corridor planning (new France-Spain interconnections) targets 10% interconnection by 2030.</li>
-      <li><strong>Nuclear phase-out risk:</strong> Spain is planning to close all 7 nuclear reactors (7.4 GW) between 2027 and 2035. This removes ~80 TWh/year of firm, zero-carbon generation. The replacement plan relies on RE buildout continuing at 10 GW/year pace — credible in annual average terms but creates winter adequacy concerns when solar is low.</li>
-      <li><strong>Green hydrogen export ambition:</strong> Spain and Portugal are positioning as Europe's primary green hydrogen exporters — via the H2Med "BarMar" pipeline (Barcelona-Marseille, ~2030) planned to carry 2 million tonnes/year of hydrogen to Central Europe. This requires 40+ GW of dedicated electrolysis capacity powered by surplus Iberian solar — a significant but achievable scale-up.</li>
-    </ul>
-
-    <div class="callout">
-      Spain's solar buildout — 31.7 GW installed with 10 GW added in a single year — is the fastest large-scale solar deployment in European history and represents what happens when you combine excellent resources, competitive auctions, and functional permitting. The emerging challenge is no longer generation (Spain will have too much solar midday) but flexibility: storage, demand response, interconnection, and green hydrogen to absorb midday surplus and firm up evening and winter periods. Spain's next decade is about managing abundance, not scarcity.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Spain is demonstrating that 55%+ renewable electricity is achievable in a large economy with nuclear in the mix — and the trajectory toward 80% by 2030 is more credible than for any other major European country except the Nordic states.</strong> The combination of excellent solar and wind resources, functional auction mechanisms, large utilities with execution capability (Iberdrola, Endesa, Repsol RE), and a government committed to RE deployment creates the conditions for continued rapid scaling. The 2025 data (10 GW added) shows deployment accelerating, not decelerating — unusual in European context where grid congestion and supply chain constraints are slowing others.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The nuclear phase-out (2027–2035) is Spain's most consequential energy policy decision — and the adequacy risk it creates in winter is not yet fully addressed in system planning.</strong> 7.4 GW of nuclear provides ~80 TWh of firm generation annually — much of it in winter when solar output is 30-40% of summer peak. RE replacing this in annual average terms is straightforward. Replacing it in terms of firm winter capacity requires either 20–25 GW of battery storage (at current costs ~€30B), demand response, interconnection expansion, or retaining gas backup beyond 2035. Winter adequacy is Spain's unresolved system challenge.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Spain's weak interconnection to France (3 GW) is its most binding energy transition constraint — turning what should be Europe's premier RE exporter into an electricity island with chronic curtailment and negative price events.</strong> With 55% RE today and 80% targeted, Iberian RE surplus during solar midday and windy nights already exceeds local demand + export capacity. The result is curtailment (wasted clean energy) and negative price events that undermine investment economics. Every GW of new France-Spain interconnection is worth more to European energy transition than multiple GW of new generation — it allows Spanish solar to serve German demand and Norwegian hydro to firm Spanish evenings. The EU's failure to build this interconnection faster is a collective governance failure.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Iberdrola's global footprint — world's largest wind energy company — is Spain's most significant contribution to the global energy transition, exceeding even Spain's domestic RE buildout in total impact.</strong> Iberdrola owns and operates 100+ GW globally across 30+ countries. Its offshore wind investments in the UK, US, Baltic, and Atlantic have financed the development of supply chains, ports, and technology that benefit the entire global offshore industry. Spain's energy policy success is partly reflected in Iberdrola's global success — the company's commercial model was enabled by Spain's early RE auction framework in the 1990s-2000s.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The H2Med green hydrogen pipeline (Barcelona–Marseille) is the highest-value European energy infrastructure project not yet under construction — and Spain's most important contribution to European industrial decarbonisation.</strong> If completed by 2030 as planned, H2Med would allow surplus Iberian solar to be converted to hydrogen and piped to France, Germany, and Italy — decarbonising industrial users in the Rhine-Ruhr corridor that cannot electrify directly. The pipeline requires ~€3B investment and political coordination between Spain, Portugal, France, and Germany. The commercial model (who pays for the pipeline and the hydrogen at what price) has not been fully resolved — which is the risk to the 2030 timeline.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Red Eléctrica de España (REE) — Spanish Electricity System 2025 press release ·
-      REE — Renewable energies generated 56% of Spain's electricity mix in 2024 ·
-      REE — Installed capacity 2024 data ·
-      Ember — Spain country electricity data ·
-      SOFAMEL — Spain renewable leadership solar and wind 2025 ·
-      Invest in Spain (ICEX) — Renewable Energy sector guide ·
-      Strategic Energy Europe — Spain renewable solar wind 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">137.7</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">288</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Red Eléctrica (REE), the system operator, counts 142.5 GW at the end of 2025 without self-consumption (150.8 GW with it) and a renewable share of 55.5%.</p>
+<ul>
+  <li>Solar (34.3% of capacity, 21.8% of generation): UNEF, the PV association, counted 46.3 GW of ground-mounted PV and 9.3 GW of self-consumption at the end of 2025, after 10.1 GW of additions.</li>
+  <li>Wind (24.2% of capacity, 20.4% of generation): almost all onshore; 1.2 GW added in 2025 (REE).</li>
+  <li>Gas (20.2% of capacity, 21.6% of generation): combined-cycle plants and industrial cogeneration. Combined-cycle output rose 27.9% in 2025 (REE).</li>
+  <li>Nuclear (5.2% of capacity, 18.8% of generation): seven reactors at Almaraz, Ascó, Cofrentes, Vandellós and Trillo.</li>
+  <li>Hydro (12.2% of capacity, 11.4% of generation): output varies with rainfall; pumped-storage plants add 3.3 GW (REE).</li>
+  <li>Oil, other fossil fuels and coal: mainly plants on the Canary and Balearic Islands, Ceuta and Melilla. Coal fell to 0.3% of generation after Aboño II (Asturias) was converted in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>REE put national demand at 256.1 TWh in 2025, up 2.8%, or 269.8 TWh with self-consumption, and links the growth to new industrial and digital consumers. Peninsular demand peaked at 40,070 MW on 15 January 2025.</p>
+<div class="callout"><strong>Tariffs (2024–2026):</strong> Small consumers choose between the regulated PVPC tariff, linked to day-ahead and futures prices, and free-market contracts; 8.4 million (28.5%) were on PVPC in 2024 (CNMC). Eurostat put the household price at €25.1 per 100 kWh in the first half of 2026 (EU: €28.3).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>REE operates 46,155 km of transmission circuits (2025) and puts the interconnection ratio of the Iberian peninsula with the rest of Europe at about 2%, against an EU target of 15% for 2030.</p>
+<table>
+  <tr><th>Link</th><th>Lines and status</th><th>Capacity</th></tr>
+  <tr><td><strong>France</strong></td><td>Hernani–Argia and Vic–Baixas (400 kV), Arkale–Argia and Biescas–Pragnères (220 kV), Santa Llogaia–Baixas HVDC (2015)</td><td>About 2,800 MW of exchange capacity</td></tr>
+  <tr><td><strong>France: Bay of Biscay</strong></td><td>Gatika–Cubnezais HVDC, about 400 km (300 km subsea), under construction. EIB loans of €1.6 billion, EU grant of €578 million</td><td>2 × 1,000 MW, raising exchange capacity to 5,000 MW in 2028</td></tr>
+  <tr><td><strong>Portugal</strong></td><td>Several 400 kV and 220 kV lines. Fontefría–Ponte de Lima 400 kV inaugurated on 2 July 2026</td><td>About 4,200 MW to Portugal, 3,500 MW from Portugal</td></tr>
+  <tr><td><strong>Morocco</strong></td><td>Two 400 kV subsea cables across the Strait of Gibraltar (1997, 2006)</td><td>900 MW to Morocco, 600 MW from Morocco (REE, December 2026)</td></tr>
+  <tr><td><strong>Balearic Islands</strong></td><td>Morvedre–Santa Ponsa HVDC (Rómulo, 2012). A second link is planned</td><td>2 × 200 MW, about 30% of Balearic demand</td></tr>
+  <tr><td><strong>Ceuta</strong></td><td>132 kV subsea link from Algeciras, two circuits, 58 km. Cables laid in 2025</td><td>Connects Ceuta to the peninsular system</td></tr>
+  <tr><td><strong>Canary Islands</strong></td><td>Six isolated systems. Lanzarote and Fuerteventura are linked; Tenerife–La Gomera in development</td><td>No link to the mainland</td></tr>
+</table>
+<p class="fig-caption">Sources: REE, Electricity interconnections (2026); EIB (2025); REE and REN (2026); REE, Rómulo project and Ceuta link (2025).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical flows on the French and Portuguese borders, 2015–2024 (GWh; exports above zero, imports below)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Physical exports and imports by border and net exports, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025), as shown in this explorer. The Morocco and Andorra borders are not included; REE's scheduled figures below include them.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">MIBEL and EU market coupling <span class="trade-badge">OMIE · SDAC</span></div>
+      <p class="trade-body">Spain and Portugal have shared a day-ahead market, run by OMIE, since July 2007, coupled with north-western Europe since May 2014. From June 2022 to December 2023 the European Commission allowed both to cap the gas price used in power pricing, starting at €40/MWh.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Portugal and France <span class="trade-badge">Main borders</span></div>
+      <p class="trade-body">In 2025 scheduled net exports to Portugal were 9,184 GWh, while Spain was a net importer from France for a second year (138 GWh, after 2,795 GWh in 2024). Exports to France peaked in 2022, when much of the French nuclear fleet was offline.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Morocco and Andorra <span class="trade-badge trade-badge-grey">Exports</span></div>
+      <p class="trade-body">Net exports to Morocco reached 3,743 GWh in 2025, the highest since 2017, and to Andorra 215 GWh. Total net exports were 13,004 GWh, the fourth year in a row.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation and retail supply are competitive, and transmission and distribution are regulated monopolies (Electricity Sector Law of 2013). OMIE runs the Iberian day-ahead and intraday markets; bilateral contracts and PPAs cover much of the rest. REE, part of the listed Redeia group (SEPI 20%), is the single transmission owner and system operator. Endesa (28%), Iberdrola (23%) and Naturgy (8%) led retail sales in 2024, and their subsidiaries run most distribution. A capacity market approved by the European Commission on 29 May 2026 (€9 billion over ten years) took effect on 18 September 2026, with pay-as-bid auctions open to generation, storage and demand response.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MITECO</strong></td><td>Energy policy, PNIEC, renewable auctions, transmission planning, nuclear licences</td><td>Government ministry</td></tr>
+  <tr><td><strong>CNMC</strong></td><td>Regulator: network tolls, grid remuneration, market supervision, operating procedures</td><td>Independent authority</td></tr>
+  <tr><td><strong>CSN</strong></td><td>Nuclear safety regulator</td><td>Independent body, reports to Parliament</td></tr>
+  <tr><td><strong>Red Eléctrica (REE)</strong></td><td>TSO and system operator, 46,155 km of circuits</td><td>Redeia group, listed; SEPI 20%</td></tr>
+  <tr><td><strong>OMIE</strong></td><td>Iberian day-ahead and intraday market operator</td><td>OMEL (Spain) and OMIP (Portugal), 50% each</td></tr>
+  <tr><td><strong>Iberdrola</strong></td><td>Nuclear, hydro, wind and solar; i-DE distribution; retail</td><td>Listed</td></tr>
+  <tr><td><strong>Endesa</strong></td><td>Nuclear, gas, renewables and island plants; e-distribución; largest retailer</td><td>Enel 70.1%</td></tr>
+  <tr><td><strong>Naturgy</strong></td><td>Gas plants, wind and solar; UFD distribution; retail</td><td>Listed; CriteriaCaixa largest shareholder</td></tr>
+  <tr><td><strong>Other generators</strong></td><td>Acciona Energía, Repsol, EDP España and many solar and wind IPPs</td><td>Private</td></tr>
+  <tr><td><strong>Enresa</strong></td><td>Nuclear decommissioning and radioactive waste</td><td>State (SEPI 80%, CIEMAT 20%)</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, market coupling rules, regulatory oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 480" role="img">
+<title>Spanish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulator, EU layer, state holding -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MITECO</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy, PNIEC, auctions</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">CNMC</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Tolls, market rules</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU codes and oversight</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">SEPI</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">State holding company</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">auctions, permits</text>
+<path d="M310 70 L310 96 L405 96 L405 118" class="arrd"/>
+<text class="lbl" x="357" y="90" text-anchor="middle">regulates</text>
+<line x1="455" y1="70" x2="455" y2="118" class="arrd"/>
+<text class="lbl" x="462" y="84">network codes</text>
+<path d="M600 70 L600 104 L495 104 L495 118" class="arrd"/>
+<text class="lbl" x="607" y="94">20% of Redeia</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">utilities, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">self-consumers</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">OMIE</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">day-ahead, intraday</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">MIBEL with Portugal</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Red Eléctrica</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · system operator</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">46,155 km (2025)</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">i-DE, e-distribución,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">UFD, local firms</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">8.4 million on PVPC</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2024), rest free market</text>
+
+<!-- ROW 3: main generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Iberdrola</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">nuclear, hydro,</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">wind, solar</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Endesa</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Enel 70.1%</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">nuclear, gas</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Naturgy</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">gas plants,</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">wind, solar</text>
+
+<!-- ROW 3: neighbouring TSOs and retailers -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">RTE, REN, ONEE</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">France, Portugal,</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">Morocco</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="438" y="222" text-anchor="end">cross-border flows</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Retailers</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Endesa 28%, Iberdrola 23%,</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Naturgy 8% of sales (2024)</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+
+<!-- ROW 4: nuclear safety and decommissioning -->
+<rect x="20"  y="345" width="150" height="60" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="361" text-anchor="middle" dominant-baseline="central">CSN</text>
+<text class="ns" x="95"  y="377" text-anchor="middle" dominant-baseline="central">Nuclear safety</text>
+<text class="ns" x="95"  y="392" text-anchor="middle" dominant-baseline="central">reports to Parliament</text>
+<line x1="95" y1="345" x2="95" y2="314" class="arrd"/>
+<text class="lbl" x="102" y="333">oversight</text>
+<rect x="195" y="345" width="150" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="361" text-anchor="middle" dominant-baseline="central">Enresa</text>
+<text class="ns" x="270" y="377" text-anchor="middle" dominant-baseline="central">State (SEPI, CIEMAT)</text>
+<text class="ns" x="270" y="392" text-anchor="middle" dominant-baseline="central">decommissioning, waste</text>
+<line x1="270" y1="312" x2="270" y2="343" class="arr"/>
+<text class="lbl" x="277" y="333">waste fee</text>
+
+<!-- Legend -->
+<rect x="20"  y="428" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="437">Ministry / state</text>
+<rect x="135" y="428" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="437">Regulator</text>
+<rect x="220" y="428" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="437">Grid / TSO</text>
+<rect x="310" y="428" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="324" y="437">Market / consumers</text>
+<rect x="445" y="428" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="459" y="437">Generation</text>
+<rect x="535" y="428" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="549" y="437">Distribution</text>
+<line x1="20"  y1="456" x2="42"  y2="456" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="460">power / money</text>
+<line x1="160" y1="456" x2="182" y2="456" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="460">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Spanish electricity sector. Retail shares from CNMC (2025); distribution companies i-DE, e-distribución and UFD belong to Iberdrola, Endesa and Naturgy.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Blackout of 28 April 2025</h3>
+<p>At 12:33 on 28 April 2025 the power systems of mainland Spain and Portugal collapsed, the most severe blackout in Europe in over 20 years according to ENTSO-E. REE restarted the grid from the French interconnection and restored 99.95% of demand by 07:00 the next day. The government's report (June 2025) and ENTSO-E's expert panel (March 2026) traced it to overvoltage: some conventional plants absorbed less reactive power than requested, many renewable plants ran at a fixed power factor, and some generators tripped before reaching their voltage limits. REE disputes the government's finding that it scheduled too little voltage control. Congress rejected Royal Decree-law 7/2025, which would have paid renewables for voltage control, on 22 July 2025, but a new voltage control service open to renewables started on 17 March 2026, with more than 50 units taking part.</p>
+
+<h3>4.2 Nuclear phase-out and Almaraz</h3>
+<p>A 2019 agreement between the owners and Enresa set closures of the seven reactors from 2027 to 2035. The owners of Almaraz, Iberdrola (53%), Endesa (36%) and Naturgy (11%), asked to run its two units (2,017 MW) beyond their planned closure in 2027 and 2028. After a favourable CSN report on 16 July 2026, MITECO extended both to June 2030 by an order of 14 August 2026 and kept 2035 as the end date for the fleet. Enresa, which is state-owned, funds decommissioning and waste management from a fee paid by the owners.</p>
+
+<h3>4.3 Solar prices and storage</h3>
+<p>UNEF counted 797 hours in 2025 with prices at or below zero during high solar output, and the average price earned by solar plants fell from €42.28/MWh in 2024 to €29.68/MWh in the first half of 2026. The day-ahead and intraday price averaged €65.26/MWh in 2025 (CNMC). Storage at the end of 2025 was 3,331 MW of pumped hydro and 96 MW of batteries (REE), against a PNIEC target of 22.5 GW for 2030; UNEF reports 33 GW of storage projects with permits.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables produced 55.9% of electricity in 2025 (Ember), solar is the largest source by capacity at 47 GW, and coal is down to 0.3% of generation.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Spain has been a net exporter since 2022, mainly to Portugal and Morocco, and the Bay of Biscay link is to raise exchange capacity with France from 2,800 MW to 5,000 MW in 2028.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The blackout of 28 April 2025 was traced to failures of voltage control, and renewables have provided voltage control under a new service since March 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The seven reactors (19% of generation in 2025) are due to close by 2035, but Almaraz was extended to June 2030 in August 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Prices were at or below zero for 797 hours in 2025, batteries totalled 96 MW against a storage target of 22.5 GW, and a €9 billion capacity market took effect in September 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Red Eléctrica, The Spanish Electricity System in 2025, press release (2026) &nbsp;·&nbsp; Red Eléctrica, Electricity interconnections (2026) &nbsp;·&nbsp; Red Eléctrica, Red Eléctrica's response to the incident of 28 April (2025) &nbsp;·&nbsp; Red Eléctrica, Mainland–Balearic Islands link (Rómulo) and Peninsula–Ceuta interconnection (2025) &nbsp;·&nbsp; Red Eléctrica and REN, New 400 kV interconnection between Spain and Portugal inaugurated (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025) &nbsp;·&nbsp; ENTSO-E, Grid incident in Spain and Portugal on 28 April 2025: Expert Panel final report (2026) &nbsp;·&nbsp; MITECO, Plan Nacional Integrado de Energía y Clima 2023–2030 (2024) &nbsp;·&nbsp; CNMC, Informe de supervisión del mercado minorista de electricidad y gas 2024 (2025) &nbsp;·&nbsp; CNMC, Resolución de modificación de los procedimientos de operación 7.4 y 14.4 (2026) &nbsp;·&nbsp; CNMC, Boletín de mercados a plazo de energía eléctrica (2026) &nbsp;·&nbsp; European Investment Bank, EIB supports with €1.6 bn the strategic Bay of Biscay electricity interconnection between Spain and France (2025) &nbsp;·&nbsp; European Commission, State aid: Spanish and Portuguese measure to lower wholesale electricity prices (2022) &nbsp;·&nbsp; Eurostat, Electricity prices for household consumers, first half of 2026 (2026) &nbsp;·&nbsp; Instituto Nacional de Estadística, Continuous Population Statistics (2025) &nbsp;·&nbsp; World Nuclear News, Government approves extended operation of Almaraz plant (2026) &nbsp;·&nbsp; Energías Renovables, coverage of the REE Informe del Sistema Eléctrico 2025 (2026) &nbsp;·&nbsp; pv magazine, Spain added 10.1 GW of solar in 2025 (UNEF data, 2026) &nbsp;·&nbsp; pv magazine, Entso-E report finds systemic failures behind 2025 Iberian blackout (2026) &nbsp;·&nbsp; pv magazine, Overvoltage, chain reaction, improper disconnections behind Spain's blackout (2025) &nbsp;·&nbsp; pv magazine, Spanish parliament rejects grid reform law proposed after April blackout (2025) &nbsp;·&nbsp; pv magazine, Spain enables 50-plus renewable plants for real-time voltage control (2026) &nbsp;·&nbsp; Jones Day, Spain creates an electricity capacity market (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore)', 'Nuclear (7 reactors, phase-out 2027–35)', 'Solar PV', 'Combined cycle gas', 'Hydropower', 'Other RE (biomass, CSP)'],
-    datasets: [{ data: [21.6, 19, 18.4, 16.8, 12.4, 11.8], backgroundColor: ['#6AB0DE','#9B59B6','#FFD700','#C85020','#1B6CA8','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed.toFixed(1)}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const fmt=v=>v.toLocaleString('en-GB');
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/ESP.json)
+legend('leg1',['Solar','Wind','Gas','Hydro','Nuclear','Oil &amp; other fossil','Bioenergy','Coal','Other renewables'],['#FFD700','#44DAEC','#9A7040','#1E9AF5','#C8A8F0','#7A7068','#52C860','#808890','#D4A820']);
+const L1=['Solar','Wind','Gas','Hydro','Nuclear','Oil & other fossil','Bioenergy','Coal','Other renewables'];
+const C1=['#FFD700','#44DAEC','#9A7040','#1E9AF5','#C8A8F0','#7A7068','#52C860','#808890','#D4A820'];
+const D1=[47210,33300,27890,16790,7120,3500,1160,610,150];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Solar','Wind','Gas','Hydro','Nuclear','Oil & other fossil','Bioenergy','Coal'];
+const C2=['#FFD700','#44DAEC','#9A7040','#1E9AF5','#C8A8F0','#7A7068','#52C860','#808890'];
+const D2=[62920,58760,62060,32770,54100,10030,6410,920];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Nuclear':[57200,58630,58040,55770,58350,58300,56560,58590,56870,54530,54100],
+  'Coal':[51370,36430,45130,37340,12860,5520,4860,7860,3620,2580,920],
+  'Gas':[52500,52830,64040,58000,83710,69740,71500,86100,64360,52340,62060],
+  'Oil & other fossil':[19020,18180,17240,16420,14610,12120,12080,11690,10480,10410,10030],
+  'Hydro':[28140,36400,18320,34330,24650,30510,29630,17590,25000,34410,32770],
+  'Wind':[49320,48900,49130,50890,55650,56440,62060,62780,64280,62200,58760],
+  'Solar':[13860,13640,14400,12740,15100,20670,27100,35720,48590,58290,62920],
+  'Bioenergy':[5760,5690,6080,5910,5570,6140,6940,6800,5900,6170,6410]
+};
+const gcol={'Nuclear':'#C8A8F0','Coal':'#808890','Gas':'#9A7040','Oil & other fossil':'#7A7068','Hydro':'#1E9AF5','Wind':'#44DAEC','Solar':'#FFD700','Bioenergy':'#52C860'};
+const dem=[277040,278370,281550,282500,277380,262750,271600,267350,265150,270710,275180];
+legend('leg3',['Nuclear','Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Demand'],[...Object.values(gcol),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...Object.keys(gen).map(f=>({label:f,data:gen[f],backgroundColor:gcol[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by border, 2015-2024, GWh (public/data/trade/ESP.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const exp={
+  'Portugal':[4513.5,1844.6,2947.6,2918.7,6925.3,6224.7,8080.5,11083.0,12301.1,13117.3],
+  'France':[1387.0,4084.9,2850.3,2984.0,2727.1,5728.0,5935.5,12628.7,8392.1,6308.2]
+};
+const imp={
+  'Portugal':[2196.5,6882.3,5599.7,5529.1,3520.6,4727.1,3304.4,1807.3,2051.1,2628.5],
+  'France':[8643.5,11830.9,15214.8,14962.8,12257.0,10873.6,11496.8,3745.0,6695.4,9251.8]
+};
+const bcol={'Portugal':'#0F7B72','France':'#2E75B6'};
+const net=tyrs.map((_,i)=>Math.round(Object.keys(exp).reduce((s,k)=>s+exp[k][i]-imp[k][i],0)));
+legend('leg4',[...Object.keys(bcol),'Net exports'],[...Object.values(bcol),'#C0392B'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  ...Object.keys(exp).map(k=>({label:'Exports to '+k,data:exp[k].map(Math.round),backgroundColor:bcol[k],stack:'flows'})),
+  ...Object.keys(imp).map(k=>({label:'Imports from '+k,data:imp[k].map(v=>-Math.round(v)),backgroundColor:bcol[k]+'99',stack:'flows'})),
+  {label:'Net exports',data:net,type:'line',stack:'net',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.dataset.label==='Net exports'?c.parsed.y:Math.abs(c.parsed.y))} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

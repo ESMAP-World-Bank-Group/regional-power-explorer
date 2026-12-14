@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mexico Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Mexico Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,103 +63,295 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Mexico</div>
-    <div class="doc-sub">~95 GW installed &middot; ~352 TWh generated &middot; gas-dominated &middot; CFE restored to sector primacy &middot; ~70% of gas imported from Texas &middot; Baja California sits on WECC, not on the national grid</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~95 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~352 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~60%</div><div class="kpi-lbl">Gas share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">~70%</div><div class="kpi-lbl">Gas imported from the US</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Mexican electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">357 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">61.6%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.6 Bcf/d</div><div class="kpi-lbl">Pipeline gas imports from the US (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">99.8%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Mexico's power system runs on gas. Combined cycle plants supply roughly <strong>60% of generation</strong>, and about 70% of the gas that feeds them arrives by pipeline from Texas. That combination gives Mexico cheap fuel and a deep external dependence, which is simultaneously its main cost advantage and its main security exposure. The remainder is hydro, a large but ageing fuel oil fleet, wind and solar built mostly between 2016 and 2020, one nuclear station at Laguna Verde, and geothermal at Cerro Prieto.</p>
-    <p>The institutional history matters more here than in most systems. The <strong>2013 and 2014 reform</strong> unbundled CFE, created a wholesale market run by CENACE, and ran three long-term auctions that delivered some of the lowest solar and wind prices recorded anywhere at the time. From 2019 that direction reversed: auctions were cancelled, permitting slowed, the 2021 electricity law gave CFE dispatch priority, and constitutional and secondary reforms completed in 2024 and 2025 re-established CFE as a state public company with a majority share of generation as a planning objective.</p>
-    <p>The result is a <strong>market that still exists but no longer allocates investment</strong>. Short-term energy and ancillary markets continue to operate, and private plants under legacy permits and self-supply arrangements continue to run, but new capacity is planned by the state and built largely by CFE or through mixed schemes with a state majority. Reserve margins in the central and north eastern regions have tightened to the point of repeated operating alerts.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Gas</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Fuel oil and diesel</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#D4A820"></span>Geothermal</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~95 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: SENER PRODESEN; CFE; CENACE; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>CENACE</strong>The independent system operator created by the 2014 reform. It still dispatches the system and runs the short-term market, but now operates within a planning framework set by the energy ministry rather than as an autonomous market institution</div>
-        <div class="stat-item"><strong>Baja California is a separate grid</strong>The peninsula is synchronised with the Western Interconnection in the United States, not with the Mexican national system. A domestic link has been studied for years and remains unbuilt, so northern Baja trades with California rather than with Sonora</div>
-        <div class="stat-item"><strong>Laguna Verde: ~1.6 GW</strong>Two boiling water reactors supplying around 3 to 4% of national generation. Licence extensions have been granted, and no new nuclear capacity is in construction</div>
-        <div class="stat-item"><strong>The fuel oil fleet</strong>CFE retains a large fleet of steam plants able to burn heavy fuel oil, kept available partly to absorb refinery output. It is the most expensive and most emitting part of the stack, and is dispatched more than a least-cost merit order would call for</div>
-        <div class="stat-item"><strong>Tight reserve margins</strong>Rapid industrial load growth in the north from nearshoring has met a slow capacity build. CENACE has declared operating alerts repeatedly since 2021, and grid connection has become a binding constraint on new manufacturing investment</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Mexico has about 130 million people and Latin America's second-largest economy. Gas fuelled 62% of its electricity in 2025, and pipelines from the United States supplied about three-quarters of the gas it used in 2024. The 2013 energy reform ended the near-monopoly of the state utility, Comisión Federal de Electricidad (CFE), and created a wholesale market run by the Centro Nacional de Control de Energía (CENACE). Three auctions in 2015–2017 contracted 7,451 MW of renewables, and the administration that took office in December 2018 cancelled the fourth. A constitutional reform of October 2024 and the Electricity Sector Law of March 2025 made CFE a "state public company" entitled to at least 54% of the power injected into the grid, under binding plans set by the energy ministry (SENER).</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>CFE:</strong> The state utility, now constitutionally defined as a public company rather than a state productive enterprise. It dominates generation, owns transmission and distribution as a legal monopoly, and supplies the large majority of retail customers.</li>
-      <li><strong>SENER:</strong> The energy ministry sets sector planning through PRODESEN, the national development programme for the electricity system, and since the 2025 secondary laws holds authorities previously distributed to independent regulators.</li>
-      <li><strong>Wholesale market (MEM):</strong> Day-ahead and real-time energy, ancillary services and a capacity market continue to clear. What has ended is the long-term auction mechanism that previously drove private renewable investment.</li>
-      <li><strong>Private generation:</strong> Legacy self-supply and independent power producer contracts remain in force and account for a significant share of industrial supply. New private projects proceed mainly through mixed vehicles in which the state holds a majority.</li>
-      <li><strong>Transmission:</strong> The national grid is legally a state monopoly. Expansion is funded from CFE and federal budgets, which is why the northern reinforcement programme and the Baja California link move at the pace of fiscal allocation rather than of demand.</li>
-      <li><strong>Cross-border links:</strong> Modest ties to Texas and California, plus links to Guatemala and Belize. Transfer capability is small relative to system size, so Mexico is effectively an electrical island while importing at scale the gas that runs it.</li>
-    </ul>
-
-    <div class="callout">
-      Mexico is the clearest case in the hemisphere of policy reversing direction within a decade. A reform that produced record-low renewable prices was replaced by a model in which the state plans and builds. The question is not whether that model can operate the system, which it does, but whether public balance sheet capacity can add generation and transmission fast enough for industrial load growing at the pace nearshoring implies.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Gas dependence is the defining exposure.</strong> Roughly 60% of generation from gas, and roughly 70% of that gas imported by pipeline from a single neighbour. Price and supply risk both sit outside Mexican policy control.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Capacity is the binding constraint on industry.</strong> Grid connection and reserve margin, not labour or logistics, increasingly determine where nearshoring investment can locate.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Renewables stalled, but not on cost.</strong> Mexico has among the best solar resource of any large economy and cleared auction prices near 20 dollars per MWh in 2017. The slowdown since is institutional.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Two grids, one country.</strong> Baja California's synchronisation with the United States rather than with Mexico is a standing anomaly and a live infrastructure question.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Regional integration is shallow.</strong> Interconnection with the United States, Guatemala and Belize is small relative to system size, so Mexico captures little of the diversity value that stronger ties would offer in either direction.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      SENER &mdash; PRODESEN &middot; CENACE &middot; CFE annual reports &middot; CRE historical statistics &middot; IEA &mdash; Mexico Energy Policy Review &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker. Capacity figures are approximate, and the institutional description reflects the secondary legislation in force in 2025.
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">128</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">357</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>SENER counts 90.5 GW at the end of 2024 plus 4.4 GW of distributed solar, against 125 GW in Ember's series. Most of the gap is oil-fired plant: 39.9 GW in Ember, 12.0 GW in SENER.</p>
+<ul>
+  <li>Gas (61.6% of 2025 generation): 35.7 GW of combined cycles at the end of 2024, many owned by independent power producers (PIEs) that sell to CFE. In 2024 Iberdrola sold 13 plants (8,539 MW) to a trust backed by the national infrastructure fund, Fonadin.</li>
+  <li>Oil (9.4%): CFE fuel-oil steam plants such as Tula and Tuxpan, and engine plants in Baja California Sur.</li>
+  <li>Hydro (8.1%): 12.6 GW; the largest plants are on the Grijalva river in Chiapas (Chicoasén, Malpaso, La Angostura).</li>
+  <li>Solar (7.4%) and wind (6.0%): wind farms cluster on the Isthmus of Tehuantepec in Oaxaca; solar includes the 4.4 GW of rooftop systems.</li>
+  <li>Coal (3.0%) and nuclear (2.8%): Petacalco, Río Escondido and Carbón II burn coal; Laguna Verde (1,608 MW) is licensed to 2050 and 2055.</li>
+  <li>Geothermal: 976 MW, the largest field being Cerro Prieto in Baja California, not shown separately by Ember.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (TWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>SENER puts 2024 gross consumption at 359.8 TWh, up 2.3%, and the peak at 55,528 MW. Medium and large businesses used 60.6% of final consumption and households 27.1%. The 2025–2039 plan (PLADESE) links recent growth to nearshoring, electrification and heatwaves, and assumes 2.5% a year to 2039. Losses were 12.3% of net consumption in 2024, and 468,150 people still had no electricity.</p>
+<div class="callout"><strong>Tariffs (2024):</strong> MXN 1.58/kWh on average for households and 2.14 for large industry. The federal government paid CFE MXN 84.8 billion for tariff subsidies in 2025, 12.5% of its revenue.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>CFE owns the grid, with 56,720 km of lines at 161–400 kV in 2024. The National Interconnected System (SIN) has seven control regions; Baja California is synchronised with the US Western Interconnection, and Baja California Sur and Mulegé are isolated. In June 2026 the President said a 300 MW line from Sonora had joined Baja California to the SIN for the first time.</p>
+<table>
+  <tr><th>Link</th><th>Type</th><th>Capacity and status</th></tr>
+  <tr><td><strong>Baja California–California (US)</strong></td><td>AC, synchronous (WECC Path 45)</td><td>800 MW to the US, 600 MW to Mexico (2021)</td></tr>
+  <tr><td><strong>Texas (ERCOT)</strong></td><td>Three DC or variable-frequency ties, four emergency links</td><td>400 MW in total (2021). The 540 MW Frontera plant in Texas is linked directly to the Mexican grid</td></tr>
+  <tr><td><strong>Tapachula–Los Brillantes (Guatemala)</strong></td><td>400 kV AC, 103 km</td><td>In service since 2010. Initial rating 200 MW to Guatemala, 70 MW back</td></tr>
+  <tr><td><strong>Xul-Ha–Belize</strong></td><td>115 kV AC, single line</td><td>CFE supplies up to 55 MW (2026)</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United States <span class="trade-badge">Gas and power</span></div>
+      <p class="trade-body">In 2024 Mexico imported 2,469 GWh and exported 2,818 GWh across all borders. Baja California took 71.9% of the imports and the Noreste region, facing Texas, 26.1%.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Guatemala <span class="trade-badge trade-badge-grey">Exports</span></div>
+      <p class="trade-body">The Oriental region, where the line to Guatemala starts, had 58.5% of Mexico's exports in 2024. An Inter-American Development Bank loan to the state utility INDE financed the Guatemalan section.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Belize <span class="trade-badge trade-badge-grey">Exports</span></div>
+      <p class="trade-body">The Peninsular region had 14.5% of exports, sold to Belize Electricity Limited (BEL). The Yucatán blackout of 26 September 2025 cut this supply, and in July 2026 BEL warned that CFE might curtail exports.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>CFE generates, owns the networks and is the sole supplier of basic service to households and small businesses. CENACE dispatches the system and runs the wholesale market (MEM), open since 2016. Under the 2025 law, private plants operate through mixed projects in which CFE holds at least 54%, long-term contracts selling all output to CFE, MEM sales or self-consumption; old permits stay valid until expiry but cannot be extended. The National Energy Commission (CNE), a SENER body, replaced the Energy Regulatory Commission (CRE) in March 2025 and sets network and basic-supply tariffs.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>SENER</strong></td><td>Energy policy, binding plans (PLADESE), calls for private projects</td><td>Federal ministry</td></tr>
+  <tr><td><strong>CNE</strong></td><td>Permits, network and basic-supply tariffs</td><td>Body of SENER (since March 2025)</td></tr>
+  <tr><td><strong>CENACE</strong></td><td>System operator, wholesale market, interconnection studies</td><td>Federal public agency</td></tr>
+  <tr><td><strong>CFE</strong></td><td>Generation, transmission, distribution, basic supply</td><td>State public company</td></tr>
+  <tr><td><strong>SHCP</strong></td><td>Finance ministry, pays tariff subsidies to CFE</td><td>Federal ministry</td></tr>
+  <tr><td><strong>Independent power producers (PIEs)</strong></td><td>Gas plants selling all output to CFE under long-term contracts</td><td>Private</td></tr>
+  <tr><td><strong>MIP trust</strong></td><td>13 former Iberdrola plants (8,539 MW), bought in 2024</td><td>Trust managed by Mexico Infrastructure Partners, backed by Fonadin</td></tr>
+  <tr><td><strong>Private generators</strong></td><td>MEM sales, self-supply, mixed projects with CFE. Cox bought Iberdrola's last 2.6 GW in 2026</td><td>Private</td></tr>
+  <tr><td><strong>Pemex, CENAGAS</strong></td><td>Fuel oil; national gas pipeline system; planned cogeneration with CFE</td><td>State</td></tr>
+  <tr><td><strong>BEL, INDE</strong></td><td>Buyers in Belize and Guatemala</td><td>National utilities</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Mexican electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, finance -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">SENER</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Policy · PLADESE plan</text>
+<rect x="215" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="295" y="34" text-anchor="middle" dominant-baseline="central">CNE</text>
+<text class="ns" x="295" y="54" text-anchor="middle" dominant-baseline="central">Regulator since 2025</text>
+<rect x="410" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="490" y="34" text-anchor="middle" dominant-baseline="central">SHCP</text>
+<text class="ns" x="490" y="54" text-anchor="middle" dominant-baseline="central">Finance · subsidies</text>
+
+<!-- mandate arrows (dashed) and subsidy (solid) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">binding plans</text>
+<line x1="295" y1="70" x2="295" y2="118" class="arrd"/>
+<text class="lbl" x="302" y="100">regulates</text>
+<path d="M530 70 L530 98 L620 98 L620 118" class="arr"/>
+<text class="lbl" x="537" y="90">subsidy, MXN 84.8 bn (2025)</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">CFE, PIEs, private</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">CENACE</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · wholesale</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">market (MEM)</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">CFE transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">161–400 kV: 56,720 km</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">CFE distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Basic supply</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">12.3% losses (2024)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">49 million users</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2024)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L188 226 M70 226 L70 238 M188 226 L188 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">CFE plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">at least 54%</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">of injections</text>
+<rect x="128" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="188" y="258" text-anchor="middle" dominant-baseline="central">PIEs, private</text>
+<text class="ns" x="188" y="274" text-anchor="middle" dominant-baseline="central">CFE contracts,</text>
+<text class="ns" x="188" y="290" text-anchor="middle" dominant-baseline="central">MEM, self-supply</text>
+
+<!-- ROW 3: gas supply -->
+<rect x="275" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="350" y="258" text-anchor="middle" dominant-baseline="central">US pipeline gas</text>
+<text class="ns" x="350" y="274" text-anchor="middle" dominant-baseline="central">6.6 Bcf/d (2025)</text>
+<text class="ns" x="350" y="290" text-anchor="middle" dominant-baseline="central">Fuel for 62% of output</text>
+<path d="M320 240 L320 215 L150 215 L150 192" class="arr"/>
+<text class="lbl" x="235" y="209" text-anchor="middle">fuel</text>
+
+<!-- ROW 3: neighbours -->
+<rect x="455" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="545" y="258" text-anchor="middle" dominant-baseline="central">US, Guatemala, Belize</text>
+<text class="ns" x="545" y="274" text-anchor="middle" dominant-baseline="central">2.5 TWh in, 2.8 TWh out</text>
+<text class="ns" x="545" y="290" text-anchor="middle" dominant-baseline="central">(2024)</text>
+<line x1="480" y1="240" x2="480" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="487" y="222">trade</text>
+
+<!-- ROW 3: distributed generation -->
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">4.4 GW (2024)</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">below 0.7 MW</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="349" y="349">Generation</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="439" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Mexican electricity sector. Users, losses, rooftop solar and trade from SENER (PLADESE 2025–2039), 2024; subsidy from CFE's 2025 results.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas imports from the United States</h3>
+<div class="chart-title">US natural gas pipeline exports to Mexico, 2015–2025 (Bcf/d)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. US natural gas pipeline exports to Mexico, annual average in billion cubic feet a day. Source: US EIA, U.S. Natural Gas Pipeline Exports to Mexico (2026).</p>
+<p>Mexico's gas use rose from 7.7 Bcf/d in 2019 to 8.6 Bcf/d in 2024, mostly in power plants, and US exports hit a monthly record of 7.5 Bcf/d in May 2025. The West and South Texas corridors carried 91% of 2024 flows, using 43% of the 14.8 Bcf/d of cross-border pipeline capacity. In February 2021 a winter storm froze the pipelines from Texas, and CFE reported power cuts for 4.7 million users in northern Mexico. CFE's 2025–2030 plan adds 3,425 MW of combined cycles.</p>
+
+<h3>4.2 Reserve margins, outages and investment</h3>
+<p>CENACE declared operating emergencies on 7, 8 and 17 May 2024, during a heatwave, when the operating reserve fell below 6%, and load was shed in at least 11 states. On 26 September 2025 a transmission fault blacked out Yucatán, Campeche and Quintana Roo, affecting 2.28 million users. PLADESE plans 28,004 MW of new generation in 2025–2030, 17,009 MW of it by the state, and 223 transmission projects costing MXN 191.75 billion. CFE's 2026 investment budget, MXN 61.1 billion, is 16.7% lower in real terms than in 2025.</p>
+
+<h3>4.3 Private investment under the 2025 law</h3>
+<p>In December 2025 SENER selected 20 private solar and wind projects (3,320 MW) from its first call under the new law. A mixed-investment call with CFE, launched in February 2026, awarded 7,411 MW of solar and wind and 1,850 MW of batteries in 37 projects due in 2028–2029, close to the 7,451 MW of the 2015–2017 auctions. Iberdrola left the market in April 2026, selling its last 2.6 GW to Cox for US$4 billion. CFE made a net profit of MXN 139.0 billion in 2025, after a loss of MXN 271.6 billion in 2024, mainly from exchange-rate gains.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas fuelled 61.6% of Mexico's electricity in 2025, and US pipelines supplied about three-quarters of the gas the country used in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Since the 2024 constitutional reform and the 2025 Electricity Sector Law, CFE is entitled to at least 54% of grid injections and SENER sets binding plans.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Private developers now enter through SENER calls and mixed projects with CFE, which selected 3,320 MW in 2025 and 7,411 MW in 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>CENACE shed load in May 2024 when reserves fell below 6%, and a transmission fault cut power to 2.28 million users on the Yucatán peninsula in September 2025.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Cross-border power trade is small, 2.5 TWh of imports and 2.8 TWh of exports in 2024, mostly between Baja California and California.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+SENER, Plan de Desarrollo del Sector Eléctrico 2025–2039, chapter 2: Diagnóstico del Sector Eléctrico (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; US Energy Information Administration, U.S. Natural Gas Pipeline Exports to Mexico (2026) &nbsp;·&nbsp; US Energy Information Administration, U.S. natural gas exports to Mexico reach new records (2025) &nbsp;·&nbsp; IMCO, CFE en la mira: resultados al cuarto trimestre de 2025 (2026) &nbsp;·&nbsp; IMCO, El sector eléctrico ante el nuevo panorama regulatorio 2025–2039 (2025) &nbsp;·&nbsp; Jones Day, Constitutional reform in Mexican electricity sector (2025) &nbsp;·&nbsp; Expansión, México refuerza su sistema eléctrico con el plan 2025-2030 (2025) &nbsp;·&nbsp; El Universal, Sener avala 20 proyectos energéticos privados por más de 3 mil 300 megawatts (2025) &nbsp;·&nbsp; Expansión, Proyectos de Sheinbaum igualan en renovables lo adjudicado en el sexenio de Peña (2026) &nbsp;·&nbsp; Iberdrola, Iberdrola closes the sale of 55% of its business in Mexico for 6.2 billion dollars (2024) &nbsp;·&nbsp; Rigzone, Iberdrola completes Mexico exit (2026) &nbsp;·&nbsp; McNeece, Irastorza and Martin (UC San Diego, Institute of the Americas), A Call for Deeper Integration Between the Electrical Systems of the United States and Mexico (2022) &nbsp;·&nbsp; Global Trade Review, Loan aids Guatemala-Mexico grid project (2003) &nbsp;·&nbsp; La Crónica de Hoy, Sheinbaum destaca avances de la interconexión eléctrica en Baja California (2026) &nbsp;·&nbsp; The San Pedro Sun, BEL warns of possible increase in power outages amid Mexico supply concerns (2026) &nbsp;·&nbsp; Expansión, ¿Por qué hay apagones de luz en México? (2024) &nbsp;·&nbsp; El Financiero, Qué provocó el apagón en la península de Yucatán (2025) &nbsp;·&nbsp; Excélsior, Cenace se declara en emergencia operativa; 4.7 millones de afectados: CFE (2021) &nbsp;·&nbsp; World Nuclear News, Mexican nuclear cleared to run into 2050s (2022)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Gas', 'Fuel oil and diesel', 'Hydropower', 'Solar', 'Wind', 'Coal', 'Nuclear', 'Geothermal'],
-    datasets: [{ data: [41000, 12000, 12600, 9500, 7400, 5400, 1600, 950], backgroundColor: ['#9A7040', '#7A7068', '#1E9AF5', '#FFD700', '#44DAEC', '#808890', '#C8A8F0', '#D4A820'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/MEX.json)
+const L1=['Gas','Oil & other fossil','Solar','Hydro','Wind','Coal','Nuclear','Bioenergy'];
+const C1=['#9A7040','#7A7068','#FFD700','#1E9AF5','#44DAEC','#808890','#C8A8F0','#52C860'];
+legend('leg1',['Gas','Oil &amp; other fossil','Solar','Hydro','Wind','Coal','Nuclear','Bioenergy'],C1);
+const D1=[47240,39930,12930,12840,7510,5380,1610,890];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Oil & other fossil','Hydro','Solar','Wind','Coal','Nuclear','Bioenergy'];
+const C2=['#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#808890','#C8A8F0','#52C860'];
+const D2=[219920,33580,28750,26340,21380,10880,10160,5960];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh shown in TWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const twh=a=>a.map(v=>v/1000);
+const series=[
+  ['Gas','#9A7040',[185550,192830,197700,215770,208410,209260,195730,203160,219240,221670,219920]],
+  ['Oil & other fossil','#7A7068',[31230,33520,38870,35700,34790,20620,31470,32630,35260,33810,33580]],
+  ['Coal','#808890',[33760,34450,30860,29030,32680,15300,7380,10380,13530,12390,10880]],
+  ['Nuclear','#C8A8F0',[11580,10570,10880,13550,11190,11180,11920,10850,12390,12310,10160]],
+  ['Hydro','#1E9AF5',[30890,30030,30880,32230,23600,26820,34720,35560,20610,23540,28750]],
+  ['Wind','#44DAEC',[8750,10380,10620,12440,16730,19700,21070,20530,20700,19750,21380]],
+  ['Solar','#FFD700',[200,250,1190,3210,9960,15840,20190,20340,23340,25720,26340]],
+  ['Bioenergy','#52C860',[8400,8320,8090,7360,7210,7010,6110,6700,6630,5990,5960]]
+];
+const dem=[309690,320610,329440,350540,345390,329740,327630,339880,350660,354870,356660];
+legend('leg3',['Gas','Oil &amp; other fossil','Coal','Nuclear','Hydro','Wind','Solar','Bioenergy','Demand'],[...series.map(s=>s[1]),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...series.map(s=>({label:s[0],data:twh(s[2]),backgroundColor:s[1],stack:'gen'})),
+  {label:'Demand',data:twh(dem),type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB',{maximumFractionDigits:1})} TWh`}}},scales:axes('TWh')}});
+
+// Fig. 5: EIA annual US pipeline exports to Mexico (MMcf), converted to Bcf/d
+const gy=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const bcfd=[2.89,3.76,4.19,4.63,5.11,5.44,5.90,5.69,6.14,6.40,6.64];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:gy,datasets:[{label:'Pipeline exports to Mexico',data:bcfd,backgroundColor:'#9A7040'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y.toFixed(2)} Bcf/d`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'Bcf/d',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

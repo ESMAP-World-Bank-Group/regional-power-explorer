@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haiti Electricity Sector — Briefing Note</title>
+<title>Haiti Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,23 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
-  .alert{background:#FFF3CD;border-left:4px solid #F0A500;padding:13px 17px;margin:14px 0;font-size:13px;color:#7A4F00;line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -41,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -54,108 +63,281 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Haiti</div>
-    <div class="doc-sub">~400 MW installed (nominal) · HFO + diesel ~85% of declining utility generation · ~35% access rate (nationwide) · EDH utility in collapse · Gang control of infrastructure 2022–2025 · Solar mini-grids (donor-funded) growing · ~12 million population · Western Hemisphere's most acute energy poverty crisis</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~400 MW</div><div class="kpi-lbl">Nominal installed capacity (much offline)</div></div>
-    <div class="kpi"><div class="kpi-val">~35%</div><div class="kpi-lbl">National electricity access rate (2024 est.)</div></div>
-    <div class="kpi"><div class="kpi-val">&lt;10%</div><div class="kpi-lbl">Rural electricity access rate</div></div>
-    <div class="kpi"><div class="kpi-val">Solar</div><div class="kpi-lbl">Primary delivery vector for new access</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Haitian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">480 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">860 GWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">53.9%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">~30 MW</div><div class="kpi-lbl">Effective capacity, draft roadmap (Jan 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <div class="alert">
-      <strong>Data note:</strong> Haiti's electricity data is severely incomplete and rapidly changing due to ongoing political and security crisis. Statistics below reflect best available estimates as of mid-2025. EDH operational capacity is significantly below nominal figures. Exercise caution in all quantitative references.
-    </div>
+<h2>1. Energy context</h2>
+<p>Haiti shares Hispaniola with the Dominican Republic and has no oil, gas or coal, so its power comes from imported fuel oil and diesel and from one large hydropower plant, Péligre. The state utility, Électricité d'Haïti (EDH), was one of the better-run utilities in Latin America in the 1970s and 1980s, but its plants and networks have run down since, and the 2010 earthquake damaged much of the capital's infrastructure. Real GDP fell for a seventh year in a row in FY2025, and armed groups controlled more than 80% of the capital region in late 2026. Prime Minister Alix Didier Fils-Aimé has held executive power since the Transitional Presidential Council's mandate ended on 7 February 2026.</p>
 
-    <h2>Sector Overview</h2>
-    <p>Haiti's electricity sector is in a state of acute, multi-dimensional crisis that defies conventional energy sector analysis. <strong>Électricité d'Haïti (EDH)</strong> — the state utility founded in 1971 — has seen its operational capacity collapse over 2022–2025 as gang violence made fuel deliveries, maintenance, and collections impossible in large parts of Port-au-Prince and regional cities. Generation from EDH plants (mostly HFO-fired turbines and diesel sets at Varreux and Cap-Haïtien) operates at a fraction of nominal capacity. The 2010 earthquake destroyed significant infrastructure; rebuilding has been repeatedly disrupted by political instability, the 2021 assassination of President Moïse, and gang takeover of major urban areas. The practical reality for most Haitians: <strong>electricity is primarily provided by individual diesel gensets, solar lanterns, and off-grid solar home systems</strong> — not by a functional grid. The formal electricity sector is a shell institution managing what remains of grid infrastructure.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity supply by source (2024 estimate)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>HFO / diesel (EDH grid, where functioning)</span>
-          <span><span class="lsq" style="background:#555"></span>Private diesel gensets (informal)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (mini-grids + SHS + lanterns)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Small hydro (Péligre + others)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~35%</div>
-            <div class="chart-center-lbl">access rate 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Estimates only. Source: WB Haiti energy access project data; IDB Haiti energy diagnostics; ESMAP 2024; SE4All Haiti</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>EDH: institutional collapse</strong>Électricité d'Haïti; state monopoly; ~500 employees (many unpaid); Varreux thermal plant (Port-au-Prince, ~230 MW nominal, heavily degraded); Cap-Haïtien thermal (northern Haiti); Péligre hydroelectric (54 MW, Artibonite River — Haiti's largest single power asset; intermittently operational). EDH billing collection rate: estimated &lt;20% in areas under gang influence. Fuel theft at Varreux forced repeated shutdowns 2023-2025. International donors (USAID, IDB) providing emergency fuel and maintenance — but delivery logistics compromised by gang roadblocks on key fuel routes.</div>
-        <div class="stat-item"><strong>Gang control: the electricity security crisis</strong>G9 and Viv Ansanm gang coalitions control Port-au-Prince's Cité Soleil, Martissant, and key road corridors to Varreux power plant. Gangs extract payments from fuel trucks, steal electrical cables from distribution lines, and have attacked EDH substations. Metropolitan Port-au-Prince — when receiving grid power — typically gets 4-8 hours/day during periods of relative stability; 0-2 hours during acute crises. Cap-Haïtien (north) and Jacmel (south coast) are relatively more stable. Security normalisation is a prerequisite for any electricity sector recovery.</div>
-        <div class="stat-item"><strong>Solar mini-grids: the humanitarian access pathway</strong>International donors (WB, IDB, USAID, AFD) and NGOs (EarthSpark International, ENDEV) are financing solar mini-grids and solar home systems (SHS) in areas where grid restoration is infeasible. EarthSpark's Les Anglais mini-grid (southern Haiti) serves 3,000+ households with 24/7 power — becoming a SIDS humanitarian energy model. SHS distribution: sub-$100 solar lanterns and portable solar kits reaching rural households with no formal electricity. The solar SHS market in Haiti operates largely outside formal energy policy framework, driven by NGO procurement and remittance-funded household purchases.</div>
-        <div class="stat-item"><strong>Péligre hydro: strategic but vulnerable</strong>Péligre dam and powerhouse (54 MW, Artibonite River, central Haiti); commissioned 1971; Haiti's only significant hydro asset; feeds Artibonite valley agricultural areas as well as Port-au-Prince via 138 kV line. Dam and powerhouse infrastructure aging; rehabilitation needed. Access road security compromised. Artibonite River water levels seasonal. Péligre can supply ~200-300 GWh/year in good conditions — disproportionately important given EDH thermal plant failures. Protecting and rehabilitating Péligre is the highest-value existing electricity asset available to Haiti.</div>
-        <div class="stat-item"><strong>Remittance economy and energy</strong>Haiti receives ~US$4B+/year in remittances (2023-24) — exceeding all other income sources combined. Remittance-receiving households disproportionately purchase private diesel gensets, solar lanterns, and solar home systems. The informal energy economy (private gensets, neighbours paying informal distributors, SHS) serves perhaps 20-25% of the population that the formal grid does not. Remittances are the de facto electricity financing mechanism for middle-income urban Haitians.</div>
-      </div>
-    </div>
-
-    <h2>Context: Compound Crisis and Energy Poverty</h2>
-    <p>Haiti's electricity crisis cannot be understood outside its compound political and humanitarian context:</p>
-    <ul>
-      <li><strong>2010 earthquake (magnitude 7.0):</strong> Killed ~220,000 people, destroyed Port-au-Prince's Varreux substation and distribution infrastructure; $8B in aid pledged but disbursement slow; EDH rebuilt with IDB/WB support over 2010-2015 — but to lower capacity than pre-earthquake.</li>
-      <li><strong>2021: President Moïse assassination + August earthquake:</strong> July 2021 assassination of President Jovenel Moïse triggered political vacuum; August 2021 southern earthquake (M7.2) destroyed Cap-Haïtien and Les Cayes distribution infrastructure. Compound shock overwhelmed EDH's institutional capacity.</li>
-      <li><strong>2022-2025: gang state:</strong> Gang federations (G9, Viv Ansanm) progressively took control of Port-au-Prince's key arteries and fuel logistics infrastructure. Prime Minister Henry resigned March 2024 under gang pressure; Presidential Transitional Council established with Kenya-led Multinational Security Support Mission deployed 2024-25 to restore state authority. As of mid-2025: security improving in Port-au-Prince corridor but significant gang-controlled areas remain.</li>
-      <li><strong>Electricity access by wealth quintile:</strong> Top 20% of Haitian households: ~70-80% grid access; Bottom 40%: &lt;5% grid access, primarily served by solar lanterns and community gensets. Haiti's electricity inequality is extreme even by SIDS standards.</li>
-    </ul>
-
-    <div class="callout">
-      Haiti's energy situation requires a different analytical framework than any other SIDS case. This is not a country facing a difficult energy transition — it is a country where the energy sector has effectively ceased to function as a state-provided service for most citizens. The relevant questions are not about RE targets or grid decarbonisation timelines, but about how energy access can be delivered in a context of state fragility: through solar mini-grids, solar home systems, community energy cooperatives, and remittance-financed informal energy markets. Haiti's energy recovery is inseparable from its political and security recovery.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Haiti's electricity challenge is fundamentally a state fragility problem, not an energy technology problem — and no amount of solar panel procurement, grid rehabilitation, or tariff reform will resolve the electricity crisis without a prior restoration of physical security that allows fuel delivery, infrastructure maintenance, and bill collection to function.</strong> Every electricity intervention in Haiti over the past decade has underperformed projections because the energy sector analysis was technically sound but the security and governance baseline was not achievable. Solar mini-grids in gang-controlled urban areas have been vandalized; distribution cables have been stolen; fuel trucks have been blocked. Security restoration is the pre-condition for every other energy investment — yet energy investments are often presented as contributing to security. The sequencing problem is real and acknowledged too rarely in energy access programming.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>EarthSpark International's Les Anglais mini-grid — 24/7 solar-powered community electricity in southern Haiti — is the most important SIDS energy access demonstration project of the past decade, because it proves that community-owned, solar-powered mini-grids can deliver universal electricity access in a fragile state context when designed with genuine community ownership and appropriate cost recovery mechanisms.</strong> Les Anglais (pop. ~12,000) receives round-the-clock solar electricity managed by a community energy cooperative. The key design elements: community equity stake, tiered pricing with cross-subsidy for poorest households, local technician training, smart metering for pre-payment. Operating since 2016; survived multiple political crises because the community has ownership and motivation to protect the system. This model is directly replicable across Haiti's 570+ rural communes.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The informal energy economy — private diesel gensets, neighbourhood distribution rings, solar home systems bought with remittances — serves more Haitians than the formal EDH grid and should be recognised, supported, and regulated rather than treated as a temporary gap to be eventually displaced by grid extension.</strong> Haiti's informal energy market has price discovery, customer service quality competition, and payment innovation (mobile money for SHS payments via Digicel/Natcom) that EDH's formal grid cannot match. Formalising the informal energy economy (quality standards for solar products, safety regulations for gensets, consumer protection for pay-as-you-go SHS) would improve outcomes for millions of Haitians faster than any grid rehabilitation programme.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Péligre hydroelectric dam (54 MW) is Haiti's most critical energy infrastructure asset — technically operational, geographically remote from urban gang violence, and capable of supplying 200-300 GWh/year of clean electricity — making its rehabilitation and protection the highest-return existing energy investment available to Haiti and to international donors.</strong> A $50-80M Péligre rehabilitation programme (turbine overhaul, transmission line protection, operations staff security) would restore 40-50 MW of firm clean hydro to Haiti's grid — equivalent to adding 200 MW of solar in terms of actual reliable supply. Péligre's remote Artibonite location provides more security than urban thermal plants. The dam was funded by the US in the 1970s and represents the one piece of large-scale energy infrastructure Haiti still has functional.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Haiti's ~2,000 kWh/m²/year solar irradiance — among the Western Hemisphere's highest — combined with falling solar home system costs means that universal basic electricity access (lighting, phone charging, small appliances) is achievable within 5-7 years through SHS deployment alone, independent of grid recovery, if a scaled national SHS programme is funded and implemented through community channels.</strong> A SHS delivering 50-100 Wp of solar panel, 50Ah battery, LED lights, and USB charging costs $80-150 landed in Haiti. At $100/unit × 3 million unserved households = $300M total — equivalent to two years of current international aid to Haiti's energy sector, deployed differently. A nationally coordinated SHS programme (WB, IDB, AFD, diaspora finance) with local assembly, quality certification, and mobile payment integration could achieve near-universal basic electricity access independent of EDH grid recovery — creating the energy foundation on which economic activity can eventually rebuild.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      World Bank — Haiti electricity access project documentation; WB fragile states energy data ·
-      IDB (Inter-American Development Bank) — Haiti energy sector diagnostic ·
-      ESMAP — Haiti energy poverty assessment 2024 ·
-      EarthSpark International — Les Anglais mini-grid project report ·
-      SE4All (Sustainable Energy for All) — Haiti energy profile ·
-      IRENA — Caribbean energy access data 2025 ·
-      UN OCHA — Haiti humanitarian situation reports 2024-2025 ·
-      EDH (Électricité d'Haïti) — limited institutional data available
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">480</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">860</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's 480 MW is nameplate capacity. The draft 2027–2032 roadmap posted by the regulator, ANARSE, in January 2026 puts effective capacity at about 30 MW against demand of 500–800 MW. Ember does not count private diesel generators or off-grid solar.</p>
+<ul>
+  <li>Oil (83% of capacity, 81% of generation in 2024): EDH plants at Varreux and Carrefour, regional diesel plants, and E-Power, a private 30 MW heavy fuel oil plant in Port-au-Prince running since 2011 under a 15-year contract with EDH.</li>
+  <li>Hydro (17% of capacity, 19% of generation): mostly Péligre (3 × 18 MW) on the Artibonite river, shut since June 2025.</li>
+  <li>Solar: none in Ember's data. A 13.4 MWp plant with a 12.38 MWh battery was under construction at Caracol in 2025, and in March 2025 IFC and IDB Invest arranged US$13.5 million for Solengy to install 10 MWp of solar and 20 MWh of storage.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source, 2015–2024; with no imports, demand equals generation. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Grid supply is limited by fuel and working plant rather than by demand. It fell in 2023 after the G9 gang coalition blockaded the Varreux fuel terminal from mid-September to early November 2022, and armed groups attacked four substations and the Varreux plant in March 2024. Access was 53.9% in 2024 (85.6% urban, 15.0% rural), a World Bank figure that counts off-grid solar; the draft roadmap puts reliable access below 30%.</p>
+<div class="callout"><strong>Tariffs (September 2023):</strong> EDH's first revision since April 2009 raised the residential rate from HTG 9.57 to 22.30/kWh and the industrial rate from 13.97 to 32.41. In 2018 its operating cost was 19.24 US cents/kWh, against an average price of 17.39 cents.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EDH runs the Port-au-Prince grid, fed from Péligre by a 115 kV line, and separate grids around regional towns. None is linked to the Dominican Republic.</p>
+<table>
+  <tr><th>Grid</th><th>Capacity</th><th>Main plants</th><th>Status (2025–2026)</th></tr>
+  <tr><td><strong>Port-au-Prince metropolitan</strong></td><td>Péligre 54 MW; E-Power 30 MW; EDH thermal</td><td>Péligre hydro; E-Power (HFO); EDH plants at Carrefour and Varreux</td><td>Péligre shut since June 2025; E-Power at 14–15 MW in August 2026; Carrefour plant seized May 2026</td></tr>
+  <tr><td><strong>Caracol and North-East</strong></td><td>10 MW thermal; 13.4 MWp solar with 12.38 MWh battery</td><td>Thermal plant (2012); solar on two sites of 9.4 and 4 MWp</td><td>Solar under construction since July 2024, for the industrial park and five communes</td></tr>
+  <tr><td><strong>Jacmel</strong></td><td>11.85 MW thermal; 0.5 MW hydro</td><td>Jacmel thermal plant; Gaillard hydro</td><td>8 MW available, 2.6 MW in use (June 2025); 4 MWp solar and 6 MWh battery tendered May 2025</td></tr>
+  <tr><td><strong>Mini-grids</strong></td><td>61–1,186 kWp per site</td><td>Solar with batteries, some with diesel backup</td><td>Eight concessions signed August 2024; sites in Fig. 5</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>n/a</td><td>No link to the Dominican Republic</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel imports <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Haiti imports all its oil products, mostly through the Varreux and Thor terminals in Port-au-Prince. Diesel deliveries averaged 8.56 million gallons a month in FY2024/25. The 2022 blockade of Varreux, which handles about 70% of oil imports, left plants and generators short of fuel for seven weeks.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel prices and subsidies <span class="trade-badge">Reform</span></div>
+      <p class="trade-body">The government sets pump prices. In April 2026, after the war in the Middle East raised import costs, it raised diesel by 37% and gasoline by 29%, and the IMF welcomed a decree for more predictable price setting. Treasury transfers to EDH were about US$250 million in 2021.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Dominican Republic <span class="trade-badge trade-badge-grey">No link</span></div>
+      <p class="trade-body">No line connects Haiti's grids to the Dominican Republic's, and the draft 2027–2032 roadmap does not mention one. It relies on solar, mini-grids and modular fuel-oil or gas plants of 50–100 MW.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EDH is state-owned and vertically integrated, and it is the single buyer for independent power producers (IPPs) such as E-Power. In October 2019 the government suspended payments to three IPPs, two of which stopped operating, and supply in Port-au-Prince fell by nearly half. A decree of 3 February 2016 created the regulator ANARSE under the Ministry of Public Works, Transport and Communications (MTPTC), whose Cellule Énergie leads energy policy. ANARSE has rules for grids below 2.5 MW, and eight mini-grid concessions were signed in August 2024. Budget transfers to EDH were just under 2% of GDP in the 2010s, and the draft roadmap puts losses above 50%.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MTPTC (Cellule Énergie)</strong></td><td>Energy policy, oversight of EDH</td><td>Government</td></tr>
+  <tr><td><strong>ANARSE</strong></td><td>Regulation, concessions, sector planning</td><td>Autonomous state body (2016 decree)</td></tr>
+  <tr><td><strong>MEF and UTE</strong></td><td>Transfers to EDH; UTE executes IDB and World Bank projects</td><td>Government</td></tr>
+  <tr><td><strong>EDH</strong></td><td>Generation, grid, distribution, single buyer</td><td>State-owned</td></tr>
+  <tr><td><strong>E-Power S.A.</strong></td><td>30 MW heavy fuel oil plant, PPA with EDH</td><td>Private, IFC-financed</td></tr>
+  <tr><td><strong>Mini-grid operators</strong></td><td>EarthSpark, Enèji Pwòp, SKDK, Pi Gran Enèji under ANARSE concessions</td><td>Private and non-profit</td></tr>
+  <tr><td><strong>Solengy</strong></td><td>Solar and storage sold as a service</td><td>Private</td></tr>
+  <tr><td><strong>Fuel importers</strong></td><td>Import and distribute oil products through Varreux and Thor</td><td>Private</td></tr>
+  <tr><td><strong>World Bank, IDB, USAID, KfW</strong></td><td>Grants for mini-grids, Caracol solar, Péligre</td><td>Development partners</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Haitian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: financiers, budget, regulator, ministry -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Donors</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">World Bank, IDB, USAID</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">MEF</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Budget · UTE projects</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ANARSE</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Regulator · concessions</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">MTPTC</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Public works ministry</text>
+
+<!-- mandate, money and ownership arrows (down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">fund plants</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arr"/>
+<text class="lbl" x="277" y="100">transfers</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">regulates</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">oversees EDH</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EDH plants, E-Power</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EDH single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · fuel purchases</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EDH grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">115 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EDH distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Metro and regional</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">53.9% access (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">15.0% rural</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M72 226 L296 226 M72 226 L72 238 M184 226 L184 238 M296 226 L296 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Péligre</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">54 MW hydro</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">shut June 2025</text>
+<rect x="132" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="184" y="258" text-anchor="middle" dominant-baseline="central">E-Power</text>
+<text class="ns" x="184" y="274" text-anchor="middle" dominant-baseline="central">30 MW HFO IPP</text>
+<text class="ns" x="184" y="290" text-anchor="middle" dominant-baseline="central">PPA with EDH</text>
+<rect x="244" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="296" y="258" text-anchor="middle" dominant-baseline="central">EDH thermal</text>
+<text class="ns" x="296" y="274" text-anchor="middle" dominant-baseline="central">Carrefour plants</text>
+<text class="ns" x="296" y="290" text-anchor="middle" dominant-baseline="central">seized May 2026</text>
+
+<!-- ROW 3: fuel, donor projects, off-grid -->
+<rect x="370" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="450" y="258" text-anchor="middle" dominant-baseline="central">Fuel importers</text>
+<text class="ns" x="450" y="274" text-anchor="middle" dominant-baseline="central">Varreux, Thor terminals</text>
+<text class="ns" x="450" y="290" text-anchor="middle" dominant-baseline="central">HFO and diesel</text>
+<line x1="370" y1="276" x2="351" y2="276" class="arr"/>
+<rect x="555" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="635" y="258" text-anchor="middle" dominant-baseline="central">UTE (MEF)</text>
+<text class="ns" x="635" y="274" text-anchor="middle" dominant-baseline="central">Donor-funded projects</text>
+<text class="ns" x="635" y="290" text-anchor="middle" dominant-baseline="central">Caracol, mini-grids</text>
+<line x1="715" y1="276" x2="738" y2="276" class="arrd"/>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Off-grid supply</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Mini-grids, solar firms,</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">own diesel generators</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate / funding</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Haitian electricity sector, 2026. EDH is one state company; its functions are shown as separate boxes. Sources: ANARSE (2026); KfW (2025); Le Nouvelliste (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Insecurity and the Port-au-Prince grid</h3>
+<p>Protests against armed groups in Mirebalais shut Péligre in May 2025 and again on 17 June 2025, when five pylons on its 115 kV line were sabotaged. On 28 May 2026 the Krisla gang occupied EDH's last working plant in Carrefour (5 MW). The capital then relied on E-Power's 25 MW, enough for about 10 of EDH's 45 circuits, and in August 2026 E-Power fell to 14–15 MW during engine maintenance. On 3 December 2026 Haitian police and coast guard, Salvadoran troops and a private security firm retook a power plant and the coast guard base in Carrefour.</p>
+
+<h3>4.2 Péligre hydropower plant</h3>
+<p>Péligre's three 18 MW units date from 1969–1975. KfW, the IDB and the OPEC Fund financed their rehabilitation from 2011 to 2022 for about EUR 87 million, but all three units ran together only in 2018, and KfW's 2025 evaluation rated the project moderately unsuccessful. Its power cost EDH less than the 15.3–19.9 US cents/kWh paid for oil-fired power in 2018. In January 2026 the government said replacement pylons were ready but would be moved only when security in Mirebalais improved.</p>
+
+<h3>4.3 Mini-grids and the draft roadmap</h3>
+<div class="chart-title">Solar mini-grid sites in preparation or under rehabilitation, 2025: PV capacity (kWp)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. PV capacity by site; the tooltip gives the households or connections planned. Source: ANARSE, Rapport annuel 2025 (2026).</p>
+<p>Donors fund most new supply outside the capital, through the Unité Technique d'Exécution (UTE) of the Ministry of Economy and Finance. The World Bank's Renewable Energy for All project, effective since 2018, received US$20 million of IDA additional financing in October 2024 for mini-grids, stand-alone solar, hospitals and solar with storage on at least two diesel grids. The IDB's US$38 million programme of 2019, co-financed by USAID, funds the Caracol plant and, with the World Bank, the PHARES mini-grids. The draft roadmap aims to raise access to at least 60% by 2032, with 250,000 new connections and US$0.5–1.0 billion of investment, at least 30% of it private.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Ember counts 480 MW and 860 GWh in 2024, 81% from oil, but effective capacity was about 30 MW in January 2026.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Péligre (54 MW), the only large hydropower plant, has been shut since June 2025 after its line was sabotaged.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>In 2026 the capital relied mainly on the private E-Power plant, while a gang held EDH's last working plant in Carrefour from May.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Haiti imports all its oil and raised diesel prices by 37% in April 2026 under an IMF-monitored programme.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Access was 53.9% in 2024 but 15.0% in rural areas, where donor-funded solar mini-grids are the main new supply.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; ANARSE, Rapport annuel 2025: Bâtir un système énergétique résilient, accessible et durable (2026) &nbsp;·&nbsp; ANARSE, Feuille de route pour la transformation du secteur de l'électricité en Haïti (2027–2032), résumé exécutif, draft (2026) &nbsp;·&nbsp; KfW Development Bank, Ex-post evaluation: Rehabilitation of the Péligre hydroelectric power plant, Haiti (2025) &nbsp;·&nbsp; World Bank, World Bank to support sustainable energy access in Haiti (2024) &nbsp;·&nbsp; Inter-American Development Bank, Improving Access to Electricity in Haiti, HA-L1140 project page (2019) &nbsp;·&nbsp; IFC, IFC and IDB Invest partner to expand solar energy solutions in Haiti (2025) &nbsp;·&nbsp; IFC, E-Power S.A. project disclosure (2009) &nbsp;·&nbsp; International Trade Administration, Haiti Country Commercial Guide: Energy (2024) &nbsp;·&nbsp; IMF, IMF and Haiti conclude virtual mission on the third review of the Staff-Monitored Program (2026) &nbsp;·&nbsp; IMF, IMF management approves the third review and extends the Staff-Monitored Program with Haiti (2026) &nbsp;·&nbsp; Le Nouvelliste, Seven months on, Péligre's return to operation still not a leadership priority (2026) &nbsp;·&nbsp; Le Nouvelliste, Péligre restart hinges on improved security in Mirebalais (2026) &nbsp;·&nbsp; Le Nouvelliste, Krisla's gang seizes control of Carrefour power plant and issues demands (2026) &nbsp;·&nbsp; HaitiLibre (via CHIP), Krisla takes control of EDH Power Plant #2 (2026) &nbsp;·&nbsp; Le Nouvelliste, EDH cites reduced E-Power production as the cause of ongoing blackouts (2026) &nbsp;·&nbsp; Al Jazeera, Salvadoran troops in Haiti seize critical infrastructure from gangs (2026) &nbsp;·&nbsp; Al Jazeera, Haiti's transitional council hands power to US-backed PM (2026) &nbsp;·&nbsp; Reuters (via The Star), Haiti police end gang blockade at fuel terminal (2022) &nbsp;·&nbsp; NBC News, Parts of Haiti left in darkness as armed groups attack power stations (2024) &nbsp;·&nbsp; AP (via PBS NewsHour), Surging oil prices spark protest in Haiti as workers demand salary increases (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['HFO / diesel (EDH grid)', 'Private diesel gensets (informal)', 'Solar (mini-grids + SHS)', 'Small hydro (Péligre)'],
-    datasets: [{ data: [30, 45, 17, 8], backgroundColor: ['#8B4513','#555','#FFD700','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/HTI.json)
+legend('leg1',['Oil &amp; other fossil','Hydro'],['#7A7068','#1E9AF5']);
+const L1=['Oil & other fossil','Hydro'];
+const C1=['#7A7068','#1E9AF5'];
+const D1=[400,80];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[700,160];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, 2015-2024, GWh (demand equals generation)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[950,1010,930,850,890,880,900,820,660,700];
+const hydro=[80,70,130,190,170,140,130,190,190,160];
+legend('leg3',['Oil &amp; other fossil','Hydro'],['#7A7068','#1E9AF5']);
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 5: mini-grid sites, PV kWp and households or connections planned (ANARSE, Rapport annuel 2025)
+const sites=['Anse d\'Hainault','Dondon','Dame-Marie','Carice','Beaumont','Génipailler','Chambellan','Marfranc','La Cahouane'];
+const kwp=[1186,785,707,400,398,393,193,84,61];
+const hh=[2228,2500,1444,1587,1019,1393,511,233,263];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:sites,datasets:[{label:'PV capacity',data:kwp,backgroundColor:'#FFD700',borderColor:'#B7950B',borderWidth:1}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString('en-GB')} kWp, ${hh[c.dataIndex].toLocaleString('en-GB')} households or connections`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'kWp',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

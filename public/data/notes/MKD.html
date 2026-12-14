@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>North Macedonia Electricity Sector — Briefing Note</title>
+<title>North Macedonia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -69,260 +64,309 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">North Macedonia</div>
-    <div class="doc-sub">EU accession candidate · Net electricity importer · REK Bitola lignite phase-out · EVN Austrian distribution</div>
-  </div>
-
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~2 100 MW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">6 129 GWh</div><div class="kpi-lbl">Generation 2024 (~89% of needs)</div></div>
-    <div class="kpi"><div class="kpi-val">~58%</div><div class="kpi-lbl">Coal share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">Net importer</div><div class="kpi-lbl">Structurally import-dependent</div></div>
-  </div>
-
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div class="body">
-
-    <h2>Generation Mix (2024)</h2>
-    <p>North Macedonia is a structurally import-dependent country — domestic generation covered approximately 89% of electricity needs in 2024 (6,129 GWh produced vs. ~6,900 GWh consumed). Coal accounted for roughly 58% of domestic generation, drawn from two ageing lignite plants; hydro provided ~25%; a gas-fired combined heat and power (CHP) plant in Skopje about 13%; and wind/solar the remainder. The grid depends on imports from Serbia, Bulgaria, and Greece to cover the structural deficit.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#808890"></span>Coal (lignite)</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas CHP</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~2 100 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ESM, MEPSO, Energy Community IR 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>REK Bitola: ~670 MW lignite</strong>Three units on the Bitola basin; provides baseload but is ageing and outdated; government has announced gradual closure plan but no binding timeline</div>
-        <div class="stat-item"><strong>REK Oslomej: ~125 MW lignite</strong>Smaller plant; older; periodically operated at reduced capacity</div>
-        <div class="stat-item"><strong>Hydro: ~695 MW</strong>Multiple ESM-owned run-of-river and storage plants; largest is Špilje (82 MW) on the Black Drin; good resource in western highlands</div>
-        <div class="stat-item"><strong>Skopje CHP: ~287 MW gas</strong>Combined heat and power plant serving Skopje district heating; gas-fired; provides baseload flexibility but exposed to gas price volatility</div>
-        <div class="stat-item"><strong>Wind: ~100 MW; Solar: ~200 MW</strong>Three wind farms operational; solar growing rapidly; most of the ~330 MW RE pipeline is solar and wind</div>
-      </div>
-    </div>
-
-    <h3>Key generation assets</h3>
-    <table>
-      <thead>
-        <tr><th>Asset</th><th>Type</th><th>Capacity (MW)</th><th>Owner</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>REK Bitola (3 units)</strong></td><td>Lignite</td><td>~670</td><td>ESM (state)</td></tr>
-        <tr><td><strong>REK Oslomej</strong></td><td>Lignite</td><td>~125</td><td>ESM (state)</td></tr>
-        <tr><td><strong>TE-TO Skopje</strong></td><td>Gas CHP</td><td>~287</td><td>EVN / private JV</td></tr>
-        <tr><td><strong>Špilje HPP</strong></td><td>Hydro (storage)</td><td>82</td><td>ESM (state)</td></tr>
-        <tr><td><strong>Kozjak HPP</strong></td><td>Hydro (storage)</td><td>112</td><td>ESM (state)</td></tr>
-        <tr><td><strong>Bogdanci Wind Farm</strong></td><td>Wind</td><td>36</td><td>EVN (Austrian)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Market Structure &amp; Key Actors</h2>
-    <p>North Macedonia has a partially liberalised power sector with the key distinction of Austrian utility EVN operating the distribution network and Bogdanci wind farm — giving foreign capital an established presence in the system.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> ERC (Energy Regulatory Commission) — sets tariffs, licences generators and distributors; oversees Energy Community compliance obligations.</li>
-      <li><strong>ESM (Elektrani na Severna Makedonija):</strong> State-owned generator; operates REK Bitola, REK Oslomej, and most hydropower plants (~1,400 MW combined); also the dominant wholesale supplier.</li>
-      <li><strong>MEPSO:</strong> Macedonian Energy Transmission System Operator — state-owned TSO; manages 110/220/400 kV grid and cross-border connections; ENTSO-E observer member.</li>
-      <li><strong>EVN Macedonia:</strong> Austrian utility EVN's Macedonian subsidiary; operates the distribution network (serving ~900,000 customers) and owns Bogdanci wind farm and the TE-TO Skopje CHP plant; present since 2006 concession award.</li>
-      <li><strong>Market liberalisation:</strong> Eligible large consumers can switch supplier; wholesale bilateral market exists; North Macedonia participates in the regional SEEPEX day-ahead platform.</li>
-    </ul>
-
-    <div class="callout">
-      North Macedonia's structural electricity import dependency — covering 10–15% of consumption from neighbours — creates exposure to regional price spikes and supply disruptions. This dependency will worsen as REK Bitola closes unless sufficient RE and interconnector capacity is developed first. The Coal Transition Investment Plan (CIF-ACT) funding approved in 2024 is a positive signal but needs to translate into projects quickly.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-        <rect x="0" y="0" width="760" height="280" fill="#F4F5F7" rx="8"/>
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600">REGULATION</text>
-        <text x="12" y="82" font-size="9.5" fill="#8A94A6" font-weight="600">TRANSMISSION</text>
-        <text x="12" y="152" font-size="9.5" fill="#8A94A6" font-weight="600">GENERATION</text>
-        <text x="12" y="232" font-size="9.5" fill="#8A94A6" font-weight="600">DISTRIBUTION / RETAIL</text>
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="95" x2="760" y2="95" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="175" x2="760" y2="175" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="250" x2="760" y2="250" stroke="#E2E6EA" stroke-width="1"/>
-
-        <rect x="300" y="42" width="160" height="38" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="57" text-anchor="middle" fill="white" font-weight="600" font-size="12">ERC</text>
-        <text x="380" y="72" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy Regulatory Commission</text>
-
-        <rect x="300" y="103" width="160" height="38" rx="5" fill="#2E75B6"/>
-        <text x="380" y="118" text-anchor="middle" fill="white" font-weight="600" font-size="12">MEPSO</text>
-        <text x="380" y="133" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO (ENTSO-E observer)</text>
-
-        <!-- ESM coal -->
-        <rect x="50" y="183" width="185" height="60" rx="5" fill="#808890" opacity="0.85"/>
-        <text x="142" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">ESM — Coal</text>
-        <text x="142" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">REK Bitola (~670 MW) + REK Oslomej (~125 MW)</text>
-        <text x="142" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">State-owned; phase-out planned</text>
-
-        <!-- ESM hydro -->
-        <rect x="250" y="183" width="175" height="60" rx="5" fill="#1E9AF5" opacity="0.85"/>
-        <text x="337" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">ESM — Hydro</text>
-        <text x="337" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">~695 MW; Špilje, Kozjak + others</text>
-        <text x="337" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">State-owned</text>
-
-        <!-- EVN -->
-        <rect x="440" y="183" width="185" height="60" rx="5" fill="#9A7040" opacity="0.75"/>
-        <text x="532" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">EVN Macedonia</text>
-        <text x="532" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">TE-TO CHP 287 MW · Bogdanci Wind 36 MW</text>
-        <text x="532" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">Austrian (EVN); DSO ~900k customers</text>
-
-        <!-- Distribution -->
-        <rect x="180" y="258" width="400" height="16" rx="3" fill="#1B3A5C" opacity="0.8"/>
-        <text x="380" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">EVN Macedonia — Distribution (~900k customers; Austrian concession since 2006)</text>
-
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/></marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#808890"/></marker>
-        </defs>
-        <line x1="380" y1="80" x2="380" y2="102" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <line x1="142" y1="183" x2="320" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="337" y1="183" x2="360" y2="141" stroke="#1E9AF5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="532" y1="183" x2="420" y2="141" stroke="#9A7040" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-      </svg>
-    </div>
-    <p class="fig-caption">ESM dominates public generation; EVN (Austrian) holds distribution concession and some generation.</p>
-
-    <!-- REK BITOLA -->
-    <h2>REK Bitola — The Coal Phase-Out Challenge</h2>
-    <p>REK Bitola is North Macedonia's dominant generation asset and its most difficult energy challenge. The three-unit lignite plant — located near the Bitola coalfield in southwest Macedonia — produces roughly 58% of domestic electricity despite ageing equipment and repeated Energy Community enforcement proceedings for exceeding emission limits.</p>
-
-    <ul>
-      <li><strong>Technical condition:</strong> The plant's boilers were partially refurbished in 2017, but its core equipment remains outdated. Unit availability is chronically below design capacity; forced outages are frequent.</li>
-      <li><strong>Closure plan:</strong> The government has announced a gradual phase-out of REK Bitola, but no binding unit-by-unit closure dates have been legally enacted as of 2026.</li>
-      <li><strong>Employment impact:</strong> The Bitola complex — plant and associated lignite mines — employs several thousand workers in a region with limited economic alternatives. Just transition planning under the CIF-ACT framework is ongoing but early-stage.</li>
-      <li><strong>CIF-ACT Investment Plan:</strong> The Climate Investment Funds' Accelerating Coal Transition (CIF-ACT) investment plan for North Macedonia, approved in 2024, provides concessional financing for RE, grid modernisation, and economic diversification in the Bitola region.</li>
-    </ul>
-
-    <div class="callout">
-      If REK Bitola's ~670 MW of coal capacity is closed without adequate replacement, North Macedonia's structural import deficit would deepen from ~10% to potentially 40–50% of consumption. The window to build replacement RE and upgrade interconnectors before closure is narrow — and the CIF-ACT programme needs to move from investment plans to commissioned projects rapidly.
-    </div>
-
-    <!-- RENEWABLES + INTERCONNECTIONS -->
-    <h2>Renewables &amp; Interconnections</h2>
-    <p>North Macedonia has meaningful solar and wind potential in its southern lowlands and eastern plateaus. RE deployment is accelerating from a low base, supported by competitive auctions introduced under Energy Community obligations. The grid connects to four neighbours, all in the ENTSO-E Continental Europe synchronous area.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">RE capacity growth (MW)</div>
-        <canvas id="reGrowthChart" height="190"></canvas>
-        <p class="fig-caption">Source: ERC, Energy Community IR 2024; estimates for 2025–26</p>
-      </div>
-      <div class="stat-note" style="padding-left:10px">
-        <div class="stat-item"><strong>Bulgaria</strong>Primary import source; Kitka interconnection; ENTSO-E synchronous; Bulgaria is a structural exporter to North Macedonia</div>
-        <div class="stat-item"><strong>Serbia</strong>Northern interconnection; secondary import route; transit flows; ENTSO-E synchronous</div>
-        <div class="stat-item"><strong>Greece</strong>Southern interconnection; ENTSO-E; access to Mediterranean market; electricity flows vary by season</div>
-        <div class="stat-item"><strong>Kosovo</strong>Eastern connection; Kosovo also net importer; trade volumes smaller; ENTSO-E synchronous</div>
-        <div class="stat-item"><strong>Albania</strong>Western connection; bidirectional; smaller volumes</div>
-      </div>
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>North Macedonia's structural electricity import dependency is its most acute energy security problem.</strong> Covering 10–15% of consumption from neighbours is manageable today; if REK Bitola closes without replacement, that dependency could triple. The sequencing of coal closure and RE buildout will determine whether the transition is manageable or destabilising.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>REK Bitola's closure is necessary but the plan is vague.</strong> Energy Community obligations, emission standards, and EU accession pressure all point toward closure in the late 2020s or early 2030s. But without a credible unit-by-unit retirement schedule with parallel RE commissioning and interconnection upgrades, the headline commitment is not yet an operational plan.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>EVN's 20-year presence makes it the most operationally capable actor in the sector.</strong> As DSO, CHP operator, and wind farm developer, EVN has built institutional knowledge and capital discipline that state operators lack. Any large RE project or grid modernisation programme would benefit from EVN's participation — or at minimum, from applying the operational standards it has demonstrated.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>CIF-ACT funding is a real opportunity — but implementation speed is everything.</strong> The 2024 Accelerating Coal Transition Investment Plan provides concessional finance for RE and just transition in the Bitola region. If projects can be structured and permits issued quickly, this funding can bridge the gap between coal closure and RE commissioning. If it moves at the pace typical of regional energy planning, the supply gap will arrive before the replacement does.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>North Macedonia's grid position makes interconnection upgrades essential for RE integration.</strong> Surrounded by five neighbours, MEPSO can leverage multiple import routes for security of supply and multiple export routes if RE surpluses develop. But current NTC capacity on several borders is constrained; investment in cross-border lines is a prerequisite for both import security and future export potential.</div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ESM (Elektrani na Severna Makedonija) — generation data ·
-      MEPSO — transmission system and interconnection data ·
-      ERC (Energy Regulatory Commission of North Macedonia) — tariff decisions ·
-      Energy Community Secretariat — North Macedonia Annual Implementation Report 2024 ·
-      CIF — Accelerating Coal Transition Investment Plan for North Macedonia, 2024 ·
-      Bankwatch — Energy sector in North Macedonia ·
-      Enerdata — North Macedonia Energy Market ·
-      Low Carbon Power — North Macedonia Electricity Generation Mix 2024/2025 ·
-      Balkan Green Energy News — North Macedonia coverage ·
-      U.S. Commercial Service — North Macedonia Energy Guide
-    </div>
-
-  </div>
-
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The North Macedonian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.1 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">963 MW</div><div class="kpi-lbl">Solar capacity, ERC (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">46%</div><div class="kpi-lbl">Renewables share of generation, ERC (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">11%</div><div class="kpi-lbl">Net imports, share of consumption (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="body">
+
+<h2>1. Energy context</h2>
+<p>North Macedonia is a landlocked country of 1.8 million people (2021 census), an EU candidate and a member of the Energy Community since 2006. Its only domestic fuel is lignite, burnt in state-owned plants at Bitola and Oslomej built in the 1980s; gas and oil are imported. Lignite output has fallen with breakdowns, poorer coal and the exhaustion of the Oslomej mine, and net imports met 33% of gross consumption in 2021. Since 2022 private investors have added about 900 MW of solar. The 2022 National Energy and Climate Plan (NECP) set 2027 for the end of coal power; the draft update of September 2025 gives no date.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.1</div><div class="chart-center-lbl">GW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.1</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The regulator, ERC, reports 6,123 GWh of domestic production in 2025, about 1 TWh less than Ember, mainly because Ember puts solar output at 2.2 TWh against ERC's 1.2 TWh. The shares below are ERC's for 2025.</p>
+<ul>
+  <li>Lignite and fuel oil (35.4%): ESM's five thermal units total 1,034 MW. REK Bitola produced 2,164 GWh in 2024 and Oslomej 192 GWh, on bought-in coal. The oil-fired Negotino plant last ran in April 2023.</li>
+  <li>Hydro (21.6%): ESM's eight large plants (557 MW), the largest at Vrutok and Tikveš, and 116 small plants (104 MW).</li>
+  <li>Solar (19.3%): 962.6 MW, almost all private, including plants of 50–70 MW on former mine land at Oslomej.</li>
+  <li>Gas (18.2%): mainly TE-TO Skopje, a private 227 MW combined heat and power plant.</li>
+  <li>Wind: ESM's Bogdanci park (36.8 MW) and private parks. Two parks added 64 MW in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. ERC reports 6,129 GWh of production in 2024 and 6,123 GWh in 2025.</p>
+<p>ERC puts gross consumption at 6,889 GWh in 2024, including 993 GWh of network losses. The universal supplier EVN Home sold 3,455 GWh, 89% of it to households; open-market customers took 1,976 GWh and customers on the transmission grid 465 GWh. World Bank data put access to electricity at 100% in 2024.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> Eurostat puts household prices at 11.6 euro cents/kWh in the first half of 2026, less than half the EU average. Universal-supply prices rose by 2.28% for 85% of households in January 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>MEPSO's 400 kV ring links the north, where most consumers are, with the south, where the large plants are. ERC reports that in 2023 and 2024 solar plants on distribution grids caused voltage surges in some regions.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Notes</th></tr>
+  <tr><td><strong>Bitola 2–Meliti (Greece)</strong></td><td>400 kV, in service</td><td>Southern corridor, main export route</td></tr>
+  <tr><td><strong>Dubrovo–Thessaloniki (Greece)</strong></td><td>400 kV, in service</td><td>Second line to Greece</td></tr>
+  <tr><td><strong>Štip–Chervena Mogila (Bulgaria)</strong></td><td>400 kV, in service</td><td>Main import route in 2021–2023</td></tr>
+  <tr><td><strong>Štip–Vranje 4 (Serbia)</strong></td><td>400 kV, in service</td><td>Northern corridor</td></tr>
+  <tr><td><strong>Skopje 5–Ferizaj 2 (Kosovo)</strong></td><td>400 kV, in service</td><td>Not in the explorer's ENTSO-E series</td></tr>
+  <tr><td><strong>Bitola 2–Ohrid–Elbasan (Albania)</strong></td><td>400 kV, under construction since April 2026</td><td>New Ohrid substation. EBRD loan EUR 37 million, EU grant EUR 12 million</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical flows by border, 2015–2024 (GWh; imports above zero, exports below)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Physical flows on the borders with Greece, Bulgaria and Serbia, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. The data have no series for the line to Kosovo.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Greece <span class="trade-badge">Main export route</span></div>
+      <p class="trade-body">Two 400 kV lines carried 1,817 GWh to Greece in 2024 and 1,094 GWh back, part of it power in transit from the north. Power sold into the EU has been covered by the EU Carbon Border Adjustment Mechanism (CBAM) since January 2026, and market coupling is one condition for an exemption. The energy minister gave late 2026 or early 2027 as the target for coupling with Greece and the EU.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Bulgaria, Serbia and Kosovo <span class="trade-badge trade-badge-grey">Import routes</span></div>
+      <p class="trade-body">Flows from Bulgaria fell from 2,438 GWh in 2022 to 1,002 GWh in 2024. ERC counts net imports of 760 GWh in 2024, against 2,621 GWh in 2021. The ENTSO-E data shown here have no series for the Kosovo line and show a small net export for 2024.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Albania <span class="trade-badge trade-badge-grey">Under construction</span></div>
+      <p class="trade-body">Albania is the only neighbour without a line. MEPSO began building its section of the Bitola–Elbasan line on 2 April 2026, with a EUR 37 million EBRD loan and a EUR 12 million EU grant.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation, transmission, distribution and supply are run by separate companies. State-owned ESM produced 58% of electricity in 2024 and supplies the universal supplier at a price approved by the government. MEPSO, the state transmission system operator, was certified as ownership-unbundled in 2019. Elektrodistribucija, part of EVN Macedonia, covers about 98% of the territory, and EVN Home serves households and small customers who do not choose a supplier; the open market, with 21 active suppliers, covered 49.9% of gross consumption in 2024. The market operator MEMO has run a day-ahead market since May 2023 (1,370 GWh traded in 2025) and an intraday market since May 2026.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy, Mining and Mineral Resources</strong></td><td>Energy policy, NECP, just transition plan, renewable auctions</td><td>Government</td></tr>
+  <tr><td><strong>ERC</strong></td><td>Licences, network tariffs, universal-supply prices</td><td>Independent regulator</td></tr>
+  <tr><td><strong>ESM</strong></td><td>Largest generator: 1,689 MW and 58% of output in 2024 (Bitola, Oslomej, Negotino, large hydro, Bogdanci). Supplies regulated households</td><td>State, 100%</td></tr>
+  <tr><td><strong>TE-TO Skopje</strong></td><td>227 MW gas CHP, 20% of output in 2024</td><td>Private</td></tr>
+  <tr><td><strong>EVN Macedonia</strong></td><td>Owns Elektrodistribucija (924,519 connection points in 2024), EVN Home (universal supplier) and 77 MW of small hydro and solar</td><td>EVN AG (Austria) 90%</td></tr>
+  <tr><td><strong>MEPSO</strong></td><td>Transmission, dispatch, cross-border capacity</td><td>State</td></tr>
+  <tr><td><strong>MEMO</strong></td><td>Market operator: day-ahead and intraday markets</td><td>State</td></tr>
+  <tr><td><strong>Private IPPs</strong></td><td>Most solar and wind, including Renalfa and Fortis Energy at Oslomej</td><td>Private</td></tr>
+  <tr><td><strong>NOMAGAS</strong></td><td>Gas transmission, interconnector with Greece</td><td>State</td></tr>
+  <tr><td><strong>EBRD, KfW, World Bank, CIF</strong></td><td>Loans and grants for solar, grid and coal transition</td><td>Development finance</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>North Macedonian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, rules, state owner -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Mining · policy · NECP</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">ERC</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="390" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="475" y="54" text-anchor="middle" dominant-baseline="central">EU rules · coupling</text>
+<rect x="585" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="670" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="670" y="54" text-anchor="middle" dominant-baseline="central">Owns ESM, MEPSO, MEMO</text>
+<line x1="390" y1="44" x2="367" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">policy · auctions</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">regulates</text>
+<path d="M640 70 L640 96 L445 96 L445 118" class="arrd"/>
+<text class="lbl" x="542" y="90" text-anchor="middle">owns</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ESM, TE-TO, IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Power market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">MEMO · bilateral</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">MEPSO</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 400/110 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="160" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="625" y="145" text-anchor="middle" dominant-baseline="central">Elektrodistribucija</text>
+<text class="ns" x="625" y="163" text-anchor="middle" dominant-baseline="central">DSO · 98% of territory</text>
+<line x1="705" y1="155" x2="728" y2="155" class="arr"/>
+<rect x="730" y="120" width="170" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="815" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="815" y="163" text-anchor="middle" dominant-baseline="central">EVN Home + 21 suppliers</text>
+<text class="ns" x="815" y="178" text-anchor="middle" dominant-baseline="central">0.92 million connections</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M75 226 L305 226 M75 226 L75 238 M190 226 L190 238 M305 226 L305 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">ESM</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">Bitola, Oslomej,</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">large hydro</text>
+<rect x="140" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="190" y="258" text-anchor="middle" dominant-baseline="central">TE-TO Skopje</text>
+<text class="ns" x="190" y="274" text-anchor="middle" dominant-baseline="central">227 MW gas</text>
+<text class="ns" x="190" y="290" text-anchor="middle" dominant-baseline="central">CHP</text>
+<rect x="250" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="305" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="305" y="274" text-anchor="middle" dominant-baseline="central">963 MW solar</text>
+<text class="ns" x="305" y="290" text-anchor="middle" dominant-baseline="central">Renalfa, Fortis</text>
+
+<!-- ROW 3: neighbours and EVN -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Neighbours</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Greece, Bulgaria,</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">Serbia, Kosovo</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="222">trade</text>
+<rect x="545" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="625" y="258" text-anchor="middle" dominant-baseline="central">EVN Macedonia</text>
+<text class="ns" x="625" y="274" text-anchor="middle" dominant-baseline="central">EVN AG (Austria) 90%</text>
+<text class="ns" x="625" y="290" text-anchor="middle" dominant-baseline="central">owns DSO, EVN Home</text>
+<line x1="625" y1="240" x2="625" y2="192" class="arrd"/>
+<path d="M690 240 L690 215 L790 215 L790 192" class="arrd"/>
+<text class="lbl" x="740" y="209" text-anchor="middle">owns</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the North Macedonian electricity sector. ESM supplies the universal supplier EVN Home at a government-approved price (EUR 62/MWh in 2025). Solar capacity from ERC, end of 2025.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Coal exit date</h3>
+<p>The 2022 NECP planned to close the lignite plants by 2027. A Just Transition Roadmap followed in June 2023, and the Climate Investment Funds earmarked USD 85 million of concessional loans for the coal regions. The draft NECP of September 2025 sets no closure date, and in 2025 the environment ministry approved the impact assessment for a new lignite mine at Živojno. In June 2026 ESM signed a USD 2.4 million World Bank grant to prepare a cogeneration plant at REK Bitola, estimated at EUR 200 million. The 68 km Gevgelija–Negotino section of the gas interconnector with Greece, under construction since July 2025, is due in 2027.</p>
+
+<h3>4.2 Solar, storage and Čebren</h3>
+<p>Renewable additions were 151 MW in 2022, 365 MW in 2023, 351 MW in 2024 and 179 MW in 2025, mostly solar, and 1,262 of the 1,494 renewable plants at the end of 2024 sold without support. At Oslomej, Renalfa's solar plant, built in partnership with ESM, opened a 50 MW/200 MWh battery in December 2026. In December 2025 the EBRD and KfW agreed EUR 87 million of loans to ESM for the 134 MWdc Bitola 3 solar plant on an exhausted mine. The last tender for the Čebren pumped-storage plant (333–458 MW studied) failed in early 2024; in June 2026 the prime minister said the state was close to building it alone, at EUR 1.5 billion including interest.</p>
+
+<h3>4.3 Regulated supply and market coupling</h3>
+<p>ESM sold power for regulated households at EUR 62/MWh in 2025, against a market price of about EUR 100/MWh, and offered EUR 65/MWh for 2026. It mixes imported coal with domestic lignite, which has raised its costs. In December 2025 the ERC president argued that ESM should buy solar power when market prices fall below its own costs. In July 2026 North Macedonia notified the Energy Community Secretariat that its laws were aligned for coupling with the EU market, and verification began.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>ESM's lignite plants produced about a third of electricity in 2025, and the draft NECP of September 2025 drops the 2027 coal exit without a new date.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar capacity reached 963 MW at the end of 2025, almost all built by private investors since 2022.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Net imports met 11% of gross consumption in 2024, down from 33% in 2021, with power entering from the north and east and leaving for Greece.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>ESM sold power for regulated households at EUR 62/MWh in 2025, against a market price of about EUR 100/MWh.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Coupling with Greece and the EU, a condition for exempting exports from CBAM, is targeted for late 2026 or early 2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Energy Regulatory Commission of North Macedonia, Annual Report for the operations of the ERC in 2024 (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Balkan Green Energy News, Solarna energija zabeležila dva nova rekorda u 2025. u Severnoj Makedoniji (2026) &nbsp;·&nbsp; CEE Bankwatch Network, Implementation of the Climate Investment Funds Accelerating Coal Transition Investment Plan for North Macedonia (2025) &nbsp;·&nbsp; EBRD, EBRD and KfW bolster North Macedonia's green transition (2025) &nbsp;·&nbsp; Balkan Green Energy News, North Macedonia gets USD 2.4 million grant for cogeneration plant project (2026) &nbsp;·&nbsp; Balkan Green Energy News, North Macedonia close to decision to build Čebren pumped storage hydropower plant by itself (2026) &nbsp;·&nbsp; Balkan Green Energy News, Renalfa officially opens Oslomej solar-BESS plant in North Macedonia (2026) &nbsp;·&nbsp; Balkan Green Energy News, Bislimoski urges ESM to pivot toward market procurement of electricity (2025) &nbsp;·&nbsp; Balkan Green Energy News, North Macedonia aims for market coupling with EU by first quarter of 2027 (2025) &nbsp;·&nbsp; Balkan Green Energy News, Romania records largest surge in household electricity prices in first half of 2026 in EU (2026) &nbsp;·&nbsp; Energy Community Secretariat, North Macedonia strengthens path to EU electricity market with intraday trading (2026) &nbsp;·&nbsp; Energy Community Secretariat, North Macedonia takes a step closer to EU electricity market coupling (2026) &nbsp;·&nbsp; MEPSO, Construction Begins on the 400 kV North Macedonia–Albania Interconnection Line (2026) &nbsp;·&nbsp; MIA, Electricity price set to go up by 2.28 percent as of Jan. 1 (2025) &nbsp;·&nbsp; MIA, Mickoski on ESM tender: govt committed to ensuring no major impacts on citizens (2025) &nbsp;·&nbsp; MIA, Rapid Bild begins building Gevgelija-Negotino part of gas interconnector with Greece (2025) &nbsp;·&nbsp; EVN AG, Full Report 2024/25 (2025)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-Chart.defaults.plugins.legend.display = false;
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
 
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Coal (REK Bitola + Oslomej)', 'Hydro', 'Gas CHP', 'Wind', 'Solar'],
-    datasets: [{ data: [795, 695, 287, 100, 200], backgroundColor: ['#808890','#1E9AF5','#9A7040','#44DAEC','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }
-    }},
-    layout: { padding: 4 }
-  }
-});
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/MKD.json)
+const L1=['Coal','Gas','Oil & other fossil','Hydro','Solar','Wind','Bioenergy'];
+const C1=['#808890','#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860'];
+legend('leg1',['Coal','Gas','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy'],C1);
+const D1=[820,220,200,720,1060,100,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[2070,1090,170,1240,2210,300,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
 
-new Chart(document.getElementById('reGrowthChart'), {
-  type: 'bar',
-  data: {
-    labels: ['2018','2019','2020','2021','2022','2023','2024','2025e','2026e'],
-    datasets: [
-      { label: 'Wind (MW)', data: [36, 36, 36, 36, 100, 100, 100, 150, 200], backgroundColor: '#44DAEC', stack: 'a' },
-      { label: 'Solar (MW)', data: [5, 10, 20, 50, 100, 150, 200, 350, 550], backgroundColor: '#FFD700', stack: 'a' }
-    ]
-  },
-  options: {
-    plugins: {
-      legend: { display: true, position: 'bottom', labels: { font: { size: 10 }, boxWidth: 12 } },
-      tooltip: { mode: 'index', intersect: false }
-    },
-    scales: {
-      x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
-      y: { stacked: true, ticks: { font: { size: 10 }, callback: v => v + 'MW' }, grid: { color: '#E2E6EA' } }
-    },
-    animation: { duration: 800 }
-  }
-});
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[3300,2890,3390,2850,3510,2630,2190,2770,2770,2360,2070];
+const gas=[180,570,830,750,960,1140,1550,990,1380,1290,1090];
+const oil=[140,100,90,50,60,90,140,570,530,170,170];
+const hydro=[1870,1900,1110,1790,1160,1280,1450,1350,1620,1370,1240];
+const solar=[20,20,20,20,20,20,50,100,370,890,2210];
+const wind=[120,110,110,100,100,120,100,110,160,170,300];
+const bio=[20,40,50,50,60,60,50,50,70,60,20];
+const dem=[8160,7660,7580,7530,7700,7670,8010,7350,7050,7020,8480];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy','Demand'],['#808890','#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by border, 2015-2024, GWh (public/data/trade/MKD.json); exports negative
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const impGR=[66,150,407,221,219,173,850,911,332,1094];
+const impBG=[2340,2157,2205,2279,2217,1855,2404,2438,1601,1002];
+const impRS=[1503,1978,1275,1528,2206,3075,532,361,313,287];
+const expGR=[2663,2961,1673,1796,2688,2822,1419,1409,3004,1817];
+const expBG=[0,1,0,0,8,4,2,20,43,242];
+const expRS=[49,128,446,340,145,34,278,280,371,644];
+const neg=a=>a.map(v=>-v);
+legend('leg4',['Greece','Bulgaria','Serbia'],['#2E75B6','#0F7B72','#B7770D']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'Imports from Greece',data:impGR,backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Imports from Bulgaria',data:impBG,backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Imports from Serbia',data:impRS,backgroundColor:'#B7770D',stack:'f'},
+  {label:'Exports to Greece',data:neg(expGR),backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Exports to Bulgaria',data:neg(expBG),backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Exports to Serbia',data:neg(expRS),backgroundColor:'#B7770D',stack:'f'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

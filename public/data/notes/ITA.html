@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Italy Electricity Sector — Briefing Note</title>
+<title>Italy Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,312 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Italy</div>
-    <div class="doc-sub">~120 GW installed · No nuclear (referenda 1987 + 2011) · Gas ~42% + RE ~44% (2024) · Solar 30+ GW · Wind 12 GW · Geothermal pioneer (Larderello) · Net electricity importer · Terna TSO · Enel/ENI/Edison utilities · Southern grid bottleneck · 65% RE target 2030</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~120 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~44%</div><div class="kpi-lbl">Renewable electricity share (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">~42%</div><div class="kpi-lbl">Natural gas share (declining)</div></div>
-    <div class="kpi"><div class="kpi-val">65%</div><div class="kpi-lbl">RE electricity target 2030 (PNIEC)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Italian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">145 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">265 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">47%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">46.9 TWh</div><div class="kpi-lbl">Net imports, Terna (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Italy is one of Europe's largest electricity consumers (~320 TWh/year) and has no nuclear power — a consequence of two public referenda (1987 after Chernobyl; 2011 after Fukushima) that confirmed popular opposition to nuclear. Natural gas dominates generation (~42%), with a diverse RE portfolio growing rapidly: solar (~30+ GW), wind (~12 GW), hydro (~22 GW Alps and Apennines), geothermal (~900 MW at Larderello, Tuscany — the world's first geothermal power plant, operational 1913), and biomass. Italy is structurally a net electricity importer — drawing 40-50 TWh/year from France (nuclear surplus), Switzerland (Alpine hydro), and Austria — through Alpine interconnectors. The TSO is <strong>Terna</strong>; dominant utilities are <strong>Enel</strong> (Europe's second-largest utility by market cap), <strong>ENI</strong> (pivoting from oil to energy), and <strong>Edison</strong> (EDF subsidiary). The government's updated PNIEC (National Energy and Climate Plan 2024) targets <strong>65% RE electricity by 2030</strong>.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + CHP)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Alps + Apennines)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore + offshore)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + geothermal + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~44%</div>
-            <div class="chart-center-lbl">renewable 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Terna (Italian TSO) statistical data 2024; GSE (Gestore Servizi Energetici); IEA Italy; Ember 2025; ARERA</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Enel: Europe's second-largest utility</strong>Enel Group (Italian state 23% stake via CDP); market cap ~€50B; operations in 30+ countries; manages ~84 GW globally; Italian generation includes hydro (3,400 MW), wind, solar, and geothermal; Enel Green Power (EGP) subsidiary is among world's top 5 RE developers; sold significant international assets 2022-24 to reduce debt; renewables now >90% of new Enel capex</div>
-        <div class="stat-item"><strong>Geothermal: world's first commercial plant</strong>Larderello (Tuscany) — first geothermal power plant in the world (1913); ~900 MW operating geothermal capacity across Tuscany; Enel operator; produces ~6 TWh/year; baseload (continuous, weather-independent); Toscana is the only region in Europe with commercially significant conventional geothermal; PNIEC targets doubling geothermal to 1.8 GW by 2030</div>
-        <div class="stat-item"><strong>Southern Italy: solar potential vs. grid bottleneck</strong>Sicily and southern Italy (Puglia, Basilicata, Calabria) receive 1,600-1,800 kWh/m²/year irradiance — among Europe's highest. But the North-South transmission corridor is heavily congested: northern Italian industrial demand and Alpine imports compete with southern RE for limited grid capacity. Terna's TYRRHENIAN LINK (Campania-Sicily-Sardinia, 1,000 MW HVDC submarine cable, €3.7B, commissioning 2028-31) is the key infrastructure unlock for southern and island RE.</span></div>
-        <div class="stat-item"><strong>Nuclear return debate: Meloni government</strong>PM Meloni's government initiated a nuclear re-evaluation in 2023-24, commissioning a "Piattaforma Nucleare" study. Focus on SMRs (small modular reactors) rather than large conventional plants. Third 1987+2011 referendum risk: any nuclear bill would likely trigger referendum demand from opposition. IAEA consultation ongoing. Earliest SMR deployment: 2035+ even under optimistic assumptions. Nuclear return is politically aspirational, not operationally near-term.</div>
-        <div class="stat-item"><strong>Gas import diversification post-Russia</strong>Italy was Europe's most Russia-gas-dependent large economy (40% Russian gas in 2021). Mattei Plan diversification: expanded Algeria contracts (Enrico Mattei pipeline), new Mozambique LNG import (ENI project), increased Azerbaijani gas (Trans Adriatic Pipeline). Two FSRU LNG terminals: Piombino (2023) and Ravenna (2024). Russian gas share fell from 40% to ~5% by 2024. Italy's Mattei Africa Plan aims to position Italy as Europe's Southern Gas Hub, re-exporting African gas northward.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Italy has about 59 million people and the third-largest economy in the European Union, and it imports nearly all its gas and oil. Referendums in 1987 and 2011 ruled out nuclear power, so the power system was built on gas plants, Alpine hydro and imports from France and Switzerland. The 1999 Bersani decree opened generation and supply to competition, and Terna has owned and run the transmission grid since 2005. Solar capacity more than doubled between 2015 and 2025, while coal fell to 1.4% of generation. A law passed in September 2026 allows a return to nuclear power.</p>
 
-    <h2>The TYRRHENIAN LINK and Italian RE Geography</h2>
-    <p>Italy's renewable energy challenge is fundamentally a geography problem: the best solar and wind resources are in the south; the biggest industrial loads are in the north; and the peninsula's topography creates transmission chokepoints:</p>
-    <ul>
-      <li><strong>North-South divide:</strong> Northern Italy (Lombardy, Veneto, Piedmont) hosts ~60% of industrial electricity demand; southern Italy (below Rome) and the islands have the best solar, wind, and potential offshore resources. The Apennine mountain spine limits HV transmission capacity between the two zones. Terna operates a complex "zone pricing" system where northern prices (importing from France/Switzerland) often differ significantly from southern prices (exporting RE at near-zero marginal cost).</li>
-      <li><strong>Sardinia isolation:</strong> Sardinia (~1.7 million people, ~10 GW installed capacity) has exceptional wind and solar but is connected to mainland Italy only by ageing submarine cables (SAPEI, 1,000 MW HVDC). Sardinia regularly generates more RE than it can export — leading to wind and solar curtailment. The TYRRHENIAN LINK will provide 1,000 MW of new Sardinia-mainland HVDC capacity, transforming the island from a stranded RE generator into an exporter.</li>
-      <li><strong>Sicily opportunity:</strong> Sicily (5 million people) is connected to the mainland by the Messina cable (600 MW) — severely insufficient for Sicily's growing RE. An ambitious proposal exists for a fixed-link (bridge or tunnel) between Sicily and Calabria for both road/rail and electricity — the "Ponte sullo Stretto" project includes a 2,000+ MW electricity interconnector. Sicily's solar potential (1,800 kWh/m²) and central Mediterranean location make it a candidate for electricity export to Tunisia and Malta.</li>
-      <li><strong>Offshore wind pipeline:</strong> Italy's Adriatic and Tyrrhenian coasts have limited shallow water for bottom-fixed offshore wind, but significant floating wind potential off Sardinia (Mistral wind, >200m depths) and Sicily. Several floating wind projects (ENI, Copenhagen Infrastructure Partners, RWE) are in permitting. Italy's offshore RE incentive auction (CfD mechanism, Decree FER2) is opening offshore to competition for the first time.</li>
-    </ul>
-
-    <div class="callout">
-      Italy's energy transition has a paradox at its core: the country with Europe's best Mediterranean solar resource, world-class geothermal assets, and one of its largest installed RE fleets is still importing 40-50 TWh of electricity per year from French nuclear and Swiss hydro — because its internal grid cannot move RE from where it is generated to where it is consumed. Terna's €18B grid investment plan through 2032 (Italy's largest infrastructure programme since the motorway network) is as consequential for Italy's energy transition as any new power plant. You cannot decarbonise with generation alone.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Italy's two nuclear referenda — 1987 and 2011 — are the defining constraint of its energy system: a country of 60 million with no nuclear power pays structurally higher electricity prices than France, Switzerland, and Austria, and imports the nuclear output it politically rejected.</strong> Italy's industrial electricity prices are among Europe's highest, directly reducing competitiveness of Italian manufacturing vs. French and German competitors. The ~45 TWh Italy imports annually includes significant French nuclear power — Italy effectively purchases nuclear electricity while prohibiting domestic nuclear production. The Meloni government's SMR study will not resolve this paradox before 2035 at the earliest.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Terna's €18B grid investment plan — the largest transmission infrastructure programme in Italian history — is the single most consequential variable in Italy's 65% RE target by 2030, more important than any new solar or wind capacity addition.</strong> Italy already has enough solar and wind installed (or in pipeline) to reach 65% RE in generation terms. The binding constraint is internal transmission — specifically the North-South corridor and island interconnection. Without TYRRHENIAN LINK and associated upgrades, southern and island RE will continue being curtailed. Grid investment timelines (permitting, procurement, construction: 5-7 years minimum) mean that Terna's 2026-2032 investments will determine whether Italy's 2035 clean electricity target is achievable.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Enel's commercial transformation — from an Italian state utility to the world's second-largest RE developer — followed from Italy's nuclear exit: stripped of nuclear baseload, Enel had to internationalise and pivot to renewables to find growth, which it did two decades before most European peers.</strong> Enel's international RE portfolio (Spain, Brazil, Chile, USA, India) and Enel Green Power's world-class development capability are direct products of Italy's 1987 nuclear referendum. Italy lost a generation of nuclear engineers but gained a global RE champion. The strategic question is whether Italy can now use Enel's capabilities to build the domestic RE future that the nuclear exit foreclosed — solar in Sicily, floating wind off Sardinia, geothermal expansion in Tuscany.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Italy's positioning as Europe's Southern Gas Hub — the "Mattei Plan" strategy of importing African LNG and piped gas for re-export northward — is a coherent short-term energy security strategy that risks creating 30-year infrastructure dependencies on fossil fuels at exactly the moment Europe needs to reduce gas consumption.</strong> Expanded Algeria contracts, Mozambique LNG, new pipeline from Libya: these are legitimate energy security moves for the 2024-2030 period. But infrastructure built to import and transit African gas in 2025 will still be operational in 2055. If European gas demand falls 80% by 2050 (as required by net-zero scenarios), Italy's transit infrastructure investments strand. The Mattei Plan maximises Italian geopolitical influence in the near term at the cost of long-term transition flexibility.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Italy's geothermal energy — the world's oldest commercial geothermal sector, producing 6 TWh/year of baseload from Tuscany — is Europe's most underexploited clean energy asset relative to its potential, and PNIEC's target of doubling geothermal capacity by 2030 is among Italy's most achievable and least controversial RE goals.</strong> Larderello geothermal requires no intermittency management, no storage, no grid balancing — it produces at constant output 24/7. The resource is well-characterised, the technology is mature, and Enel has 100+ years of operating experience. Expansion to 1.8 GW requires drilling new wells and constructing binary-cycle plants — far simpler than offshore wind or nuclear. Europe's near-complete dependence on Iceland for geothermal knowledge overlooks Italy's world-class indigenous capability.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Terna — Italian TSO, statistical data and grid development plan 2024-2032 ·
-      GSE (Gestore Servizi Energetici) — RE statistics 2024 ·
-      IEA — Italy energy policy review 2023 ·
-      Enel Group — annual report 2024 ·
-      ARERA (Italian energy regulator) — electricity market data ·
-      Ember — Italy electricity mix 2025 ·
-      Ministry of Environment and Energy Security — PNIEC 2024 update ·
-      Eurostat — Italy electricity statistics
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">145</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">265</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Gas (40% of capacity, 47% of generation in 2025): combined-cycle and cogeneration plants of Enel, Edison, Eni, A2A, EP Produzione and others.</li>
+  <li>Solar (28% and 17%): 6,437 MW was added in 2025, against 608 MW of wind (Terna).</li>
+  <li>Hydro (13% and 16%): Alpine and Apennine plants; output was 52.5 TWh in 2024 and 41.4 TWh in 2025 (Terna).</li>
+  <li>Wind (9% and 8%): onshore farms, mostly in the south and the islands, and the 30 MW Beleolico offshore farm at Taranto (2022).</li>
+  <li>Bioenergy and geothermal (8% of generation): geothermal power comes from Enel's fields in Tuscany.</li>
+  <li>Coal and oil (6% of capacity, 4% of generation): see 4.3.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Terna puts demand at 311.3 TWh in 2025, 0.2% below 2024, with industrial consumption down 0.7%. Demand then grew 4.7% in January–October 2026 (Terna).</p>
+<div class="callout"><strong>Prices (2025):</strong> the PUN Index, the national day-ahead price, averaged €115/MWh, against €109/MWh in 2024 (GME). Regulated household prices ended on 1 July 2024 except for vulnerable customers; the others were assigned by auction to suppliers (STG).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Terna runs about 75,000 km of high- and extra-high-voltage lines. The market has seven bidding zones, and the main constraints lie between the south and the islands, which hold most wind capacity, and the north, which has most of the demand. Import capacity (NTC) at the winter peak was 11,535 MW in early 2025 (ARERA).</p>
+<table>
+  <tr><th>Border</th><th>Main links</th><th>Capacity or status</th></tr>
+  <tr><td><strong>Switzerland</strong></td><td>380 kV and 220 kV AC lines across the Alps</td><td>In service. Largest source of imports</td></tr>
+  <tr><td><strong>France</strong></td><td>380 kV AC lines; Piossasco–Grand'Île HVDC cable</td><td>HVDC link of 1,200 MW in service since 2022</td></tr>
+  <tr><td><strong>Slovenia</strong></td><td>380 kV Redipuglia–Divača, 220 kV Padriciano–Divača</td><td>In service</td></tr>
+  <tr><td><strong>Austria</strong></td><td>220 kV Soverzene–Lienz, 132 kV Prati di Vizze–Steinach (2025)</td><td>625 MW existing, 1,850 MW more targeted (ARERA, 2025)</td></tr>
+  <tr><td><strong>Montenegro</strong></td><td>Villanova–Lastva HVDC cable (MONITA)</td><td>First 600 MW pole in service since 2019</td></tr>
+  <tr><td><strong>Greece</strong></td><td>Galatina–Arachthos HVDC cable (GRITA)</td><td>500 MW, in service since 2002</td></tr>
+  <tr><td><strong>Malta</strong></td><td>Ragusa–Magħtab AC cable</td><td>200 MW, in service since 2015</td></tr>
+  <tr><td><strong>Tunisia</strong></td><td>ELMED HVDC cable, Sicily–Cap Bon</td><td>600 MW, under construction, due 2028</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical imports by neighbour and total exports, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Physical imports by neighbour (bars) and total exports (line), 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. These flows give net imports of 44.8 TWh in 2024; Terna's energy balance gives 51.0 TWh.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Northern border <span class="trade-badge">Main source</span></div>
+      <p class="trade-body">Italy's day-ahead market has been coupled with France, Austria and Slovenia since February 2015, now within the EU's single day-ahead coupling (SDAC). Capacity on the Swiss border is sold in explicit auctions. Net imports covered 15.1% of demand in 2025 (Terna).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Greece, Montenegro and Malta <span class="trade-badge trade-badge-grey">Two-way</span></div>
+      <p class="trade-body">The HVDC cables to Greece and Montenegro land in Puglia and Abruzzo. The Greek and Italian markets have been coupled since December 2020. Malta, linked to Sicily, took 970 GWh in 2024, more than any other export market (ENTSO-E).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Tunisia (ELMED) <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">ELMED, a 600 MW HVDC cable of about 200 km between Sicily and Cap Bon, is built by Terna and the Tunisian utility STEG. The EU granted €307 million, and the World Bank approved a $268.4 million loan in June 2023 for the Tunisian converter station and substations. It is due in 2028; a 2026 press report put completion as late as 2031.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation and retail supply are open to competition; transmission and distribution are regulated monopolies. Terna, listed and 29.85% owned by CDP Reti, owns the grid, dispatches plants and runs the capacity market (since 2019) and the MACSE storage auctions. GME, owned by the state company GSE, runs the day-ahead and intraday markets: generators receive zonal prices and buyers pay a national average, the PUN Index. GSE pays renewable incentives, and its subsidiary Acquirente Unico buys power for vulnerable customers. Enel's E-Distribuzione delivered 215 TWh in 2024 (ARERA).</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MASE</strong></td><td>Ministry of Environment and Energy Security: energy policy, PNIEC, plant authorisations, nuclear programme</td><td>Government</td></tr>
+  <tr><td><strong>ARERA</strong></td><td>Regulator: network tariffs, market rules, consumer protection</td><td>Independent authority</td></tr>
+  <tr><td><strong>Terna</strong></td><td>TSO: grid, dispatch, capacity and MACSE auctions, grid planning</td><td>Listed; CDP Reti 29.85%</td></tr>
+  <tr><td><strong>GME</strong></td><td>Power exchange: day-ahead and intraday markets, PUN Index</td><td>GSE</td></tr>
+  <tr><td><strong>GSE</strong></td><td>Renewable incentives, PPA guarantees</td><td>Ministry of Economy and Finance (MEF)</td></tr>
+  <tr><td><strong>Acquirente Unico</strong></td><td>Buys power for vulnerable customers, runs the retail data hub</td><td>GSE</td></tr>
+  <tr><td><strong>Enel</strong></td><td>Largest generator, E-Distribuzione, retail supply</td><td>Listed; MEF 23.6%</td></tr>
+  <tr><td><strong>Eni, Edison, A2A, EP Produzione</strong></td><td>Gas plants, hydro and renewables, retail supply</td><td>Listed or private; Edison is owned by EDF (France)</td></tr>
+  <tr><td><strong>Unareti, Areti</strong></td><td>Distribution in Milan, Brescia and Rome</td><td>A2A and Acea, municipal majority</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, market coupling, oversight of TSOs</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Italian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, state owner, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MASE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · PNIEC</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">ARERA</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · market rules</text>
+<rect x="370" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">MEF · CDP Reti</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Enel 23.6% · Terna 29.85%</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">EU rules · SDAC coupling</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">authorises plants</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">regulates</text>
+<line x1="460" y1="70" x2="460" y2="118" class="arrd"/>
+<text class="lbl" x="453" y="100" text-anchor="end">owns</text>
+<path d="M810 70 L810 84 L500 84 L500 118" class="arrd"/>
+<text class="lbl" x="655" y="79" text-anchor="middle">network codes</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Gas, solar, hydro,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">wind, bioenergy</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">GME</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Power exchange</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">PUN Index</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Terna</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">7 bidding zones</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">E-Distribuzione,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Unareti, Areti</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Free market, STG,</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">vulnerable service</text>
+
+<!-- ROW 3: specific players -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">Enel group</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Plants, E-Distribuzione</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">and retail</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arrd"/>
+<text class="lbl" x="102" y="222">owns plants</text>
+
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">GSE</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">Incentives, PPAs</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">Owns GME and AU</text>
+<line x1="270" y1="240" x2="270" y2="192" class="arrd"/>
+<text class="lbl" x="277" y="222">owns</text>
+
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Neighbour TSOs</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Switzerland, France,</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">Slovenia, Austria, +3</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="222">imports</text>
+
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Acquirente Unico</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Buys power for</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">vulnerable customers</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+<text class="lbl" x="817" y="222">supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state / EU</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="240" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="254" y="349">Grid / market</text>
+<rect x="340" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="354" y="349">Generation</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="439" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Italian electricity sector. Ownership stakes from CDP Reti and Enel, end-2025. AU: Acquirente Unico. STG: the auctioned service for former regulated households.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas and electricity prices</h3>
+<p>Gas plants produced 47% of electricity in 2025 and set the zonal price in most hours, so wholesale prices follow gas prices. Law 49/2026 of April 2026 refunds the EU carbon (ETS) cost of gas burnt for power and recovers it from electricity consumers, adds rules against withholding capacity and makes GSE guarantor of last resort for long-term renewable PPAs. A second decree, approved on 9 November 2026, caps the gas price used for power generation at €58.9/MWh, against a market price of €82.2/MWh, and compensates producers for the difference. The minister, Gilberto Pichetto Fratin, expects final prices to fall by about €15/MWh from January 2027.</p>
+
+<h3>4.2 Grid, storage and the islands</h3>
+<p>The 2024 national energy and climate plan (PNIEC) targets 63.4% renewables in electricity consumption and about 79 GW of solar by 2030. Terna's Development Plan 2025–2034 has more than €23 billion of investment, led by the Tyrrhenian Link, the Adriatic Link and SA.CO.I. 3. The Tyrrhenian Link (€3.7 billion, with €1.9 billion of EIB loans) joins Campania, Sicily and Sardinia by HVDC cable; Terna planned the first pole of its eastern branch for 2026 and the whole link for 2028. The first MACSE auction, on 30 September 2025, contracted 10 GWh of batteries in the south and the islands for 15 years at an average €12,959 per MWh-year, for delivery in 2028; Enel won more than half.</p>
+
+<h3>4.3 Coal exit and nuclear</h3>
+<p>Enel shut its coal units at Brindisi and Civitavecchia on 31 December 2025, after a year without output. The government wants them kept as a cold reserve, which Enel puts at about €80 million a year, and Law 49/2026 moved the end of the coal phase-out to 2038. The Sardinian plants, Enel's Portovesme and EP Produzione's Fiume Santo, received permits in September 2025 to run until 2028, when the Tyrrhenian Link should reach the island. Italy closed its last reactors in 1990. On 23 September 2026 the Senate gave final approval, by 81 votes to 51, to an enabling law for a return to nuclear power, including small modular reactors. It authorises no plant and gives the government 12 months to adopt decrees on licensing, waste, siting and a new safety authority. The minister expects a first reactor in 2033–2034, and opponents plan to seek a referendum.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 47% of Italy's electricity in 2025 and solar 17%, while coal fell to 1.4%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Net imports of 46.9 TWh covered 15% of demand in 2025, most of them across the Swiss and French borders.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Terna plans more than €23 billion of grid investment in 2025–2034, led by subsea links to Sicily and Sardinia, and has contracted 10 GWh of batteries for 2028.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Two 2026 decrees move carbon costs and cap the gas price used for generation to lower power prices, and the first also extended the coal phase-out to 2038.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A September 2026 law allows a return to nuclear power, but implementing decrees, a new regulator and a possible referendum come before any plant.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Terna, Rapporto mensile sul sistema elettrico: dicembre 2025 (2026) &nbsp;·&nbsp; Terna, Piano di Sviluppo 2025 della rete elettrica di trasmissione nazionale (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; GME, Newsletter: PUN Index GME annual average 2025 (2026) &nbsp;·&nbsp; ARERA, Deliberazione 366/2025/R/eel on target transmission capacity (2025) &nbsp;·&nbsp; ARERA, Tabella TEE 2026: energy distributed by distributor (2026) &nbsp;·&nbsp; CDP Reti, Annual Financial Report 2025 (2026) &nbsp;·&nbsp; Camera dei deputati, D.L. 21/2026: misure urgenti per la riduzione del costo dell'energia (2026) &nbsp;·&nbsp; Ministero dell'Ambiente e della Sicurezza Energetica, Piano Nazionale Integrato per l'Energia e il Clima (2024) &nbsp;·&nbsp; European Investment Bank, Terna: last tranche of the €1.9 billion financing for the Tyrrhenian Link (2024) &nbsp;·&nbsp; World Bank, Tunisia–Italy Power Interconnector (ELMED) project, P179240 (2023) &nbsp;·&nbsp; European Commission, ELMED electricity interconnection in Tunisia (2024) &nbsp;·&nbsp; Energy-Storage.news, Italy's first MACSE energy storage auction concludes, procuring 10GWh (2025) &nbsp;·&nbsp; Il Sole 24 Ore, Tyrrhenian Link: Terna completes the laying of the eastern branch (2025) &nbsp;·&nbsp; Il Post, Non si sa che fine faranno le centrali a carbone di Brindisi e Civitavecchia (2026) &nbsp;·&nbsp; Associated Press, Italy's parliament paves the way for a return to nuclear energy (2026) &nbsp;·&nbsp; Il Sole 24 Ore, Decreto bollette bis: via libera del Cdm al tetto al prezzo del gas (2026) &nbsp;·&nbsp; Affaritaliani, Terna: a ottobre consumi elettrici stabili, fabbisogno in crescita del 4,7% da inizio anno (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (CCGT + CHP)', 'Solar PV', 'Hydro (Alps + Apennines)', 'Wind (onshore + offshore)', 'Biomass + geothermal + other'],
-    datasets: [{ data: [42, 15, 15, 8, 6], backgroundColor: ['#C85020','#FFD700','#1B6CA8','#6AB0DE','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/ITA.json)
+const L1=['Gas','Solar','Hydro','Wind','Coal','Oil & other fossil','Bioenergy','Geothermal & other'];
+const C1=['#9A7040','#FFD700','#1E9AF5','#44DAEC','#808890','#7A7068','#52C860','#D4A820'];
+legend('leg1',['Gas','Solar','Hydro','Wind','Coal','Oil &amp; other fossil','Bioenergy','Geothermal &amp; other'],C1);
+const D1=[58560,41190,19350,13570,5190,3490,2960,440];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[125530,44630,41700,21480,3580,6720,15610,5690];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Gas':[110880,126170,140360,128560,141700,133700,144010,141470,119020,118590,125530],
+  'Coal':[43200,35610,32630,28470,18840,13380,14020,22610,13220,3950,3580],
+  'Oil & other fossil':[16730,16160,15210,14620,13620,12830,11130,15630,12790,10780,6720],
+  'Hydro':[45540,42430,36200,48790,46320,47550,45390,28400,40520,53130,41700],
+  'Solar':[22940,22100,24380,22650,23690,24940,25040,28120,30710,35990,44630],
+  'Wind':[14840,17690,17740,17720,20200,18760,20930,20490,23590,22220,21480],
+  'Bioenergy':[19390,19500,19370,19140,19550,19620,19060,17610,16010,17230,15610],
+  'Geothermal & other':[6180,6290,6200,6110,6070,6030,5910,5840,5690,5670,5690]
+};
+const genC={'Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068','Hydro':'#1E9AF5','Solar':'#FFD700','Wind':'#44DAEC','Bioenergy':'#52C860','Geothermal & other':'#D4A820'};
+const dem=[326080,322980,329850,329960,328130,309010,328280,323160,312800,318560,311830];
+legend('leg3',['Gas','Coal','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy','Geothermal &amp; other','Demand'],[...Object.values(genC),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...Object.keys(gen).map(k=>({label:k,data:gen[k],backgroundColor:genC[k],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows, 2015-2024, GWh (public/data/trade/ITA.json)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const imp={
+  'Switzerland':[25294.0,19859.9,20491.4,21406.1,21231.6,17885.2,18589.8,19573.2,20369.5,20863.5],
+  'France':[13334.6,11055.7,10860.0,13102.2,15133.8,13525.7,14976.8,13791.2,17779.9,15009.1],
+  'Slovenia':[6248.7,6491.3,5796.9,6771.7,5216.3,3907.7,5431.2,6059.9,6508.0,4907.1],
+  'Montenegro':[0,0,0,0,12.7,1633.0,3352.5,3247.4,4196.2,3237.0],
+  'Greece':[596.0,307.6,325.3,1053.5,55.5,315.6,1854.1,1737.3,1985.3,2526.3],
+  'Austria and Malta':[1526.5,1420.6,1346.9,1404.3,1233.8,1156.4,1281.0,1496.7,1346.6,1462.8]
+};
+const impC={'Switzerland':'#1B3A5C','France':'#2E75B6','Slovenia':'#7FB3E0','Montenegro':'#0F7B72','Greece':'#B7770D','Austria and Malta':'#B0B8C4'};
+const exp=[2956.6,4377.9,3206.5,1508.9,4149.1,5534.5,2056.5,2744.0,1546.8,3216.5];
+legend('leg4',[...Object.keys(imp),'Exports (all borders)'],[...Object.values(impC),'#C0392B'],[0,0,0,0,0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  ...Object.keys(imp).map(k=>({label:k,data:imp[k],backgroundColor:impC[k],stack:'imp'})),
+  {label:'Exports',data:exp,type:'line',stack:'exp',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.round(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 </script>
 </body>
 </html>

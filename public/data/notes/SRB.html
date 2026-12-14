@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Serbia Electricity Sector — Briefing Note</title>
+<title>Serbia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -69,334 +64,338 @@
 <body>
 <div class="page">
 
-  <!-- HEADER -->
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Serbia</div>
-    <div class="doc-sub">Energy Community member · EPS state monopoly · Lignite-dominant grid transitioning under EU accession pressure</div>
-  </div>
-
-  <!-- KPI ROW -->
-  <div class="kpi-row">
-    <div class="kpi">
-      <div class="kpi-val">~8.5 GW</div>
-      <div class="kpi-lbl">Installed capacity</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">~60%</div>
-      <div class="kpi-lbl">Coal share of generation</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">~30%</div>
-      <div class="kpi-lbl">Hydro share</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-val">EU candidate</div>
-      <div class="kpi-lbl">Energy Community member</div>
-    </div>
-  </div>
-
-  <!-- BODY -->
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div class="body">
-
-    <h2>Generation Mix (2024)</h2>
-    <p>Serbia's electricity system is dominated by EPS (Elektroprivreda Srbije), the state-owned vertically integrated utility. In 2024, roughly 60% of generation came from lignite, 30% from hydro, and the remaining 10% from wind, solar, and biomass. The commissioning of the new 350 MW Kostolac B3 lignite unit in December 2024 — Serbia's first new coal plant in decades — underscored the country's continued reliance on domestic lignite despite EU accession obligations.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Generation by source (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#808890"></span>Coal (lignite)</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~38 TWh</div>
-            <div class="chart-center-lbl">total</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EPS, Energy Community Secretariat</p>
-      </div>
-      <div>
-        <div class="chart-title">Installed capacity by source (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#808890"></span>Coal (lignite)</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas/Oil CHP</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar + Wind</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~8.5 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EPS Annual Report 2024; Enerdata</p>
-      </div>
-    </div>
-
-    <h3>Key generation assets</h3>
-    <table>
-      <thead>
-        <tr><th>Asset</th><th>Type</th><th>Capacity (MW)</th><th>Owner</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Nikola Tesla A &amp; B (TENT)</strong></td><td>Lignite</td><td>~1 650 + 1 000</td><td>EPS (state)</td></tr>
-        <tr><td><strong>Kostolac A &amp; B (+ B3)</strong></td><td>Lignite</td><td>~340 + 700 + 350</td><td>EPS (state) + CMEC (China)</td></tr>
-        <tr><td><strong>Kolubara A &amp; B</strong></td><td>Lignite</td><td>~210 + 110</td><td>EPS (state)</td></tr>
-        <tr><td><strong>Đerdap I &amp; II (Iron Gates)</strong></td><td>Hydro (shared RO)</td><td>1 050 + 270 (SRB share)</td><td>EPS / Hidroelektrane Đerdap</td></tr>
-        <tr><td><strong>Bajina Bašta</strong></td><td>Hydro + pumped storage</td><td>370 + 614</td><td>EPS</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Market Structure &amp; Regulation</h2>
-    <p>The Serbian power sector is dominated by EPS, which owns all large generation facilities and serves the bulk of consumers. Nominal liberalisation exists but market competition is limited in practice. Serbia is an EU accession candidate and a founding member of the Energy Community, which obliges it to align with EU energy acquis — including unbundling, third-party access, and environmental standards.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> AERS (Agency for Energy of the Republic of Serbia) — sets tariffs, licences operators, monitors compliance.</li>
-      <li><strong>TSO:</strong> EMS (Elektromreža Srbije) — nominally unbundled from EPS; ENTSO-E observer member; manages cross-border flows with 5 neighbouring TSOs.</li>
-      <li><strong>DSO:</strong> EPS Distribution — EPS subsidiary serving ~3.5 million customers.</li>
-      <li><strong>Market operator:</strong> SEEPEX (South East European Power Exchange) — day-ahead and intraday, participating in regional market coupling.</li>
-      <li><strong>Kostolac B3 controversy:</strong> The 350 MW Kostolac B3 plant was built with a Chinese Exim Bank loan and constructed by CMEC — a project that collides with Serbia's EU accession trajectory and Energy Community obligations on coal finance.</li>
-    </ul>
-
-    <div class="callout">
-      EPS holds a near-total grip on generation, wholesale, and retail, making it one of the least-liberalised power sectors in the Western Balkans. Unbundling of EPS distribution from supply remains a core Energy Community compliance obligation that Serbia has repeatedly deferred.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-        <rect x="0" y="0" width="760" height="300" fill="#F4F5F7" rx="8"/>
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600">REGULATION</text>
-        <text x="12" y="82" font-size="9.5" fill="#8A94A6" font-weight="600">TRANSMISSION</text>
-        <text x="12" y="142" font-size="9.5" fill="#8A94A6" font-weight="600">GENERATION</text>
-        <text x="12" y="222" font-size="9.5" fill="#8A94A6" font-weight="600">DISTRIBUTION / MARKET</text>
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="95" x2="760" y2="95" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="165" x2="760" y2="165" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="245" x2="760" y2="245" stroke="#E2E6EA" stroke-width="1"/>
-
-        <!-- AERS -->
-        <rect x="300" y="42" width="160" height="38" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="57" text-anchor="middle" fill="white" font-weight="600" font-size="12">AERS</text>
-        <text x="380" y="72" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy Regulator</text>
-
-        <!-- EMS -->
-        <rect x="300" y="103" width="160" height="38" rx="5" fill="#2E75B6"/>
-        <text x="380" y="118" text-anchor="middle" fill="white" font-weight="600" font-size="12">EMS</text>
-        <text x="380" y="133" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO (ENTSO-E observer)</text>
-
-        <!-- EPS — lignite -->
-        <rect x="60" y="173" width="155" height="60" rx="5" fill="#808890" opacity="0.85"/>
-        <text x="137" y="192" text-anchor="middle" fill="white" font-weight="600" font-size="11">EPS — Lignite</text>
-        <text x="137" y="207" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">TENT, Kostolac, Kolubara</text>
-        <text x="137" y="222" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">~4 400 MW</text>
-
-        <!-- EPS — hydro -->
-        <rect x="230" y="173" width="155" height="60" rx="5" fill="#1E9AF5" opacity="0.85"/>
-        <text x="307" y="192" text-anchor="middle" fill="white" font-weight="600" font-size="11">EPS — Hydro</text>
-        <text x="307" y="207" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">Đerdap, Bajina Bašta</text>
-        <text x="307" y="222" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">~3 015 MW</text>
-
-        <!-- IPPs RE -->
-        <rect x="400" y="173" width="155" height="60" rx="5" fill="#44DAEC" opacity="0.8"/>
-        <text x="477" y="192" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">IPPs — RE &amp; Gas</text>
-        <text x="477" y="207" text-anchor="middle" fill="#1B3A5C" font-size="9.5">Wind, Solar, Biomass, CHP</text>
-        <text x="477" y="222" text-anchor="middle" fill="#1B3A5C" font-size="9">~900+ MW</text>
-
-        <!-- Kostolac B3 -->
-        <rect x="570" y="173" width="155" height="60" rx="5" fill="#808890" opacity="0.6"/>
-        <text x="647" y="192" text-anchor="middle" fill="white" font-weight="600" font-size="11">Kostolac B3</text>
-        <text x="647" y="207" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">350 MW lignite (2024)</text>
-        <text x="647" y="222" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">EPS + CMEC (China)</text>
-
-        <!-- EPS Distribution + SEEPEX -->
-        <rect x="200" y="253" width="160" height="30" rx="4" fill="#1B3A5C" opacity="0.8"/>
-        <text x="280" y="272" text-anchor="middle" fill="white" font-size="10" font-weight="600">EPS Distribution (~3.5M customers)</text>
-        <rect x="380" y="253" width="130" height="30" rx="4" fill="#B7770D" opacity="0.8"/>
-        <text x="445" y="272" text-anchor="middle" fill="white" font-size="10" font-weight="600">SEEPEX (day-ahead)</text>
-
-        <!-- Arrows -->
-        <line x1="380" y1="80" x2="380" y2="102" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <line x1="137" y1="173" x2="320" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="307" y1="173" x2="360" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="477" y1="173" x2="400" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/></marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#808890"/></marker>
-        </defs>
-      </svg>
-    </div>
-    <p class="fig-caption">Simplified actor map. EPS dominates all segments; EMS is nominally unbundled TSO.</p>
-
-    <!-- COAL -->
-    <h2>Lignite — The Kolubara &amp; Kostolac Basins</h2>
-    <p>Serbia holds Europe's third-largest lignite reserves. The Kolubara basin, southwest of Belgrade, feeds the TENT (Nikola Tesla) plants — the largest power station in Serbia. The Kostolac basin to the east hosts the Kostolac A and B plants, and the newly commissioned B3 unit. Lignite mining and power production employ tens of thousands directly and anchor entire regional economies.</p>
-
-    <ul>
-      <li><strong>TENT A (1 650 MW) and TENT B (1 000 MW):</strong> Operational but ageing; several units require significant rehabilitation. TENT A units are among the oldest in the system.</li>
-      <li><strong>Kostolac B3 (350 MW):</strong> Completed December 2024 with financing from China Exim Bank and construction by CMEC. This directly contravenes Energy Community obligations on coal subsidies and raises EU accession compatibility questions.</li>
-      <li><strong>Phase-out timeline:</strong> Serbia's Integrated National Energy and Climate Plan (INECP) envisages coal exit by 2050 — far later than EU member states. No binding near-term phase-out schedule exists.</li>
-    </ul>
-
-    <div class="callout">
-      The Kostolac B3 commissioning in late 2024 sends a contradictory signal: Serbia simultaneously negotiates EU accession, participates in the Energy Community, and commissions a new Chinese-financed coal plant. This tension will define Serbia's energy diplomacy through the 2030s.
-    </div>
-
-    <!-- RENEWABLES -->
-    <h2>Renewables — Rapid Deployment</h2>
-    <p>Despite coal's dominance, Serbia added significant renewable capacity in 2024. Total RE capacity reached approximately 3.9 GW — a 22% increase over 2023. Wind, solar, and biomass IPPs have grown rapidly, driven by feed-in premiums and improving project economics.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">RE capacity growth (MW)</div>
-        <canvas id="reGrowthChart" height="190"></canvas>
-        <p class="fig-caption">Indicative trajectory; includes wind, solar, biomass, SHP</p>
-      </div>
-      <div class="stat-note" style="padding-left:10px">
-        <div class="stat-item"><strong>Wind (~900 MW by 2024)</strong>Northern Serbia plains; Čibuk 1 (158 MW) is region's largest wind farm; growing pipeline</div>
-        <div class="stat-item"><strong>Solar (~600 MW by 2024)</strong>Rapidly expanding; utility-scale and rooftop; southern Serbia has high irradiance</div>
-        <div class="stat-item"><strong>Biomass &amp; small hydro</strong>Smaller contributions; biomass growing in agricultural regions</div>
-        <div class="stat-item"><strong>Pumped storage potential</strong>Bajina Bašta (614 MW) already operational; proposals for additional storage to balance growing RE</div>
-      </div>
-    </div>
-
-    <!-- INTERCONNECTIONS -->
-    <h2>Cross-Border Interconnections</h2>
-    <p>Serbia's central position in the Western Balkans makes it a critical transit hub. All interconnections are within the ENTSO-E Continental Europe synchronous area. Serbia interfaces with five neighbouring TSOs and is a key transit corridor for Bulgaria–Western Balkans trade flows.</p>
-
-    <table>
-      <thead>
-        <tr><th>Neighbour</th><th>Approximate NTC</th><th>Notes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Romania</strong></td><td>~950 MW</td><td>Cross-Danube; Đerdap shared hydro; ENTSO-E synchronous</td></tr>
-        <tr><td><strong>Bulgaria</strong></td><td>~400 MW</td><td>Transit flows toward Western Balkans; electricity trade</td></tr>
-        <tr><td><strong>Bosnia &amp; Herzegovina</strong></td><td>~1 000 MW</td><td>Major bilateral trade; EPS ↔ EPS RS flows</td></tr>
-        <tr><td><strong>Montenegro</strong></td><td>~600 MW</td><td>CGES interconnection; export/import balance varies</td></tr>
-        <tr><td><strong>North Macedonia</strong></td><td>~400 MW</td><td>North Macedonia net importer; transit through Serbia to BIH</td></tr>
-        <tr><td><strong>Croatia / Hungary</strong></td><td>~700 MW</td><td>Access to CEE markets and ENTSO-E Western grid</td></tr>
-      </tbody>
-    </table>
-
-    <!-- FIVE TAKEAWAYS -->
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>EPS's vertically integrated monopoly is Serbia's biggest structural energy problem.</strong> It dominates generation, distribution, and supply, suppressing competition and deferring the unbundling obligations Serbia committed to under the Energy Community Treaty over a decade ago.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>Kostolac B3 — a new Chinese-financed coal plant commissioned in 2024 — directly conflicts with EU accession.</strong> Serbia cannot credibly progress toward EU membership while commissioning new coal under Chinese sovereign debt, and this contradiction will require a political resolution before any accession chapter on energy closes.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>Lignite will not exit quickly.</strong> Serbia's coal reserves are vast, domestic employment is politically powerful, and no binding coal phase-out date exists. The INECP target of 2050 is among the latest in the region — a full two decades after the EU's trajectory.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>Renewables are growing fast despite institutional inertia.</strong> Wind and solar IPPs added ~22% new capacity in 2024, driven by market economics and improved permitting. Serbia has genuine wind and solar potential that could partially offset coal decline if the regulatory environment improves.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>Serbia is the Western Balkans' key electricity transit hub.</strong> Its central grid position, shared Danube hydro with Romania, and interconnections with five neighbours make EMS a strategically important TSO for regional power flows — and give Serbia leverage in any future regional market integration.</div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EPS (Elektroprivreda Srbije) — Annual Reports and generation statistics ·
-      EMS (Elektromreža Srbije) — Transmission system data ·
-      Energy Community Secretariat — Serbia Annual Implementation Report 2024 ·
-      IEA — Serbia Energy Profile ·
-      Enerdata — Serbia Energy Market Report 2024 ·
-      Climatescope 2024 — Serbia ·
-      Bankwatch — Energy sector in Serbia ·
-      Low Carbon Power — Serbia Electricity Generation Mix 2025 ·
-      U.S. Commercial Service — Serbia Energy Guide
-    </div>
-
-  </div><!-- /body -->
-
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Serbian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
-</div><!-- /page -->
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">9.2 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">36.7 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">65%</div><div class="kpi-lbl">Coal share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">99%</div><div class="kpi-lbl">EPS share of final consumption supplied (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="body">
+
+<h2>1. Energy context</h2>
+<p>Serbia has 6.6 million people (2022 census), has been a candidate for EU membership since 2012 and has been a party to the Energy Community Treaty since 2006. Its main energy resource is lignite, which the state utility Elektroprivreda Srbije (EPS) mines in the Kolubara and Kostolac basins and burns in nearby plants; lignite made up about 43% of primary energy in 2023. Transmission was separated from EPS into Elektromreža Srbije (EMS) in 2005, and distribution into Elektrodistribucija Srbije in 2020. Since 2023 the government has held wind and solar auctions and lifted a ban on nuclear power, and since January 2026 electricity sold into the EU has faced the EU Carbon Border Adjustment Mechanism (CBAM).</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">9.2</div><div class="chart-center-lbl">GW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">36.7</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The regulator AERS, which excludes Kosovo and reports net capacity, counted 8,440 MW and 35.2 TWh for 2024, against Ember's 8,890 MW and 37.0 TWh.</p>
+<ul>
+  <li>Coal (52.3% of capacity, 65.0% of generation in 2025): EPS's Nikola Tesla A and B plants at Obrenovac, supplied by the Kolubara mines, and Kostolac A, B and B3, supplied by the Drmno mine.</li>
+  <li>Hydro (27.2% and 22.3%): EPS plants on the Danube (Đerdap 1 and 2) and the Drina, including the 614 MW Bajina Bašta pumped-storage plant.</li>
+  <li>Gas (6.4% and 6.8%): the 197 MW TE-TO Pančevo plant of Gazprom Energoholding Serbia and 283 MW of EPS heat and power plants.</li>
+  <li>Wind (8.7% and 4.0%): private farms in Vojvodina, the largest Čibuk 1 (158 MW), Kovačica (104.5 MW) and Pupin (95 MW). EPS's first, Kostolac (66 MW), began trial operation in November 2025.</li>
+  <li>Solar and bioenergy (5.2% and 1.5%): RES Serbia counted 318 MW of solar at the end of 2025 (Ember: 430 MW), 126 MW of it at prosumers.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Final consumption was 30.8 TWh in 2024, 2.7% more than in 2023. Demand peaks in winter, when some households heat with electricity; only 13.4% had a gas connection in 2024, and the peak of 5,706 MW came on 12 January 2024. Distribution losses were 10.4% in 2024, and access to electricity was 100% (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs:</strong> households paid an average regulated price of 10.03 dinars/kWh in 2024 (about 8.6 euro cents before VAT and duties). AERS approved an average rise of 6.6% from 1 October 2025, and on 30 November 2026 EPS asked for a further 21.8%.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EMS owns 10,115 km of 400, 220 and 110 kV lines, and the system had 20 interconnectors with neighbouring grids in 2024. In 2022 EMS planned five new 400 kV cross-border corridors by 2035, with about €500 million of investment in Serbia.</p>
+<table>
+  <tr><th>Border</th><th>Main lines in service</th><th>Planned</th></tr>
+  <tr><td><strong>Romania</strong></td><td>400 kV Đerdap 1–Porțile de Fier 1; 400 kV Pančevo 2–Reșița, two circuits (2024 and 2025)</td><td>Capacity rose from 500 MW to 900 MW each way in early 2025; North CSE Corridor via Belgrade 50, before 2035</td></tr>
+  <tr><td><strong>Hungary</strong></td><td>400 kV Subotica 3–Sándorfalva</td><td>Pannonian Corridor: first 2 × 400 kV section by 2028</td></tr>
+  <tr><td><strong>Croatia</strong></td><td>400 kV Sremska Mitrovica 2–Ernestinovo</td><td>400 kV Sombor 3–Ernestinovo, before 2035</td></tr>
+  <tr><td><strong>Bosnia and Herzegovina</strong></td><td>400 kV Sremska Mitrovica 2–Ugljevik</td><td>400 kV Bajina Bašta–Višegrad (Trans-Balkan Corridor), tender by 2029</td></tr>
+  <tr><td><strong>Montenegro</strong></td><td>220 kV Bajina Bašta–Pljevlja</td><td>2 × 400 kV Bajina Bašta–Pljevlja, expected 2028</td></tr>
+  <tr><td><strong>Bulgaria</strong></td><td>400 kV Niš 2–Sofia West</td><td>Central Balkan Corridor, before 2035</td></tr>
+  <tr><td><strong>North Macedonia</strong></td><td>400 kV Niš–Leskovac–Vranje–Štip (about €50 million on the Serbian side)</td><td>None listed in the 2022 plan</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Transit and neighbours <span class="trade-badge">Regional</span></div>
+      <p class="trade-body">AERS estimates that about 8.9 TWh crossed Serbia in 2024, mostly in transit from the north-east to the south-west, and suppliers reported net imports of 0.6 TWh, against 1.4 TWh in the physical flows of Fig. 4. These ENTSO-E data show no flows with Kosovo, and none with Albania after 2020, when Kosovo's operator KOSTT left the control block coordinated by EMS for one with Albania.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU borders and CBAM <span class="trade-badge trade-badge-grey">EU</span></div>
+      <p class="trade-body">CBAM has applied to electricity imported into the EU at the full carbon price since 1 January 2026, and EPS expects to lose about €150 million of revenue in 2026 because it cannot export there. An exemption until 2030 is linked to carbon pricing and to EU day-ahead market coupling, which the SEEPEX exchange targets for the fourth quarter of 2027; Serbia's tax of €4 per tonne of CO2 started in January 2026.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity exports (above zero) and imports (below zero) by neighbour, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:240px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows by neighbour, with net exports (line), 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>All customers have been free to choose a supplier since 2015, but households and small customers can stay on guaranteed supply from EPS at regulated prices, which covered 46.4% of final consumption in 2024. EPS, a state-owned joint-stock company since 2023, supplied 99.1% of final consumption and buys the output of wind farms under feed-in tariffs and of auction winners under contracts for difference. EMS is certified as an ownership-unbundled transmission operator. The SEEPEX day-ahead exchange, owned by the regional ADEX Group, traded 5,548 GWh in 2024 at an average base price of €96.35/MWh.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Mining and Energy</strong></td><td>Energy policy, INECP, renewable auctions, nuclear programme</td><td>Government</td></tr>
+  <tr><td><strong>AERS</strong></td><td>Licences, network charges, guaranteed-supply prices, operator certification</td><td>Independent regulator</td></tr>
+  <tr><td><strong>Republic Commission for Energy Networks</strong></td><td>State control of EMS (since 2023)</td><td>State body</td></tr>
+  <tr><td><strong>EPS</strong></td><td>Lignite mines and plants, hydro, heat and power plants, wind; wholesale trading; guaranteed supplier</td><td>State, 100%</td></tr>
+  <tr><td><strong>EMS</strong></td><td>Transmission, dispatch, cross-border capacity; ENTSO-E member</td><td>State, 100%</td></tr>
+  <tr><td><strong>Elektrodistribucija Srbije</strong></td><td>Distribution system operator, 3.83 million metering points</td><td>State, 100%</td></tr>
+  <tr><td><strong>SEEPEX</strong></td><td>Day-ahead exchange</td><td>ADEX Group (EMS, ELES, MAVIR, EPEX SPOT)</td></tr>
+  <tr><td><strong>Private wind and solar producers</strong></td><td>Čibuk 1, Kovačica, Pupin, Košava; auction winners</td><td>Private (Masdar-led consortium and others)</td></tr>
+  <tr><td><strong>Gazprom Energoholding Serbia</strong></td><td>TE-TO Pančevo, 197 MW gas plant</td><td>Gazprom group</td></tr>
+  <tr><td><strong>Hyundai Engineering, UGT Renewables</strong></td><td>1 GW of solar with 200 MW/400 MWh of batteries for EPS</td><td>Korean and US companies</td></tr>
+  <tr><td><strong>CMEC</strong></td><td>Contractor for Kostolac B3 and the Drmno mine expansion</td><td>Chinese state-owned</td></tr>
+  <tr><td><strong>Energy Community Secretariat</strong></td><td>Monitors Treaty compliance, dispute cases</td><td>International organisation</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Serbian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, ownership, Energy Community and regulator -->
+<rect x="20"  y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="115" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Mining</text>
+<text class="ns" x="115" y="54" text-anchor="middle" dominant-baseline="central">and Energy · policy</text>
+<rect x="250" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="345" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="345" y="54" text-anchor="middle" dominant-baseline="central">Owns EPS, EMS, EDS</text>
+<rect x="480" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="575" y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="575" y="54" text-anchor="middle" dominant-baseline="central">Treaty, Secretariat</text>
+<rect x="710" y="18" width="190" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="805" y="34" text-anchor="middle" dominant-baseline="central">AERS</text>
+<text class="ns" x="805" y="54" text-anchor="middle" dominant-baseline="central">Prices, licences</text>
+<line x1="670" y1="44" x2="708" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">auctions</text>
+<path d="M345 70 L345 84 M270 84 L620 84" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="270" y1="84" x2="270" y2="118" class="arrd"/>
+<line x1="445" y1="84" x2="445" y2="118" class="arrd"/>
+<line x1="620" y1="84" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="104">owns</text>
+<path d="M740 70 L740 100 L660 100 L660 118" class="arrd"/>
+<text class="lbl" x="700" y="94" text-anchor="middle">charges</text>
+<line x1="840" y1="70" x2="840" y2="118" class="arrd"/>
+<text class="lbl" x="847" y="100">prices</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EPS: lignite, hydro</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Private: wind, gas</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EPS and SEEPEX</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Wholesale, day-ahead</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">EPS buys RES output</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EMS</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Transmission, dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Certified TSO</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Elektrodistribucija</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Srbije · DSO</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">3.83 million points</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Households: regulated</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Business: open market</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L306 226 M72 226 L72 238 M184 226 L184 238 M306 226 L306 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">EPS plants</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">Lignite 4.1 GW</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">Hydro 2.9 GW</text>
+<rect x="132" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="184" y="258" text-anchor="middle" dominant-baseline="central">Kostolac B3</text>
+<text class="ns" x="184" y="274" text-anchor="middle" dominant-baseline="central">350 MW lignite</text>
+<text class="ns" x="184" y="290" text-anchor="middle" dominant-baseline="central">CMEC, Dec 2024</text>
+<rect x="244" y="240" width="124" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="306" y="258" text-anchor="middle" dominant-baseline="central">Private</text>
+<text class="ns" x="306" y="274" text-anchor="middle" dominant-baseline="central">Wind farms</text>
+<text class="ns" x="306" y="290" text-anchor="middle" dominant-baseline="central">TE-TO Pančevo gas</text>
+
+<!-- ROW 3: neighbours and guaranteed supplier -->
+<rect x="385" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="258" text-anchor="middle" dominant-baseline="central">Neighbours and EU</text>
+<text class="ns" x="470" y="274" text-anchor="middle" dominant-baseline="central">Transit 8.9 TWh (2024)</text>
+<text class="ns" x="470" y="290" text-anchor="middle" dominant-baseline="central">CBAM on EU sales, 2026</text>
+<line x1="470" y1="240" x2="470" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="477" y="222">cross-border flows</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">EPS supply</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">Guaranteed supplier</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">3.5 million points</text>
+<line x1="820" y1="240" x2="820" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state body</text>
+<rect x="170" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="184" y="349">Regulator</text>
+<rect x="250" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="349">Grid / market</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution / supply</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Serbian electricity sector, 2026. EDS: Elektrodistribucija Srbije. EPS capacities are net figures from AERS for the end of 2024.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Coal supply failure and imports, 2021–2022</h3>
+<p>On 12 December 2021 output at the Nikola Tesla A and B plants fell sharply because of poor-quality and insufficient coal from Kolubara, a delayed overhaul and unit outages. In 2022 EPS imported 3,278 GWh at an average of €248.7/MWh, for €815.2 million, while it sold electricity at an average of €71.5/MWh, and it reported a net loss of €628.4 million. The World Bank's two Green Transition development policy loans, of €149.9 million (2023) and €153.7 million (2025), support reforms that include putting EPS on a sustainable footing and expanding renewables.</p>
+
+<h3>4.2 Lignite plants and emission limits</h3>
+<p>The 350 MW Kostolac B3 unit and a Drmno mine expansion were financed by a $608 million loan from the Export-Import Bank of China signed in 2014, built by CMEC and handed over to EPS in December 2024. Under the National Emission Reduction Plan of January 2020, the older plants must stay within declining ceilings for sulphur dioxide, nitrogen oxides and dust. The Energy Community Secretariat found the sulphur dioxide ceiling exceeded every year since it opened case ECS-10/21 in 2021, and referred the case to the Ministerial Council in June 2026. EPS expects to emit 25 million tonnes of CO2 in 2026, which at Serbia's new tax costs about €100 million.</p>
+
+<h3>4.3 Renewables, storage and nuclear</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Installed capacity by source, 2015–2025 (MW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Installed capacity by source, 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The Integrated National Energy and Climate Plan, adopted in July 2024, targets at least 33.6% renewables in gross final energy consumption by 2030 and about 3.5 GW of new wind and solar. The first auction for 15-year contracts for difference (2023) awarded 400 MW of wind and 11.6 MW of solar; the second (February 2025) selected 468 MW of wind and 177 MW of solar at €50.9 to €68.25/MWh. In October 2024 the government and EPS signed a contract with Hyundai Engineering and UGT Renewables to build 1 GW of solar and 200 MW/400 MWh of batteries for EPS, backed by €900 million of Korean export finance (2026). The 628 MW Bistrica pumped-storage plant, costed at about €1 billion, is planned for 2031. A November 2024 law lifted the 1989 ban on nuclear plants, and EDF and Egis are preparing a preliminary study.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Lignite produced 65% of Serbia's electricity in 2025, and the 350 MW Kostolac B3 unit entered service in December 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>State-owned EPS supplied 99% of final consumption in 2024 and in November 2026 asked to raise household prices by 21.8%.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Coal shortages from December 2021 led to €815 million of imports in 2022, when EPS lost €628 million.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Since January 2026 CBAM has stopped EPS's sales into the EU, costing it an expected €150 million of revenue.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Wind capacity reached 800 MW in 2025, and auctions, a 1 GW solar contract and the Bistrica pumped-storage plant are to add more by 2031.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-border physical flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Energy Agency of the Republic of Serbia (AERS), 2024 Annual Report (2025) &nbsp;·&nbsp; Statistical Office of the Republic of Serbia, 2022 Census of Population, Households and Dwellings (2023) &nbsp;·&nbsp; Energy Community Secretariat, Case ECS-10/21: Serbia / environment (2026) &nbsp;·&nbsp; Energy Community, PECI 2026: Trans-Balkan corridor, CGES (2026) &nbsp;·&nbsp; World Bank, World Bank supports Serbia's transition to a greener economy (2023) &nbsp;·&nbsp; World Bank, World Bank approves $160 million loan to support reforms in Serbia (2025) &nbsp;·&nbsp; CEE Bankwatch Network, Kostolac B3 power plant, Serbia (2024) &nbsp;·&nbsp; Masdar, Čibuk 1 wind farm (2023) &nbsp;·&nbsp; Balkan Green Energy News, Serbia's EPS commissions Kostolac B3 coal plant of 350 MW (2024) &nbsp;·&nbsp; Balkan Green Energy News, Elektroprivreda Srbije posts 2022 loss of EUR 630 million (2023) &nbsp;·&nbsp; Balkan Green Energy News, Serbia to spend EUR 1 billion on electricity, coal imports by end of year (2022) &nbsp;·&nbsp; Balkan Green Energy News, KOSTT connection agreement with ENTSO-E enters into force (2020) &nbsp;·&nbsp; Balkan Green Energy News, Serbia plans five new power interconnections with neighbors (2022) &nbsp;·&nbsp; Balkan Green Energy News, Second Romania-Serbia power line operational, cross-border capacity jumps 80% (2025) &nbsp;·&nbsp; Balkan Green Energy News, Serbia adopts integrated national energy and climate plan until 2030 (2024) &nbsp;·&nbsp; Balkan Green Energy News, Serbia awards CfDs for 400 MW in wind power capacity, 11.6 MW for solar in first auctions (2023) &nbsp;·&nbsp; Balkan Green Energy News, Serbia allocates entire quota at second auctions, investors to install 645 MW of wind, solar (2025) &nbsp;·&nbsp; Balkan Green Energy News, Serbia's EPS starts trial operation of its first wind park Kostolac (2025) &nbsp;·&nbsp; Balkan Green Energy News, South Korea to back Serbia's 1.2 GW solar project with EUR 900 million (2026) &nbsp;·&nbsp; Balkan Green Energy News, Serbia aims to build pumped storage hydropower plant Bistrica by 2031 (2024) &nbsp;·&nbsp; Balkan Green Energy News, Serbia eyes last quarter of 2027 for power market coupling with EU (2025) &nbsp;·&nbsp; Balkan Green Energy News, Revenues of Serbia's EPS to be EUR 150 million lower due to CBAM (2026) &nbsp;·&nbsp; Balkan Green Energy News, Struja poskupljuje 6,6 odsto u Srbiji (2025) &nbsp;·&nbsp; Balkan Green Energy News, EPS traži poskupljenje struje od 22 odsto (2026) &nbsp;·&nbsp; pv magazine, Serbia installs 134.3 MW of solar in 2025 (2026) &nbsp;·&nbsp; NEI Magazine, Serbia lifts nuclear power ban (2024)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-Chart.defaults.plugins.legend.display = false;
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
 
-const FUEL = {
-  coal: '#808890', hydro: '#1E9AF5', solar: '#FFD700',
-  wind: '#44DAEC', gas: '#9A7040', biomass: '#52C860'
-};
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/SRB.json)
+legend('leg1',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Other renewables'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820']);
+const L1=['Coal','Hydro','Wind','Gas','Solar','Bioenergy','Other renewables'];
+const C1=['#808890','#1E9AF5','#44DAEC','#9A7040','#FFD700','#52C860','#D4A820'];
+const D1=[4820,2510,800,590,430,50,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Coal','Hydro','Gas','Wind','Bioenergy','Solar','Oil & other fossil'];
+const C2=['#808890','#1E9AF5','#9A7040','#44DAEC','#52C860','#FFD700','#7A7068'];
+const D2=[23850,8160,2510,1470,410,160,110];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
 
-const doughnutOpts = {
-  type: 'doughnut',
-  options: {
-    cutout: '62%',
-    animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} (${Math.round(ctx.parsed/ctx.dataset.data.reduce((a,b)=>a+b,0)*100)}%)` }
-    }},
-    layout: { padding: 4 }
-  }
-};
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[27160,27240,26460,25020,25580,26460,23770,23490,23540,23260,23850];
+const gas=[220,380,550,600,670,510,1070,1450,1970,1720,2510];
+const oil=[100,130,140,150,100,50,70,80,70,130,110];
+const hydro=[10080,10790,9150,10640,9460,8980,11210,8600,12380,10100,8160];
+const wind=[0,30,50,150,900,980,1080,950,1070,1250,1470];
+const solar=[10,10,10,10,10,10,10,20,50,160,160];
+const bio=[20,30,80,100,140,190,250,250,250,340,410];
+const dem=[36670,36690,37270,36790,36940,36570,38110,37590,37140,37480,37990];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Demand'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
 
-new Chart(document.getElementById('genMixChart'), {
-  ...doughnutOpts,
-  data: {
-    labels: ['Coal (lignite)', 'Hydro', 'Wind', 'Solar', 'Biomass'],
-    datasets: [{ data: [22.8, 11.4, 2.3, 1.1, 0.4], backgroundColor: [FUEL.coal, FUEL.hydro, FUEL.wind, FUEL.solar, FUEL.biomass], borderWidth: 2, borderColor: '#fff' }]
-  }
+// Fig. 4: ENTSO-E cross-border physical flows (A11) by neighbour, 2015-2024, GWh (public/data/trade/SRB.json)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const tr=[
+  ['Romania','#2E75B6',[42,315,119,207,525,962,524,226,782,1674],[2348,1645,2080,1781,995,614,1367,1948,1178,595]],
+  ['Bulgaria','#B7770D',[24,221,4,19,76,229,29,22,248,527],[2176,1362,2094,2286,1327,774,2688,3188,1268,1127]],
+  ['Hungary','#5B3FA0',[522,903,307,1233,498,511,1103,615,1026,777],[596,419,975,272,769,962,563,741,604,820]],
+  ['Croatia','#C0392B',[1487,1409,822,1785,408,390,1226,1156,1251,595],[34,59,110,38,359,530,227,233,262,1324]],
+  ['Bosnia and Herzegovina','#178F6B',[1778,948,1046,703,520,198,572,930,621,430],[18,145,106,206,792,1044,522,329,537,1047]],
+  ['Montenegro','#E07B39',[851,454,994,434,524,498,197,206,768,629],[228,420,154,818,783,1076,491,1403,511,750]],
+  ['North Macedonia','#8A94A6',[1503,1978,1275,1528,2206,3075,532,361,313,286],[49,128,446,340,145,34,278,280,371,644]],
+  ['Albania','#D4A0C0',[150,104,301,82,195,150,0,0,0,0],[324,682,253,876,273,290,0,0,0,0]]
+];
+const net=[586,1472,-1351,-626,-493,688,-1954,-4605,279,-1388];
+legend('leg4',[...tr.map(t=>t[0]),'Net exports'],[...tr.map(t=>t[1]),'#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const ds4=[];
+tr.forEach(([n,col,ex,im])=>{
+  ds4.push({label:n,dir:'Exports to',data:ex,backgroundColor:col,stack:'f'});
+  ds4.push({label:n,dir:'Imports from',data:im.map(v=>-v),backgroundColor:col,stack:'f'});
 });
+ds4.push({label:'Net exports',data:net,type:'line',stack:'net',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:ds4},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.dir?` ${c.dataset.dir} ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`:` Net exports: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Coal (lignite)', 'Hydro', 'Gas/Oil CHP', 'Wind', 'Solar'],
-    datasets: [{ data: [4429, 3015, 297, 900, 500], backgroundColor: [FUEL.coal, FUEL.hydro, FUEL.gas, FUEL.wind, FUEL.solar], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${(ctx.parsed/1000).toFixed(1)} GW` }
-    }},
-    layout: { padding: 4 }
-  }
-});
-
-new Chart(document.getElementById('reGrowthChart'), {
-  type: 'bar',
-  data: {
-    labels: ['2018','2019','2020','2021','2022','2023','2024','2025e'],
-    datasets: [
-      { label: 'Wind (MW)', data: [400, 500, 550, 600, 700, 850, 900, 1200], backgroundColor: FUEL.wind, stack: 'a' },
-      { label: 'Solar (MW)', data: [10, 20, 40, 80, 180, 380, 600, 900], backgroundColor: FUEL.solar, stack: 'a' },
-      { label: 'Biomass/SHP (MW)', data: [200, 220, 250, 280, 300, 330, 380, 400], backgroundColor: FUEL.biomass, stack: 'a' }
-    ]
-  },
-  options: {
-    plugins: { legend: { display: true, position: 'bottom', labels: { font: { size: 10 }, boxWidth: 12 } }, tooltip: { mode: 'index', intersect: false } },
-    scales: {
-      x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
-      y: { stacked: true, ticks: { font: { size: 10 }, callback: v => v >= 1000 ? (v/1000).toFixed(1)+'GW' : v+'MW' }, grid: { color: '#E2E6EA' } }
-    },
-    animation: { duration: 800 }
-  }
-});
+// Fig. 6: Ember installed capacity by fuel, 2015-2025, MW
+const cCoal=[4470,4470,4470,4470,4470,4470,4470,4470,4470,4820,4820];
+const cGas=[410,410,410,410,410,410,410,590,590,590,590];
+const cHyd=[2410,2420,2420,2430,2460,2470,2470,2490,2510,2510,2510];
+const cWind=[10,20,30,230,400,400,400,400,510,600,800];
+const cSolar=[20,20,20,20,20,30,50,140,200,300,430];
+const cBio=[10,10,10,20,30,30,40,40,40,50,50];
+const cOth=[0,0,0,0,0,0,0,0,20,20,20];
+legend('leg5',['Coal','Gas','Hydro','Wind','Solar','Bioenergy','Other renewables'],['#808890','#9A7040','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:cCoal,backgroundColor:'#808890',stack:'cap'},
+  {label:'Gas',data:cGas,backgroundColor:'#9A7040',stack:'cap'},
+  {label:'Hydro',data:cHyd,backgroundColor:'#1E9AF5',stack:'cap'},
+  {label:'Wind',data:cWind,backgroundColor:'#44DAEC',stack:'cap'},
+  {label:'Solar',data:cSolar,backgroundColor:'#FFD700',stack:'cap'},
+  {label:'Bioenergy',data:cBio,backgroundColor:'#52C860',stack:'cap'},
+  {label:'Other renewables',data:cOth,backgroundColor:'#D4A820',stack:'cap'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
 </script>
 </body>
 </html>

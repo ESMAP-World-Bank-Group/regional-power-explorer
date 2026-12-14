@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barbados Electricity Sector — Briefing Note</title>
+<title>Barbados Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,296 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Barbados</div>
-    <div class="doc-sub">~320 MW installed · HFO/diesel ~65% + wind ~22% + solar ~10% · BL&amp;P (Emera, Canada) · 100% RE 2030 target · Bridgetown Initiative · No fossil fuel subsidies commitment · US$0.34/kWh retail tariff · PM Mia Mottley — Caribbean's most prominent climate advocate · 430 km², ~280,000 people</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~320 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030 (one of first globally)</div></div>
-    <div class="kpi"><div class="kpi-val">US$0.34</div><div class="kpi-lbl">Retail tariff per kWh (unsubsidised)</div></div>
-    <div class="kpi"><div class="kpi-val">~32%</div><div class="kpi-lbl">RE share achieved 2024 (wind + solar)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Barbadian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">370 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">88%</div><div class="kpi-lbl">Oil share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">32.3 US¢</div><div class="kpi-lbl">Average residential tariff per kWh (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">7.3%</div><div class="kpi-lbl">Imported fuel, all uses, share of GDP (2023)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Barbados punches far above its weight in Caribbean energy policy leadership despite being one of the region's smallest economies. The island's electricity system (~320 MW) is operated by <strong>Barbados Light &amp; Power (BL&amp;P)</strong>, a subsidiary of <strong>Emera Inc.</strong> (Nova Scotia, Canada) — a private utility in an unusual position of operating under increasingly ambitious government RE mandates it must profitably deliver. Historically entirely HFO and diesel-dependent, Barbados has added ~70 MW of wind (Spring Garden and east coast corridors) and ~30 MW of solar between 2015 and 2025, bringing RE share to approximately 32%. The government's <strong>100% RE by 2030</strong> target — one of the world's first such national commitments when announced — would require roughly tripling the RE fleet over 5 years. Battery storage, offshore wind prospecting, and significant additional solar remain the primary pathways to close this gap. Retail tariffs, at approximately US$0.34/kWh, are among the Caribbean's highest in absolute terms — a direct reflection of HFO import dependency — making solar and wind economically competitive without subsidy at utility scale.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>HFO / diesel (BL&P Trents plant)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Spring Garden corridor)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (utility-scale + rooftop)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Other / waste-to-energy</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~32%</div>
-            <div class="chart-center-lbl">RE share 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: BL&P Annual Report 2024; Barbados Energy Division; IRENA Caribbean 2025; IDB energy data</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>BL&P and Emera: a private utility with a 100% RE mandate</strong>Barbados Light &amp; Power has served Barbados since 1911; acquired by Emera (Nova Scotia) 2010; Emera holds ~80% equity. Emera's Barbados operation is profitable — tariffs are unsubsidised and among the Caribbean's highest — but the 100% RE 2030 mandate creates investment certainty challenges: large capital requirements (wind, storage, grid modernisation) on a 430 km² island with constrained land and limited offshore wind infrastructure. BL&P commissioned 30 MW Trents Wind Farm (2010); additional wind corridors under study. Battery storage (BL&P + IDB: 10 MW BESS operational 2024) is critical for intermittency management.</div>
-        <div class="stat-item"><strong>100% RE 2030: achievable or aspirational?</strong>Barbados announced 100% RE by 2030 at COP21 (2015); reaffirmed repeatedly by PM Mia Mottley. Current pace: ~32% RE at end 2024, requiring ~68 percentage points in 6 years. Gap closure requires ~200 MW of new RE (wind + solar + storage) on an island where available land for utility-scale solar is constrained (competing with tourism, agriculture, and Barbados' strict coastal development rules). Offshore wind prospecting (east coast Atlantic-facing waters) is at early stages. IDB-backed BRESS programme supporting rooftop solar financing. 100% by 2030 is now widely considered aspirational; 70-80% is more realistic given the build rate. The political value of the target — raising Barbados' climate profile internationally — has arguably been achieved regardless.</div>
-        <div class="stat-item"><strong>Bridgetown Initiative: Barbados as global climate finance reformer</strong>PM Mia Mottley's Bridgetown Initiative (2022) proposes fundamental reform of multilateral development bank lending to SIDS: suspension of debt service for climate-related disasters, Special Drawing Rights (SDR) rechannelling to climate finance, and transformation of MDB risk pricing for small island states. While not an electricity-sector document, the Initiative directly affects Barbados' ability to finance its RE transition — higher-cost MDB lending on SIDS (due to perceived credit risk) inflates the cost of RE projects. If successful, the Initiative would reduce Barbados' RE project financing costs by 2-4 percentage points — potentially decisive for offshore wind bankability.</div>
-        <div class="stat-item"><strong>No fossil fuel subsidies: rare in the Caribbean</strong>Barbados does not subsidise electricity tariffs — BL&P's tariffs reflect actual HFO cost. This distinguishes Barbados from most Caribbean peers (Jamaica, Dominican Republic, Guyana, Trinidad) where subsidies create fiscal drag and distort RE investment signals. The absence of fossil fuel subsidies in Barbados means: (1) solar and wind are economically competitive with HFO generation at current tariff levels; (2) residential solar + storage is increasingly attractive (payback ~7 years at US$0.34/kWh); (3) PPA prices for new RE are bankable without government support. Bloomberg Philanthropy's Beyond Oil and Gas Alliance (BOGA), of which Barbados is a founding member, reinforces the no-new-fossil-fuels commitment.</div>
-        <div class="stat-item"><strong>Tourism electricity demand: high per-capita, solar opportunity</strong>Barbados' tourism sector (~700,000 visitors/year, 1.6M pre-COVID) drives per-capita electricity consumption significantly above Caribbean peers — hotels, resorts, and the Grantley Adams International Airport are major consumers. Hotel rooftop solar and solar-thermal water heating (Barbados has the world's highest per-capita solar water heater density) reduce grid load. Cruise ship arrivals consume shore power or diesel generation — potential electrification of port infrastructure. The nexus of tourism, climate advocacy, and energy transition is central to Barbados' international brand positioning.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Barbados is an island of about 280,000 people in the eastern Caribbean, living mainly from tourism and services, with a currency pegged at BBD 2 to the US dollar. It produces a little oil and gas onshore, but none is used for power, and one private utility, the Barbados Light &amp; Power Company (<strong>BLPC</strong>), controlled by Emera of Canada, serves the whole island. Access is universal (100% in 2024, World Bank WDI). Rooftop and small solar plants grew from almost nothing in 2015 to about 100 MW in 2024, when BLPC stopped connecting new systems until storage is added. The National Energy Policy 2019–2030 aims for 100% renewable energy by 2030, and in August 2026 the government set targets of 50% renewable electricity by December 2027 and 70% by December 2029.</p>
 
-    <h2>Policy Leadership and Regional Influence</h2>
-    <p>Barbados wields disproportionate influence in international climate and energy negotiations for a country of 280,000 people. PM Mia Mottley's presence at every major COP since Glasgow (2021) as a vocal advocate for loss and damage finance, debt relief for SIDS, and accelerated RE transition has shaped global conversations:</p>
-    <ul>
-      <li><strong>Loss and damage:</strong> Barbados was among the most insistent advocates for the Santiago Network and eventually the Loss and Damage Fund established at COP27 (2022) — directly relevant to Barbados' hurricane vulnerability (Category 5 storms increasingly likely within 100 km of the island due to warming Atlantic).</li>
-      <li><strong>Barbados Declaration on Net-Zero Tourism (2022):</strong> Commits Caribbean tourism sector to net-zero emissions by 2030; requires hotel electricity to be RE-sourced. Practical implication: large hotel chains (Hilton, Marriott, Sandals) face pressure to procure RE PPAs from BL&P or install own solar — accelerating demand for RE supply.</li>
-      <li><strong>BOGA founding member:</strong> Beyond Oil and Gas Alliance committed to no new oil and gas exploration licenses — Barbados' 1% gas contribution to its own grid is negligible; the commitment is largely symbolic but politically significant in a Caribbean context where many peers depend on fossil fuel revenues (Trinidad) or hope to (Guyana, Suriname).</li>
-    </ul>
-
-    <div class="callout">
-      Barbados is the Caribbean's most credible climate advocate — not because its electricity system is the region's cleanest (it isn't), but because it has aligned policy (no subsidies, 100% RE target), finance reform advocacy (Bridgetown Initiative), and political leadership (PM Mottley) in a coherent package that larger economies have not matched. The gap between Barbados' climate rhetoric and its current ~32% RE reality is real — but the institutional framework to close it is more advanced than in any Caribbean peer.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Barbados' 100% RE 2030 target has succeeded politically regardless of whether it is achieved technically — it has positioned Barbados as the Caribbean's primary climate credibility anchor, attracting disproportionate concessional finance and political capital that translates into real RE project investment, even if the actual deadline slips to 2033-35.</strong> The lesson is that ambitious national targets in SIDS serve functions beyond the literal commitment: they signal seriousness to MDB project officers, attract dedicated climate finance windows, and domestically legitimate tariff reform and RE procurement decisions. Barbados' policy architecture (no subsidies, competitive procurement, storage mandate) is more important than the target date.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Emera-BL&P ownership structure — a profitable Canadian private utility operating under a government RE mandate — is an underappreciated governance innovation: it gives Barbados access to Emera's balance sheet and project finance expertise while the government maintains policy control through tariff regulation and RE licensing.</strong> Most Caribbean utilities are state-owned loss-making entities (Jamaica's JPS is a partial exception). BL&P's profitability at unsubsidised tariffs means it can borrow commercially for RE capital expenditure — unlike state utilities that require sovereign guarantees for every MDB loan. The Emera model is a template for other OECS states considering utility privatisation or public-private partnership structures.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Battery storage — not RE generation — is the binding constraint on Barbados' path to 100% RE, because a 430 km² island with no interconnection to neighbours has zero flexibility from grid imports and must balance all intermittency domestically, making storage economics and grid code development the critical path items for the final 30-40 percentage points of RE penetration.</strong> At ~32% RE, Barbados is approaching the threshold where additional variable RE (wind and solar) without storage will cause frequency instability and curtailment. The 10 MW BESS operational in 2024 is a start; the 100% RE scenario likely requires 100-150 MW of storage capacity — equivalent to roughly US$150-200M of additional capital at current BESS prices — which will require IDB/IADB financing or a substantial Emera capital commitment.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Bridgetown Initiative, if partially adopted by G20 and MDB shareholders, would materially reduce the cost of RE financing for Barbados and all Caribbean SIDS — making it the highest-leverage energy policy action Barbados can pursue, with more impact on RE project economics than any domestic tariff or procurement reform.</strong> Current MDB lending rates to Barbados (upper-middle income country classification, despite climate vulnerability) are 2-4 percentage points above what IDA-eligible countries receive. A vulnerability-adjusted lending rate — which Barbados has proposed — would reduce offshore wind project cost of capital from ~9% to ~6%, potentially making offshore wind viable a decade earlier. The energy finance argument for the Bridgetown Initiative is as compelling as the climate justice argument.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Barbados' prohibition on fossil fuel subsidies — politically sustainable because high-income tourism households can absorb US$0.34/kWh tariffs, while lower-income households benefit from lifeline tariff blocks — is the single policy mechanism most important to replicate across the Caribbean, because without subsidy removal, no Caribbean country can create the price signals needed to make distributed solar and RE investment genuinely attractive to private capital.</strong> Barbados' lifeline tariff structure (first 150 kWh/month subsidised for low-income households) protects energy poverty objectives while allowing commercial and upper-residential tariffs to accurately price energy. The political economy of this structure — progressive rather than universal subsidy — is replicable in DOM, JAM, and TTO, but requires political will that none of those governments has demonstrated.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      BL&P (Barbados Light &amp; Power) — Annual Report 2024 ·
-      Barbados Energy Division — National RE Strategy ·
-      Emera Inc. — Barbados operations disclosure ·
-      IDB — Caribbean Energy Security Initiative ·
-      IRENA — Caribbean energy statistics 2025 ·
-      Bloomberg Philanthropy — BOGA membership ·
-      PM Mottley — Bridgetown Initiative (2022) ·
-      UNFCCC — Barbados NDC 2021 update ·
-      IEA — Caribbean energy outlook
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">370</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.11</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Emera reports 243 MW owned by BLPC at end-2025, 96% oil-fired, and distributed solar was close to 100 MW in 2024, so Ember counts more oil and less solar capacity than the utility.</p>
+<ul>
+  <li>Oil (81% of capacity, 88% of generation in 2024): BLPC's Spring Garden station near Bridgetown (diesel engines, steam turbines, a gas turbine) and gas turbines at Seawell and Garrison.</li>
+  <li>Solar (19% of capacity, 9% of generation): BLPC's 10 MW Trents farm and about 100 MW of rooftop and small plants owned by customers and independent power producers (IPPs); the 2025 storage tender puts the renewable share at 13%.</li>
+  <li>Gas (3% of generation in Ember's data): Emera describes BLPC's thermal plant as oil-fired. No wind farm is in operation.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>BLPC served about 137,000 customers at the end of 2025. It has rented 11 MW of temporary generators since 2024 to reduce outages and the use of higher-cost units; in 2026 the Fair Trading Commission (FTC) extended them to 2027 and approved 6 MW more.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> Domestic customers pay a base energy charge of BBD 16.0 to 25.4 cents/kWh in four blocks, in force since the FTC's interim rate relief of September 2022, plus the monthly Fuel Clause Adjustment (FCA) on every kWh and VAT.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Barbados has one isolated grid, owned and run by BLPC, with about 200 km of transmission lines and 4,000 km of distribution lines. In August 2026 the FTC approved three 20 MVAr synchronous condensers, of the four BLPC asked for, to hold voltage and frequency as solar output rises.</p>
+<table>
+  <tr><th>Plant or grid asset</th><th>Capacity</th><th>Type</th><th>Owner and status</th></tr>
+  <tr><td><strong>Spring Garden, St Michael</strong></td><td>166 MW listed</td><td>Six low-speed diesel engines, two steam turbines, one gas turbine; oil</td><td>BLPC; main station</td></tr>
+  <tr><td><strong>Seawell, Christ Church</strong></td><td>73 MW listed</td><td>Four gas turbines; oil</td><td>BLPC</td></tr>
+  <tr><td><strong>Garrison</strong></td><td>13 MW</td><td>Gas turbine; oil</td><td>BLPC</td></tr>
+  <tr><td><strong>Temporary generators</strong></td><td>11 MW, plus 6 MW approved in 2026</td><td>Rental units (Aggreko)</td><td>Allowed until 2027</td></tr>
+  <tr><td><strong>Trents, St Lucy</strong></td><td>10 MW</td><td>Solar PV</td><td>BLPC</td></tr>
+  <tr><td><strong>Distributed solar</strong></td><td>About 100 MW (August 2024)</td><td>Rooftop and small PV</td><td>Customers and IPPs; connections paused at 99.9 MW</td></tr>
+  <tr><td><strong>Battery storage</strong></td><td>15 MW approved (2024); 60 MW / 240 MWh tendered</td><td>BESS</td><td>BLPC; IPPs under the 2025–26 tender</td></tr>
+  <tr><td><strong>Network</strong></td><td>About 200 km HV, 4,000 km distribution</td><td>Lines and substations</td><td>BLPC</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>n/a</td><td>No link to another island</td></tr>
+</table>
+<p class="fig-caption">Units as listed by BLPC, which add up to 252 MW of oil-fired plant; Emera reports 243 MW owned at end-2025, so some listed units may be retired. Sources: BLPC, How We Generate Electricity (2026); Emera, Annual Information Form 2025 (2026); FTC decisions 2024–2026; Energy for Growth Hub (2026).</p>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="chart-title">Fuel Clause Adjustment, monthly, 2021–2026 (BBD cents/kWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Fuel Clause Adjustment charged on every kWh, January 2021 to December 2026 (no values published for April to June 2024). Source: BLPC, Fuel Clause Adjustment (2026).</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oil products <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">All the fuel BLPC burns is imported. Imported fuel for all uses cost Barbados 7.3% of GDP in 2023, against a world average of 3.2%.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel Clause Adjustment <span class="trade-badge">Pass-through</span></div>
+      <p class="trade-body">The FCA, charged to all customers since 1974, is reset every month from the previous month's fuel and purchased-energy costs divided by sales. It averaged about BBD 34.5 cents/kWh in 2024 and 2025 and reached 44.1 cents in December 2026, above the highest base block. The average residential tariff, 32.3 US cents/kWh in 2024, was the third highest of 18 Latin American and Caribbean countries in OLACDE's series.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Natural gas <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">The state-owned Barbados National Energy Company (BNECL) has imported LNG from Sawgrass LNG &amp; Power since 2016 and renewed the contract in September 2025. The government's plan, as stated in August 2026, combines renewables, natural gas and storage.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>BLPC generates, transmits, distributes and sells all grid power and buys the output of IPPs and rooftop owners under FTC-approved feed-in tariffs or power purchase agreements (PPAs). It is wholly owned by Emera (Caribbean) Incorporated, a subsidiary of Emera Inc. The Electricity Supply Act 2024, in force since 1 March 2025, replaced the Electric Light and Power Act 2013 with separate licences for generation, storage, transmission, distribution, dispatch and sale. The minister grants licences on the advice of the Electricity Advisory Committee, the Renewable Energy Procurement Committee (REPC) runs tenders, and the FTC sets tariffs. In November 2025 BLPC signed new non-exclusive licences, effective when its integrated licence, valid to 2028, is repealed.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy, Business Development and Consumer Affairs</strong></td><td>Energy policy, licences under the 2024 Act</td><td>Government</td></tr>
+  <tr><td><strong>Electricity Advisory Committee</strong></td><td>Advises the minister on licence applications</td><td>Government officials</td></tr>
+  <tr><td><strong>REPC</strong></td><td>Competitive tenders for renewables and storage</td><td>Government committee (2024 Act)</td></tr>
+  <tr><td><strong>FTC</strong></td><td>Base rates, FCA monitoring, feed-in tariffs, service standards</td><td>Statutory regulator</td></tr>
+  <tr><td><strong>BLPC</strong></td><td>243 MW of plant, grid, dispatch, retail, buyer of IPP power</td><td>Emera (Caribbean) Inc., part of Emera Inc. (Canada)</td></tr>
+  <tr><td><strong>IPPs and rooftop owners</strong></td><td>About 100 MW of solar sold to BLPC</td><td>Private</td></tr>
+  <tr><td><strong>Renewstable (Barbados) Inc.</strong></td><td>Solar and hydrogen project at Harrow</td><td>Rubis subsidiary 51%, Hydrogène de France 49%</td></tr>
+  <tr><td><strong>BNECL</strong></td><td>State energy company, LNG imports</td><td>State-owned</td></tr>
+  <tr><td><strong>IDB, IFC, GCF</strong></td><td>Storage tender support, Lamberts wind advice, Renewstable finance</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 410" role="img">
+<title>Barbadian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, procurement, finance, regulation -->
+<rect x="20"  y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="115" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="115" y="54" text-anchor="middle" dominant-baseline="central">Policy · licences</text>
+<rect x="240" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="335" y="34" text-anchor="middle" dominant-baseline="central">REPC</text>
+<text class="ns" x="335" y="54" text-anchor="middle" dominant-baseline="central">Tenders: solar, storage</text>
+<rect x="460" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="555" y="34" text-anchor="middle" dominant-baseline="central">IDB · IFC · GCF</text>
+<text class="ns" x="555" y="54" text-anchor="middle" dominant-baseline="central">Advice and finance</text>
+<rect x="680" y="18" width="220" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="790" y="34" text-anchor="middle" dominant-baseline="central">FTC</text>
+<text class="ns" x="790" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · FCA · feed-in tariffs</text>
+
+<!-- mandate arrows (dashed) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">licences</text>
+<line x1="300" y1="70" x2="300" y2="118" class="arrd"/>
+<text class="lbl" x="307" y="100">tenders</text>
+<line x1="460" y1="44" x2="432" y2="44" class="arrd"/>
+<path d="M740 70 L740 100 L470 100 L470 118" class="arrd"/>
+<text class="lbl" x="605" y="94" text-anchor="middle">regulates BLPC</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">BLPC plants, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">rooftop solar</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">BLPC single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Feed-in tariffs · PPAs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">BLPC grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · 200 km HV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">BLPC distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">4,000 km · retail</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">137,000 (BLPC)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">end-2025</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">BLPC plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">243 MW</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">96% oil</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Solar IPPs</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">~100 MW</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">rooftop PV</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Storage IPPs</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">60 MW tender</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">due mid-2027</text>
+
+<!-- ROW 3: owner and fuel -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Emera Inc.</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Canada, via Emera</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">(Caribbean) Inc.</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arrd"/>
+<text class="lbl" x="452" y="220">owns BLPC</text>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Fuel imports</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">Fuel oil and diesel</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">cost passed on (FCA)</text>
+<path d="M620 312 L620 328 L70 328 L70 314" class="arr"/>
+<text class="lbl" x="345" y="342" text-anchor="middle">imported fuel</text>
+
+<!-- Legend -->
+<rect x="20"  y="362" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="371">Ministry / agency</text>
+<rect x="140" y="362" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="371">Regulator</text>
+<rect x="225" y="362" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="371">Grid / single buyer</text>
+<rect x="355" y="362" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="371">Generation</text>
+<rect x="445" y="362" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="371">Distribution</text>
+<line x1="20"  y1="390" x2="42"  y2="390" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="394">power / money / fuel</text>
+<line x1="180" y1="390" x2="202" y2="390" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="394">ownership / mandate / advice</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Barbadian electricity sector. BLPC capacity and customers from Emera, end-2025; storage tender from the Ministry of Energy and Business (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Solar connection limit and battery storage</h3>
+<p>In October 2023 BLPC asked the FTC to approve 90 MW of battery storage; in May 2024 the FTC approved 15 MW pending a cost-benefit analysis. BLPC said in August 2024 that this would support at most 99.9 MW of distributed solar, a level then reached, and stopped new connections. The ministry then tendered 60 MW (240 MWh) of storage on a build-own-operate basis, with BLPC as buyer and IDB and NREL support; bids closed on 6 March 2026. In August 2026 the minister, Kerrie Symmonds, said 60 MW had been secured for installation by mid-2027 and 65 MW more would follow. By then 241 licensed solar systems (29.2 MW) were built but unconnected and 16 (3.9 MW) ran at half output; those adding batteries are connected first.</p>
+
+<h3>4.2 Rate case and disclosure</h3>
+<p>BLPC applied for a rate review in 2021. The FTC granted interim relief of about US$1 million a month in September 2022, and its decision of 15 February 2023 set an allowed return on equity of 11.75% with 55% equity and regulatory liabilities of about US$71 million. The High Court stayed that decision on BLPC's appeal in December 2023 and heard the case from December 2025, so interim rates still apply. In 2025 the FTC refused consumer intervenors' request to obtain BLPC's audited non-consolidated accounts, and that refusal went to the High Court in November 2025. The public register of licensed plants required by the 2024 Act was not running at end-2025.</p>
+
+<h3>4.3 Targets and utility-scale projects</h3>
+<p>Barbados's latest NDC keeps the 95% renewable electricity target set in 2021 but expects to reach it in 2035 rather than 2030. Renewstable Barbados would combine 50 MWp of solar, a 15 MW battery and 90 MWh of hydrogen storage at Harrow, St Philip; the Green Climate Fund approved US$41 million of concessional finance in October 2023, but IFC listed its own financing on hold in September 2026. At Lamberts, in the northeast, IFC has advised the government since December 2023 on a 30–50 MW wind farm, to be tendered as a public-private partnership with a private majority owner.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Imported oil produced 88% of Barbados's electricity in 2024, and its cost reaches every bill through the monthly Fuel Clause Adjustment.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Distributed solar reached the 99.9 MW limit set by approved storage in 2024, and new connections stopped.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>A government tender for 60 MW (240 MWh) of storage closed in March 2026, with 65 MW more planned.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>BLPC, owned by Emera, remains the only grid operator and buyer, while under the 2024 Electricity Supply Act the minister licenses generators and the REPC runs tenders.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>BLPC's 2021 rate case is still before the High Court, so interim rates from 2022 apply.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; Ember, Renewable Caribbean: towards energy independence (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Emera Inc., Annual Information Form 2025 (2026) &nbsp;·&nbsp; Barbados Light &amp; Power, Fuel Clause Adjustment (2026) &nbsp;·&nbsp; Barbados Light &amp; Power, Domestic Tariff (2022) &nbsp;·&nbsp; Barbados Light &amp; Power, How We Generate Electricity (2026) &nbsp;·&nbsp; Barbados Light &amp; Power, Response to positive FTC ruling on temporary generation (2026) &nbsp;·&nbsp; Ministry of Energy and Business, Request for Proposals for 60 MW (240 MWh) of energy storage services from BESS facilities (2025) &nbsp;·&nbsp; Ministry of Energy and Business, Energy Division portal: Electricity Supply Act, 2024 (2025) &nbsp;·&nbsp; Energy for Growth Hub, A Snapshot View of Transparency in Barbados' Electricity Sector (2026) &nbsp;·&nbsp; IFC, Renewstable Barbados, project 48422 (2026) &nbsp;·&nbsp; IFC, IFC partners with the Government of Barbados to develop pioneering wind farm (2023) &nbsp;·&nbsp; Barbados Today, Light &amp; Power seeks more battery storage to stabilise grid (2024) &nbsp;·&nbsp; Barbados Today, Battery plan to unlock stalled solar (2026) &nbsp;·&nbsp; Barbados Today, Power bill increase looms (2026) &nbsp;·&nbsp; Energía Estratégica, Barbados acelera licencias para destrabar 33,1 MW solares y sumar almacenamiento (2026) &nbsp;·&nbsp; LNG Industry, Sawgrass LNG &amp; Power awarded LNG supply contract by Barbados National Energy Company (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['HFO / diesel (Trents plant)', 'Wind (Spring Garden corridor)', 'Solar PV (utility-scale + rooftop)', 'Other / waste-to-energy'],
-    datasets: [{ data: [65, 22, 10, 3], backgroundColor: ['#8B4513','#6AB0DE','#FFD700','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/BRB.json)
+legend('leg1',['Oil &amp; other fossil','Solar','Gas'],['#7A7068','#FFD700','#9A7040']);
+const L1=['Oil & other fossil','Solar'];
+const C1=['#7A7068','#FFD700'];
+const D1=[300,70];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Solar','Gas'];
+const C2=['#7A7068','#FFD700','#9A7040'];
+const D2=[980,100,30];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[1010,1010,980,980,990,970,960,980,980,980];
+const gas=[20,20,30,30,30,20,20,30,30,30];
+const solar=[10,20,30,30,40,70,80,80,90,100];
+const dem=[1040,1050,1040,1040,1060,1060,1060,1090,1100,1110];
+legend('leg3',['Oil &amp; other fossil','Gas','Solar','Demand'],['#7A7068','#9A7040','#FFD700','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: BLPC Fuel Clause Adjustment, BBD cents/kWh, Jan 2021 - Dec 2026 (Apr-Jun 2024 not published)
+const fca={2021:[23.5182,23.5182,24.7693,26.6518,29.9832,29.9832,31.9296,31.9296,32.8251,32.8251,34.9587,34.9587],
+2022:[34.9587,33.5732,36.9305,45.0579,49.5636,49.5636,47.0855,39.0819,39.0819,39.0819,36.2733,41.4520],
+2023:[32.4638,32.4638,33.5280,33.5280,33.5280,35.0422,35.0422,37.0097,39.6972,44.6863,40.7500,36.6750],
+2024:[33.0075,33.0075,35.2730,null,null,null,38.1762,36.0765,33.1904,33.1904,33.1904,34.9611],
+2025:[34.9611,36.5670,36.5670,36.5670,31.7588,31.7588,33.3467,35.7084,36.7797,36.2312,33.7623,29.7384],
+2026:[28.9949,28.9949,35.8256,35.8256,39.7500,39.7500,39.7500,37.5253,37.5253,44.9580,42.9580,44.1493]};
+const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fl=[],fv=[];
+Object.keys(fca).forEach(y=>fca[y].forEach((v,i)=>{fl.push(mon[i]+' '+y);fv.push(v)}));
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:fl,datasets:[{label:'FCA',data:fv,borderColor:'#7A7068',backgroundColor:'rgba(122,112,104,.12)',fill:true,stepped:true,pointRadius:0,borderWidth:2,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` FCA: ${c.parsed.y.toFixed(2)} BBD cents/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10},autoSkip:false,maxRotation:0,callback:function(v,i){return i%12===0?fl[i].slice(4):''}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'BBD cents/kWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

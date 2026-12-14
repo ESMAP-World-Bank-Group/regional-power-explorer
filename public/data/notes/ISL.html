@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iceland Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Iceland Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,99 +63,307 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Iceland</div>
-    <div class="doc-sub">~3 GW installed &middot; ~100% renewable &middot; hydro and geothermal &middot; Landsvirkjun &middot; ~80% of demand is aluminium smelting &middot; no interconnector</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~3 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Renewable generation</div></div>
-    <div class="kpi"><div class="kpi-val">~19.8 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Interconnectors</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Icelandic electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.0 GW</div><div class="kpi-lbl">Installed capacity, Orkustofnun (2023)</div></div>
+  <div class="kpi"><div class="kpi-val">19.1 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">78%</div><div class="kpi-lbl">Large industry share of use (2023)</div></div>
+  <div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Links to other grids (2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Iceland has the highest electricity consumption per capita in the world and generates effectively <strong>all of it from renewables</strong>. Hydropower supplies roughly 70% and geothermal the remainder, with no fossil generation of any consequence outside small island back-up sets.</p>
-    <p>The system exists largely to serve industry. Around <strong>80% of demand</strong> comes from power-intensive users, overwhelmingly aluminium smelters at Grundartangi, Straumsv&iacute;k and Rey&eth;arfj&ouml;r&eth;ur, plus ferrosilicon and, more recently, data centres. Long-term contracts with those users, historically indexed to aluminium prices and now increasingly to market benchmarks, are what underwrite generation investment.</p>
-    <p>Iceland is an <strong>electrical island</strong>. The IceLink subsea cable to Great Britain has been studied for decades and never built, partly on cost and partly because domestic opinion is divided on exporting a resource seen as the basis for domestic industry. Without an interconnector, surplus in wet years is spilled and dry years are managed by curtailing interruptible industrial load.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#D4A820"></span>Geothermal</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Diesel back-up</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~3 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Orkustofnun (National Energy Authority); Landsvirkjun; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>K&aacute;rahnj&uacute;kar: 690 MW</strong>The Fljotsdalur station fed by the K&aacute;rahnj&uacute;kar dams; built to supply the Rey&eth;arfj&ouml;r&eth;ur smelter and the most contested infrastructure project in Icelandic history</div>
-        <div class="stat-item"><strong>Hellishei&eth;i: ~300 MW</strong>One of the largest geothermal plants in the world, supplying both electricity and district heat to the capital region; also the site of the Carbfix mineral carbon storage project</div>
-        <div class="stat-item"><strong>Landsvirkjun</strong>The state power company generates around three quarters of national electricity and negotiates the industrial supply contracts that set the sector's economics</div>
-        <div class="stat-item"><strong>Curtailable industrial load</strong>Smelters hold interruptible contracts that act as the system's flexibility mechanism; in the dry winters of recent years Landsvirkjun has invoked curtailment, which industry treats as a supply reliability problem</div>
-        <div class="stat-item"><strong>Wind is almost absent</strong>Despite exceptional wind resource, Iceland has under 10 MW installed; planning and landscape objections, plus a system already fully renewable, have left little commercial or policy pressure to build</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Iceland has about 390,000 people and an economy based on fishing, tourism and aluminium. Hydropower and geothermal plants produce almost all its electricity, and most buildings are heated directly with geothermal water. From 1965 the state company Landsvirkjun built large hydro plants to supply aluminium smelters under long-term contracts, the largest being the 690 MW Kárahnjúkar plant, commissioned in 2007 for Alcoa's Fjarðaál smelter. Electricity use rose from about 9 TWh in 2005 to 20.2 TWh in 2023, and data centres, first for crypto-mining and now for AI, have been the fastest-growing users in recent years. In 2024 the ministry expected new supply to lag demand until 2027.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Orkustofnun:</strong> The National Energy Authority licenses projects and regulates network tariffs.</li>
-      <li><strong>Landsvirkjun:</strong> State-owned and dominant in generation; its industrial contracts effectively set the country's wholesale price level. Reykjav&iacute;k Energy and HS Orka make up most of the balance.</li>
-      <li><strong>Landsnet:</strong> The transmission system operator, and Iceland's representative in ENTSO-E despite the absence of any physical link to the continent.</li>
-      <li><strong>No wholesale spot market of consequence:</strong> With a handful of generators and a few very large buyers on long contracts, price formation is bilateral rather than exchange-based. A small internal market platform exists but carries limited volume.</li>
-      <li><strong>Master Plan for nature protection and energy:</strong> A parliamentary framework classifying potential hydro and geothermal sites into protected, on hold, or available. It is the main constraint on new development and is politically renegotiated each cycle.</li>
-      <li><strong>ENTSO-E membership without interconnection:</strong> Landsnet participates in pan-European network planning and codes, which matters mainly for standards and for keeping the IceLink option procedurally alive.</li>
-    </ul>
-
-    <div class="callout">
-      Iceland is the only fully renewable, fully isolated system in ENTSO-E. Its problem is not decarbonising generation, which is finished, but deciding what its clean energy is for: domestic heavy industry at contracted prices, data centres and hydrogen, or exports through a cable that would expose domestic consumers to continental prices. That is a political question, not a technical one.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>An industrial system, not a consumer system.</strong> With 80% of demand in a handful of plants, Icelandic electricity policy is industrial policy. Contract renegotiations with smelters move the sector's economics more than any generation project.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Isolation is a deliberate position, not an accident.</strong> IceLink is technically feasible and has been studied repeatedly. It has not been built because exporting would raise domestic prices toward European levels and erode the comparative advantage that attracted the smelters in the first place.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Hydrological risk is real even at 100% renewable.</strong> Low-inflow winters have forced curtailment of interruptible industrial load. A system with no thermal backstop and no interconnector has only demand-side flexibility to fall back on.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>New generation is limited by planning, not by resource.</strong> The Master Plan process is where projects live or die. Remaining hydro and geothermal potential is substantial, and access to it is a recurring parliamentary fight over landscape and conservation.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Data centres and hydrogen are the proposed next demand, with the same debate attached.</strong> Both would absorb energy domestically rather than export it, which is politically easier than a cable. Whether they deliver comparable value per megawatt-hour to aluminium is unproven.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Orkustofnun &mdash; Energy Statistics in Iceland &middot; Landsvirkjun &mdash; Annual Report &middot; Landsnet &middot; ENTSO-E &mdash; Statistical Factsheet &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.0</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">19.1</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1. Installed capacity by source, 2023. Source: Orkustofnun, Installed capacity and electricity production in Icelandic power stations 2023 (2024). Fig. 2. Generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer; Ember's "other renewables" for Iceland is geothermal.</p>
+<p>Ember's capacity series for Iceland, used on the country page, has no geothermal plants and totals 2.2 GW, so Fig. 1 uses Orkustofnun's station register.</p>
+<ul>
+  <li>Hydro (71% of capacity in 2023, 70.7% of generation in 2024): 2,147 MW, 93% of it Landsvirkjun's. The largest plants are Kárahnjúkar (690 MW), Búrfell I and II (370 MW) and Hrauneyjafoss (210 MW).</li>
+  <li>Geothermal (26% of capacity, 29.2% of generation): Hellisheiði (303 MW) and Nesjavellir (120 MW) of ON Power, Reykjanes (130 MW) and Svartsengi (76 MW) of HS Orka, Þeistareykir (90 MW) and Krafla (60 MW) of Landsvirkjun.</li>
+  <li>Wind: 3.6 MW in 2023. Fourteen of the 28 turbines of Landsvirkjun's 120 MW Vaðalda farm started on 15 September 2026, and the rest are due by the end of 2027.</li>
+  <li>Oil: 74 MW of diesel reserve units, which produced 4 GWh in 2023.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Demand equals generation as Iceland does not trade power. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Large users took 78% of electricity use in 2023 and general users 18%, of which households about 5%. The three smelters are Rio Tinto's at Straumsvík, Century Aluminum's Norðurál at Grundartangi and Alcoa's Fjarðaál at Reyðarfjörður. Transformer failures stopped one of Norðurál's two potlines from October 2025 to April 2026. Orkustofnun's 2024 forecast has use rising by 3–9 TWh between 2023 and 2035. Access to electricity is 100% (2024).</p>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity delivered to final users by category, 2022 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Electricity delivered to final users by category, 2022 (total 19,578 GWh). Source: Orkustofnun, Electricity use in Iceland 2020–2022 (2023).</p>
+<div class="callout"><strong>Tariffs (2020–2025):</strong> From 2020 to early 2025 a typical household's electricity cost rose 48% in nominal terms and 11% in real terms; smelters' costs in US dollars rose 54% and data centres' 89%. The ministry put Icelandic prices about 40% below the European average.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Landsnet owns all lines at 66 kV and above. Limits on the 132 kV Byggðalína ring mean a dry year in the south cannot be offset from the north-east, and Landsnet is replacing the ring in stages with a 220 kV line. Iceland has no link to another country's grid.</p>
+<table>
+  <tr><th>Line or grid</th><th>Voltage and status</th><th>Role</th></tr>
+  <tr><td><strong>Byggðalína ring</strong></td><td>132 kV, ring closed in 1984</td><td>Links all regions; limits of 100–130 MW on some sections</td></tr>
+  <tr><td><strong>Kröflulína 3 (Krafla–Fljótsdalur)</strong></td><td>220 kV, energised 2021</td><td>First section of the new 220 kV backbone</td></tr>
+  <tr><td><strong>Hólasandslína 3 (Hólasandur–Akureyri)</strong></td><td>220 kV, energised 2022</td><td>Links Akureyri to Krafla, Þeistareykir and Bakki</td></tr>
+  <tr><td><strong>Blöndulína 3 (Blanda–Akureyri)</strong></td><td>220 kV, construction planned from 2025 (2024 plan)</td><td>Next section westwards</td></tr>
+  <tr><td><strong>Holtavörðuheiðarlína 1 and 3 (Hvalfjörður–Blanda)</strong></td><td>220 kV, in preparation</td><td>Would complete the 220 kV link to the south-west</td></tr>
+  <tr><td><strong>Suðurnesjalína 2 (Hafnarfjörður–Reykjanes)</strong></td><td>220 kV, construction resumed in summer 2024</td><td>Second line to the Reykjanes peninsula</td></tr>
+  <tr><td><strong>Westfjords</strong></td><td>Radial connection</td><td>10 MW diesel reserve at Bolungarvík</td></tr>
+  <tr><td><strong>Great Britain (IceLink)</strong></td><td>HVDC, about 1,000 km, 1 GW, studied 2015–2016</td><td>Not built</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Great Britain (IceLink) <span class="trade-badge trade-badge-grey">Studied</span></div>
+      <p class="trade-body">Landsvirkjun and National Grid studied a 1 GW cable of about 1,000 km to Great Britain, estimated at EUR 3–3.5 billion, and the two governments agreed in 2015 to study it jointly. In October 2016 Landsvirkjun said Brexit would delay it. When Althingi adopted the EU's Third Energy Package in 2019, it made any subsea cable subject to its prior approval; none has been approved.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Energy-intensive exports <span class="trade-badge">Main channel</span></div>
+      <p class="trade-body">Large users' contracts are priced in foreign currency, and most of their output is exported: aluminium and aluminium products made up 34.5% of Iceland's export value in 2025. Landsvirkjun signed a new long-term contract with Elkem in October 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oil imports <span class="trade-badge trade-badge-grey">Imports</span></div>
+      <p class="trade-body">Iceland imports all its oil, for transport, fishing and aviation; power plants used it for 4 GWh in 2023. The government aims for carbon neutrality by 2040 and no fossil fuels by 2050, and Orkustofnun's forecast has e-fuel production using up to 10 TWh a year by 2050.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The 2003 Electricity Act, which applies EU directives through the EEA Agreement, separated generation and supply from regulated transmission and distribution, and all customers have been free to choose a supplier since 2006. Landsnet holds the only transmission licence; the state took over the stakes of Landsvirkjun, RARIK and Orkubú Vestfjarða in it at the end of 2022. Raforkueftirlitið, an independent unit of the Environment and Energy Agency (UOS), which replaced Orkustofnun in January 2025, sets revenue caps for Landsnet and the five distributors. Generators sell 75–80% of supply to large users under bilateral contracts whose prices are not disclosed; the rest is traded bilaterally or on the Elma and Vonarskarð platforms, licensed in December 2023.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of the Environment, Energy and Climate</strong></td><td>Energy policy, platform licences, Electricity Act</td><td>Government</td></tr>
+  <tr><td><strong>Althingi</strong></td><td>Adopts the Master Plan; must approve any subsea cable</td><td>Parliament</td></tr>
+  <tr><td><strong>UOS (Environment and Energy Agency)</strong></td><td>Power plant licences, statistics, forecasts (since 2025)</td><td>Government agency</td></tr>
+  <tr><td><strong>Raforkueftirlitið</strong></td><td>Revenue caps for Landsnet and distributors, market monitoring</td><td>Independent unit within UOS</td></tr>
+  <tr><td><strong>EFTA Surveillance Authority (ESA)</strong></td><td>Exercises ACER's powers for Iceland under the EEA Agreement</td><td>EFTA body</td></tr>
+  <tr><td><strong>Landsvirkjun</strong></td><td>2,161 MW, 73% of generation (2023), contracts with large users</td><td>State, 100%</td></tr>
+  <tr><td><strong>ON Power (Orka náttúrunnar)</strong></td><td>431 MW, mostly geothermal</td><td>Reykjavík Energy (Reykjavík, Akranes, Borgarbyggð)</td></tr>
+  <tr><td><strong>HS Orka</strong></td><td>216 MW, Reykjanes and Svartsengi</td><td>Private (infrastructure fund, Icelandic pension funds)</td></tr>
+  <tr><td><strong>Landsnet</strong></td><td>TSO and system operator; owns Elma</td><td>State 93.22%, Reykjavík Energy 6.78%</td></tr>
+  <tr><td><strong>Distributors</strong></td><td>RARIK, Veitur, HS Veitur, Norðurorka, Orkubú Vestfjarða</td><td>Mostly state or municipal</td></tr>
+  <tr><td><strong>Large users</strong></td><td>Rio Tinto, Century Aluminum, Alcoa, Elkem, PCC, TDK, data centres</td><td>Mostly foreign-owned</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Icelandic electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: parliament, policy, owner, regulator, EEA layer -->
+<rect x="20"  y="18" width="140" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="90"  y="34" text-anchor="middle" dominant-baseline="central">Althingi</text>
+<text class="ns" x="90"  y="54" text-anchor="middle" dominant-baseline="central">Master Plan · cables</text>
+<rect x="180" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="260" y="34" text-anchor="middle" dominant-baseline="central">Ministry (URN)</text>
+<text class="ns" x="260" y="54" text-anchor="middle" dominant-baseline="central">Energy policy</text>
+<rect x="360" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="435" y="34" text-anchor="middle" dominant-baseline="central">Icelandic state</text>
+<text class="ns" x="435" y="54" text-anchor="middle" dominant-baseline="central">Owner (Treasury)</text>
+<rect x="530" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="615" y="34" text-anchor="middle" dominant-baseline="central">Raforkueftirlitið</text>
+<text class="ns" x="615" y="54" text-anchor="middle" dominant-baseline="central">Regulator within UOS</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ESA (EEA)</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">ACER powers for Iceland</text>
+<line x1="720" y1="44" x2="702" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="90" y1="70" x2="90" y2="118" class="arrd"/>
+<text class="lbl" x="97" y="100">Master Plan</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">licenses platforms</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="438" y="100" text-anchor="end">owns</text>
+<path d="M560 70 L560 96 L480 96 L480 118" class="arrd"/>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">revenue caps</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">3.0 GW (2023)</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">hydro, geothermal</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Wholesale</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Bilateral contracts,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">Elma, Vonarskarð</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Landsnet</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 66–220 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">5 companies</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">RARIK, Veitur, others</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">General users</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Households, firms</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">18% of use (2023)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">Landsvirkjun</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">2,161 MW · 73%</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">state-owned</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">ON Power</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">431 MW · 17%</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">municipal</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">HS Orka</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">216 MW · 7%</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">private</text>
+
+<!-- ROW 3: large users and retail -->
+<line x1="336" y1="276" x2="368" y2="276" class="arr"/>
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Large users</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">Smelters, data centres</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">78% of use (2023)</text>
+<line x1="445" y1="190" x2="445" y2="238" class="arr"/>
+<text class="lbl" x="452" y="220">direct supply</text>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Retail suppliers</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">9 wholesale buyers</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">(2025)</text>
+<path d="M695 276 L810 276 L810 192" class="arr"/>
+<text class="lbl" x="752" y="268" text-anchor="middle">sell to</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Regulator</text>
+<rect x="228" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="242" y="349">Grid / retail</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="349" y="349">Market / users</text>
+<rect x="448" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="462" y="349">Generation</text>
+<rect x="537" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="551" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Icelandic electricity sector. Capacity by owner from the ministry's 2024 report, output shares for 2023. Large users connect directly to Landsnet and buy under long-term contracts, mostly from Landsvirkjun.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Curtailment and reservoir levels</h3>
+<p>Landsvirkjun's contracts with large users include interruptible energy that it can curtail when reservoirs are low. It curtailed in every winter from 2021–22 to 2024–25; in 2024–25 reservoir levels were historically low and curtailment spread from the south-west to the north and east. The Federation of Icelandic Industries put export revenue lost to curtailment in 2023 at ISK 14–17 billion. Heavy precipitation in winter 2024–25 lifted all reservoirs above average by spring 2025. A bill giving households and small firms priority in rationing had been tabled twice without passing by late 2024.</p>
+
+<h3>4.2 Licensing new plants</h3>
+<p>Large hydro, geothermal and wind projects need a place in the utilisation category of the Master Plan for Nature Protection and Energy Utilisation, which Althingi adopts in phases. Phase 3, approved in June 2022, put Skrokkalda and two lower Þjórsá plants on hold and moved the Búrfellslundur wind farm, now Vaðalda, into the utilisation category. Projects in phases 3 to 5, with expansions of existing plants, total 1,948 MW, of which 1,015 MW is geothermal. Hvammur (95 MW, 740 GWh a year) was licensed in December 2022, but the Reykjavík District Court annulled the licence in January 2025 under water management law. After a 2025 law change, UOS issued a new permit in December 2025, which was challenged before the Supreme Court in 2026; Landsvirkjun targets operation in 2029.</p>
+
+<h3>4.3 Grid expansion and the Reykjanes eruptions</h3>
+<p>Suðurnesjalína 2, a 220 kV line to the Reykjanes peninsula first assessed in 2009, stalled when the Supreme Court annulled its expropriation permits in 2016, and construction resumed only in summer 2024. Since December 2023 at least nine eruptions near Grindavík have threatened HS Orka's Svartsengi plant, which supplies heat and power to about 30,000 people. Barriers kept lava away from the plant, but in November 2024 lava under a Landsnet line briefly stopped its output.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower and geothermal produced almost all of the 19.1 TWh generated in 2024, and Landsvirkjun produced 73% of 2023 output.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Large users, mainly three aluminium smelters and data centres, took 78% of electricity in 2023 under long-term contracts in foreign currency.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Iceland has no link to another grid, and since 2019 any subsea cable needs Althingi's prior approval.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Low reservoirs and a 132 kV ring that carries only 100–130 MW on some sections led to curtailment of large users in each winter from 2021–22 to 2024–25.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The first wind farm, Vaðalda (120 MW), started in September 2026, and the 95 MW Hvammur hydro plant targets 2029 despite a court challenge to its permit.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Orkustofnun, Installed capacity and electricity production in Icelandic power stations 2023 (2024) &nbsp;·&nbsp; Orkustofnun, Electricity use in Iceland 2020–2022 (2023) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Ministry of the Environment, Energy and Climate, Skýrsla um raforkumálefni, report to Althingi (2024) &nbsp;·&nbsp; Raforkueftirlitið (UOS), Þróun raforkukostnaðar og áhrif á notendur (2025) &nbsp;·&nbsp; Government of Iceland, Hækkanir raforkuverðs hafa lítil áhrif á heimilin (2025) &nbsp;·&nbsp; Government of Iceland, Spurningar og svör um þriðja orkupakka ESB (2019) &nbsp;·&nbsp; Statistics Iceland, Trade in goods 2025 (2026) &nbsp;·&nbsp; Landsvirkjun, Annual Report 2025 (2026) &nbsp;·&nbsp; Landsvirkjun, Strong results in a challenging operational year (2026) &nbsp;·&nbsp; Landsvirkjun, Improved reservoir levels and steady operations (2025) &nbsp;·&nbsp; Landsvirkjun, All licences for Hvammur Power Station acquired (2024) &nbsp;·&nbsp; Landsvirkjun, application to UOS for a temporary Hvammsvirkjun permit (2025) &nbsp;·&nbsp; Landsvirkjun, Hvammur Power Station and Sigalda Power Station Expansion (2026) &nbsp;·&nbsp; Electrek, Iceland's first wind farm gives its hydropower a winter boost (2026) &nbsp;·&nbsp; Reuters, Giant Iceland-UK power cable plan seen facing Brexit delay (2016) &nbsp;·&nbsp; Mining Weekly, Century Aluminum restarts two-thirds of Iceland-based aluminium smelter (2026) &nbsp;·&nbsp; HS Orka, Embankments protect the Svartsengi power plant during seventh eruption (2024) &nbsp;·&nbsp; Samtök iðnaðarins, Tapaðar útflutningstekjur vegna raforkuskerðingar (2024)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Geothermal', 'Wind', 'Diesel back-up'],
-    datasets: [{ data: [2100, 760, 3, 110], backgroundColor: ['#1E9AF5', '#D4A820', '#44DAEC', '#7A7068'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: Orkustofnun OS-2024-12, installed capacity 2023, MW (Ember's capacity series has no geothermal)
+legend('leg1',['Hydro','Geothermal','Oil &amp; other fossil','Wind','Solar'],['#1E9AF5','#D4A820','#7A7068','#44DAEC','#FFD700']);
+const L1=['Hydro','Geothermal','Oil & other fossil','Wind'];
+const C1=['#1E9AF5','#D4A820','#7A7068','#44DAEC'];
+const D1=[2147,788,74,3.6];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+
+// Fig. 2: Ember 2024, GWh (public/data/supply/ISL.json; "Other Renewables" = geothermal)
+const L2=['Hydro','Geothermal','Wind','Solar'];
+const C2=['#1E9AF5','#D4A820','#44DAEC','#FFD700'];
+const D2=[13460,5570,10,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[13540,13090,13890,13680,13330,12920,13580,13940,14100,13460];
+const geo=[5000,5070,5170,6010,6020,5960,5800,5920,5700,5570];
+const wind=[10,10,10,0,10,10,10,10,10,10];
+const solar=[0,0,0,0,0,0,0,0,0,10];
+const dem=[18550,18170,19070,19690,19360,18890,19390,19870,19810,19050];
+legend('leg3',['Hydro','Geothermal','Wind','Solar','Demand'],['#1E9AF5','#D4A820','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Geothermal',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: Orkustofnun OS-2023-T003-01, electricity delivered to final users by category, 2022, GWh
+const L4=['Aluminium smelters','Data centres','Ferrosilicon (Elkem)','Aluminium foil (TDK)','Silicon (PCC)','Households and holiday homes','Other general use'];
+const D4=[12543,1169,963,598,425,912,2968];
+const C4=['#1B3A5C','#1B3A5C','#1B3A5C','#1B3A5C','#1B3A5C','#8A94A6','#8A94A6'];
+legend('leg4',['Large users','General use'],['#1B3A5C','#8A94A6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:L4,datasets:[{label:'GWh',data:D4,backgroundColor:C4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x.toLocaleString('en-GB')} GWh`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

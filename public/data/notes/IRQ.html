@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iraq Electricity Sector — Briefing Note</title>
+<title>Iraq Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,293 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Iraq</div>
-    <div class="doc-sub">~30 GW installed · 20–25 GW operational · 54 GW demand gap · Iran gas cuts 4,500 MW lost · Gas flaring paradox · GCCIA 600 MW · Türkiye 300 MW · Solar nascent</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~30 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~54 GW</div><div class="kpi-lbl">Demand needed (24h supply)</div></div>
-    <div class="kpi"><div class="kpi-val">4,500 MW</div><div class="kpi-lbl">Lost when Iran cut gas (Dec 2025)</div></div>
-    <div class="kpi"><div class="kpi-val">~17 bcm</div><div class="kpi-lbl">Gas flared annually</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Iraqi electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">46.2 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">150 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">28 GW</div><div class="kpi-lbl">Peak output record, MoE (Aug 2025)</div></div>
+  <div class="kpi"><div class="kpi-val">18.2 bcm</div><div class="kpi-lbl">Gas flared (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>The Permanent Crisis</h2>
-    <p>Iraq's electricity sector is defined by one of the most severe supply-demand gaps in the world. With approximately <strong>30 GW of installed capacity</strong> (of which only 20–25 GW is actually operational at any given time due to fuel shortages, maintenance failures, and infrastructure degradation), Iraq faces a demand of <strong>~54 GW for 24-hour supply</strong> — a gap of 25–30 GW. Summer temperatures regularly exceed 50°C, making air conditioning a survival necessity, not a luxury. Power cuts of 8–16 hours daily are the norm in major cities. Despite being OPEC's second-largest oil producer, Iraq cannot reliably power its own homes and factories.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Operational electricity supply (est. 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Domestic gas-fired</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>Domestic oil-fired</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Domestic hydro (Mosul, Haditha)</span>
-          <span><span class="lsq" style="background:#A0522D"></span>Iran gas imports → power</span>
-          <span><span class="lsq" style="background:#8B4513"></span>Iran direct electricity import</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (nascent)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~22 GW</div>
-            <div class="chart-center-lbl">operational</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Iraqi News; Arab News; Baker Institute; Wikipedia — Electricity sector in Iraq</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Iran dependency: 33–40% of supply</strong>Iran supplies gas that generates 8.8 GW domestically + 1.2 GW direct electricity; Dec 2025: Iran cut all gas supplies → lost 4,000–4,500 MW immediately; maximum pressure sanctions triggered cutoff</div>
-        <div class="stat-item"><strong>Gas flaring paradox</strong>Iraq flares ~17 billion cubic meters of gas per year — enough to generate ~30 GW of electricity. This associated gas (co-produced with oil) is burned off due to missing capture infrastructure. Iraq buys gas from Iran while burning its own domestically</div>
-        <div class="stat-item"><strong>GCCIA interconnection: 600 MW</strong>GCC Interconnection Authority link to Kuwait and Saudi Arabia; completed 2025; first non-Iranian electricity import source; serves southern Iraq; can offset some Iranian supply loss</div>
-        <div class="stat-item"><strong>Türkiye link: 300 MW</strong>Interconnection via Mosul-area substations; transmission line completed July 2024; reduces northern Iraq's Iranian dependency; strategic diversification</div>
-        <div class="stat-item"><strong>Mosul Dam HPP: ~1,000 MW</strong>Iraq's largest power plant; Tigris River; structural safety concerns (potential "most dangerous dam in world"); Haditha Dam: 660 MW</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Iraq has about 46 million people (2024 census), and oil sales provide about 90% of state revenue. Conflict since 2003, including the 2014–2017 war against ISIS, damaged plants and lines. Power stations burn gas, crude oil and fuel oil, and much of the gas came from Iran, while 18.2 bcm of associated gas was flared in 2024, the third-largest volume in the world. The Ministry of Electricity (MoE) reached a record output of 28,000 MW in August 2025, against summer demand estimated at over 55,000 MW. After US and Israeli strikes on Iran began on 28 February 2026, Iranian gas flows fell and output dropped to about 14,000 MW in March.</p>
 
-    <h2>The Gas Flaring Paradox</h2>
-    <p>Iraq's electricity crisis exists alongside one of the world's most wasteful energy practices: <strong>burning ~17 billion cubic meters of associated gas annually</strong> in oil field flares — enough to generate ~30 GW of electricity continuously. This gas is produced alongside crude oil from southern Iraq's supergiant fields (Rumaila, West Qurna, Zubair) but, lacking gathering and processing infrastructure, is simply burned. The solutions are known:</p>
-    <ul>
-      <li>Gas gathering networks connecting wellheads to processing plants — requiring billions in infrastructure investment by international oil companies (BP, ExxonMobil, TotalEnergies) already operating the fields.</li>
-      <li>Power generation directly at wellheads using associated gas — "stranded gas" power plants that generate electricity where the gas is, avoiding transportation costs.</li>
-      <li>TotalEnergies' <strong>Iraq Energy Deal</strong> (signed 2021, implementation ongoing) includes a 1,000 MW solar plant, 1 GW of gas capture from oil fields, seawater injection for enhanced recovery, and storage — the most comprehensive integrated deal of its kind.</li>
-    </ul>
-
-    <div class="callout">
-      Iraq flares gas worth ~$10B/year while spending $1B+/year importing gas and electricity from Iran. This is not a resource constraint — it is a governance, investment, and institutional failure of extraordinary scale. The gas flaring paradox is Iraq's electricity crisis in miniature: the country has the resources to solve its own problems but lacks the institutional capacity, fiscal discipline, and geopolitical independence to do so. Every summer blackout in Baghdad is, in a technical sense, unnecessary.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Iran's December 2025 gas cutoff — losing 4,500 MW overnight — exposed Iraq's most dangerous single point of failure.</strong> The US maximum pressure campaign against Iran rescinded the waiver allowing Iraq to pay Iran for electricity. Iraq lost nearly a fifth of its generation capacity in days. Diversifying away from Iranian supply is an existential electricity security priority — the GCCIA link (600 MW) and Türkiye link (300 MW) are small but strategically essential first steps toward a less Iranian-dependent electricity system.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Stopping gas flaring is Iraq's single highest-return energy investment — and the IOCs operating Iraqi oil fields are the agents who must act.</strong> BP, ExxonMobil, and TotalEnergies collectively control the fields that flare the most gas. Their field development contracts give them discretion over associated gas handling. International pressure, the TotalEnergies Iraq Energy Deal, and carbon pricing expectations are creating incentives to invest in gas capture. If Iraq can capture 50% of its flared gas within 5 years, it could become gas-self-sufficient for electricity without any Iranian imports.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Solar energy is the fastest-deployable solution for Iraq's demand gap — and US and UAE companies are increasingly active in Iraq's solar market.</strong> Several 500–1,000 MW solar projects have been tendered or developed in western and southern Iraq; solar can be installed in 18–24 months versus 4–6 years for gas-fired plants. At $40–50/MWh in Iraq's irradiance environment, solar is already competitive with imported Iranian gas. The scale question is grid integration — Iraq's grid is too weak and fragmented to absorb variable solar without significant investment in balancing capacity.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Iraq's Mosul Dam is both a critical asset and an existential risk.</strong> Mosul Dam (1,000 MW) has been described by some engineers as the most dangerous dam in the world — built on soluble gypsum rock that dissolves in contact with reservoir water, requiring continuous grouting. A catastrophic failure would inundate Mosul and downstream cities within hours, killing potentially hundreds of thousands. The dam's structural integrity is a national security issue as much as an electricity infrastructure issue.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Iraq's electricity crisis is ultimately a governance crisis, not a resource crisis.</strong> Iraq earned $80B+ in oil revenues in 2022 and still cannot provide reliable electricity. The constraints are widely described as institutional rather than technical: reviews by international financial institutions and Iraqi oversight bodies have pointed to weaknesses in procurement and contracting, metering and revenue collection, fuel supply management, and staff incentives that are not tied to service reliability. Technical solutions — gas capture, solar, GCC interconnection — are necessary but insufficient without governance reform. International financial institutions have conditioned energy financing on institutional reforms that have been promised and not delivered for two decades.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Iraqi News — Iraq's power grid loses 4,500 MW as Iranian gas supply halts (Dec 2025) ·
-      Arab News — How decades of instability and Iranian gas dependence hollowed out Iraq's power sector ·
-      Baker Institute — Iraq's Electricity Shortage and the Paradox of Gas Flaring ·
-      Kurdistan24 — Iraq Faces Major Power Shortages as Iranian Gas Halts ·
-      Rudaw — Iraq loses up to 4,500 MW after Iran halts gas supplies (Dec 2025)·
-      Modern Diplomacy — Iran Cuts Off Gas to Iraq (Dec 2025)
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">46.2</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">149.7</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Ember's 46.2 GW is nameplate capacity: in 50°C heat gas turbines lose output, and units stand idle for lack of fuel or maintenance.</p>
+<ul>
+  <li>Gas (75% of capacity, 53% of generation in 2024): the largest plant is Basmaya, east of Baghdad (about 4.5 GW), built by Mass Group as Iraq's first independent power producer (IPP), with first power in 2017.</li>
+  <li>Oil (22% of capacity, 45% of generation): steam and diesel plants burning crude, fuel oil and gasoil. Oil-fired output rose by two-thirds in 2023, when gas supply fell.</li>
+  <li>Hydro (3% of capacity, 1% of generation): the Mosul and Haditha dams, and Dukan and Darbandikhan in the Kurdistan Region. Low river flows cut output from 5.0 TWh in 2019 to 1.4 TWh in 2023.</li>
+  <li>Solar: the first 250 MW of TotalEnergies' 1 GW Ratawi plant in Basra was connected in early 2026, and a 50 MW plant in Karbala by May 2026.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Demand peaks in July and August, when cooling drives load. In June 2026 Anbar received 600–650 MW against a need of 2,700–3,000 MW, or 6–8 hours of grid supply a day. Central Statistical Organization data show 58% of electricity generated and imported was lost before reaching consumers in 2024, and in 2019 the World Bank estimated that only about half of billed energy was paid for. Households cover outages with neighbourhood diesel generators. World Bank data put access to electricity at 100% in 2024: the gap is in hours of supply.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> The residential tariff starts at 10 dinars/kWh (under 1 US cent), and the state covers more than 65% of supply costs. Generator owners charged about 20,000 dinars (USD 15) per ampere a month in summer 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The ministry's transmission companies run the 400 kV and 132 kV grid. The Kurdistan Region's grid is connected to it and supplied about 700 MW to federal provinces in December 2025.</p>
+<table>
+  <tr><th>Link</th><th>Route and voltage</th><th>Status (latest report)</th></tr>
+  <tr><td><strong>Iran</strong></td><td>Several lines on the eastern border</td><td>In service. The US waiver for Iraqi payments for Iranian power ended in March 2025</td></tr>
+  <tr><td><strong>Türkiye</strong></td><td>400 kV to Kisik substation, west of Mosul</td><td>300 MW since July 2024</td></tr>
+  <tr><td><strong>Türkiye, second stage</strong></td><td>Jazira–Mosul and Silopi–Fayda, through the Kurdistan Region</td><td>Technically complete in May 2026, awaiting budget funds. 300 MW more</td></tr>
+  <tr><td><strong>Jordan</strong></td><td>132 kV to Rutba. 400 kV to Al-Qaim</td><td>40–50 MW since March 2024. 400 kV lines built, 150 MW in phase 2 (October 2025)</td></tr>
+  <tr><td><strong>Kuwait (GCCIA)</strong></td><td>400 kV double circuit, Wafra–Al-Faw, 295 km</td><td>96% complete, start postponed (August 2026). 500 MW first phase</td></tr>
+  <tr><td><strong>Saudi Arabia</strong></td><td>400 kV Arar–Yusufiya, 435 km</td><td>Consultancy contract signed October 2025. 1,000 MW initial</td></tr>
+</table>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Import capacity of links other than Iran, by status (MW)</div>
+<div class="chart-wrap" style="height:190px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Agreed import capacity by link and status at the latest report. Sources: Iraqi News Agency (2024), Asharq Al-Awsat (2025), Rudaw (2026), MEED (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Iran <span class="trade-badge">Gas and power</span></div>
+      <p class="trade-body">Iran supplies gas under a contract for up to 50 mcm a day, and flows of about 30 mcm a day at their peak fuelled nearly a third of generation. The US ended the sanctions waiver for payments for Iranian electricity on 8 March 2025 but kept the one for gas. A maintenance halt in November 2025 and an attack on the Khor Mor gas field together cut output by about 8,000 MW.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Türkiye <span class="trade-badge trade-badge-grey">In service</span></div>
+      <p class="trade-body">The 300 MW line opened on 21 July 2024 serves Nineveh, Salahuddin and Kirkuk. A June 2025 agreement doubles supply to 600 MW, and the second set of lines was technically complete in May 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Kuwait and Saudi Arabia <span class="trade-badge trade-badge-grey">Under construction</span></div>
+      <p class="trade-body">The GCC Interconnection Authority (GCCIA) line would bring 500 MW from the Gulf grid to southern Iraq in a first phase. It was 96% built in August 2026 when the ministry postponed its start, citing regional security. The Saudi link is at the consultancy stage.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The federal MoE owns generation, transmission and distribution through general companies organised by function and region. Law No. 53 of 2017 corporatised its 12 directorates, but they remain state-owned and depend on budget transfers. There is no separate regulator: the government sets tariffs, and the ministry buys IPP output and imports. The Kurdistan Regional Government (KRG) has its own Ministry of Electricity, which buys from private gas plants.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Electricity (MoE)</strong></td><td>Policy, planning. Owns generation, transmission and distribution companies. Buys IPP output and imports</td><td>Federal government</td></tr>
+  <tr><td><strong>Council of Ministers</strong></td><td>Budget, tariffs</td><td>Federal government</td></tr>
+  <tr><td><strong>Ministry of Oil, Basrah Gas Company</strong></td><td>Gas and fuel oil for power plants. Associated gas capture in the south</td><td>State. Basrah Gas: South Gas Company 51%, Shell 44%, Mitsubishi 5%</td></tr>
+  <tr><td><strong>Mass Group</strong></td><td>IPP: Basmaya (about 4.5 GW) and plants in the Kurdistan Region</td><td>Private (Jordan)</td></tr>
+  <tr><td><strong>TotalEnergies, QatarEnergy, Basra Oil Company</strong></td><td>Gas Growth Integrated Project (GGIP): associated gas, 1 GW Ratawi solar</td><td>45%, 25%, 30%</td></tr>
+  <tr><td><strong>GE Vernova, Siemens Energy</strong></td><td>Turbines and services. Agreements for 24 GW and 14 GW</td><td>Private (United States, Germany)</td></tr>
+  <tr><td><strong>Excelerate Energy</strong></td><td>Floating LNG terminal at Khor al-Zubair</td><td>Private (United States)</td></tr>
+  <tr><td><strong>KRG Ministry of Electricity</strong></td><td>Grid and supply in the Kurdistan Region. Runaki programme</td><td>Kurdistan Regional Government</td></tr>
+  <tr><td><strong>Pearl Petroleum</strong></td><td>Khor Mor gas field</td><td>Private consortium led by Dana Gas and Crescent Petroleum</td></tr>
+  <tr><td><strong>GCCIA</strong></td><td>Kuwait–Iraq link</td><td>Six GCC states</td></tr>
+  <tr><td><strong>World Bank</strong></td><td>Southern grid: USD 200 million (2019), USD 500 million proposed (2026)</td><td>International financial institution</td></tr>
+  <tr><td><strong>Generator owners</strong></td><td>Neighbourhood diesel supply by the ampere</td><td>Private. Official prices set locally</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Iraqi electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, tariffs, fuel -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Oil</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Gas · fuel oil · BGC</text>
+<rect x="205" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">Council of Ministers</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Budget · tariffs</text>
+<rect x="410" y="18" width="210" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="515" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Electricity</text>
+<text class="ns" x="515" y="54" text-anchor="middle" dominant-baseline="central">Policy · owns all companies</text>
+<line x1="375" y1="44" x2="408" y2="44" class="arrd"/>
+<text class="lbl" x="392" y="37" text-anchor="middle">funds</text>
+
+<!-- fuel and ownership arrows -->
+<line x1="60" y1="70" x2="60" y2="118" class="arr"/>
+<text class="lbl" x="66" y="100">fuel</text>
+<path d="M515 70 L515 94 M140 94 L630 94" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="140" y1="94" x2="140" y2="118" class="arrd"/>
+<line x1="280" y1="94" x2="280" y2="118" class="arrd"/>
+<line x1="455" y1="94" x2="455" y2="118" class="arrd"/>
+<line x1="630" y1="94" x2="630" y2="118" class="arrd"/>
+<text class="lbl" x="300" y="86" text-anchor="middle">owns the general companies</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="160" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="100" y="140" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="100" y="158" text-anchor="middle" dominant-baseline="central">MoE plants · IPPs</text>
+<text class="ns" x="100" y="174" text-anchor="middle" dominant-baseline="central">(Mass Group, GGIP)</text>
+<line x1="180" y1="155" x2="203" y2="155" class="arr"/>
+<rect x="205" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="280" y="145" text-anchor="middle" dominant-baseline="central">MoE single buyer</text>
+<text class="ns" x="280" y="163" text-anchor="middle" dominant-baseline="central">IPP output · imports</text>
+<line x1="355" y1="155" x2="378" y2="155" class="arr"/>
+<rect x="380" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="455" y="140" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="455" y="158" text-anchor="middle" dominant-baseline="central">MoE companies</text>
+<text class="ns" x="455" y="174" text-anchor="middle" dominant-baseline="central">400/132 kV</text>
+<line x1="530" y1="155" x2="553" y2="155" class="arr"/>
+<rect x="555" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="630" y="140" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="630" y="158" text-anchor="middle" dominant-baseline="central">MoE regional</text>
+<text class="ns" x="630" y="174" text-anchor="middle" dominant-baseline="central">companies</text>
+<line x1="705" y1="155" x2="728" y2="155" class="arr"/>
+<rect x="730" y="120" width="170" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="815" y="140" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="815" y="158" text-anchor="middle" dominant-baseline="central">From 10 dinars/kWh</text>
+<text class="ns" x="815" y="174" text-anchor="middle" dominant-baseline="central">+ generator fees</text>
+
+<!-- ROW 3: fuel, imports, Kurdistan Region, generators -->
+<rect x="20"  y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="258" text-anchor="middle" dominant-baseline="central">Iranian gas</text>
+<text class="ns" x="100" y="274" text-anchor="middle" dominant-baseline="central">About a third of</text>
+<text class="ns" x="100" y="290" text-anchor="middle" dominant-baseline="central">generation (2025)</text>
+<line x1="100" y1="240" x2="100" y2="192" class="arr"/>
+<rect x="205" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="280" y="258" text-anchor="middle" dominant-baseline="central">Power imports</text>
+<text class="ns" x="280" y="274" text-anchor="middle" dominant-baseline="central">Iran, Türkiye, Jordan</text>
+<text class="ns" x="280" y="290" text-anchor="middle" dominant-baseline="central">GCCIA link pending</text>
+<line x1="280" y1="240" x2="280" y2="192" class="arr"/>
+<rect x="380" y="240" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="480" y="258" text-anchor="middle" dominant-baseline="central">Kurdistan Region</text>
+<text class="ns" x="480" y="274" text-anchor="middle" dominant-baseline="central">KRG ministry, private</text>
+<text class="ns" x="480" y="290" text-anchor="middle" dominant-baseline="central">plants, Khor Mor gas</text>
+<line x1="455" y1="240" x2="455" y2="192" class="arr"/>
+<text class="lbl" x="462" y="222">about 700 MW (Dec 2025)</text>
+<rect x="730" y="240" width="170" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="815" y="258" text-anchor="middle" dominant-baseline="central">Diesel generators</text>
+<text class="ns" x="815" y="274" text-anchor="middle" dominant-baseline="central">Neighbourhood, private</text>
+<text class="ns" x="815" y="290" text-anchor="middle" dominant-baseline="central">paid per ampere</text>
+<line x1="815" y1="240" x2="815" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Tariff setting (no regulator)</text>
+<rect x="345" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="359" y="349">Grid / single buyer</text>
+<rect x="490" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="504" y="349">Generation</text>
+<rect x="585" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="599" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / fuel / money</text>
+<line x1="200" y1="366" x2="222" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="228" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Iraqi electricity sector. Supply from the Kurdistan Region to federal provinces as reported by the MoE, December 2025.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas supply and flaring</h3>
+<p>Basra's power stations received about 28 mcm of gas a day in summer 2025 and about 9 mcm a day in June 2026. TotalEnergies' GGIP is to process 300 million cubic feet a day of associated gas, enough for about 1.5 GW, by 2027. In October 2025 the ministry signed a five-year contract with Excelerate Energy for a floating LNG terminal at Khor al-Zubair (at least 2.6 bcm a year, about USD 450 million). The closure of the Strait of Hormuz delayed berth works, and dredging was still under way in August 2026.</p>
+
+<h3>4.2 New capacity and financing</h3>
+<p>In April 2025 the ministry signed a memorandum with GE Vernova for about 24 GW of gas-fired plants, and an agreement with Siemens Energy covers 14 GW. MEED counted over USD 40 billion of power projects under execution in May 2026. The government of Ali al-Zaidi, in office since May 2026, aims to end shortages by 2027 with over 10,000 MW of imports and 37,000 MW of new generation. The World Bank financed southern transmission and distribution with USD 200 million in 2019. A proposed USD 500 million operation, due for Board consideration in December 2026, would strengthen the southern grid for trade through the GCCIA and support the corporatisation of sector companies.</p>
+
+<h3>4.3 Kurdistan Region</h3>
+<p>Gas from Khor Mor feeds about 80% of the Kurdistan Region's electricity. Drone attacks on the field in November 2025 and on 8 November 2026 each cut 2,500–3,000 MW of generation, and after the second the federal government and the KRG set up a joint investigation. The KRG's Runaki programme replaces rationed grid supply and private generators with 24-hour supply under block tariffs. By August 2025 it covered nearly 4 million people and 115,000 businesses, and the KRG aims to cover the whole Region by the end of 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Ember counts 46.2 GW of capacity in 2024, but the ministry's record output was 28,000 MW, in August 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Gas and oil produced 98% of electricity in 2024, and Iranian gas fuelled about a third of generation until flows were cut in 2025 and 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Iraq flared 18.2 bcm of associated gas in 2024, while the GGIP gas project and an LNG terminal at Khor al-Zubair were still under construction in 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Links with Türkiye (300 MW) and Jordan (40–50 MW) are in service, and the 500 MW GCCIA link from Kuwait was 96% built in August 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The federal ministry runs the whole power chain without a regulator, and the Kurdistan Region runs its own system on Khor Mor gas.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, 2025 Global Gas Flaring Tracker Report (2025) &nbsp;·&nbsp; World Bank, Iraq Electricity Services Reconstruction and Enhancement Project, Project Appraisal Document (2019) &nbsp;·&nbsp; World Bank, Enhancing Reliable Electricity Supply and Regional Integration, Phase I (P519112), project information (2026) &nbsp;·&nbsp; Ministry of Electricity, Kurdistan Regional Government, Nearly 4 million citizens now enjoy 24-hour electricity through Runaki programme (2025) &nbsp;·&nbsp; TotalEnergies, GGIP: A Multi-Energy Project to Support Iraq Towards Its Energy Independence (2025) &nbsp;·&nbsp; MEES, TotalEnergies brings Iraq's first solar plant online (2026) &nbsp;·&nbsp; MEED, GE Vernova signs 24GW Iraq agreement (2025) &nbsp;·&nbsp; MEED, Iraq-GCC grid link delayed amid security concerns (2026) &nbsp;·&nbsp; LNG Prime, Excelerate seals definitive deal for Iraq LNG terminal (2025) &nbsp;·&nbsp; Iraqi News Agency, Al-Sudani inaugurates the Turkish-Iraqi power transmission line after twenty years of delay (2024) &nbsp;·&nbsp; Rudaw, Giant project to connect Turkey's electricity to Iraq complete: Ministry (2026) &nbsp;·&nbsp; Rudaw, Iran resumes gas exports to Iraq (2025) &nbsp;·&nbsp; Rudaw, Iraq's electricity crisis: more power, more waste, same problem (2026) &nbsp;·&nbsp; Asharq Al-Awsat, Iraq is implementing a new electricity link with Saudi Arabia (2025, in Arabic) &nbsp;·&nbsp; Asharq Al-Awsat, Iraqi PM Adviser: US Keeps Iran Gas Waiver but Ends Power Exemption (2025) &nbsp;·&nbsp; Shafaq News, Iraq hits historic electricity milestone (2025) &nbsp;·&nbsp; Shafaq News, Iraq holds power at 14,000 MW as Iran gas resumes (2026) &nbsp;·&nbsp; Shafaq News, Iraq power 2026: war on Iran collapses the grid's last defenses ahead of peak summer (2026) &nbsp;·&nbsp; Shafaq News, 40 GW electricity gap forces Iraq to back private generators (2026) &nbsp;·&nbsp; Shafaq News, Two electricity bills strain Iraqi household budgets (2026) &nbsp;·&nbsp; Al Jazeera, Khor Mor drone attack raises fears over Iraq's energy security (2026) &nbsp;·&nbsp; Al Jazeera, Iraq's parliament approves new Ali al-Zaidi government (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Domestic gas-fired', 'Domestic oil-fired', 'Domestic hydro', 'Iran gas → power', 'Iran direct electricity', 'Solar (nascent)'],
-    datasets: [{ data: [11000, 3500, 2500, 3500, 1200, 300], backgroundColor: ['#C85020','#3A3A3A','#1E9AF5','#A0522D','#8B4513','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/IRQ.json)
+legend('leg1',['Gas','Oil &amp; other fossil','Hydro','Solar'],['#9A7040','#7A7068','#1E9AF5','#FFD700']);
+const L1=['Gas','Oil & other fossil','Hydro','Solar'];
+const C1=['#9A7040','#7A7068','#1E9AF5','#FFD700'];
+const D1=[34620,10020,1560,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Oil & other fossil','Hydro','Solar'];
+const C2=['#9A7040','#7A7068','#1E9AF5','#FFD700'];
+const D2=[79300,68000,2000,430];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gas=[21070,20890,33750,53450,66440,71510,70870,90240,75680,79300];
+const oil=[46960,57610,57590,43080,43750,41070,45860,40590,67570,68000];
+const hydro=[2550,3370,2180,1820,4960,4160,3350,2650,1380,2000];
+const solar=[60,60,60,60,60,380,380,380,380,430];
+const dem=[79810,90070,99220,103090,121760,124570,125560,137390,151830,156830];
+legend('leg3',['Gas','Oil &amp; other fossil','Hydro','Solar','Demand'],['#9A7040','#7A7068','#1E9AF5','#FFD700','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: agreed import capacity by link and status, MW (Türkiye: 300 in service + 300 built; Jordan: 50 + 100 built + 200 planned;
+// Kuwait/GCCIA: 500 first phase near completion + 1,300 to the 1,800 MW line capacity; Saudi Arabia: 1,000 initial)
+const links=['Türkiye','Jordan','Kuwait (GCCIA)','Saudi Arabia'];
+legend('leg4',['In service','Built or near completion','Planned'],['#2E75B6','#8DB8E0','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:links,datasets:[
+  {label:'In service',data:[300,50,0,0],backgroundColor:'#2E75B6'},
+  {label:'Built or near completion',data:[300,100,500,0],backgroundColor:'#8DB8E0'},
+  {label:'Planned',data:[0,200,1300,1000],backgroundColor:'#B0B8C4'}
+]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.x.toLocaleString('en-GB')} MW`}}},scales:{x:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{stacked:true,ticks:{color:tc,font:{size:11}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ukraine Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Ukraine Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,102 +63,315 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Ukraine</div>
-    <div class="doc-sub">Pre-war ~55 GW &middot; nuclear the backbone &middot; Zaporizhzhia occupied &middot; synchronised with Continental Europe since March 2022 &middot; sustained attacks on the grid</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~55 GW</div><div class="kpi-lbl">Pre-war capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~55%</div><div class="kpi-lbl">Nuclear share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">2022</div><div class="kpi-lbl">ENTSO-E synchronisation</div></div>
-    <div class="kpi"><div class="kpi-val">15</div><div class="kpi-lbl">Operating reactors (pre-war)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Ukrainian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">59.5 GW</div><div class="kpi-lbl">Installed capacity, Ember (2022)</div></div>
+  <div class="kpi"><div class="kpi-val">11.5 GW</div><div class="kpi-lbl">Dispatchable capacity available (Jan 2026)</div></div>
+  <div class="kpi"><div class="kpi-val">54.1 TWh</div><div class="kpi-lbl">Nuclear output, Energoatom (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">3.4 TWh</div><div class="kpi-lbl">Electricity imports (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Ukraine entered 2022 with one of Europe's largest power systems: roughly <strong>55 GW</strong> of installed capacity, a nuclear fleet of fifteen reactors supplying over half of generation, and large coal and hydro fleets inherited from the Soviet system. It was a net exporter and had begun coupling its market to European rules under the Energy Community.</p>
-    <p>The full-scale invasion changed every parameter. The <strong>Zaporizhzhia plant</strong>, Europe's largest at six reactors and 5,700 MW, has been under occupation since March 2022 and produces nothing while requiring continuous off-site power for cooling. Thermal and hydro plants, substations and transformers have been targeted in repeated waves, and a large share of pre-war generating and transmission capacity has been damaged or lost.</p>
-    <p>Against that, Ukraine and Moldova <strong>synchronised with the Continental European grid in March 2022</strong>, weeks after an isolated-operation trial that happened to be under way. Commercial trade with the EU followed, and imports from Poland, Slovakia, Hungary, Romania and Moldova have become a structural part of keeping the system supplied through each winter.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Pre-war installed capacity by source (approximate, 2021)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas and CHP</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro and pumped storage</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~55 GW</div>
-            <div class="chart-center-lbl">pre-war</div>
-          </div>
-        </div>
-        <p class="fig-caption">Pre-war nameplate; available capacity since 2022 is far lower. Source: Ukrenergo; IEA; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Zaporizhzhia: 5,700 MW</strong>Six VVER-1000 reactors, Europe's largest nuclear plant, occupied since March 2022 and in cold shutdown; it generates nothing and has lost off-site power repeatedly, each time relying on emergency diesel for cooling</div>
-        <div class="stat-item"><strong>Remaining nuclear fleet</strong>Rivne, Khmelnytskyi and South Ukraine continue to operate and carry the largest share of supply; their availability is the single most important variable in Ukrainian energy security</div>
-        <div class="stat-item"><strong>Attacks on the grid</strong>Successive campaigns have targeted thermal plants, hydro stations and the high-voltage substations that connect nuclear output to demand; damage to autotransformers is particularly hard to repair</div>
-        <div class="stat-item"><strong>March 2022 synchronisation</strong>Emergency synchronisation with Continental Europe, completed in under three weeks, ended dependence on the Russian and Belarusian systems and opened commercial trade with the EU</div>
-        <div class="stat-item"><strong>Distributed generation</strong>Gas piston units, small cogeneration and rooftop solar with batteries have been deployed rapidly because they are far harder to destroy than a few large plants</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Ukraine's power system was built in Soviet times around nuclear plants, Donbas coal and the Dnipro hydro cascade, and in 2021 it exported electricity worth over USD 250 million, mostly to Hungary, Poland and Romania. In February 2022 it disconnected from the grids of the Russian Federation and Belarus, and on 16 March 2022 it was synchronised with continental Europe together with Moldova. Since then the Zaporizhzhia nuclear plant has been under Russian military control, the Kakhovka dam was destroyed in June 2023, and strikes have repeatedly hit power plants and substations. In 2026 supply rests on nine nuclear units, imports from EU neighbours and new distributed gas, solar and battery units.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Ministry of Energy:</strong> Sets policy and coordinates the repair and resilience programmes with international partners.</li>
-      <li><strong>NEURC:</strong> The National Energy and Utilities Regulatory Commission sets tariffs and market rules; its independence is a standing condition of EU and IFI support.</li>
-      <li><strong>Ukrenergo:</strong> The transmission system operator and market operator for balancing, and Ukraine's counterpart in ENTSO-E. It carries the physical burden of reconnecting a grid under attack.</li>
-      <li><strong>Energoatom:</strong> Operates the nuclear fleet, which supplies the majority of generation and is the reason the system has functioned at all.</li>
-      <li><strong>Market model:</strong> A liberalised model on the EU template was introduced in 2019 with day-ahead, intraday, balancing and bilateral segments. Wartime price caps and emergency measures have since overridden much of it, and restoring cost-reflective prices is a central reconstruction issue.</li>
-      <li><strong>Interconnections:</strong> Links to Poland, Slovakia, Hungary, Romania and Moldova, with trading capacity progressively increased by ENTSO-E since 2022. The Burshtyn island, long synchronised with Europe, was the precedent for full synchronisation.</li>
-    </ul>
-
-    <div class="callout">
-      Ukraine is the only European system operating under sustained attack, and it has stayed up. The lesson other systems are drawing is about distribution rather than generation: dispersed, repairable, partly self-supplied capacity has proved more resilient than a small number of large plants, and interconnection with neighbours has been worth more than any single asset.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Nuclear availability is the system's central variable.</strong> With the remaining reactors supplying the majority of generation, their operation and the integrity of the substations that evacuate their output determine whether the system holds through winter.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Occupied Zaporizhzhia is a nuclear safety issue independent of its output.</strong> The plant produces nothing but still needs reliable off-site power for cooling. Repeated loss of that supply has made it a continuing safety concern rather than an energy one.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Synchronisation with Europe was the decisive strategic move.</strong> It removed dependence on the Russian and Belarusian systems and made EU imports physically possible. Everything since, from emergency imports to market coupling, rests on that three-week operation.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Decentralisation is the reconstruction doctrine.</strong> Small dispersed units, cogeneration and rooftop solar with storage are being built precisely because they present no worthwhile target. This inverts the conventional economies-of-scale logic of power system planning.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Restoring cost-reflective tariffs is the hardest reconstruction question.</strong> Wartime price caps protect households and starve the sector of the revenue needed to repair and rebuild. Sequencing that adjustment, with donor support, will shape the sector long after the physical repairs.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Ukrenergo &middot; NEURC &middot; Energoatom &middot; IEA &mdash; Ukraine Energy Profile &middot; Energy Community Secretariat &middot; ENTSO-E &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker. Note: operational data since 2022 is partial and figures should be treated as indicative.
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2022)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">59.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2022)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">111.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2022. Source: Ember Yearly Electricity Data (2022), as shown in this explorer.</p>
+<p>Ember's 2022 figures include plants since occupied, damaged or destroyed.</p>
+<ul>
+  <li>Nuclear (23% of capacity, 56% of generation in 2022): Energoatom's nine units at Rivne, Khmelnytskyi and South Ukraine (7,880 MW). The six Zaporizhzhia units (6,000 MW) have produced nothing since 2022.</li>
+  <li>Coal (36% and 21%): the private DTEK group and state-owned Centrenergo, whose Zmiivska and Trypilska plants were destroyed in March and April 2024.</li>
+  <li>Gas (16% and 6%): city combined heat and power (CHP) plants and 1.8 GW of distributed gas units by September 2026.</li>
+  <li>Hydro (8% and 10%): Ukrhydroenergo's plants on the Dnipro and Dniester, including pumped storage.</li>
+  <li>Solar and wind (17% and 6%): mostly built in 2019–2021 under feed-in tariffs. Households sold 1.9 TWh of rooftop output to suppliers in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2022 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2022. Source: Ember Yearly Electricity Data (2022), as shown in this explorer.</p>
+<p>Demand fell with the loss of territory, industry and population after February 2022. Retail suppliers delivered 80.2 TWh to 17.7 million consumers in 2025. Industrial consumption was 23% lower in August 2026 than a year earlier after strikes on steel plants, and peak demand could reach about 17 GW in winter 2026/27, against 18 GW the winter before. World Bank WDI data put access at 100% in 2024.</p>
+<div class="callout"><strong>Tariffs:</strong> Households have paid UAH 4.32/kWh since June 2024 (UAH 2.64/kWh for electric heating up to 2,000 kWh a month in October–April), and the price was kept for the 2026/27 heating season. Energoatom (90.5%) and Ukrhydroenergo (9.5%) covered the UAH 180 billion cost of this public service obligation (PSO) in 2025.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Ukrenergo, a full member of ENTSO-E since January 2024, runs the 220–750 kV grid. Limited transfer capacity from west to east leaves the eastern regions short even when the national balance is met.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Khmelnytskyi NPP–Rzeszów (Poland)</strong></td><td>Built for 750 kV in 1984, out of use from 1995, back in service at 400 kV in May 2023</td><td>Main link to Poland</td></tr>
+  <tr><td><strong>Dobrotvir–Zamość (Poland)</strong></td><td>220 kV radial line, in service</td><td>Exports resumed in March 2022</td></tr>
+  <tr><td><strong>Zakhidnoukrainska–Albertirsa (Hungary)</strong></td><td>750 kV, built in 1978, in service</td><td>Hungary was the largest source of imports in 2024 and 2025</td></tr>
+  <tr><td><strong>Mukacheve–Veľké Kapušany (Slovakia)</strong></td><td>400 kV, in service. Reconstruction planned for 2030</td><td>Trade resumed on 4–5 November 2026 after a two-month suspension</td></tr>
+  <tr><td><strong>Mukacheve–Roșiori (Romania)</strong></td><td>400 kV, in service</td><td>Former link of the Burshtyn island</td></tr>
+  <tr><td><strong>Prymorska–Isaccea (Romania)</strong></td><td>400 kV double circuit, planned for the end of 2028</td><td>Replaces the 750 kV line to Isaccea, out of use</td></tr>
+  <tr><td><strong>330 kV lines (Moldova)</strong></td><td>In service</td><td>Same control block, shared import limit of 2,450 MW</td></tr>
+  <tr><td><strong>Russian Federation and Belarus</strong></td><td>Disconnected in February 2022</td><td>Up to 4,300 MW before 2022</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Hungary, Slovakia, Poland and Romania <span class="trade-badge">Main suppliers</span></div>
+      <p class="trade-body">Imports reached 4.4 TWh in 2024, 38% of them from Hungary, and 3.4 TWh in 2025, when exports were 2.2 TWh, mostly in June–September. Monthly capacity auctions through the Joint Allocation Office (JAO) began on 15 December 2025. State companies were required to import from 17 January to 13 March 2026, and between late January and early March imports averaged 1,800 MW against a limit of 2,100 MW.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Moldova <span class="trade-badge trade-badge-grey">Same control block</span></div>
+      <p class="trade-body">The two systems form one control block and were cut off from continental Europe for 20 minutes on 31 January 2026. Ukraine was a net exporter from late June 2026, and Moldova took about a third of its exports. In November 2026 Ukraine was again a net importer.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Russian Federation and Belarus <span class="trade-badge trade-badge-grey">Disconnected</span></div>
+      <p class="trade-body">Lines of up to 4,300 MW were disconnected in February 2022 for a test of isolated operation. Before then only the Burshtyn island in the west, about 4% of consumption, ran synchronously with continental Europe.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The 2017 Law on the Electricity Market introduced in July 2019 a market on EU rules, with bilateral contracts, day-ahead and intraday markets run by the Market Operator, and a balancing market run by Ukrenergo. Bilateral contracts made up about 80% of the 191.8 TWh traded in 2025, and the Guaranteed Buyer bought 6.5 TWh from renewable plants, mostly under feed-in tariffs. NEURC caps wholesale prices: the peak-hour cap was raised to UAH 15,000/MWh in July 2025, and caps are due to end in May 2027. A law adopted on 7 April 2026 provides for coupling the day-ahead and intraday markets with the EU. In November 2025 the anti-corruption bureau NABU said a group had taken kickbacks of 10–15% from Energoatom contractors and laundered about USD 100 million, and the energy and justice ministers left office.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Policy, PSO design, recovery programmes</td><td>Government</td></tr>
+  <tr><td><strong>NEURC</strong></td><td>Tariffs, price caps, licences, market rules</td><td>Independent regulator</td></tr>
+  <tr><td><strong>Ukrenergo</strong></td><td>TSO, dispatch, balancing market, cross-border capacity</td><td>State-owned</td></tr>
+  <tr><td><strong>Market Operator</strong></td><td>Day-ahead and intraday markets, nominated operator for EU coupling</td><td>State-owned</td></tr>
+  <tr><td><strong>Guaranteed Buyer</strong></td><td>Buys renewable output under feed-in tariffs</td><td>State-owned</td></tr>
+  <tr><td><strong>Energoatom</strong></td><td>Nine nuclear units (7,880 MW), main PSO provider</td><td>State-owned joint-stock company</td></tr>
+  <tr><td><strong>Ukrhydroenergo</strong></td><td>Hydro and pumped storage, PSO provider</td><td>State-owned</td></tr>
+  <tr><td><strong>Centrenergo</strong></td><td>Thermal plants near Kyiv and Kharkiv</td><td>State-owned</td></tr>
+  <tr><td><strong>DTEK</strong></td><td>Coal plants, wind and solar. Distribution in Kyiv, Dnipropetrovsk, Odesa and Donetsk regions (5.1 million households)</td><td>Private (SCM group)</td></tr>
+  <tr><td><strong>Regional DSOs and universal service suppliers</strong></td><td>Distribution, regulated household supply</td><td>Private and state-owned</td></tr>
+  <tr><td><strong>Energy Community Secretariat</strong></td><td>Runs the Ukraine Energy Support Fund for repair equipment</td><td>International organisation</td></tr>
+  <tr><td><strong>World Bank, EBRD, EIB, EU</strong></td><td>Grants, loans and guarantees for repairs and new capacity</td><td>Development partners</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Ukrainian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, EU layer, financiers -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Policy · PSO prices</text>
+<rect x="200" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">NEURC</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · price caps</text>
+<rect x="380" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">Synchronous since 2022</text>
+<rect x="560" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="640" y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="640" y="54" text-anchor="middle" dominant-baseline="central">Support fund · rules</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">World Bank, EBRD</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">Repairs · guarantees</text>
+
+<!-- mandate, ownership and support arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">state companies</text>
+<line x1="280" y1="70" x2="280" y2="118" class="arrd"/>
+<text class="lbl" x="287" y="100">regulates</text>
+<line x1="460" y1="70" x2="460" y2="118" class="arrd"/>
+<text class="lbl" x="467" y="100">member</text>
+<line x1="600" y1="70" x2="600" y2="118" class="arrd"/>
+<text class="lbl" x="593" y="100" text-anchor="end">equipment</text>
+<path d="M820 70 L820 100 L670 100 L670 118" class="arrd"/>
+<text class="lbl" x="745" y="93" text-anchor="middle">finance</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Energoatom, DTEK,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Ukrhydroenergo, IPPs</text>
+<line x1="170" y1="155" x2="191" y2="155" class="arr"/>
+<rect x="193" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="145" text-anchor="middle" dominant-baseline="central">Market Operator</text>
+<text class="ns" x="268" y="163" text-anchor="middle" dominant-baseline="central">DAM · IDM · bilateral</text>
+<text class="ns" x="268" y="178" text-anchor="middle" dominant-baseline="central">Guaranteed Buyer</text>
+<line x1="343" y1="155" x2="364" y2="155" class="arr"/>
+<rect x="366" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="145" text-anchor="middle" dominant-baseline="central">Ukrenergo</text>
+<text class="ns" x="441" y="163" text-anchor="middle" dominant-baseline="central">TSO · balancing</text>
+<text class="ns" x="441" y="178" text-anchor="middle" dominant-baseline="central">220–750 kV</text>
+<line x1="516" y1="155" x2="537" y2="155" class="arr"/>
+<rect x="539" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="163" text-anchor="middle" dominant-baseline="central">Regional DSOs,</text>
+<text class="ns" x="614" y="178" text-anchor="middle" dominant-baseline="central">DTEK Grids</text>
+<line x1="689" y1="155" x2="710" y2="155" class="arr"/>
+<rect x="712" y="120" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="163" text-anchor="middle" dominant-baseline="central">17.7 million (2025)</text>
+<text class="ns" x="806" y="178" text-anchor="middle" dominant-baseline="central">Households: UAH 4.32/kWh</text>
+
+<!-- ROW 3: generator groups -->
+<path d="M95 190 L95 226 M72 226 L292 226 M72 226 L72 238 M182 226 L182 238 M292 226 L292 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Nuclear</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">Energoatom</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">7.9 GW, 9 units</text>
+<rect x="130" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="182" y="258" text-anchor="middle" dominant-baseline="central">Hydro</text>
+<text class="ns" x="182" y="274" text-anchor="middle" dominant-baseline="central">Ukrhydroenergo</text>
+<text class="ns" x="182" y="290" text-anchor="middle" dominant-baseline="central">pumped storage</text>
+<rect x="240" y="240" width="104" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="292" y="258" text-anchor="middle" dominant-baseline="central">Thermal, RES</text>
+<text class="ns" x="292" y="274" text-anchor="middle" dominant-baseline="central">DTEK, IPPs,</text>
+<text class="ns" x="292" y="290" text-anchor="middle" dominant-baseline="central">Centrenergo</text>
+
+<!-- ROW 3: trade partners and occupied plant -->
+<rect x="370" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="450" y="258" text-anchor="middle" dominant-baseline="central">EU neighbours</text>
+<text class="ns" x="450" y="274" text-anchor="middle" dominant-baseline="central">HU · SK · PL · RO</text>
+<text class="ns" x="450" y="290" text-anchor="middle" dominant-baseline="central">2.1 GW import limit</text>
+<line x1="450" y1="240" x2="450" y2="193" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="443" y="222" text-anchor="end">trade</text>
+<rect x="560" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="640" y="258" text-anchor="middle" dominant-baseline="central">Moldova</text>
+<text class="ns" x="640" y="274" text-anchor="middle" dominant-baseline="central">Same control block</text>
+<text class="ns" x="640" y="290" text-anchor="middle" dominant-baseline="central">Moldelectrica</text>
+<path d="M600 240 L600 214 L505 214 L505 193" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="552" y="207" text-anchor="middle">exchanges</text>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Zaporizhzhia NPP</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">6 GW, Russian control</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">No output since 2022</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency / partner</text>
+<rect x="200" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="214" y="349">Regulator</text>
+<rect x="285" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="299" y="349">Grid / market</text>
+<rect x="390" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="404" y="349">Generation</text>
+<rect x="480" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="494" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / support</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Ukrainian electricity sector. Energoatom capacity from Interfax-Ukraine (2026), import limit from IEA (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Attacks on generation and the grid</h3>
+<p>In winter 2025/26 strikes damaged or destroyed 8.5 GW of generation, leaving about 11.5 GW of dispatchable capacity in January 2026 against a peak of about 18 GW, and household outages averaged almost 12 hours on 8 February. The largest air attack of the war, on 13–14 May 2026, used 1,567 drones and 56 missiles. Jet-powered drones have cut interception rates from about 90% to 50–60%, and on 13 October 2026 strikes hit all three large CHPs in Kyiv, which supply 47% of its heat capacity. The IEA expects shortages in winter 2026/27, deepest in the east.</p>
+
+<h3>4.2 Zaporizhzhia nuclear plant</h3>
+<p>The plant at Enerhodar, with six 1,000 MW units, has been under Russian military control since March 2022, and its reactors have been shut down since 2022. IAEA staff have been on site since September 2022. The reactors and spent fuel still need off-site power for cooling. On 20 August 2026 the plant lost its last remaining off-site line, its 27th such loss since 2022, and ran on diesel generators until a local ceasefire brokered by the IAEA allowed repairs in early September.</p>
+
+<h3>4.3 Distributed generation and recovery finance</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Distributed and renewable capacity, 2025 and September 2026 (GW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Distributed gas generation, batteries, solar and wind, 2025 and September 2026. Battery figures for 2026 are lower bounds. Source: IEA, Ukraine's Energy Security 2026 (2026), based on DiXi Group and Ministry of Energy data.</p>
+<p>Grid operators approved connections for about 6.8 GW of new generation from 2024, but only about 1.6 GW was running by autumn 2026. A tender for 1,505 MW of protected flexible generation compares with an IEA estimate of about 9.5 GW of new generation needed, and the fifth Rapid Damage and Needs Assessment (February 2026) puts energy recovery needs at nearly USD 91 billion over ten years. The World Bank's RePower project (April 2023, USD 200 million initial grant) supplies substation equipment to Ukrenergo and added USD 116 million in July 2025 for heat and power in seven cities. The RAMP UP programme of the World Bank and EBRD offers 15-year guarantees to back up to EUR 1.5 billion of private investment in 1 GW of renewables.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Energoatom's nine reactors (7,880 MW) produced 54.1 TWh in 2025, while the six Zaporizhzhia units have produced nothing since 2022.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Strikes damaged or destroyed 8.5 GW of generation in winter 2025/26, leaving about 11.5 GW of dispatchable capacity against peaks of about 18 GW.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Imports, limited to 2,100 MW since January 2026, were 3.4 TWh in 2025, and Ukraine exports in summer.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Household prices have been fixed at UAH 4.32/kWh since June 2024, with the state nuclear and hydro companies covering the UAH 180 billion PSO cost in 2025.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Distributed gas, batteries, solar and wind are growing, but connections lag deliveries and energy recovery needs are put at nearly USD 91 billion.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+IEA, Ukraine's Energy Security 2026: Pre-winter assessment 2026-2027 (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; NEURC, Bulletin to the Annual Report 2025 (2026) &nbsp;·&nbsp; World Bank, Government of Ukraine, European Union and United Nations, Ukraine Fifth Rapid Damage and Needs Assessment (RDNA5): February 2022 to December 2025 (2026) &nbsp;·&nbsp; World Bank, Updated Ukraine Recovery and Reconstruction Needs Assessment Released (2026) &nbsp;·&nbsp; World Bank, $200 Million Grant Supported by the World Bank Will Help Repair Energy Infrastructure in Ukraine (2023) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Ukrinform, World Bank to provide $116M to support energy resilience in seven Ukrainian cities (2025) &nbsp;·&nbsp; ENTSO-E, Ukrainian transmission system operator NPC Ukrenergo joins ENTSO-E as new member (2023) &nbsp;·&nbsp; Ministry of Energy of Ukraine, Verkhovna Rada adopts law on integration of Ukraine's and EU electricity markets (2026) &nbsp;·&nbsp; Cabinet of Ministers of Ukraine, Government has extended the current electricity rate for households until October 31, 2026 (2026) &nbsp;·&nbsp; Ukrainian News, Government keeps electricity prices for residential customers unchanged for the 2026/27 heating season (2026) &nbsp;·&nbsp; Interfax-Ukraine, Energoatom produces 54.1 bln kWh of electricity in 2025 (2026) &nbsp;·&nbsp; Energy Map (DiXi Group), Electricity imports and exports in 2024 (2025) &nbsp;·&nbsp; Interfax-Ukraine, Ukraine's electricity imports and exports in November 2026, DiXi Group (2026) &nbsp;·&nbsp; Ukrainska Pravda, Ukraine plans to increase capacity for electricity imports from EU (2026) &nbsp;·&nbsp; Regulatory Assistance Project and Ecoaction, Revitalising EU-Ukraine cross-border infrastructure for a secure, clean energy future (2022) &nbsp;·&nbsp; Ukrinform, Ukraine launches modernized power line with Poland (2023) &nbsp;·&nbsp; Ukrainska Pravda, Trypillia Thermal Power Plant utterly destroyed in Russian attack (2024) &nbsp;·&nbsp; NABU, Operation "Midas": high-level criminal organisation operating in energy sector exposed (2025) &nbsp;·&nbsp; American Nuclear Society, Zaporizhzhia restores off-site power following IAEA-brokered local ceasefire (2026) &nbsp;·&nbsp; Al Jazeera, Ukrainian nuclear power plant without external power for over a week (2026) &nbsp;·&nbsp; DTEK, Akhmetov's DTEK completes $603 million of repairs to Ukrainian energy system during war (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Nuclear', 'Coal', 'Gas and CHP', 'Hydro and pumped storage', 'Solar PV', 'Wind', 'Biomass'],
-    datasets: [{ data: [13800, 21800, 6000, 6300, 6200, 1700, 200], backgroundColor: ['#C8A8F0', '#808890', '#9A7040', '#1E9AF5', '#FFD700', '#44DAEC', '#52C860'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2022, MW and GWh (public/data/supply/UKR.json)
+legend('leg1',['Nuclear','Coal','Gas','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy'],['#C8A8F0','#808890','#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860']);
+const L1=['Coal','Nuclear','Gas','Solar','Hydro','Wind','Bioenergy'];
+const C1=['#808890','#C8A8F0','#9A7040','#FFD700','#1E9AF5','#44DAEC','#52C860'];
+const D1=[21480,13840,9260,8060,4820,1760,270];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Nuclear','Coal','Hydro','Gas','Solar','Wind','Bioenergy','Oil & other fossil'];
+const C2=['#C8A8F0','#808890','#1E9AF5','#9A7040','#FFD700','#44DAEC','#52C860','#7A7068'];
+const D2=[62180,23320,11020,7180,5080,1420,780,530];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2022, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022'];
+const series=[
+  ['Nuclear','#C8A8F0',[87630,80950,85580,84400,83000,76200,86210,62180]],
+  ['Coal','#808890',[56530,61290,49330,49060,45530,40200,37490,23320]],
+  ['Gas','#9A7040',[10100,9830,7380,10570,11930,14190,10320,7180]],
+  ['Oil & other fossil','#7A7068',[2320,3250,2890,2800,1810,250,750,530]],
+  ['Hydro','#1E9AF5',[5400,7680,8950,10430,6510,7560,10440,11020]],
+  ['Solar','#FFD700',[480,490,720,1110,2930,5370,6500,5080]],
+  ['Wind','#44DAEC',[1080,950,980,1190,2020,3260,3820,1420]],
+  ['Bioenergy','#52C860',[140,140,210,300,410,760,910,780]]
+];
+const dem=[162330,160830,150860,153790,150100,145370,154400,111610];
+legend('leg3',series.map(s=>s[0].replace('&','&amp;')).concat(['Demand']),series.map(s=>s[1]).concat(['#1B3A5C']),series.map(()=>0).concat([1]));
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:series.map(s=>({label:s[0],data:s[2],backgroundColor:s[1],stack:'gen'})).concat([
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+])},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: IEA (2026), distributed and renewable capacity, GW (battery values for 2026 are lower bounds)
+const res=['Distributed gas','Utility-scale batteries','Behind-the-meter batteries','Solar','Wind'];
+const y25=[1.4,0.5,0.45,8.3,1.3];
+const y26=[1.8,0.6,0.45,9.4,1.7];
+legend('leg4',['2025','September 2026'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:res,datasets:[
+  {label:'2025',data:y25,backgroundColor:'#B0B8C4'},
+  {label:'September 2026',data:y26,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y} GW`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'GW',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

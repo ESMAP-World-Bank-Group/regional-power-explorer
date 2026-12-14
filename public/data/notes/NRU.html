@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nauru Electricity Sector — Briefing Note</title>
+<title>Nauru Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,94 +63,305 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Pacific (Micronesia)</div>
-    <div class="doc-title">Nauru</div>
-    <div class="doc-sub">~15 MW installed · Diesel ~80% + solar ~20% · NUC (Nauru Utilities Corporation, state) · 21 km² island, ~10,000 people — world's smallest island nation by area · Phosphate mining stripped the interior; population lives on coastal fringe · Post-phosphate economic collapse: once world's richest nation per capita (1970s), now aid-dependent · Australian offshore immigration processing centre (significant electricity load) · Taiwan to PRC recognition switch January 2024 · 100% RE 2030 target</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">21 km²</div><div class="kpi-lbl">World's smallest island nation by land area</div></div>
-    <div class="kpi"><div class="kpi-val">~20%</div><div class="kpi-lbl">Solar RE share 2024 (ADB 2016 + 2019 farms)</div></div>
-    <div class="kpi"><div class="kpi-val">Post-peak</div><div class="kpi-lbl">Phosphate reserves depleted; once per-capita richest nation</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030 (NUC / Nauru NDC)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Nauruan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">50 GWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">8.5 MW</div><div class="kpi-lbl">Grid solar capacity (Dec 2025)</div></div>
+  <div class="kpi"><div class="kpi-val">50%</div><div class="kpi-lbl">Renewables target, 2030 (NDC)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Nauru — at 21 km², the world's smallest island nation by land area, and with approximately 10,000 inhabitants the third smallest by population — presents one of the most unusual electricity sector contexts in the Pacific: a nation whose interior has been almost entirely strip-mined for phosphate (leaving a desolate "topside" of coral pinnacles and abandoned mining equipment), whose population is squeezed into a narrow coastal fringe, whose per-capita wealth briefly made it the world's richest nation in the 1970s before phosphate depletion and financial mismanagement produced complete fiscal collapse, and whose electricity load now includes a major Australian government offshore immigration detention and processing centre that adds perhaps 15-25% to baseline electricity demand.</p>
-    <p>The <strong>Nauru Utilities Corporation (NUC)</strong>, a state utility, operates Nauru's single-grid electricity system from the Aiwo Power Station (approximately 10 MW HFO diesel capacity, operating at ~60% load factor). Solar PV: two ADB-financed farms total approximately 3 MW (Phase 1: 1 MW, 2016; Phase 2: 2 MW, 2019), with a 1 MW BESS (ADB 2019). Solar's 2024 generation share: approximately 20% of total. NUC supplies the Australian-operated Regional Processing Centre (RPC) — now called the Nauru Regional Processing Centre — which at peak housed ~1,200 asylum seekers and staff, though capacity has varied significantly with Australian immigration policy cycles (2012-present). NUC's effective tariff (unsubsidised): approximately US$0.46/kWh; subsidised residential rate: significantly lower. NUC's finances have been historically fragile due to Nauru's fiscal position.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Nauru generation mix (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (NUC Aiwo Power Station)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (ADB Phase 1 2016 + Phase 2 2019)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~20%</div>
-            <div class="chart-center-lbl">Solar RE 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Single island grid. Load includes Regional Processing Centre (immigration) operated by Australian government. Source: NUC 2024; ADB Pacific Energy 2025; IRENA 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>The phosphate story: from world's richest to aid-dependent in 30 years</strong>Nauru's phosphate deposits (ancient seabird guano converted to calcium phosphate over millennia) made the island extraordinarily wealthy during the mining boom of the 1960s-1970s. At peak, Nauru's per-capita GDP exceeded that of Saudi Arabia — Nauruan citizens received near-universal free services (no income tax, subsidised housing, food, electricity, healthcare) funded by phosphate royalties. The Nauru Phosphate Royalties Trust was established in 1968 to save for the post-phosphate era. By the 1990s, phosphate was depleting and the Trust had been largely exhausted through combination of financial mismanagement, investments in speculative musical theatre productions in London (the Nauru Australia Musical), and lending to entities that defaulted. By 2004, Nauru was effectively bankrupt — relying on Australian aid and, later, on payment for hosting the Regional Processing Centre. For energy: the phosphate era left NUC with subsidised electricity entitlements that the post-phosphate fiscal position can no longer support — creating a structural mismatch between public expectation of cheap electricity and NUC's actual cost base.</div>
-        <div class="stat-item"><strong>Regional Processing Centre: Australia's immigration policy load on NUC's grid</strong>Australia's "Pacific Solution" — offshore processing of asylum seekers who arrive by boat — has used Nauru as a processing centre continuously since 2001 (with a gap 2008-2012). The RPC at peak (2013-2015) housed approximately 1,200 people; it has operated at lower capacity since 2016 as Australian maritime interception reduced boat arrivals. The RPC provides revenue to Nauru's government (hosting fees, land rent), which in turn flows partly to NUC subsidies. The RPC also provides a significant base load for NUC: approximately 500-1,000 kW continuous (RPC residential, commercial, water treatment, and processing infrastructure). This creates an unusual dependency: NUC's grid economics partially depend on a political decision (Australian immigration detention policy) that has nothing to do with electricity demand fundamentals. If Australia changes RPC policy and closes the centre, NUC loses both government revenue and base load — both of which affect electricity tariff sustainability.</div>
-        <div class="stat-item"><strong>PRC recognition switch (January 2024): the Pacific's latest geopolitical pivot</strong>Nauru switched diplomatic recognition from Taiwan to the People's Republic of China on 15 January 2024 — timing its announcement to coincide with the day after Taiwan's 2024 presidential election result (a win for William Lai, a Taiwan independence-leaning candidate). China's post-election diplomatic campaign to shift Taiwan's remaining allies accelerated Nauru's switch, which China had been preparing with economic incentives. For energy: PRC recognition switches typically include infrastructure financing offers (roads, buildings, sometimes power). Nauru's 2024 PRC deal included promises of development assistance. Whether China finances energy infrastructure in Nauru is a near-term question — if so, Chinese solar/battery components may replace or supplement ADB-financed equipment, which has governance implications for NUC's procurement and tariff-setting processes.</div>
-        <div class="stat-item"><strong>Island topography: phosphate-mined interior as solar siting constraint</strong>Nauru's interior "topside" — the elevated plateau where phosphate was extracted — is a landscape of coral pinnacles (called "tombstones") 10-20 metres high, with abandoned mining equipment, leaching phosphate waste, and virtually no flat land. The coastal fringe (approximately 500m wide, 19 km circumference) is where all 10,000 Nauruans live. Solar siting on a 21 km² island where half the land is unusable coral pinnacle topography and the other half is residential is genuinely constrained. ADB's two solar farms occupy some of the limited flat coastal land near the airport; the 2019 Phase 2 farm included a rooftop component on public buildings to overcome land constraints. Reaching 100% RE requires either offshore floating solar (technically feasible but expensive at Nauru scale), demand reduction, or substantial BESS + wind investment — all constrained by the tiny land area and extreme remoteness.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Nauru is a single raised coral island of 21 km² with about 13,000 people. Phosphate mining provided high living standards until the late 1990s but left most of the interior, called Topside, as limestone pinnacles, so homes, the airport and the hospital sit on the coast. Government revenue now comes mainly from fishing licences, residual phosphate and Australian payments linked to the Regional Processing Centre (RPC) for asylum seekers. Nauru imports all its fossil fuel, and the state-owned Nauru Utilities Corporation (NUC) runs one diesel-based grid. An ADB-financed 6 MW solar plant was connected on 1 December 2025, and the 2025–2035 Nationally Determined Contribution (NDC) targets 50% renewable generation by 2030.</p>
 
-    <h2>Path to 100% RE: Constraints and Opportunities</h2>
-    <p>NUC's 100% RE by 2030 target requires moving from ~20% solar to 100% — on a 21 km² island with limited flat land, 10,000 people and significant base-load from the Australian RPC. The technical pathway: additional rooftop solar (~1 MW potential on RPC and commercial buildings), wind assessment (trade wind conditions on the island rim potentially suitable), and BESS expansion from 1 MW to 3-4 MW for overnight solar substitution. Nauru has no hydro (no rivers — flat atoll), no geothermal (not volcanic), and no significant biomass. The 2030 target is achievable but requires ADB Pacific Energy Phase 3 for Nauru plus a government commitment to capital investment that Nauru's fiscal position makes challenging without direct budget support.</p>
-    <div class="callout">
-      Nauru's energy sector sits at the confluence of its post-phosphate fiscal collapse, its geopolitical balancing act between Australia (RPC revenue), PRC (recognition switch 2024), and ADB (RE financing), and the physical constraint of a 21 km² mined-out island with limited solar siting. NUC's path to 100% RE is technically straightforward but financially and politically complex — requiring sustained external financing in a context where Nauru's government fiscal position is perpetually uncertain and its diplomatic relationships are in active flux.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>NUC's grid economics are structurally dependent on Australian Regional Processing Centre fees and base load — making Nauru's electricity sector sustainability a function of Australian immigration policy, which is a fiscal risk that NUC's capital planning does not adequately model and which ADB should require NUC to stress-test in its RE investment business case.</strong> If Australia changes its offshore processing policy (as it has done repeatedly since 2001), NUC loses both government budget support and approximately 500-1,000 kW of base load simultaneously — potentially requiring NUC to raise tariffs sharply to maintain grid viability. The ADB RE investment reduces NUC's per-unit fuel cost, which partly offsets this risk, but the revenue dependency on RPC fees is not captured in standard utility financial models. ADB's programme appraisal should include a "RPC closure" scenario.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The PRC recognition switch in January 2024 creates energy sector uncertainty: if PRC follows its standard infrastructure financing pattern (as in Solomon Islands and Kiribati after recognition switches), Chinese concessional finance for Nauru energy infrastructure may emerge in 2025-2026, which could be a genuine financing opportunity for NUC's RE programme but also introduces procurement governance and equipment standards questions that ADB and Australia must engage proactively rather than reactively.</strong> PRC infrastructure offers post-recognition-switch typically include visible physical projects (roads, government buildings, sports facilities) that establish presence and leverage. Energy is a secondary priority in most PRC Pacific engagement, but NUC's grid modernisation is visible and has clear development impact — making it an attractive PRC showcase. ADB and Australia DFAT should proactively fill the NUC capital programme gap with committed RE financing before PRC financing fills it on PRC terms (lower governance standards, non-transparent procurement, potential strategic conditionality).</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The phosphate-era electricity subsidy culture — in which Nauruans expect near-zero residential tariffs funded by phosphate royalties that no longer exist — is NUC's most intractable structural problem and cannot be resolved without either (a) sustained budget support from Australia or PRC to bridge the gap between residential tariffs and cost-reflective rates, or (b) a politically managed tariff reform with low-income exemptions that has not yet been attempted.</strong> NUC's unsubsidised cost of supply (~US$0.46/kWh) is approximately 3-5× what Nauruan residential customers pay under subsidy. The subsidy gap is funded by government transfers that are themselves funded by RPC fees and external aid — a chain of funding dependencies that makes NUC's finances non-self-sustaining and prevents it from raising capital for RE investment on its own balance sheet. Tariff reform is politically toxic given phosphate-era entitlement expectations, but it is the only route to a financially viable NUC that can maintain and expand its RE portfolio without perpetual donor dependency.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Nauru's 21 km² land area makes solar siting the primary physical constraint on the 100% RE pathway — and the mined-out "topside" interior (coral pinnacle landscape) is not a siting option — meaning that Nauru must pursue rooftop solar on public and commercial buildings, floating solar (if technically feasible in the lagoon), and potentially wind turbines on the coastal rim as the only viable RE expansion pathway on an island where flat land is genuinely scarce.</strong> ADB Phase 2's inclusion of rooftop solar on public buildings was a recognition of this constraint. A systematic Nauru rooftop solar cadastre (mapping all government, commercial, and institutional rooftops with solar installation potential) should be completed as a prerequisite for the Phase 3 programme design. The RPC itself — a large complex with significant flat roof area — is a potentially major rooftop solar site that Australia (as RPC operator) should be required to develop as part of its DFAT climate commitments, reducing NUC's grid supply obligation to the RPC and freeing capacity for residential use.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The post-phosphate economic collapse of Nauru — from world's highest per-capita income in the 1970s to aid-dependency by 2000 — is the Pacific's most extreme resource curse case study and carries direct lessons for Papua New Guinea, Timor-Leste, and other Pacific resource-dependent economies: revenues from exhaustible resources must be invested in diversified income streams (not consumed as universal subsidies) or the post-resource fiscal collapse will undermine all public services including electricity for decades.</strong> The Nauru Phosphate Royalties Trust, established in 1968 precisely to prevent post-phosphate collapse, was largely liquidated by 2004 through a combination of governance failures including speculative investments and lending to politically connected borrowers. PNG's Sovereign Wealth Fund (established 2012 from LNG revenues) and Timor-Leste's Petroleum Fund (US$14B at peak) both face analogous resource revenue management challenges. Nauru's experience is the cautionary tale at scale: electricity subsidies funded by exhaustible resource revenues are not a social policy — they are a future liability.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      NUC (Nauru Utilities Corporation) — Annual Report 2024 ·
-      ADB — Pacific Energy Programme (Nauru phases 1-2); Pacific Energy Update 2025 ·
-      IRENA — Pacific energy statistics 2025 ·
-      Nauru government — NDC 2022 ·
-      Australian Department of Home Affairs — Regional Processing Centre ·
-      IPCC AR6 — Pacific energy and climate ·
-      World Bank — Pacific energy access; Nauru fiscal review ·
-      OECD — Nauru resource curse case studies
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">20</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">50</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer. Ember rounds Nauru's figures to the nearest 10 MW and 10 GWh.</p>
+<p>Ember lists no solar capacity for Nauru, although about 2.5 MW was in service before December 2025. NUC reported 38.8 GWh from diesel and 3.9 GWh from solar in FY2020/21, a solar share of 9%, against 20% in Ember's rounded 2024 data.</p>
+<ul>
+  <li>Diesel (80% of 2024 generation): 19.7 MW at the Aiwo power station in FY2020/21, including two 2.9 MW units installed in 2018 under an ADB project co-financed by the EU and Australia.</li>
+  <li>Solar: a 0.5 MW farm at Buada donated by the United Arab Emirates, a 1.125 MW farm financed by New Zealand and the EU, about 0.83 MW on 31 rooftops, and the 6 MW plant from December 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-grid-3">
+  <div style="grid-column:1/3">
+    <div class="chart-legend" id="leg3"></div>
+    <div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c3"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-legend" id="leg4"></div>
+    <div class="chart-title">NUC sales by customer, FY2020/21</div>
+    <div class="chart-wrap" style="height:160px">
+      <canvas id="c4"></canvas>
+      <div class="chart-center"><div class="chart-center-val">32.9</div><div class="chart-center-lbl">GWh sold</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 3–4. Generation by source (bars) and demand (line), 2015–2024; NUC electricity sales by customer class, FY2020/21. Sources: Ember Yearly Electricity Data (2024), as shown in this explorer; NUC, Annual Report 2021.</p>
+<p>NUC had 3,809 electricity accounts in FY2020/21, against 2,175 grid connections in 2015, and losses were 18% of generation against a 12% target. The NDC names network losses and inefficient air conditioning and refrigeration as strains on the system. A reverse osmosis plant of 480,000 litres a day planned at NUC's Menen desalination site is to use solar output that would otherwise be curtailed.</p>
+<div class="callout"><strong>Tariffs (FY2020/21 schedule):</strong> households on prepaid meters paid A$0.22/kWh for the first 200 kWh a month and A$0.47/kWh above that; businesses and government paid A$0.70/kWh; rooftop solar exports earned A$0.20/kWh. A government payment of A$1.39 million covered the lower household rate that year; NUC's 2025/26 corporate plan drops it.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>NUC runs a single island grid from the Aiwo power station, and the 6 MW solar plant connects to it through an 11 kV substation.</p>
+<table>
+  <tr><th>Plant</th><th>Capacity</th><th>Owner and financing</th><th>Status</th></tr>
+  <tr><td><strong>Aiwo power station</strong></td><td>19.7 MW diesel (FY2020/21)</td><td>NUC. Two 2.9 MW units financed by ADB, EU and Australia</td><td>In service; new units 2018</td></tr>
+  <tr><td><strong>Solar Power Development Project</strong></td><td>6 MW solar, 5 MW/2.5 MWh battery</td><td>NUC. ADB US$22 million of US$27 million</td><td>Connected 1 December 2025; battery not yet online (March 2026)</td></tr>
+  <tr><td><strong>Buada solar farm</strong></td><td>0.5 MW</td><td>Gift of the United Arab Emirates</td><td>In service</td></tr>
+  <tr><td><strong>New Zealand and EU solar farm</strong></td><td>1.125 MW</td><td>Grant from New Zealand and the EU</td><td>In service</td></tr>
+  <tr><td><strong>Rooftop solar</strong></td><td>About 0.83 MW on 31 buildings</td><td>Government, businesses, households</td><td>In service</td></tr>
+  <tr><td><strong>SCE proposal</strong></td><td>18 MW solar, 40 MWh battery</td><td>Smart Commercial Energy, under a proposed PPA</td><td>MoU signed May 2026</td></tr>
+</table>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel imports <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Nauru imports all its fuel by sea, and public power generation uses nearly half of it, according to the NDC. NUC's diesel bill was A$9.1 million in FY2020/21. In 2018, under a June 2015 agreement managed by the Department of Finance, a private contractor procured the fuel and ran the island's tank farm.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oil prices <span class="trade-badge">Exposure</span></div>
+      <p class="trade-body">The NDC expects the 6 MW plant to cut diesel use by about 2.75 million litres a year. In May 2026, after the oil price rise that followed the United States–Israel attack on Iran, NUC's chief executive said Nauru wanted to end its fuel dependency.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Interconnection <span class="trade-badge trade-badge-grey">None</span></div>
+      <p class="trade-body">Nauru has no electricity link with another country.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>NUC was set up under the Nauru Utilities Corporation Act 2011 and generates, distributes and sells all grid electricity; it also supplies water. Under the Public Enterprise Act 2019 it is a state-owned enterprise whose board is appointed by the responsible minister with Cabinet approval, and the Public Enterprise Monitoring Unit (PEMU) of the Ministry of Finance oversees it. There is no separate regulator. A Nauru Energy Act under preparation in 2025 would set planning and tariff rules under Cabinet oversight and give private generators a legal basis. The Department of Climate Change and National Resilience (DCCNR) runs energy programmes, including the SMARTEN project funded by the Global Environment Facility (GEF) with UNDP.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Cabinet and responsible minister</strong></td><td>Owner of NUC, approves board appointments</td><td>Government</td></tr>
+  <tr><td><strong>DCCNR</strong></td><td>Energy policy, road map, efficiency programmes (SMARTEN, NEEDS)</td><td>Government department</td></tr>
+  <tr><td><strong>Ministry of Finance (PEMU)</strong></td><td>State enterprise monitoring, budget, fuel supply agreement</td><td>Government</td></tr>
+  <tr><td><strong>NUC</strong></td><td>Generation, grid, system control, retail; also water</td><td>State-owned enterprise</td></tr>
+  <tr><td><strong>Vital Energy</strong></td><td>Fuel procurement and tank farm (2015 agreement, as reported in 2018)</td><td>Private contractor</td></tr>
+  <tr><td><strong>ADB</strong></td><td>US$22 million for the 6 MW plant; 2018 diesel units</td><td>Multilateral development bank</td></tr>
+  <tr><td><strong>New Zealand, EU, UAE, Australia</strong></td><td>Grants for solar farms and diesel units</td><td>Bilateral and EU partners</td></tr>
+  <tr><td><strong>UNDP and GEF</strong></td><td>SMARTEN: renewables and efficiency</td><td>UN agency and fund</td></tr>
+  <tr><td><strong>CHEC–HNAC–Risen joint venture</strong></td><td>Built the 6 MW plant for NUC</td><td>Chinese companies</td></tr>
+  <tr><td><strong>Smart Commercial Energy (SCE)</strong></td><td>Proposed 18 MW solar and 40 MWh battery under a PPA</td><td>Private, Australia</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 392" role="img">
+<title>Nauruan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, ownership and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Cabinet</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Owns NUC · appoints board</text>
+<rect x="215" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="310" y="34" text-anchor="middle" dominant-baseline="central">DCCNR</text>
+<text class="ns" x="310" y="54" text-anchor="middle" dominant-baseline="central">Energy policy · road map</text>
+<rect x="430" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="525" y="34" text-anchor="middle" dominant-baseline="central">Finance (PEMU)</text>
+<text class="ns" x="525" y="54" text-anchor="middle" dominant-baseline="central">SOE monitoring · budget</text>
+<rect x="645" y="18" width="255" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="772" y="34" text-anchor="middle" dominant-baseline="central">No regulator</text>
+<text class="ns" x="772" y="54" text-anchor="middle" dominant-baseline="central">Energy Act in preparation</text>
+
+<!-- ownership and mandate arrows (dashed down) -->
+<line x1="105" y1="70" x2="105" y2="90" class="arrd"/>
+<text class="lbl" x="112" y="84">owns</text>
+<line x1="310" y1="70" x2="310" y2="90" class="arrd"/>
+<text class="lbl" x="317" y="84">targets</text>
+<line x1="525" y1="70" x2="525" y2="90" class="arrd"/>
+<text class="lbl" x="532" y="84">monitors</text>
+
+<!-- NUC outline: one vertically integrated utility -->
+<rect x="14" y="92" width="530" height="106" rx="10" fill="none" stroke="#2E75B6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text class="lbl" x="26" y="106">Nauru Utilities Corporation (NUC), state-owned</text>
+
+<!-- ROW 2: power chain -->
+<rect x="24"  y="114" width="166" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="107" y="137" text-anchor="middle" dominant-baseline="central">NUC generation</text>
+<text class="ns" x="107" y="155" text-anchor="middle" dominant-baseline="central">Aiwo diesel, 19.7 MW</text>
+<text class="ns" x="107" y="170" text-anchor="middle" dominant-baseline="central">Solar farms, 7.6 MW</text>
+<line x1="190" y1="149" x2="210" y2="149" class="arr"/>
+<rect x="212" y="114" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="287" y="137" text-anchor="middle" dominant-baseline="central">NUC network</text>
+<text class="ns" x="287" y="155" text-anchor="middle" dominant-baseline="central">11 kV · system control</text>
+<text class="ns" x="287" y="170" text-anchor="middle" dominant-baseline="central">Losses 18% (2020/21)</text>
+<line x1="362" y1="149" x2="382" y2="149" class="arr"/>
+<rect x="384" y="114" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="459" y="137" text-anchor="middle" dominant-baseline="central">NUC retail</text>
+<text class="ns" x="459" y="155" text-anchor="middle" dominant-baseline="central">Cash Power prepaid</text>
+<text class="ns" x="459" y="170" text-anchor="middle" dominant-baseline="central">and postpaid meters</text>
+<line x1="534" y1="149" x2="578" y2="149" class="arr"/>
+<rect x="580" y="114" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="670" y="137" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="670" y="155" text-anchor="middle" dominant-baseline="central">3,809 accounts</text>
+<text class="ns" x="670" y="170" text-anchor="middle" dominant-baseline="central">FY2020/21</text>
+
+<!-- ROW 3: fuel, finance, proposed and small generators -->
+<rect x="24"  y="246" width="166" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="107" y="264" text-anchor="middle" dominant-baseline="central">Vital Energy</text>
+<text class="ns" x="107" y="280" text-anchor="middle" dominant-baseline="central">Fuel import, tank farm</text>
+<text class="ns" x="107" y="296" text-anchor="middle" dominant-baseline="central">2015 agreement</text>
+<line x1="107" y1="246" x2="107" y2="187" class="arr"/>
+<text class="lbl" x="114" y="232">diesel</text>
+
+<rect x="212" y="246" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="287" y="264" text-anchor="middle" dominant-baseline="central">ADB and donors</text>
+<text class="ns" x="287" y="280" text-anchor="middle" dominant-baseline="central">6 MW plant: US$22m</text>
+<text class="ns" x="287" y="296" text-anchor="middle" dominant-baseline="central">NZ, EU, UAE farms</text>
+<path d="M250 246 L250 222 L172 222 L172 187" class="arrd"/>
+<text class="lbl" x="211" y="216" text-anchor="middle">finance</text>
+
+<rect x="384" y="246" width="166" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="467" y="264" text-anchor="middle" dominant-baseline="central">SCE (private)</text>
+<text class="ns" x="467" y="280" text-anchor="middle" dominant-baseline="central">18 MW + 40 MWh</text>
+<text class="ns" x="467" y="296" text-anchor="middle" dominant-baseline="central">MoU, May 2026</text>
+<line x1="467" y1="246" x2="467" y2="201" class="arrd"/>
+<text class="lbl" x="474" y="228">proposed PPA</text>
+
+<line x1="670" y1="184" x2="670" y2="244" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="580" y="246" width="180" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="670" y="264" text-anchor="middle" dominant-baseline="central">Rooftop solar</text>
+<text class="ns" x="670" y="280" text-anchor="middle" dominant-baseline="central">~0.83 MW, 31 sites</text>
+<text class="ns" x="670" y="296" text-anchor="middle" dominant-baseline="central">Feed-in A$0.20/kWh</text>
+
+<!-- Legend -->
+<rect x="20"  y="344" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="353">Government / partner</text>
+<rect x="160" y="344" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="353">Regulator</text>
+<rect x="245" y="344" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="259" y="353">Grid</text>
+<rect x="300" y="344" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="314" y="353">Generation</text>
+<rect x="390" y="344" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="404" y="353">Distribution / retail</text>
+<line x1="20"  y1="372" x2="42"  y2="372" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="376">power / fuel / money</text>
+<line x1="180" y1="372" x2="202" y2="372" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="376">ownership / mandate / finance / proposed</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Nauruan electricity sector. Capacities from NUC (FY2020/21) and the NDC (2026); the fuel agreement as reported in the Nauru Energy Road Map (2018).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The 6 MW solar plant</h3>
+<p>In 2019 ADB committed US$22 million to the US$27 million Solar Power Development Project, then expected to raise the renewable share from 3% to 47%. The Nauru Rehabilitation Corporation cleared the site in 2019–2020, and a joint venture of China Harbour Engineering Company, HNAC Technology and Risen Energy built the plant. The 2025/26 budget expected energisation in August or September 2025, and the arrays were connected on 1 December 2025. In March 2026 NUC reported that the plant was running at reduced output until its control system and the 5 MW/2.5 MWh battery were integrated. The NDC now expects a renewable share of about 41%. The battery holds half an hour of rated output, and night load stays on diesel.</p>
+
+<h3>4.2 Targets, land and the SCE proposal</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Renewable share of generation: actual, expected and targets (%)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Renewable share of grid generation. Sources: NUC, Annual Report 2021 (FY2020/21 actual); Government of Nauru, NDC 2025–2035 (2026) for the expected share and targets.</p>
+<p>The 2014–2020 Energy Road Map aimed at 50% renewable grid supply by 2020. The NDC sets 50% for 2030 and 75% for 2035, both conditional on external support, and 100% by 2050 as an aspiration. It links further solar to land freed by the Higher Ground Initiative, which plans housing with rooftop solar and batteries on rehabilitated Topside land. In May 2026 NUC signed a memorandum of understanding (MoU) with Smart Commercial Energy (SCE), an Australian company, for 18 MW of solar and 40 MWh of storage that SCE would fund, build and operate under a power purchase agreement (PPA), with an option for Nauru to buy it later. SCE put the resulting renewable share at about 95%. No timetable has been set.</p>
+
+<h3>4.3 Utility and public finances</h3>
+<p>NUC reported a surplus in FY2020/21 without changing tariffs, and its 2025/26 plan forecasts a profit without the community service payment. The reactivation of the RPC was confirmed in July 2024. Under the Nauru–Australia Treaty of 9 December 2024, Australia provides A$100 million of budget support over five years and A$40 million for policing, and the two countries mutually agree on any third-party engagement in Nauru's security and key critical infrastructure. The IMF said in July 2025 that the treaty and RPC operations had improved the medium-term fiscal outlook. In August 2025 Australia also agreed to pay A$408 million up front and A$70 million a year for Nauru to resettle people with no right to stay in Australia.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Diesel produced 80% of Nauru's 50 GWh in 2024, and power generation uses nearly half of the country's fuel imports.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Grid solar rose from about 2.5 MW to 8.5 MW when the ADB-financed 6 MW plant was connected in December 2025, six years after financing was committed.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>NUC is the only utility and there is no regulator; a planned Energy Act would set tariff rules and allow private generators.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The NDC targets 50% renewable generation by 2030 and 75% by 2035, and an 18 MW solar and 40 MWh battery proposal has been under study since May 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Australian payments under the 2024 treaty, the RPC and a 2025 resettlement deal have improved the fiscal outlook, while NUC's 2025/26 plan drops the government's household tariff payment.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Nauru Utilities Corporation, Annual Report 2021 (2021) &nbsp;·&nbsp; Nauru Utilities Corporation, Solar Power Development Project: Environmental and Social Monitoring Report, March 2026 (2026) &nbsp;·&nbsp; Government of Nauru, Updated Nationally Determined Contribution 2025–2035 (2026) &nbsp;·&nbsp; Government of Nauru, Budget Paper 2, 2025–26 (2025) &nbsp;·&nbsp; Government of Nauru, Nauru Energy Road Map 2018–2020 (2018) &nbsp;·&nbsp; ADB, New generators provide reliable, affordable electricity in Nauru (2018) &nbsp;·&nbsp; IMF, Republic of Nauru: Concluding Statement of the 2025 Article IV Mission (2025) &nbsp;·&nbsp; Prime Minister of Australia, Nauru-Australia Treaty, joint statement (2024) &nbsp;·&nbsp; pv magazine Australia, Solar-plus-storage to provide all the daytime electric needs of nation state (2019) &nbsp;·&nbsp; Pacific Island Times, Nauru flips the switch on new 6MW solar plant (2025) &nbsp;·&nbsp; AAP, Australia signs $400m deportation deal with Nauru (2025) &nbsp;·&nbsp; AAP, Pacific island nation charts path to diesel freedom (2026) &nbsp;·&nbsp; pv magazine, World's smallest island nation advances 18 MW / 40 MWh solar-plus-storage project (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (NUC Aiwo Power Station)', 'Solar PV (ADB Phase 1 2016 + Phase 2 2019)'],
-    datasets: [{ data: [80, 20], backgroundColor: ['#8B4513','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/NRU.json)
+legend('leg1',['Oil &amp; other fossil','Solar'],['#7A7068','#FFD700']);
+const L1=['Oil & other fossil'];
+const C1=['#7A7068'];
+const D1=[20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(0)}%)`}}}}});
+const L2=['Oil & other fossil','Solar'];
+const C2=['#7A7068','#FFD700'];
+const D2=[40,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(0)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh (rounded to 10 GWh)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[30,30,30,40,40,40,40,40,40,40];
+const solar=[0,0,0,0,0,0,0,0,0,10];
+const dem=[30,30,30,40,40,40,40,40,40,50];
+legend('leg3',['Oil &amp; other fossil','Solar','Demand'],['#7A7068','#FFD700','#1B3A5C'],[0,0,1]);
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 4: NUC energy sales by customer class, FY2020/21, GWh (NUC Annual Report 2021)
+const L4=['Households','Commercial','Government','Industrial'];
+const C4=['#1B3A5C','#2E75B6','#8FB8DE','#B7770D'];
+const D4=[18.01,8.52,4.87,1.50];
+const T4=D4.reduce((a,b)=>a+b,0);
+legend('leg4',L4,C4);
+new Chart(document.getElementById('c4'),{type:'doughnut',data:{labels:L4,datasets:[{data:D4,backgroundColor:C4,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed} GWh (${(100*c.parsed/T4).toFixed(0)}%)`}}}}});
+
+// Fig. 6: renewable share, actual (NUC FY2020/21), expected and targets (NDC 2025-2035)
+const L5=['FY2020/21 actual','With 6 MW plant','2030 target','2035 target','2050 goal'];
+const D5=[9.2,41,50,75,100];
+const C5=['#1B3A5C','#2E75B6','#B0B8C4','#B0B8C4','#B0B8C4'];
+legend('leg5',['Actual (NUC)','Expected (NDC)','Target (NDC)'],['#1B3A5C','#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:L5,datasets:[{data:D5,backgroundColor:C5,maxBarThickness:60}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}}}}});
 </script>
 </body>
 </html>

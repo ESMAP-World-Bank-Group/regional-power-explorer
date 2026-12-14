@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Austria Electricity Sector — Briefing Note</title>
+<title>Austria Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,306 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Austria</div>
-    <div class="doc-sub">~30 GW installed · 90.1% renewable (2024) · Hydro 57% + Wind 10% + Solar 11% + Biomass 9% · No nuclear (banned since 1978) · Verbund utility · APG TSO · Alpine pumped storage · 100% RE target 2030</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~30 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">90.1%</div><div class="kpi-lbl">Renewable electricity share (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Electricity target 2030</div></div>
-    <div class="kpi"><div class="kpi-val">No nuclear</div><div class="kpi-lbl">Banned by referendum 1978 (Zwentendorf)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Austrian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">37.1 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">73.3 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">78%</div><div class="kpi-lbl">Renewables share of consumption, E-Control (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">5.4 TWh</div><div class="kpi-lbl">Net imports, APG (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Austria is among Europe's cleanest electricity systems, generating <strong>90.1% of its electricity from renewable sources in 2024</strong>, and reaching a record <strong>93.3% in Q3 2025</strong>. The system is anchored by Alpine hydropower — nearly 57% of generation — with wind (10%), solar (11%), and biomass/CHP (9%) contributing the balance. Austria has had no nuclear power since the <strong>Zwentendorf referendum of 1978</strong>, when citizens voted against commissioning a completed reactor, making Austria the only country to abandon a finished nuclear plant. This early anti-nuclear decision shaped decades of energy policy toward renewables. The dominant utility is <strong>Verbund AG</strong> — majority state-owned, one of Europe's largest hydro operators — and the TSO is <strong>APG (Austrian Power Grid)</strong>.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (run-of-river + reservoirs)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / CHP</span>
-          <span><span class="lsq" style="background:#C85020"></span>Fossil gas (residual)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">90.1%</div>
-            <div class="chart-center-lbl">renewable 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: IRENA 2025; E-Control (Austrian regulator) annual report; APG; Verbund</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Verbund AG — Alpine hydro giant</strong>Austria's dominant utility (51% federal state); operates 130+ hydropower plants in Austria and Germany; ~13 GW hydro capacity in Austria alone; exporter of Alpine RE electricity across CEE; also operates pumped storage (Limberg II, Malta, Kaprun); strategic role as Alpine "battery" for German RE balancing</div>
-        <div class="stat-item"><strong>APG — Austrian Power Grid TSO</strong>Operates 3,500+ km HV transmission; central European transit node; interconnects with Germany, Czech Republic, Slovakia, Hungary, Slovenia, Switzerland, Italy; APG manages significant cross-border power flows (Austria is a major transit country); subsidiary of VERBUND until unbundling; now independent</div>
-        <div class="stat-item"><strong>Pumped storage: Alpine balancing backbone</strong>Austria has ~6-7 GW of pumped hydro storage capacity — among Europe's highest relative to system size; Kaprun (1,500 MW), Limberg I+II (480 MW), Malta complex (730 MW), Reißeck-Kreuzeck (270 MW); stores German and Czech RE surplus in upper Alpine reservoirs; major source of revenue from grid balancing services</div>
-        <div class="stat-item"><strong>100% renewable 2030 target</strong>Austrian law: 100% annual electricity balance from renewables by 2030; Erneuerbaren-Ausbau-Gesetz (EAG 2021) = Renewables Expansion Act; €1B/year in feed-in premiums + investment subsidies; 27 TWh additional RE by 2030 vs 2020 baseline; wind and solar are primary growth vectors</div>
-        <div class="stat-item"><strong>Zwentendorf referendum (1978)</strong>Austria completed a nuclear power plant at Zwentendorf on the Danube — but a 1978 public referendum blocked its operation by a razor-thin majority (50.47% against). The plant was never commissioned and later dismantled. The vote embedded anti-nuclear sentiment in Austrian constitutional law and drove Europe's first major pro-renewables energy policy pivot — 40 years before the rest of Europe.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Austria is a landlocked EU member whose power system rests on Alpine and Danube hydropower, which gave 60% of gross generation in 2024. It produced 6.1 TWh of gas, including biogas, in 2024 against net gas imports of 58.3 TWh. Voters stopped the finished Zwentendorf nuclear plant in a 1978 referendum, a 1999 constitutional act bans nuclear power, and coal-fired generation ended in 2020. A 1998 constitutional law keeps 51% of VERBUND, the largest generator, with the Republic. Solar capacity grew from 2.0 GW in 2020 to 10.3 GW in 2025, and a dry 2025 turned the net exports of 2024, the first in 14 years, back into net imports.</p>
 
-    <h2>Alpine Hydropower and the Central European Balancing Role</h2>
-    <p>Austria's Alpine geography creates a structural advantage that goes beyond national electricity supply: its high-altitude reservoir systems act as seasonal storage for the entire Central European grid. As Germany and Czechia add more variable solar and wind, Alpine pumped storage becomes increasingly valuable for absorbing midday solar surpluses and re-dispatching during evening peaks:</p>
-    <ul>
-      <li><strong>Run-of-river vs. reservoir hydro:</strong> Austria has both types. Run-of-river plants on the Inn, Salzach, Drau, and Danube rivers provide 40–45 TWh of baseload annually. Alpine reservoir plants (Kaprun, Malta, Reißeck) can be ramped up or down in minutes for peak balancing and provide 15–20 TWh seasonally.</li>
-      <li><strong>Export-import patterns:</strong> In high-water years, Austria is a significant net exporter (to Germany, Italy, Switzerland). In dry summers or high demand winters, Austria imports from Germany (coal/gas) or Swiss hydro. Austria's net trade position fluctuates significantly year-to-year based on Alpine snowpack and rainfall.</li>
-      <li><strong>New pumped storage development:</strong> Austria's high pumped hydro capacity is being expanded further. The <strong>Limberg III</strong> project (330 MW, Verbund, under construction) and the <strong>Tauernmoos</strong> reservoir expansion are part of a pipeline of Alpine storage projects driven by German RE balancing revenue.</li>
-      <li><strong>Gas dependency risk:</strong> Despite 90% renewable electricity, Austria is highly dependent on Russian gas for heating and industry — particularly in Vienna and industrial Linz. Austria was one of Europe's last EU members to diversify away from Russian gas after the 2022 invasion, and remains more exposed than Germany despite intensive diversification efforts (LNG terminal access via Italy/Germany, increased Norwegian contracts).</li>
-    </ul>
-
-    <div class="callout">
-      Austria's electricity sector is one of Europe's best-kept secrets in energy policy circles. A country of 9 million people generating 90%+ of its electricity from renewables — with no nuclear — is a compelling proof of concept for the Energiewende thesis. The limiting factor is not technology or cost, but gas dependence in heat and industry. Solving Austria's gas heating problem (through heat pumps, district heating, and hydrogen) is the central challenge of the 2030s — the electricity sector has already largely solved its own transition.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Austria's 90%+ renewable electricity — achieved before 2025, in a landlocked Central European economy with no coast and no nuclear power — demonstrates that geography is not destiny in the energy transition.</strong> The Zwentendorf vote of 1978, often described as a moment of anti-progress populism, in retrospect forced an early pivot to hydropower and renewables investment that left Austria 40 years ahead of its European peers. What looked like a costly mistake at the time is now an €80B infrastructure asset generating revenue from every European grid that needs balancing services.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Austria is positioned as one of Europe's most valuable grid stabilisers as Central European RE penetration accelerates — not because of its own solar or wind, but because its pumped hydro can absorb German, Czech, and Austrian solar surpluses in midday hours and return them during evening peaks.</strong> This "Alpine battery" function is worth billions of euros annually in grid balancing revenue, and its value grows with every GW of German solar added. Verbund's commercial strategy around cross-border balancing services is one of the most sophisticated in Europe.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Austria's 100% renewable electricity target by 2030 is credible because the system is already at 90% — but the last 10% (replacing fossil gas in winter peaking) is structurally harder than the first 80%.</strong> Winter heating demand spikes drive natural gas imports. Closing this gap requires either large-scale heat pumps (requiring significant grid upgrades), district heating expansion (Vienna has one of Europe's best), green hydrogen (for which Austria has limited domestic RE surplus), or accepting that 100% balance is an annual average, not an hourly guarantee. Austria's EAG 2021 uses annual balance accounting — the easiest metric to meet.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Austria's transmission system, APG, is a critical Central European transit node — but its role creates vulnerability as well as revenue: Austria cannot fully control its own grid flows.</strong> Loop flows from German RE, driven by physics rather than commercial contracts, regularly congest Austrian transmission lines. APG spends hundreds of millions of euros annually on redispatch (ordering generators to adjust output) to manage unplanned power flows. This "transit country problem" is a growing source of tension in Central European grid planning — and a reason Austria strongly supports TSO coordination through ENTSO-E.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Austrian EAG 2021 renewables expansion scheme — feed-in premium contracts, investment grants, and renewable fuel promotion — is one of Europe's most comprehensive RE support frameworks, but its design creates perverse incentives at the municipal level.</strong> Austria's decentralised federal structure means that wind farm permitting is controlled by nine Länder (provinces), each with different rules and political attitudes. Lower Austria (home to most Austrian wind) imposed a strict minimum distance regulation in 2014 that effectively halted new onshore wind for six years. The regulation was repealed in 2020 under federal pressure, creating a rapid pipeline resurgence. Wind capacity nearly doubled 2020-2025. The lesson: national targets are meaningless without sub-national permitting alignment.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      E-Control — Austrian electricity market data and annual report 2024-2025 ·
-      APG — Austrian Power Grid statistics and grid report ·
-      Verbund AG — Annual report 2024 ·
-      IRENA — Austria renewable electricity capacity 2025 ·
-      IEA — Austria energy data ·
-      Eurostat — Austria electricity statistics ·
-      EAG 2021 — Erneuerbaren-Ausbau-Gesetz (Renewables Expansion Act) ·
-      LowCarbonPower.org — Austria 2024 generation mix
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">37.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">73.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>E-Control counts 81.9 TWh of gross generation in 2024, including 3.6 TWh from pumped storage, which Ember leaves out.</p>
+<ul>
+  <li>Hydro (42.5% of capacity, 51.8% of generation in 2025): 6.1 GW of run-of-river and 9.1 GW of storage plants at end-2024, 5.6 GW of it pumped storage. VERBUND added the 480 MW Limberg III pumped-storage plant at Kaprun in September 2025.</li>
+  <li>Solar (27.8% of capacity, 14.1% of generation): about 1,600 MW was added in 2025, and output rose 28% to 9.8 TWh.</li>
+  <li>Gas (13.5% of capacity, 12.0% of generation): mostly combined heat and power plants, which ran at full load through the 2025/26 winter.</li>
+  <li>Wind (11.6% of capacity, 11.3% of generation): 4.1 GW at end-2024, with 1,370 MW on OeMAG feed-in tariffs and 883 MW on EAG market premiums.</li>
+  <li>Bioenergy and other fuels: solid biomass gave 2.5 TWh in 2024, and Ember's "oil and other fossil" group includes 1.9 TWh from coal derivatives.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Ember's 2025 demand (77.4 TWh) is above E-Control's preliminary estimate of about 72 TWh.</p>
+<p>E-Control put domestic consumption at 69.9 TWh in 2024, up 3.3%, plus 5.2 TWh used for pumping. Households took 14.4 TWh of the 54.9 TWh delivered from public grids in 2024, and about 200 customers using more than 20 GWh a year took 15.5 TWh. World Bank data show universal access in 2024.</p>
+<div class="callout"><strong>Tariffs (2024–2026):</strong> The average household energy price, without grid charges and taxes, was 18.6 c/kWh in July 2024. Grid charges made up about 29% of a 3,500 kWh household bill in May 2025. The electricity duty for households is 0.1 c/kWh in 2026, down from 1.5 c/kWh.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>APG runs about 3,500 km of lines and 67 substations, and Vorarlberger Übertragungsnetz (VÜN) runs the transmission grid in Vorarlberg. At end-2024 the public grid had 1,494 km of 380 kV, 1,856 km of 220 kV and 6,912 km of 110 kV routes. The 380 kV Salzburg line, in full operation since April 2025, closed a gap in the national 380 kV ring.</p>
+<table>
+  <tr><th>Border</th><th>Exports 2024 (GWh)</th><th>Imports 2024 (GWh)</th><th>Links and projects</th></tr>
+  <tr><td><strong>Germany</strong></td><td>7,207</td><td>9,293</td><td>Bidding-zone border since October 2018. 380 kV Germany line, St. Peter–Isar/Pleinting, due 2027</td></tr>
+  <tr><td><strong>Czechia</strong></td><td>226</td><td>5,989</td><td>Core region border. Largest net import border</td></tr>
+  <tr><td><strong>Slovenia</strong></td><td>5,852</td><td>301</td><td>Core region border</td></tr>
+  <tr><td><strong>Hungary</strong></td><td>5,810</td><td>248</td><td>Core region border</td></tr>
+  <tr><td><strong>Switzerland</strong></td><td>2,308</td><td>1,862</td><td>Lines in western Austria</td></tr>
+  <tr><td><strong>Italy</strong></td><td>1,461</td><td>98</td><td>220 kV Lienz–Veneto, about 70 years old, upgrade 2027–2031. 220 kV Nauders–Glorenza since December 2023</td></tr>
+</table>
+<p class="fig-caption">Flows: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer. They sum to 22.9 TWh of exports and 17.8 TWh of imports, below E-Control's 25.7 TWh and 18.9 TWh. Projects: APG (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">Core</span></div>
+      <p class="trade-body">Austria and Germany formed one bidding zone until 1 October 2018. Austrian day-ahead trading is coupled with the rest of the EU, and E-Control named EXAA and two other exchanges as market operators in December 2015. Capacity on the borders with Germany, Czechia, Hungary and Slovenia has been calculated with the Core flow-based method since 8 June 2022.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Germany <span class="trade-badge trade-badge-grey">Largest border</span></div>
+      <p class="trade-body">APG and TenneT are building a 380 kV line from St. Peter in Upper Austria to the Isar and Pleinting substations in Bavaria, due in 2027. Once it runs, APG will dismantle the two 220 kV lines to Bavaria.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Italy <span class="trade-badge trade-badge-grey">New link</span></div>
+      <p class="trade-body">The 220 kV Reschenpass line from Nauders to Glorenza in South Tyrol entered service in December 2023 and raised capacity between the two countries to about 300 MW. APG put its share of the cost at about €91.5 million.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Customers choose their supplier but not their grid operator. APG, a VERBUND subsidiary run as an independent transmission operator since 2012, and VÜN operate transmission, while more than 100 distribution operators, often owned by provinces and municipalities, run local grids under charges set by E-Control. In 2024 a record 301,668 of 6.4 million metering points changed supplier. The Electricity Industry Act (ElWG) of December 2025 completed the transposition of the 2019 EU market directive more than six years late. It adds a social tariff of 6 c/kWh for the first 2,900 kWh, paid for by suppliers, and a grid contribution of at most 0.05 c/kWh for generators above 20 kW from January 2027.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>BMWET</strong></td><td>Ministry of Economy, Energy and Tourism: energy policy, EAG, ElWG</td><td>Federal government</td></tr>
+  <tr><td><strong>E-Control</strong></td><td>Regulator: grid charges, market monitoring, statistics, TSO certification</td><td>Federal authority</td></tr>
+  <tr><td><strong>APG</strong></td><td>TSO: about 3,500 km of lines, dispatch, balancing, redispatch</td><td>VERBUND subsidiary, ITO since 2012</td></tr>
+  <tr><td><strong>VÜN</strong></td><td>TSO in Vorarlberg</td><td>Ownership-unbundled TSO (2012)</td></tr>
+  <tr><td><strong>VERBUND</strong></td><td>Largest generator: 25.4 TWh of hydro in 2025, Limberg III</td><td>Republic 51%, Wiener Stadtwerke and EVN over 25%, TIWAG over 5%, free float under 20%</td></tr>
+  <tr><td><strong>Provincial utilities</strong></td><td>EVN, Wiener Stadtwerke, TIWAG and others: generation, grids, supply</td><td>Majority public</td></tr>
+  <tr><td><strong>Distribution operators</strong></td><td>Over 100 regional and local grids</td><td>Often provinces or municipalities</td></tr>
+  <tr><td><strong>EXAA, EPEX SPOT</strong></td><td>Power exchanges</td><td>EXAA set up by Wiener Börse with producers and traders</td></tr>
+  <tr><td><strong>OeMAG, EAG settlement agency</strong></td><td>Pay feed-in tariffs (€441 million) and EAG market premiums (€114.5 million) in 2024</td><td>Agents appointed under the support laws</td></tr>
+  <tr><td><strong>ACER, ENTSO-E</strong></td><td>EU regulators' agency; European TSO network</td><td>EU agency; TSO association</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Austrian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, policy, regulation, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Republic, provinces</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Owners · 51% rule</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">BMWET</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Energy ministry · EAG</text>
+<rect x="380" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="455" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="455" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+<rect x="555" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="630" y="34" text-anchor="middle" dominant-baseline="central">E-Control</text>
+<text class="ns" x="630" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="740" y1="44" x2="707" y2="44" class="arrd"/>
+
+<!-- ownership, mandate and regulation (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="128" class="arrd"/>
+<text class="lbl" x="66" y="96">own majority</text>
+<path d="M230 70 L230 100 L150 100 L150 128" class="arrd"/>
+<text class="lbl" x="190" y="93" text-anchor="middle">EAG support</text>
+<line x1="441" y1="70" x2="441" y2="128" class="arrd"/>
+<text class="lbl" x="435" y="100" text-anchor="end">member</text>
+<path d="M575 70 L575 100 L490 100 L490 128" class="arrd"/>
+<line x1="614" y1="70" x2="614" y2="128" class="arrd"/>
+<text class="lbl" x="620" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">VERBUND, provincial</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">utilities, PV, wind</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">Power exchanges</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">EXAA, EPEX SPOT</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">Day-ahead coupling</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">APG, VÜN</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSOs · 380/220 kV</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">Core region</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Over 100 DSOs</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">Mostly public</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">4.9 million customers</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">(2024)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 200 L95 248 M95 232 L275 232 L275 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="170" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="105" y="268" text-anchor="middle" dominant-baseline="central">Provincial utilities</text>
+<text class="ns" x="105" y="284" text-anchor="middle" dominant-baseline="central">EVN, Wiener Stadtwerke,</text>
+<text class="ns" x="105" y="300" text-anchor="middle" dominant-baseline="central">TIWAG and others</text>
+<rect x="200" y="250" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="275" y="268" text-anchor="middle" dominant-baseline="central">VERBUND</text>
+<text class="ns" x="275" y="284" text-anchor="middle" dominant-baseline="central">51% Republic</text>
+<text class="ns" x="275" y="300" text-anchor="middle" dominant-baseline="central">Hydro 25.4 TWh (2025)</text>
+<path d="M350 286 L420 286 L420 202" class="arrd"/>
+<text class="lbl" x="426" y="244">owns APG</text>
+
+<!-- ROW 3: neighbours and suppliers -->
+<rect x="500" y="250" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="595" y="268" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="595" y="284" text-anchor="middle" dominant-baseline="central">Physical flows (2024)</text>
+<text class="ns" x="595" y="300" text-anchor="middle" dominant-baseline="central">22.9 TWh out, 17.8 in</text>
+<path d="M540 250 L540 225 L480 225 L480 202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="548" y="238">cross-border flows</text>
+<rect x="720" y="250" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="268" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="810" y="284" text-anchor="middle" dominant-baseline="central">4.6% of households</text>
+<text class="ns" x="810" y="300" text-anchor="middle" dominant-baseline="central">switched in 2024</text>
+<line x1="810" y1="250" x2="810" y2="202" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Owners / ministry</text>
+<rect x="140" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="359">Regulators</text>
+<rect x="230" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="359">Grid / market</text>
+<rect x="330" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="359">Generation</text>
+<rect x="420" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="359">Distribution</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Austrian electricity sector. Ownership from VERBUND Annual Report 2025; customers and switching from E-Control (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Hydro output and net trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Net imports and net exports, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Net imports (above zero) and net exports (below zero), computed as demand minus generation, 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. APG's figures on scheduled flows are 4.7 TWh of net exports in 2024 and 5.4 TWh of net imports in 2025.</p>
+<p>VERBUND's run-of-river generation coefficient fell from 1.09 in 2024 to 0.79 in 2025, 21 points below the long-term average. APG recorded imports in eight months of 2025, against three in 2024, and export surpluses on 112 days, against 243. Redispatch cost €87.2 million on 215 days in 2025. OMV ended its Gazprom gas contract on 11 December 2024, after Gazprom stopped deliveries on 16 November.</p>
+
+<h3>4.2 Renewable target and grid costs</h3>
+<p>The 2021 Renewable Expansion Act (EAG) sets a goal of 100% renewable electricity on an annual balance by 2030 and 27 TWh of extra renewable output compared with 2020. About 10,200 MW of renewable capacity was added in 2021–2025, a quarter above the target path, about 8 GW of it solar, while wind, hydro and biomass are behind their paths. A draft Renewable Expansion Acceleration Act (EABG), sent for review in September 2025, sets technology targets for each province. The Court of Audit reported in May 2026 that solar and wind are growing faster than the distribution grids. APG plans €680 million of investment in 2026 and about €9 billion to 2034.</p>
+
+<h3>4.3 Prices after 2022</h3>
+<p>The average household energy price rose from 7.2 c/kWh in January 2020 to 21.9 c/kWh in July 2023. From December 2022 to December 2024 a federal subsidy set the price households paid at 10 c/kWh for the first 2,900 kWh a year, with up to 30 c/kWh paid by the state, halved to 15 c/kWh from July 2024. Its end and higher grid charges raised bills in January 2025. The windfall levy on generators was extended to 2030 in 2025, with the revenue cap cut from €120/MWh to €90/MWh and the rate raised from 90% to 95%.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower gave 52% of generation in 2025 and solar capacity reached 10.3 GW, while coal ended in 2020 and a 1999 constitutional act bans nuclear power.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>APG recorded net exports of 4.7 TWh in the wet year 2024 and net imports of 5.4 TWh in the dry year 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>VERBUND, 51% owned by the Republic, owns the main TSO, APG, and provinces and municipalities own most other utilities and many of the over 100 distribution grids.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The December 2025 ElWG adds a social tariff and, from 2027, a grid contribution for generators above 20 kW.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Renewable additions in 2021–2025 were a quarter above the EAG path, but wind and hydro lag the 2030 target and grid charges made up 29% of a household bill in 2025.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+E-Control, Statistikbroschüre 2025 (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; APG, APG electricity balance 2025: Austria once again a net electricity importer (2026) &nbsp;·&nbsp; APG, Salzburg line (2025) &nbsp;·&nbsp; APG, Germany line (2026) &nbsp;·&nbsp; APG, PCI projects (2026) &nbsp;·&nbsp; APG, New grid connection with Italy: substation Nauders and 220 kV Reschenpass line in operation (2023) &nbsp;·&nbsp; APG, Closing down flow-based market coupling in Central Western Europe (2022) &nbsp;·&nbsp; VERBUND, Annual Report 2025 (2026) &nbsp;·&nbsp; E-Control, Certification of Vorarlberger Übertragungsnetz GmbH as transmission system operator (2012) &nbsp;·&nbsp; Rechnungshof, Transformation der Stromverteilernetze, press release (2026) &nbsp;·&nbsp; BMWET, EAG-Monitoringbericht, press release (2026) &nbsp;·&nbsp; ORF, E-Control: Erneuerbaren-Anteil bei Strom 2025 gesunken (2026) &nbsp;·&nbsp; Vol.at (APA), Strommarktgesetz mit grüner Hilfe beschlossen (2025) &nbsp;·&nbsp; ORF, E-Control: Synergien durch Reduzierung von Netzbetreibern (2025) &nbsp;·&nbsp; Salzburg24, Strompreisbremse läuft aus (2024) &nbsp;·&nbsp; OMV, OMV announces termination of Austrian supply contract with Gazprom Export with immediate effect (2024) &nbsp;·&nbsp; BMLUK, 40 Jahre Nein zu Zwentendorf (2018) &nbsp;·&nbsp; Power Technology, Limberg III pumped storage power plant officially opened in Austria (2025) &nbsp;·&nbsp; Enerdata, €80m interconnector between Italy and Austria starts operations (2023) &nbsp;·&nbsp; EXAA, About the company (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (run-of-river + reservoirs)', 'Wind', 'Solar PV', 'Biomass / CHP', 'Fossil gas (residual)'],
-    datasets: [{ data: [57, 10, 11, 9, 13], backgroundColor: ['#1B6CA8','#6AB0DE','#FFD700','#4CAF50','#C85020'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/AUT.json)
+legend('leg1',['Hydro','Solar','Gas','Wind','Bioenergy','Oil &amp; other fossil','Other renewables'],['#1E9AF5','#FFD700','#9A7040','#44DAEC','#52C860','#7A7068','#D4A820']);
+const L1=['Hydro','Solar','Gas','Wind','Bioenergy','Oil & other fossil','Other renewables'];
+const C1=['#1E9AF5','#FFD700','#9A7040','#44DAEC','#52C860','#7A7068','#D4A820'];
+const D1=[15750,10300,4990,4290,960,540,220];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Solar','Gas','Wind','Bioenergy','Oil & other fossil'];
+const C2=['#1E9AF5','#FFD700','#9A7040','#44DAEC','#52C860','#7A7068'];
+const D2=[37930,10310,8800,8310,4660,3270];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[2950,2040,1760,1810,1500,560,0,0,0,0,0];
+const gas=[7660,8490,10910,9920,11320,9950,10620,10850,7500,7540,8800];
+const oil=[3580,3260,3370,2880,3230,3100,3300,3210,3320,3270,3270];
+const hydro=[37160,39970,38290,37640,40830,42000,38750,34630,40670,45710,37930];
+const solar=[940,1100,1270,1460,1700,2040,2780,3790,6890,8140,10310];
+const wind=[4840,5230,6570,6030,7450,6790,6740,7240,8040,9140,8310];
+const bio=[4650,4780,4920,4930,4660,4590,4480,4750,4560,4670,4660];
+const dem=[71840,72030,73640,73620,73820,71230,74210,73170,70910,71690,77390];
+legend('leg3',['Hydro','Solar','Wind','Bioenergy','Gas','Oil &amp; other fossil','Coal','Demand'],['#1E9AF5','#FFD700','#44DAEC','#52C860','#9A7040','#7A7068','#808890','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: Ember net imports (demand minus generation), 2015-2025, GWh
+const net=[10060,7160,6550,8950,3130,2200,7540,8700,-70,-6780,4110];
+legend('leg4',['Net imports','Net exports'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Net trade',data:net,backgroundColor:net.map(v=>v>=0?'#B0B8C4':'#2E75B6')}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y>=0?'Net imports':'Net exports'}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

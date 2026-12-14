@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Honduras Electricity Sector — Briefing Note</title>
+<title>Honduras Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,114 +64,294 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Honduras</div>
-    <div class="doc-sub">SIEPAC member · ENEE state utility · 34% losses · $655M IPP debt crisis · Solar + wind expanding · 80% RE target 2038</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Honduran electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~3.5 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">34.3%</div><div class="kpi-lbl">Distribution losses</div></div>
-    <div class="kpi"><div class="kpi-val">$655M</div><div class="kpi-lbl">ENEE debt to private IPPs</div></div>
-    <div class="kpi"><div class="kpi-val">300 MW</div><div class="kpi-lbl">El Cajón HPP (1985)</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">12.5 TWh</div><div class="kpi-lbl">Generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">44%</div><div class="kpi-lbl">Fuel oil share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">~35%</div><div class="kpi-lbl">ENEE energy losses (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">95.5%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Honduras has approximately <strong>3.5 GW</strong> of installed capacity with a diversified renewable portfolio: hydro (~25%), solar (~20%), biomass (~9%), wind (~7%) and geothermal (~1%), alongside fossil fuels (~38%) primarily as backup and peaking capacity. Renewable energy has grown dramatically over the last decade through a private IPP programme — Honduras was an early Central American adopter of wind and utility-scale solar. Despite this, the state utility <strong>ENEE</strong> remains mired in financial crisis, with losses of 34% and debts to private generators exceeding $655 million.</p>
+<h2>1. Energy context</h2>
+<p>Honduras produces no oil, gas or coal and imports all the fuel oil burned in its power plants. The state utility, the Empresa Nacional de Energía Eléctrica (ENEE), was set up in 1957 and built the large hydro plants. A 1994 law let private generators sell to ENEE, first from fuel-oil plants and later from hydro, biomass, wind and solar; about 390 MW of solar came online in 2015 under a price premium. In 2025 ENEE lost about 35% of the energy entering its network. The Energy Justice Law, published on 29 September 2026 under President Nasry Asfura (in office since January 2026), splits ENEE into state-owned subsidiaries and creates an independent system and market operator.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Fossil fuels (oil/diesel)</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#5CB85C"></span>Biomass</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind + Geothermal</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~3.5 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: GEM Wiki Honduras; Wikipedia Electricity sector Honduras; ENEE data</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>El Cajón (Francisco Morazán): 300 MW</strong>Comayagua River; largest domestic hydro plant; commissioned 1985; ENEE-owned; rehabilitation plan underway. Total hydro ~849 MW</div>
-        <div class="stat-item"><strong>Solar PV: ~700 MW</strong>Rapid growth 2014–2023; Nacaome solar complex and others; Honduras was an early CA utility-scale solar pioneer</div>
-        <div class="stat-item"><strong>Wind: ~228 MW</strong>Five wind farms operational; Pacific coastal corridor; Cerro de Hula (102 MW) was Central America's first large wind farm (2011)</div>
-        <div class="stat-item"><strong>ENEE losses: 34.3% (April 2025)</strong>Improvement from ~38% — lowest since 2020 — but still among the highest utility losses in Latin America; primarily commercial (non-technical) losses</div>
-        <div class="stat-item"><strong>1.5 GW storage tender (2026)</strong>Largest energy storage procurement in Central American history; intended to firm renewable capacity and allow night dispatch</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">2.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>ENEE — A Utility in Crisis</h2>
-    <p>The <strong>Empresa Nacional de Energía Eléctrica (ENEE)</strong> is Honduras's vertically integrated state utility and the central actor in the country's electricity sector crisis. Three decades of mismanagement have produced a deeply dysfunctional institution:</p>
-    <ul>
-      <li><strong>Debt to private generators:</strong> ENEE owes ~$655 million (17.4 billion lempiras) to private IPPs — money it cannot pay because tariff revenues are suppressed below cost-recovery levels. This debt is the primary barrier to new private investment in Honduran renewables.</li>
-      <li><strong>Distribution losses:</strong> 34.3% system losses — a combination of technical losses (ageing infrastructure) and commercial losses (non-payment, theft). Even after recent improvements, Honduras loses one third of electricity produced before it is billed.</li>
-      <li><strong>IMF programme:</strong> Honduras's ENEE crisis is a recurring theme in IMF Article IV consultations; reducing ENEE's fiscal drag is a structural benchmark in the current programme.</li>
-      <li><strong>Privatisation debate:</strong> Multiple administrations have considered partial privatisation of ENEE's generation or distribution assets; political resistance has consistently blocked reform.</li>
-    </ul>
-
-    <div class="callout">
-      Honduras's electricity sector presents a stark paradox: one of Central America's most active private renewable energy investment markets alongside one of its most distressed state utilities. ENEE's financial crisis creates a negative feedback loop — it cannot pay IPPs, IPPs hesitate to invest, ENEE cannot improve service, customers don't pay, losses grow. Breaking this cycle requires tariff reform and institutional restructuring that have so far been politically unachievable.
-    </div>
-
-    <h2>SIEPAC &amp; Regional Position</h2>
-    <p>Honduras is centrally located in the SIEPAC backbone and is structurally a <strong>net importer</strong> in the MER — buying power principally from Guatemala and, in wet years, Costa Rica. ENEE's payment arrears extend to cross-border trade as well, creating periodic tensions with neighbouring system operators.</p>
-    <ul>
-      <li>Honduras is the transit country for power flows between Guatemala (north) and El Salvador, Nicaragua, and beyond — making its grid physically strategic even if commercially strained.</li>
-      <li>The 1.5 GW storage tender (2026) could transform Honduras from a peak importer to a more self-sufficient system if storage enables dispatch of its 850+ MW of existing renewables around the clock.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>ENEE's debt crisis is the single greatest constraint on Honduras's energy transition.</strong> The $655M arrears to private generators have frozen new IPP investment precisely when Honduras needs additional capacity. No amount of renewable energy ambition (80% by 2038) matters if ENEE cannot pay for electricity it already contracted. Debt restructuring or sovereign guarantee support is a prerequisite for the sector to function.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Honduras has already built significant renewable capacity — the problem is system reliability, not generation portfolio.</strong> With solar, wind, biomass, hydro, and geothermal all operational, the generation mix is already over 60% renewable by capacity. The blocking factor is a dysfunctional utility that loses 34% of electricity and cannot fund grid upgrades. Investment in transmission, distribution rehabilitation, and smart metering would deliver more system benefit than incremental generation.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The 1.5 GW storage tender (2026) is the most ambitious energy procurement in Central American history.</strong> If successfully procured and financed, battery storage at this scale would fundamentally change Honduras's power system — allowing existing solar and wind to provide dispatchable evening and morning power, reducing thermal backup dependency, and potentially turning Honduras from an importer to a balanced position on the MER.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Cerro de Hula's success demonstrates Honduras's private renewable energy market potential is real.</strong> When Honduras launched IPP auctions in the 2010s, multiple wind, solar, and biomass projects were delivered on time and on budget by private developers. The investment environment can work — what broke it was ENEE's subsequent payment defaults. Restoring payment credibility would unlock rapid re-engagement by developers who proved the model.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Honduras's geographic position as the SIEPAC transit hub is underutilised.</strong> Sitting between Guatemala and El Salvador, Honduras's grid is the physical backbone of Central American power flows. Upgrading the domestic transmission network — which is ageing and bottlenecked — would increase regional market liquidity, allow Honduras to capture transit revenues, and reduce the cost of regional imbalances that currently require expensive emergency generation.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      GEM Wiki — Energy Profile: Honduras·
-      IMF — Honduras Country Report No. 24/332 (2024); No. 25/131 (2025) ·
-      Strategic Energy Europe — Honduras power sector debt; ENEE payment reforms ·
-      Renewable Energy World — ENEE Francisco Morazán rehabilitation ·
-      Cantech Letter — Why does Honduras have poor electricity? (Sept 2024) ·
-      Harvard ReVista — Honduran Electric Sector Debacle ·
-      IDB — SIEPAC and MER regional integration
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">12.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity (2023) and generation by source (2024). Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>ENEE reported 3,518 MW installed at December 2025, against Ember's 2,910 MW for 2023; about 420 MW of the gap is thermal plant.</p>
+<ul>
+  <li>Fuel oil (44% of generation): engine plants burning heavy fuel oil, almost all private, such as Lufussa's plants at Pavana, Choluteca (320 MW firm). ENEE also contracted 300 MW of leased diesel units for 2026.</li>
+  <li>Hydro (30%): ENEE owns the largest plant, El Cajón (300 MW), and the second largest, Patuca III in Olancho.</li>
+  <li>Solar (9%): mostly built in 2015, including plants in Choluteca and Nacaome.</li>
+  <li>Wind (6%): Cerro de Hula (124 MW), south of Tegucigalpa, is the largest farm.</li>
+  <li>Other: sugar mills burn bagasse in the harvest season, and the Platanares geothermal plant has run since 2017.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Demand includes net imports. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Demand grew by 3.6% a year from 2015 to 2024. Peak demand rose from 1,950 MW in 2024 to 2,134 MW on 5 May 2026, above the 1,919 MW of firm capacity that the National Dispatch Centre (CND) projected for 2026. ENEE rationed supply in May 2024 and May 2026; on 7 May 2026, 855 MW of load went unserved, 570 MW of it because of network faults. Access was 99.3% in urban and 90.1% in rural areas in 2024, in World Bank data that count off-grid solar.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> the regulator, CREE, sets the tariff each quarter. Bills are frozen for six months from October 2026, and targeted households using up to 150 kWh a month receive a 100% subsidy.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ENEE owns the 230 kV and 138 kV grid, and its CND dispatches the system. SIEPAC, 1,793 km of 230 kV line from Guatemala to Panama, runs 275 km through Honduras.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Notes</th></tr>
+  <tr><td><strong>Panaluya–San Buenaventura (Guatemala)</strong></td><td>230 kV SIEPAC, in service since March 2014</td><td>Main route for imports from the north</td></tr>
+  <tr><td><strong>SIEPAC to 15 de Septiembre (El Salvador)</strong></td><td>230 kV, in service</td><td>Part of the regional backbone</td></tr>
+  <tr><td><strong>Agua Caliente–Sandino (Nicaragua)</strong></td><td>230 kV SIEPAC, in service</td><td>Route for the 2026 contracts with Nicaragua and Panama</td></tr>
+  <tr><td><strong>Second SIEPAC circuit (Honduras–Nicaragua–Costa Rica)</strong></td><td>230 kV, 301.8 km on existing towers, financed in April 2025</td><td>At least 300 MW of added exchange capacity</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Regional Electricity Market (MER) <span class="trade-badge">Net importer</span></div>
+      <p class="trade-body">Honduras trades through the MER, run by the regional operator EOR under the regional regulator CRIE. The Banco Central de Honduras reports that imports rose by 327 GWh in 2025 to 3.8% of supply, as MER prices were below domestic thermal costs.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Nicaragua and Panama <span class="trade-badge trade-badge-grey">Contracts 2026</span></div>
+      <p class="trade-body">On 27 July 2026 Congress approved two contracts signed by ENEE in December 2025: 30 MW from Edenisa Energy Trading (Nicaragua) and 50 MW from Pan-Am Generating (Panama), at about US$0.08/kWh against an average cost of US$0.16/kWh in Honduras.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">SIEPAC second circuit <span class="trade-badge trade-badge-grey">Financed 2025</span></div>
+      <p class="trade-body">The Central American Bank for Economic Integration (CABEI) approved US$37.2 million in April 2025 for the US$46.4 million second circuit between Honduras, Nicaragua and Costa Rica. EPR, the regional company that owns SIEPAC, pays the rest.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>ENEE is the single buyer: it holds power purchase agreements (PPAs) with private generators, buys on the spot market and in the MER, and owns the transmission and distribution networks. The 2014 General Electricity Industry Law created CREE, an independent system operator (ODS) and a wholesale market, and provided for splitting ENEE, which did not happen. The 2022 special energy law (Decree 46-2022) declared electricity a public good, ordered a review of PPAs and dissolved the ODS, returning dispatch to ENEE's CND. Private plants produce about 80% of electricity, and the spot price averaged about US$135/MWh in January–May 2026.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Secretaría de Energía (SEN)</strong></td><td>Energy policy, planning, tenders</td><td>Government</td></tr>
+  <tr><td><strong>CREE</strong></td><td>Tariffs, market rules, licences</td><td>State regulatory commission (2014 law)</td></tr>
+  <tr><td><strong>Secretaría de Finanzas (SEFIN)</strong></td><td>Subsidies, ENEE borrowing</td><td>Government</td></tr>
+  <tr><td><strong>ENEE</strong></td><td>Hydro plants, grid, distribution, single buyer. To become a parent company with three subsidiaries</td><td>State-owned (100%)</td></tr>
+  <tr><td><strong>CND, then OSM</strong></td><td>Dispatch and market operation. The OSM is to replace ENEE's CND</td><td>ENEE unit; OSM independent</td></tr>
+  <tr><td><strong>Private generators (AHPEE)</strong></td><td>About 80% of generation under PPAs</td><td>Private</td></tr>
+  <tr><td><strong>EOR, CRIE, EPR</strong></td><td>Regional market operator, regulator, owner of SIEPAC</td><td>Regional bodies of the six SIEPAC countries</td></tr>
+  <tr><td><strong>IMF, IDB, World Bank, CABEI</strong></td><td>Programme conditions on ENEE, loans for the grid, access and tenders</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Honduran electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, finance, lenders -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Secretaría de Energía</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · planning</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">CREE</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="390" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="34" text-anchor="middle" dominant-baseline="central">Finance ministry</text>
+<text class="ns" x="475" y="54" text-anchor="middle" dominant-baseline="central">Subsidies · ENEE debt</text>
+<rect x="700" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="800" y="34" text-anchor="middle" dominant-baseline="central">Lenders</text>
+<text class="ns" x="800" y="54" text-anchor="middle" dominant-baseline="central">IMF, IDB, World Bank, CABEI</text>
+<line x1="700" y1="44" x2="562" y2="44" class="arrd"/>
+<text class="lbl" x="631" y="37" text-anchor="middle">loans</text>
+
+<!-- mandate arrows (dashed down) -->
+<path d="M150 70 L150 94 L250 94 L250 118" class="arrd"/>
+<text class="lbl" x="157" y="87">owns ENEE</text>
+<path d="M330 70 L330 100 L430 100 L430 118" class="arrd"/>
+<text class="lbl" x="337" y="91">regulates</text>
+<path d="M520 70 L520 96 L600 96 L600 118" class="arrd"/>
+<text class="lbl" x="527" y="88">subsidies, bonds</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Private ~80% of output,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">ENEE hydro</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">ENEE single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · spot · MER</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ENEE grid · CND</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">230/138 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">ENEE distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Losses ~35% (2025)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">100% subsidy up to</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">150 kWh (targeted)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M71 226 L179 226 M71 226 L71 238 M179 226 L179 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="102" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="71"  y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="71"  y="274" text-anchor="middle" dominant-baseline="central">Fuel oil, solar,</text>
+<text class="ns" x="71"  y="290" text-anchor="middle" dominant-baseline="central">wind, biomass</text>
+<rect x="128" y="240" width="102" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="179" y="258" text-anchor="middle" dominant-baseline="central">ENEE plants</text>
+<text class="ns" x="179" y="274" text-anchor="middle" dominant-baseline="central">El Cajón 300 MW</text>
+<text class="ns" x="179" y="290" text-anchor="middle" dominant-baseline="central">Patuca III</text>
+
+<!-- ROW 3: regional market and new operator -->
+<rect x="255" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="345" y="258" text-anchor="middle" dominant-baseline="central">MER: EOR, CRIE</text>
+<text class="ns" x="345" y="274" text-anchor="middle" dominant-baseline="central">3.8% of supply (2025)</text>
+<text class="ns" x="345" y="290" text-anchor="middle" dominant-baseline="central">80 MW contracts (2026)</text>
+<line x1="300" y1="240" x2="300" y2="192" class="arr"/>
+<text class="lbl" x="307" y="220">imports</text>
+<rect x="460" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="535" y="258" text-anchor="middle" dominant-baseline="central">OSM</text>
+<text class="ns" x="535" y="274" text-anchor="middle" dominant-baseline="central">System and market</text>
+<text class="ns" x="535" y="290" text-anchor="middle" dominant-baseline="central">operator, 2026 law</text>
+<line x1="480" y1="240" x2="480" y2="192" class="arrd"/>
+<text class="lbl" x="487" y="220">replaces CND</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="145" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="159" y="349">Regulator</text>
+<rect x="228" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="242" y="349">Grid / single buyer</text>
+<rect x="370" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="384" y="349">Generation</text>
+<rect x="458" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="472" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Honduran electricity sector in 2026, before ENEE's subsidiaries and the OSM created by the Energy Justice Law are in place.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 ENEE losses and debts</h3>
+<p>ENEE's technical and non-technical losses were 34.9% at the end of 2024, according to the IMF, and about 35% in 2025, against a 2025 target of 23% in the loss-reduction programme launched in 2022. In May 2026 the generators' association AHPEE put ENEE's debt to its members at US$1.05 billion. From 19 May 2026 ENEE placed L13.2 billion of bonds with banks, cooperatives and pension funds, and its overdue payments to generators fell by more than 55%, to L7.4 billion on 5 October 2026. The IMF reported in June 2026 that ENEE had missed the end-2025 ceiling on its domestic arrears.</p>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Average electricity tariff approved by CREE, by quarter (L/kWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Average tariff approved by CREE, fourth quarter of 2025 to fourth quarter of 2026. Third- and fourth-quarter 2026 values computed from the approved changes (+12.48% and +0.64%); the fourth-quarter rise was not billed because of the tariff freeze. Sources: El Heraldo (2026), Tunota (2026), La Tribuna (2026).</p>
+
+<h3>4.2 Firm capacity and tenders</h3>
+<p>Plants with 886 MW of capacity are due to retire in 2029, and the CND expects firm-capacity deficits of 195 MW in 2027 and 326 MW in 2028. ENEE launched a 1,500 MW international tender in June 2025. The new government split it into a 600 MW tender, to be called in early 2027, and a 1,000 MW tender for 2028, both open to all technologies. ENEE's 75 MW, 300 MWh battery at the Amarateca substation was due to start in October 2026. CREE reported a 33% rise in the average system marginal cost in June–August 2026 from the previous quarter, with lower hydro output, more thermal generation and higher fuel prices.</p>
+
+<h3>4.3 The 2026 Energy Justice Law</h3>
+<p>Congress approved the law on 31 August 2026 with 78 of 128 votes; the 35 Libre deputies voted against. ENEE becomes a parent company of generation, transmission and distribution subsidiaries, all 100% state-owned. New purchases go through public tenders, qualified consumers can contract with generators, storage becomes a market agent, and an Operador del Sistema y del Mercado (OSM) is to take over dispatch from the CND. Subsidies have to appear on bills with a funding source. The European Union announced €8 million in grants to support up to €500 million of European Investment Bank lending to the sector.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Imported fuel oil produced 44% of electricity in 2024 and hydro 30%, with solar, wind, biomass and geothermal supplying the rest.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>ENEE lost about 35% of its energy in 2025, against a 23% target, and owed generators L7.4 billion in overdue payments in October 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Peak demand reached 2,134 MW in May 2026, above the 1,919 MW of firm capacity projected for the year, and supply was rationed in May 2024 and May 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Imports through SIEPAC supplied 3.8% of electricity in 2025, and in July 2026 Congress approved 80 MW of import contracts with Nicaragua and Panama.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The Energy Justice Law of September 2026 splits ENEE into state-owned subsidiaries and creates an independent operator, and tenders of 600 MW and 1,000 MW are planned for 2027 and 2028.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Honduras: Third Reviews under the Extended Fund Facility and Extended Credit Facility Arrangements, Staff Report (2025) &nbsp;·&nbsp; IMF, Executive Board completes fourth and fifth reviews of Honduras's EFF and ECF arrangements (2026) &nbsp;·&nbsp; CABEI, BCIE fortalece la integración energética regional con el financiamiento del segundo circuito SIEPAC (2025) &nbsp;·&nbsp; IDB Invest, Programa de Inversión en el Segundo Circuito del SIEPAC: Environmental and Social Review Summary (2018) &nbsp;·&nbsp; pv magazine, 389 MW of solar comes online in Honduras in 2015 to date (2015) &nbsp;·&nbsp; El Heraldo, Honduras pone en operación segunda subestación del SIEPAC (2014) &nbsp;·&nbsp; El Heraldo, Se descartan racionamientos de energía en Honduras durante 2026 (2026) &nbsp;·&nbsp; El Heraldo, Pérdidas de la ENEE subieron en 6,818.3 millones de lempiras de 2021 al 2025 (2026) &nbsp;·&nbsp; El Heraldo, ¿En cuánto ha subido la tarifa eléctrica en Honduras durante el 2026? (2026) &nbsp;·&nbsp; El Heraldo, Deuda de $1,050 millones amenaza servicio eléctrico (2026) &nbsp;·&nbsp; El Heraldo, Casi 40% de la demanda de energía no fue suplida por racionamientos (2026) &nbsp;·&nbsp; El Heraldo, Hidroeléctrica Patuca III podría reanudar operaciones en próximas horas (2026) &nbsp;·&nbsp; La Prensa, Enee cerrará 2025 con pérdidas eléctricas mayores a las heredadas en 2022 (2025) &nbsp;·&nbsp; La Prensa, Demanda de energía crecerá de 70 a 80 megavatios entre 2027 y 2028 (2026) &nbsp;·&nbsp; La Tribuna, ENEE reduce en más del 55% su deuda vencida con generadoras de energía (2026) &nbsp;·&nbsp; La Tribuna, Con 55.2% la energía renovable lidera la matriz energética (2026) &nbsp;·&nbsp; La Tribuna, Gobierno extiende subsidios eléctricos hasta diciembre de 2026 (2026) &nbsp;·&nbsp; Tunota, CREE aprueba tarifa pero ley frena aumento de la ENEE (2026) &nbsp;·&nbsp; Bloomberg Línea, Diputados hondureños aprueban ley que garantiza la energía eléctrica como bien público (2022) &nbsp;·&nbsp; Bloomberg Línea, Honduras aprueba reforma eléctrica con cambios en la Enee, tarifas y compra de energía (2026) &nbsp;·&nbsp; Bloomberg Línea, Honduras compra energía a Nicaragua y Panamá mientras busca reformar su sistema eléctrico (2026) &nbsp;·&nbsp; Energía Estratégica, Qué empresas están detrás del sistema eléctrico de Honduras (2026) &nbsp;·&nbsp; Energía Estratégica, Fin del comprador único: Honduras abre un nuevo mercado para renovables y almacenamiento (2026) &nbsp;·&nbsp; Energía Estratégica, Honduras anticipa dos licitaciones por 1600 MW (2026) &nbsp;·&nbsp; Chambers and Partners, Honduras approves Energy Justice Law and redefines the electricity sector (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Fossil fuels (oil/diesel)', 'Hydro', 'Solar PV', 'Biomass', 'Wind + Geothermal'],
-    datasets: [{ data: [1323, 875, 700, 315, 287], backgroundColor: ['#C85020','#1E9AF5','#FFD700','#5CB85C','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember, capacity 2023 (MW) and generation 2024 (GWh), public/data/supply/HND.json
+// "Oil" = Ember "Oil & Other Fossil" / "Other Fossil"; "Geothermal" = Ember "Other Renewables"
+legend('leg1',['Oil','Hydro','Solar','Wind','Bioenergy','Geothermal','Coal'],['#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860','#D4A820','#808890']);
+const L1=['Hydro','Oil','Solar','Wind','Bioenergy','Coal','Geothermal'];
+const C1=['#1E9AF5','#7A7068','#FFD700','#44DAEC','#52C860','#808890','#D4A820'];
+const D1=[910,870,530,240,220,100,40];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil','Hydro','Solar','Bioenergy','Wind','Geothermal','Coal'];
+const C2=['#7A7068','#1E9AF5','#FFD700','#52C860','#44DAEC','#D4A820','#808890'];
+const D2=[5500,3800,1180,840,750,350,60];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[4950,4790,4000,3610,4970,4550,4230,4500,5640,5500];
+const hydro=[2320,2250,2970,3150,2430,2700,3770,3880,3880,3800];
+const solar=[440,890,930,1000,1120,1110,1140,1040,1040,1180];
+const wind=[670,580,580,930,820,710,770,690,690,750];
+const bio=[540,750,810,720,970,710,800,810,830,840];
+const geo=[0,0,90,300,300,310,350,340,350,350];
+const coal=[90,40,0,0,50,50,60,70,60,60];
+const dem=[9160,9600,9800,10070,10910,10420,11320,11520,12630,12630];
+legend('leg3',['Oil','Hydro','Solar','Wind','Bioenergy','Geothermal','Coal','Demand'],['#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860','#D4A820','#808890','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Geothermal',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: average tariff approved by CREE, L/kWh. Q4 2025 4.62 and Q2 2026 5.32 (El Heraldo);
+// Q1 2026 = 4.62 + 0.19; Q3 2026 = 5.32 x 1.1248; Q4 2026 = Q3 x 1.0064 (approved, frozen by law)
+const q=['Q4 2025','Q1 2026','Q2 2026','Q3 2026','Q4 2026'];
+const tar=[4.62,4.81,5.32,5.98,6.02];
+legend('leg4',['Approved by CREE','Approved, not billed (tariff freeze)'],['#2E75B6','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:q,datasets:[
+  {label:'Average tariff',data:tar,backgroundColor:['#2E75B6','#2E75B6','#2E75B6','#2E75B6','#B0B8C4']}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` L${c.parsed.y.toFixed(2)}/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'L/kWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

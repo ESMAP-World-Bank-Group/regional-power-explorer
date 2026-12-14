@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hungary Electricity Sector — Briefing Note</title>
+<title>Hungary Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,315 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Hungary</div>
-    <div class="doc-sub">~14 GW installed · Paks nuclear 45-50% of generation (4 VVER-440 units) · Solar 8+ GW (fastest EU deployer per capita 2021-24) · Near-zero wind (ban 2006-2021) · Paks II under construction (Rosatom, 2×1200 MW, €12B Russian loan) · MAVIR TSO · MVM utility · Net electricity importer</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~14 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~48%</div><div class="kpi-lbl">Nuclear share of generation (Paks, 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">8+ GW</div><div class="kpi-lbl">Solar PV installed (one of EU's fastest)</div></div>
-    <div class="kpi"><div class="kpi-val">Paks II</div><div class="kpi-lbl">Rosatom VVER-1200, 2×1200 MW, under construction</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Hungarian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">16.9 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">40%</div><div class="kpi-lbl">Nuclear share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">27%</div><div class="kpi-lbl">Solar share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">18%</div><div class="kpi-lbl">Net imports, share of demand (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Hungary's electricity system is anchored by the <strong>Paks Nuclear Power Plant</strong> — four VVER-440 units commissioned 1982-87, generating approximately <strong>45-50% of national electricity</strong> on ~2,000 MW of installed capacity. The remainder is a distinctive mix: gas (~25%), solar (~18% by generation in 2024), and almost no wind — due to a government ban on new wind farms that lasted from 2006 to 2021. Hungary has deployed solar at one of the EU's highest per-capita rates since 2020, growing from ~1 GW to 8+ GW in four years — driven by household subsidies, good irradiance (Central European best), and corporate PPAs by European manufacturers relocating to Hungary. The utility is state-owned <strong>MVM</strong> (Magyar Villamos Művek); the TSO is <strong>MAVIR</strong>. Hungary's most controversial energy project is <strong>Paks II</strong> — a Rosatom-built 2×1,200 MW expansion financed by a €12.5B Russian state loan, now under construction despite EU-Russia geopolitical tensions.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#7B2D8B"></span>Nuclear (Paks)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + OCGT)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + other RE</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~48%</div>
-            <div class="chart-center-lbl">nuclear 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: MAVIR (Hungarian TSO) statistical report 2024; MEKH (Energy Authority); IEA Hungary; Ember 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Paks Nuclear Power Plant</strong>4 × VVER-440 units (Model V-213); commissioned 1982-87; operated by MVM Paks Nuclear Power Plant Ltd; ~2,000 MW total; generates ~15-16 TWh/year = ~48% of Hungarian electricity; life extensions approved to 2032-37 for all four units; TVEL fuel supply (Russia) — Westinghouse VVER-440 fuel qualification under study; Paks II will operate in parallel before any Phase 1 retirement.</div>
-        <div class="stat-item"><strong>Paks II: Rosatom VVER-1200, under construction</strong>2 × VVER-1200 units, total 2,400 MW; EIA approved 2016; IGA (Inter-Governmental Agreement) with Russia signed 2014; €12.5B Russian state loan (covers 80% of cost); Rosatom (MIR.1200 design); construction formally began 2023 after licensing delays; first unit target: 2032-33; controversial — EU scrutiny for state aid, EU-Russia sanctions exemption; Hungary has defended the project as strategic energy security necessity.</div>
-        <div class="stat-item"><strong>Solar: fastest EU deployer per capita 2020-24</strong>Hungary grew from ~1 GW (2019) to 8+ GW solar PV (2024) — driven by METÁR household support scheme, corporate PPAs (CATL, Samsung SDI, Mercedes battery plants), and excellent irradiance (~1,350 kWh/m²/year — among Europe's best inland). Midday curtailment is now significant: MAVIR regularly asks solar generators to reduce output in spring/autumn. Grid upgrade programme ongoing. Wind ban lifted 2021; pipeline slow due to 15-year moratorium legacy.</div>
-        <div class="stat-item"><strong>Wind moratorium: 2006-2021</strong>Hungary's 2006 government decree effectively banned new wind farm construction by setting a 2 km minimum distance rule from any settlement combined with a height restriction — making most Hungarian territory unusable for wind. The ban was largely political (noise complaints; rural constituency concerns). Lifted in 2021, but 15 years of zero development means wind pipeline starts from near zero. 2024 wind capacity: ~350 MW. Target: 2+ GW by 2030. Grid permitting and EIA reform essential to achieve this.</div>
-        <div class="stat-item"><strong>Russian energy dependencies: gas + nuclear</strong>Hungary has maintained the deepest Russian energy ties of any EU member. Russian gas (via TurkStream): Hungary extended its long-term Gazprom contract through 2036 — the only EU state to do so post-2022 invasion. Paks nuclear fuel: TVEL (Russia) supplies all Paks fuel; Paks II will also use Russian fuel + technology. Hungary blocked EU gas and oil sanctions exemptions repeatedly. Prime Minister Orbán's energy policy prioritises low-cost Russian supply over EU solidarity commitments.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Hungary is an EU member with an industrial economy built around vehicle and battery plants. It produces little oil or gas and in 2024 bought about 74% of its gas and 48% of its oil from the Russian Federation. Since the 1980s its electricity has come from the Paks nuclear plant, gas and lignite plants and imports. Solar capacity rose from 0.2 GW in 2015 to 8.2 GW in 2025. The Tisza party of Péter Magyar won the April 2026 election. Its Ministry of Economy and Energy, under István Kapitány, has started a review of the Paks II contracts, reopened wind development and set 2035 as the date to end dependence on Russian energy.</p>
 
-    <h2>The Paks II Geopolitical Dilemma</h2>
-    <p>Paks II is the EU's most politically contested energy infrastructure project — a Russian-state-financed, Rosatom-built nuclear expansion in an EU member state, initiated before the Ukraine war and continuing through it:</p>
-    <ul>
-      <li><strong>Financing structure:</strong> Russia provided a €12.5B intergovernmental loan to Hungary at ~3.95% interest — well below market rates for nuclear construction financing. Hungary provides the remaining 20% equity. The loan gives Russia a long-term financial and political leverage point over Hungary regardless of the plant's operational status.</li>
-      <li><strong>EU sanctions exemption:</strong> Hungary negotiated specific exemptions from EU sanctions on Russia to allow Paks II construction payments to Rosatom to continue. This is a unique arrangement that has been a source of diplomatic tension with other EU members who see Hungary undermining Russia sanctions solidarity.</li>
-      <li><strong>Construction progress:</strong> Site preparation and underground civil works began 2023. Above-ground nuclear island construction was due to start 2024-25. Timeline is at risk from EU-Russia sanctions complications, supply chain disruptions, and licensing review delays. First unit commissioning 2032-33 is Rosatom's official target; independent analysis suggests 2035+ is more realistic.</li>
-      <li><strong>Post-completion dependencies:</strong> Even after construction, Paks II will require Russian VVER-1200 fuel for 60+ years of operation unless alternative fuel qualification is achieved. Westinghouse has developed VVER-1200 alternative fuel (for Ukraine's similar VVER-1000s as a precursor) — but Hungarian fuel diversification is politically unlikely under current government.</li>
-    </ul>
-
-    <div class="callout">
-      Hungary's energy policy under Prime Minister Orbán is the EU's starkest example of a member state deliberately deepening Russian energy dependency during the post-Ukraine energy security crisis — extending gas contracts to 2036, building a Russian-financed nuclear plant, and blocking EU sanctions. The solar deployment boom sits incongruously alongside this posture: Hungary is simultaneously one of the EU's most aggressive solar deployers and the member state most resistant to diversifying away from Russian energy supply. These two realities coexist because solar is cheap and commercially led, while gas and nuclear decisions are controlled by the state for political-commercial reasons that transcend market economics.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Paks II is not primarily an energy project — it is a geopolitical commitment that locks Hungary into a 60-year relationship with Russia's nuclear industry, providing Russia with financial leverage, intelligence access, and political influence inside the EU for a generation.</strong> The €12.5B Russian loan, Rosatom construction crew presence at the site, Russian fuel supply requirement, and long-term service contracts all create structural dependencies that survive changes of Hungarian government. Whoever governs Hungary in 2035 will inherit a Rosatom-built, Russian-financed plant that requires Russian fuel. This is understood in Brussels and in NATO headquarters — and is the reason Paks II generates more diplomatic concern than its 2,400 MW capacity would normally warrant.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Hungary's solar boom — 8 GW in four years — demonstrates that market-led RE deployment can dramatically outpace state-controlled energy policy even within a politically restrictive energy environment.</strong> The Hungarian government did not plan for 8 GW of solar by 2024; it happened because households and corporations responded to economic incentives faster than policy anticipated. The solar capacity now being curtailed during midday hours represents market success despite grid unpreparedness — an integration challenge, not a deployment failure. If Hungary lifts wind permitting barriers at the same speed, it could add 3-5 GW of wind within 5 years.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The 15-year wind ban (2006-2021) will cost Hungary approximately 20-30 TWh of cumulative clean electricity generation that it would have had if wind had developed at the EU average rate — equivalent to roughly 5-7 years of current gas consumption in the power sector.</strong> Hungary had comparable wind resources to Czech Republic and Austria (not excellent, but sufficient for 3-4 GW of commercially viable onshore wind). The ban was a political decision, not a resource constraint. The opportunity cost — in CO₂ emissions, gas import bills, and energy security — is now visible in hindsight. Rebuilding the wind pipeline from near zero after 2021 will take a full decade to materialise in significant capacity.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Hungary's Russian gas contract extension to 2036 — the only EU state to sign a new long-term Gazprom contract post-Ukraine — creates a financial and political alignment with Russia's gas export revenue that will persist regardless of EU solidarity demands.</strong> Hungary imports ~8-9 BCM/year of natural gas (70%+ Russian). The 2021 contract extension locks in Russian supply at below-market prices (a subsidy in effect) and gives Gazprom a Western European anchor customer through 2036. The financial benefit to Hungary (cheaper gas) trades off against the political cost (EU credibility, NATO trust). The Hungarian government has consistently judged the financial benefit worth the political cost.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Hungary's electricity mix in 2035 — if Paks II completes and existing Paks Phase 1 units are life-extended — could reach 80%+ low-carbon (nuclear + solar + wind), making Hungary paradoxically one of the EU's cleaner electricity systems despite its pro-Russian political orientation.</strong> This outcome is technically possible regardless of government. Paks II + Paks Phase 1 extensions + 8+ GW solar + emerging wind = very low-carbon generation. The irony is that Hungary's energy transition may succeed technically (clean electricity) while failing strategically (Russian dependency, EU cohesion undermining). Clean electrons and geopolitical alignment are distinct problems — Hungary's energy future may solve one while deepening the other.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      MAVIR — Hungarian Electricity System Operator, statistical report 2024 ·
-      MEKH — Hungarian Energy and Public Utility Regulatory Authority ·
-      MVM — Magyar Villamos Művek annual report 2024 ·
-      IEA — Hungary energy policy review ·
-      Ember — Hungary electricity data 2025 ·
-      European Commission — Paks II state aid decision ·
-      Rosatom — Paks II project updates
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">16.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">40.2</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<ul>
+  <li>Nuclear (12% of capacity, 40% of generation): the four VVER-440 units at Paks, of about 500 MW each, entered service in 1982–1987 and are licensed to 2032–2037. Parliament approved a further 20-year extension in December 2022. Framatome (from 2027) and Westinghouse (from 2028) are to supply part of the fuel, so far Russian.</li>
+  <li>Solar (48% of capacity, 27% of generation): utility-scale plants and household systems. Net metering is closed to new household systems.</li>
+  <li>Gas (25% of capacity, 20% of generation): combined-cycle and CHP plants. MVM is building a 1,000 MW combined-cycle plant at Tiszaújváros (two 499 MW units) and a 520 MW unit at the Mátra site, due in 2028.</li>
+  <li>Coal (6% of capacity, 3% of generation): MVM's Mátra lignite plant at Visonta. MVM closed 200 MW in 2024–2025 and plans to stop burning lignite by the end of 2029.</li>
+  <li>Bioenergy produced 6% of generation. Wind capacity has stayed at about 330 MW since 2011.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. The gap between the line and the bars is net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>MAVIR recorded a peak load of 8,182 MW on 13 January 2026, 519 MW above the previous record, with more than 3,200 MW imported at that time. Load statistics leave out household solar output used on site.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> households pay a regulated HUF 36.4/kWh (A1 tariff, VAT included) up to 2,523 kWh a year and HUF 70.1/kWh above it. The HUPX day-ahead base price averaged EUR 108.5/MWh in 2025, up from EUR 100.8/MWh in 2024.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>MAVIR runs the 750, 400 and 220 kV transmission grid, with lines to all seven neighbours. MVM spent HUF 172 billion on transmission and distribution networks in 2025, and grid operators can bid for about EUR 1.5 billion of EU recovery funds for grid upgrades.</p>
+<table>
+  <tr><th>Border</th><th>Main lines</th><th>Physical flows 2024 (GWh, in / out)</th></tr>
+  <tr><td><strong>Slovak Republic</strong></td><td>400 kV lines, including Gabčíkovo–Gönyű–Veľký Ďur and Rimavská Sobota–Sajóivánka (April 2021)</td><td>12,899 / 110</td></tr>
+  <tr><td><strong>Austria</strong></td><td>400 kV and 220 kV lines from Győr</td><td>5,810 / 248</td></tr>
+  <tr><td><strong>Ukraine</strong></td><td>750 kV Albertirsa–Zakhidnoukrainska, 400 kV and 220 kV lines</td><td>770 / 1,468</td></tr>
+  <tr><td><strong>Croatia</strong></td><td>400 kV lines</td><td>267 / 3,892</td></tr>
+  <tr><td><strong>Romania</strong></td><td>400 kV lines</td><td>109 / 3,160</td></tr>
+  <tr><td><strong>Slovenia</strong></td><td>2 × 400 kV Hévíz–Cirkovce (June 2022)</td><td>852 / 926</td></tr>
+  <tr><td><strong>Serbia</strong></td><td>400 kV Sándorfalva–Subotica</td><td>777 / 820</td></tr>
+</table>
+<p class="fig-caption">Flows: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. Lines: SEPS (2021), ELES (2022).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical imports and exports, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows, all borders, 2015–2024. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Market coupling <span class="trade-badge">SDAC and SIDC</span></div>
+      <p class="trade-body">HUPX, owned by the regional ADEX group since October 2024, runs the day-ahead and intraday markets. Hungary joined the 4M coupling with Czechia, the Slovak Republic and Romania in 2014, was coupled with the wider EU day-ahead market in June 2021 and has been in Core flow-based coupling since 8 June 2022. In 2025 HUPX traded 31.3 TWh day-ahead and 12.9 TWh in continuous intraday trading, 79% of it cross-border.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Slovak Republic and Austria <span class="trade-badge trade-badge-grey">Main imports</span></div>
+      <p class="trade-body">The two northern borders carried 87% of physical imports in 2024. Part of this power flows on to Croatia, Romania, Serbia and Slovenia.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ukraine <span class="trade-badge trade-badge-grey">Reversed flows</span></div>
+      <p class="trade-body">Ukraine's grid was synchronised with continental Europe in March 2022. Hungary imported 3.0 TWh from Ukraine in 2022, but in 2024 net flows ran towards Ukraine.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The market is open to competition under EU rules, and the state group MVM is present in every segment. It owns Paks, the Mátra plant, the transmission operator MAVIR, two of the six distribution networks and MVM Next, which since July 2022 has been the only universal-service supplier and serves all households. E.ON owns three distribution networks, with MVM holding 25% of E.ON Hungária since December 2021, and Opus Global owns OPUS TITÁSZ. Generators and traders sell on HUPX or over the counter. MEKH sets network tariffs and issues licences, while the government sets regulated household prices.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Economy and Energy</strong></td><td>Energy policy, wind and storage tenders, household prices</td><td>Government (since May 2026)</td></tr>
+  <tr><td><strong>MEKH</strong></td><td>Regulator: network tariffs, licences, grid capacity tenders</td><td>Independent authority</td></tr>
+  <tr><td><strong>OAH</strong></td><td>Nuclear safety, licences for Paks and Paks II</td><td>Government authority</td></tr>
+  <tr><td><strong>MVM Group</strong></td><td>Paks, Mátra, gas plants, TSO, two DSOs, universal supply</td><td>State (100%)</td></tr>
+  <tr><td><strong>MAVIR</strong></td><td>TSO, dispatch, balancing</td><td>MVM</td></tr>
+  <tr><td><strong>Paks II Ltd.</strong></td><td>Owner of units 5 and 6; Atomstroyexport (Rosatom) is the contractor</td><td>State</td></tr>
+  <tr><td><strong>HUPX</strong></td><td>Day-ahead and intraday exchange</td><td>ADEX (MAVIR, ELES, EMS, EPEX SPOT)</td></tr>
+  <tr><td><strong>Distribution operators</strong></td><td>MVM Démász, MVM Émász; E.ON Észak-dunántúli, E.ON Dél-dunántúli, ELMŰ Hálózati; OPUS TITÁSZ</td><td>MVM, E.ON, Opus Global</td></tr>
+  <tr><td><strong>MVM Next</strong></td><td>Universal supply to households</td><td>MVM</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, Core capacity calculation, market rules</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Hungarian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, state owner -->
+<rect x="20"  y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="110" y="34" text-anchor="middle" dominant-baseline="central">Economy &amp; Energy</text>
+<text class="ns" x="110" y="54" text-anchor="middle" dominant-baseline="central">Ministry · policy, tenders</text>
+<rect x="225" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="315" y="34" text-anchor="middle" dominant-baseline="central">MEKH</text>
+<text class="ns" x="315" y="54" text-anchor="middle" dominant-baseline="central">Regulator · network tariffs</text>
+<rect x="430" y="18" width="470" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="665" y="34" text-anchor="middle" dominant-baseline="central">MVM Group</text>
+<text class="ns" x="665" y="54" text-anchor="middle" dominant-baseline="central">100% state-owned · Paks, Mátra, MAVIR, two DSOs, MVM Next</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders, support</text>
+<line x1="390" y1="70" x2="390" y2="118" class="arrd"/>
+<text class="lbl" x="383" y="100" text-anchor="end">regulates</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<text class="lbl" x="477" y="100">owns</text>
+<line x1="640" y1="70" x2="640" y2="118" class="arrd"/>
+<line x1="830" y1="70" x2="830" y2="118" class="arrd"/>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="140" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="160" text-anchor="middle" dominant-baseline="central">MVM: Paks, Mátra</text>
+<text class="ns" x="95"  y="176" text-anchor="middle" dominant-baseline="central">IPPs: solar, gas, CHP</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="140" text-anchor="middle" dominant-baseline="central">HUPX</text>
+<text class="ns" x="270" y="160" text-anchor="middle" dominant-baseline="central">Power exchange</text>
+<text class="ns" x="270" y="176" text-anchor="middle" dominant-baseline="central">ADEX group</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="140" text-anchor="middle" dominant-baseline="central">MAVIR</text>
+<text class="ns" x="445" y="160" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="176" text-anchor="middle" dominant-baseline="central">balancing</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="140" text-anchor="middle" dominant-baseline="central">Six DSOs</text>
+<text class="ns" x="620" y="160" text-anchor="middle" dominant-baseline="central">MVM (2), E.ON (3),</text>
+<text class="ns" x="620" y="176" text-anchor="middle" dominant-baseline="central">OPUS TITÁSZ</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="140" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="160" text-anchor="middle" dominant-baseline="central">MVM Next universal supply</text>
+<text class="ns" x="810" y="176" text-anchor="middle" dominant-baseline="central">competitive traders</text>
+
+<!-- ROW 3: nuclear new build, EU layer, neighbours -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">Paks II</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Rosatom · 2×1,200 MW</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">under review (2026)</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arrd"/>
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">OAH</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">Nuclear safety</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">licensing</text>
+<line x1="195" y1="276" x2="172" y2="276" class="arrd"/>
+<rect x="370" y="240" width="260" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="500" y="258" text-anchor="middle" dominant-baseline="central">ACER, ENTSO-E (EU)</text>
+<text class="ns" x="500" y="274" text-anchor="middle" dominant-baseline="central">Market and network codes</text>
+<text class="ns" x="500" y="290" text-anchor="middle" dominant-baseline="central">Core flow-based coupling</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arrd"/>
+<path d="M390 240 L390 215 L300 215 L300 192" class="arrd"/>
+<text class="lbl" x="345" y="209" text-anchor="middle">rules</text>
+<rect x="655" y="240" width="245" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="777" y="258" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="777" y="274" text-anchor="middle" dominant-baseline="central">SK, AT, UA, RO, HR, RS, SI</text>
+<text class="ns" x="777" y="290" text-anchor="middle" dominant-baseline="central">net imports 9.0 TWh (2025)</text>
+<path d="M700 240 L700 215 L500 215 L500 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="600" y="209" text-anchor="middle">imports / exports</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / owner / EU</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="245" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="259" y="349">Grid / market</text>
+<rect x="345" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="359" y="349">Generation</text>
+<rect x="435" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="449" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Hungarian electricity sector. MVM also holds 25% of E.ON Hungária. Net imports from Ember (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Paks II</h3>
+<p>Paks II rests on a 2014 agreement with the Russian Federation: Atomstroyexport, part of Rosatom, is to build two VVER-1200 units, financed up to 80% by a Russian state loan of EUR 10 billion at 3.95%. OAH issued the construction licence in August 2022, first concrete for unit 5 was poured on 5 February 2026 and its foundation slab was finished at the end of November 2026. On 11 September 2025 the EU Court of Justice annulled the Commission's 2017 state-aid approval, because the Commission had not checked the direct award of the contract against EU procurement rules. In May 2026 the new government launched a legal, financial and technical review of the contracts, which Paks II Ltd. expects to end no earlier than the end of 2026.</p>
+
+<h3>4.2 Solar output, negative prices and storage</h3>
+<p>The Ministry of Energy counted 309 hours of zero or negative day-ahead prices in January–August 2025, against 306 in all of 2024, and the lowest hourly price on HUPX in 2025 was minus EUR 210/MWh. In April 2024 the ministry awarded HUF 62 billion to grid-scale storage projects of 440 MW in total. MAVIR commissioned a 20 MW, 60 MWh battery at Szolnok in 2025, and a HUF 100 billion grant scheme for household batteries opened in February 2026. Since 2025, projects paired with storage have priority for grid capacity.</p>
+
+<h3>4.3 Wind restart</h3>
+<p>A 2016 rule barred wind turbines within 12 km of settlements. The distance was cut to 700 m in December 2023, under Hungary's commitments for EU recovery funds. In June 2026 the minister announced a tenfold increase in wind capacity by 2030, with at least 4,000 MW to be tendered and a 199 m height limit. MEKH opened the first tender for wind grid capacity on 1 September 2026, for 702 MVA at nine grid nodes, with bids due by 30 October and results expected in December 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Paks produced 40% of Hungary's electricity in 2025, and MVM is preparing to run its four units to 2052–2057.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar reached 8.2 GW and 27% of generation in 2025, bringing more than 300 hours of zero or negative prices a year and state support for batteries.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Net imports, mainly from the Slovak Republic and Austria, covered 18% of demand in 2025 and more than 3,200 MW at the January 2026 peak.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Paks II poured first concrete in February 2026, but the 2025 annulment of its state-aid approval and the new government's review leave its future open.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>MVM is building about 1.5 GW of gas-fired plants and plans to close Mátra lignite by 2029, while the first wind tender in a decade (702 MVA) closed for bids in October 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; MVM Group, Investor Presentation on FY 2025 Results (2026) &nbsp;·&nbsp; HUPX, Spot Annual Report 2025 (2026) &nbsp;·&nbsp; Paks II Ltd., Electricity consumption records continue to increase (2026) &nbsp;·&nbsp; Paks II Ltd., It took less than three months to set a new electricity consumption record (2025) &nbsp;·&nbsp; Heinrich Böll Stiftung, Hungary's green reset: what to expect from the post-Orbán era (2026) &nbsp;·&nbsp; Nuclear Engineering International, Paks II advances amid government review (2026) &nbsp;·&nbsp; World Nuclear News, First concrete poured for Hungary's Paks II nuclear project (2026) &nbsp;·&nbsp; Court of Justice of the EU, Judgment in Case C-59/23 P, Austria v Commission (2025) &nbsp;·&nbsp; Portfolio, Hungary receives payment deferral on Russian loan for Paks II (2023) &nbsp;·&nbsp; World Nuclear News, Westinghouse to supply fuel to Hungary's Paks nuclear plant (2025) &nbsp;·&nbsp; World Nuclear News, Framatome to supply Hungarian plant with nuclear fuel (2024) &nbsp;·&nbsp; Portfolio, Gas-fired power plant in Tiszaújváros to be built by an international consortium (2025) &nbsp;·&nbsp; Portfolio, New gas power plant to be built in Hungary on the site of the Mátra Power Plant (2025) &nbsp;·&nbsp; Portfolio, Electricity prices hit negative record in Hungary as storage solutions emerge (2025) &nbsp;·&nbsp; pv magazine, Hungary awards funding for 440 MW of storage (2024) &nbsp;·&nbsp; pv magazine, Hungary launches grants for residential battery storage (2026) &nbsp;·&nbsp; pv magazine, Hungary extends deadline for troubled EU-funded residential solar scheme (2026) &nbsp;·&nbsp; Schönherr, Hungary's wind energy comeback on steroids (2026) &nbsp;·&nbsp; Baker McKenzie, Hungary launches competitive grid capacity tender for wind projects (2026) &nbsp;·&nbsp; SEPS, Slovak and Hungarian TSOs put interconnections in commercial operation (2021) &nbsp;·&nbsp; ELES, The interconnection between Hungary and Slovenia in operation (2022) &nbsp;·&nbsp; HUPX, Core Flow-Based Market Coupling: successful go-live (2022) &nbsp;·&nbsp; EMS, ADEX Group celebrates successful merger with Hungarian Power Exchange (2024) &nbsp;·&nbsp; MVM, MVM acquires 25% direct stake in E.ON Hungary (2021) &nbsp;·&nbsp; Daily News Hungary, State-owned MVM became the sole universal energy provider in Hungary (2022) &nbsp;·&nbsp; Pénzcentrum, Lakossági áram ára 2025: mennyibe kerül 1 kW áram? (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Nuclear (Paks)', 'Natural gas (CCGT + OCGT)', 'Solar PV', 'Biomass + other RE', 'Wind + other'],
-    datasets: [{ data: [48, 24, 18, 7, 3], backgroundColor: ['#7B2D8B','#C85020','#FFD700','#4CAF50','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/HUN.json)
+const L=['Nuclear','Solar','Gas','Coal','Bioenergy','Oil & other fossil','Wind','Hydro','Other renewables'];
+const C=['#C8A8F0','#FFD700','#9A7040','#808890','#52C860','#7A7068','#44DAEC','#1E9AF5','#D4A820'];
+legend('leg1',['Nuclear','Solar','Gas','Coal','Bioenergy','Oil &amp; other fossil','Wind','Hydro','Other renewables'],C);
+const D1=[2030,8180,4180,1010,620,450,320,60,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L,datasets:[{data:D1,backgroundColor:C,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[16100,10980,8150,1380,2390,400,600,230,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L,datasets:[{data:D2,backgroundColor:C,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Nuclear':[15830,16050,16100,15730,16290,16060,15990,15810,15920,16020,16100],
+  'Solar':[140,240,350,630,1500,2460,3800,4730,6930,9200,10980],
+  'Gas':[5110,6480,7870,7280,8700,9090,9650,8870,7280,7130,8150],
+  'Coal':[5790,5630,4930,4670,4030,3710,3010,2990,2490,2440,1380],
+  'Bioenergy':[2160,2070,2150,2300,2230,2150,2230,2140,1560,1830,2390],
+  'Oil & other fossil':[380,470,540,600,560,540,540,450,470,450,400],
+  'Wind':[690,680,760,610,730,650,660,610,650,690,600],
+  'Hydro':[230,260,220,220,220,240,210,180,220,230,230],
+  'Other renewables':[0,0,0,10,20,20,10,0,20,10,10]
+};
+const dem=[44020,44590,45800,46400,46860,46600,48850,47930,46640,48730,49240];
+legend('leg3',['Nuclear','Solar','Gas','Coal','Bioenergy','Oil &amp; other fossil','Wind','Hydro','Other renewables','Demand'],[...C,'#1B3A5C'],[0,0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...L.map((f,i)=>({label:f,data:gen[f],backgroundColor:C[i],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by border, 2015-2024, GWh (public/data/trade/HUN.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const imp={
+  'Slovak Republic':[9884.7,8380.3,9514.5,6828.4,8752.4,9263.5,10728.2,13197.0,10681.6,12898.8],
+  'Austria':[2357.0,2911.4,5047.8,3616.3,6235.9,6328.4,3129.4,3387.9,3266.9,5809.6],
+  'Ukraine':[0,0,942.7,5077.9,3825.9,1624.6,2746.1,3047.1,2108.1,769.6],
+  'Serbia':[521.5,903.1,306.9,1233.1,498.3,510.6,1102.6,614.8,1026.4,777.2],
+  'Romania':[1329.1,845.8,275.4,870.6,149.5,82.7,436.3,336.0,578.8,108.8],
+  'Croatia':[8.3,213.5,20.1,533.0,102.1,328.0,665.4,183.6,628.3,266.5],
+  'Slovenia':[0,0,0,0,0,0,0,18.5,234.1,852.4]
+};
+const exp={
+  'Croatia':[4844.3,3648.6,4873.8,2541.2,4161.0,3138.0,3209.2,4745.5,2606.5,3892.3],
+  'Romania':[217.0,476.8,828.8,417.0,1898.3,2103.9,1541.3,1289.0,1527.9,3159.7],
+  'Serbia':[595.9,419.4,975.0,272.4,768.9,962.0,563.1,741.3,604.4,819.9],
+  'Slovenia':[0,0,0,0,0,0,0,1128.6,1476.0,925.9],
+  'Austria':[229.0,241.5,72.2,438.2,19.2,58.6,579.2,567.8,749.0,247.9],
+  'Ukraine':[0,0,0.2,0,3.7,127.6,34.3,71.4,287.8,1468.3],
+  'Slovak Republic':[0,2.1,0.1,27.2,3.7,8.1,31.7,13.1,91.4,110.1]
+};
+const sum=o=>tyrs.map((_,i)=>Math.round(Object.values(o).reduce((a,s)=>a+s[i],0)));
+const impT=sum(imp),expT=sum(exp),netT=impT.map((v,i)=>v-expT[i]);
+legend('leg4',['Imports','Exports','Net imports'],['#B0B8C4','#2E75B6','#1B3A5C'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Imports',data:impT,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:expT,backgroundColor:'#2E75B6'},
+  {label:'Net imports',data:netT,type:'line',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

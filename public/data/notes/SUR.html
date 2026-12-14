@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suriname Electricity Sector — Briefing Note</title>
+<title>Suriname Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,300 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Suriname</div>
-    <div class="doc-sub">~540 MW installed · Afobaka hydro 189 MW (Suriname River) + HFO/diesel · EBS utility (state) · TotalEnergies Block 58 offshore (FID 2025-26) · Staatsolie onshore oil · Very low subsidised tariffs · Interior diesel mini-grids · ~620,000 population · Highly subsidised energy economy under fiscal pressure</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~540 MW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">189 MW</div><div class="kpi-lbl">Afobaka hydro (Brokopondo reservoir)</div></div>
-    <div class="kpi"><div class="kpi-val">Block 58</div><div class="kpi-lbl">TotalEnergies offshore: ~700 MMboe (FID 2025-26)</div></div>
-    <div class="kpi"><div class="kpi-val">~35%</div><div class="kpi-lbl">RE target 2035 (solar + hydro)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Surinamese electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">700 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">52%</div><div class="kpi-lbl">Hydro share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">99.0%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">280 MW</div><div class="kpi-lbl">Peak demand, main grid (2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Suriname's electricity system is anchored by the <strong>Afobaka Hydroelectric Dam</strong> (189 MW) on the Suriname River — built in the 1960s by Alcoa to power an aluminum smelter (SURALCO) that closed in 2015. Since the smelter's closure, the hydro capacity freed up from industrial use has been redirected to the national grid, making Suriname's coastal electricity ~40% hydro-powered. The remainder of the coastal grid (Paramaribo and its environs, ~400,000 people) runs on heavy fuel oil (HFO) plants operated by <strong>EBS (Energie Bedrijven Suriname)</strong>, the state utility. Interior communities are served by standalone diesel generators and scattered solar home systems. Suriname's electricity tariffs are among the region's most subsidised — household rates equivalent to ~US$0.05-0.08/kWh — creating fiscal pressure that has been worsened by COVID-19 and the high cost of HFO imports. The upcoming transformative event: <strong>TotalEnergies' Block 58 offshore oil development</strong> (Sapakara and Kwaskwasi fields, ~700 MMboe, FID expected 2025-26), which is expected to generate oil revenues comparable to Guyana's Stabroek development and would provide associated gas for domestic power generation.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Afobaka dam, Suriname River)</span>
-          <span><span class="lsq" style="background:#8B4513"></span>Heavy fuel oil (EBS plants, Paramaribo)</span>
-          <span><span class="lsq" style="background:#555"></span>Diesel (interior communities)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (growing)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~40%</div>
-            <div class="chart-center-lbl">hydro 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EBS annual report 2024; Suriname Energy Authority (EAS); WB Suriname energy data; IRENA; IDB project documentation</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Afobaka dam: hydro without the smelter</strong>Brokopondo reservoir / Afobaka dam (Suriname River, central Suriname); 189 MW installed; constructed 1961-64 by Alcoa to power the SURALCO aluminum smelter at Paranam; reservoir flooded ~1,500 km² of tropical forest and displaced ~6,000 Saramaka Maroon people (Inter-American Court of Human Rights judgment, 2007). After SURALCO closed in 2015, EBS acquired the plant; full 189 MW now available for national grid. Hydro generation: ~900 GWh/year. Seasonal variability: Suriname River flow peaks April-May (wet season); lower output January-March.</div>
-        <div class="stat-item"><strong>TotalEnergies Block 58: the coming transformation</strong>TotalEnergies (40% operator) + Apache (40%) + Staatsolie (20%); Sapakara West and Kwaskwasi discoveries — combined ~700 MMboe recoverable; drilling campaign 2020-2022 confirmed commercial viability; FID (Final Investment Decision) expected 2025-26 after oil price uncertainty delayed; first production target: 2028-30; plateau: 200,000+ bbl/day; government revenues: US$500M-1B+/year at US$70/bbl. Associated gas will be available for domestic power generation via a gas-to-shore arrangement similar to Guyana's — potentially replacing all HFO generation on the coastal grid.</div>
-        <div class="stat-item"><strong>EBS: heavily subsidised state utility</strong>Energie Bedrijven Suriname; state monopoly; ~230 MW HFO thermal capacity (Saramacca and Staatsolie plants, Paramaribo North); ~40,000 registered customers; billing and collection historically poor; tariff subsidies equivalent to 2-3% of GDP annually; reform attempts (IMF-conditioned tariff increases) politically contentious; 2021 IMF Stand-By Arrangement (SBA) included electricity sector reform conditionality — partial tariff increases implemented. Without TotalEnergies revenues, Suriname's electricity subsidy burden is fiscally unsustainable at current HFO import prices.</div>
-        <div class="stat-item"><strong>Interior: diesel dependency + gold mining</strong>Suriname's vast interior (80%+ of territory, primarily tropical forest) is home to ~50,000 Maroon and Amerindian communities plus significant informal gold mining (artisanal and small-scale). Interior communities served by EBS diesel mini-grids (expensive, unreliable) and SHS. Gold mining operations (largely illegal, driven by Brazilian garimpeiros) use diesel generators — a major informal energy market outside state data. The interior diesel economy consumes an estimated 50-70 million litres/year of diesel for gold mining alone.</div>
-        <div class="stat-item"><strong>Fiscal crisis and energy reform</strong>Suriname entered debt restructuring in 2020-21 (COVID + commodity price shock + fiscal mismanagement under Bouterse government). IMF SBA required electricity tariff reform, EBS restructuring, and fuel subsidy reduction. New government (Santokhi, elected 2020) implemented partial reforms — but popular resistance limits scope. TotalEnergies revenues, if materialising on schedule, would relieve fiscal pressure and fund energy infrastructure investment — making Block 58 timeline the most consequential variable in Suriname's energy policy outlook.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Suriname has about 630,000 people (2024), and its economy rests on gold, onshore oil and, until 2015, alumina. The Afobaka dam was built in the 1960s by Suralco, Alcoa's subsidiary, to power an aluminium smelter; its supply to the public grid grew after the smelter closed in 1999 and the alumina refinery in 2015, and SPCS, the power subsidiary of the state oil company Staatsolie, took over the plant in January 2020. Droughts in 2024 and 2025 and demand growth have left the main grid short of capacity, and the state utility EBS began rotating power cuts in August 2026. The US$10.5 billion GranMorgu offshore oil project, approved in October 2024, expects first oil in 2028.</p>
 
-    <h2>A Guyana Mirror: Oil Revenues and Energy Transformation</h2>
-    <p>Suriname and Guyana share almost identical structural energy challenges and opportunities — both are small Amazonian coastal states with HFO-dependent utilities, interior diesel mini-grids, highly subsidised tariffs, and pending offshore oil windfalls:</p>
-    <ul>
-      <li><strong>The Block 58 timing problem:</strong> TotalEnergies' FID was expected in 2022, then 2023, then 2024, now 2025-26 — repeatedly delayed by oil price volatility, cost inflation in offshore development, and Suriname's fiscal instability (which affects government co-investment capacity via Staatsolie's 20% stake). Each year of delay costs Suriname US$300-500M in foregone revenues. By comparison, Guyana's Stabroek came online in 2019 — five years ahead of Suriname's equivalent. The gap between neighboring Guyana's already-flowing oil revenues and Suriname's still-pending FID is creating a visible divergence in economic development trajectories.</li>
-      <li><strong>Associated gas for power:</strong> Like Guyana's Gas-to-Shore, Block 58's associated gas could feed a new CCGT plant in Suriname — potentially 200-300 MW — replacing all HFO generation on the coastal grid. The gas-to-power project timeline depends entirely on Block 58 FID and first production. Planning is underway (Staatsolie leading); a gas pipeline route from the offshore development to the Paranam industrial zone (near Afobaka) has been identified.</li>
-      <li><strong>Saramaka legacy and forest protection:</strong> The Afobaka reservoir flooded 1,500 km² of Saramaka Maroon territory without adequate consent or compensation — a human rights violation acknowledged by the Inter-American Court. The community impact of Block 58 development and associated gas infrastructure must be managed with explicit free, prior and informed consent (FPIC) processes, informed by the Afobaka precedent. Suriname's credibility as a REDD+ partner (significant REDD+ revenues from Norway) depends on maintaining forest protection standards even as oil development proceeds inland.</li>
-    </ul>
-
-    <div class="callout">
-      Suriname is Guyana's slightly smaller, slightly later twin: both are small Amazonian SIDS with HFO-dependent utilities, highly subsidised tariffs, interior diesel mini-grids, and offshore oil windfalls that will transform their fiscal landscapes. Guyana's Block 1 (Stabroek) revenues are already flowing; Suriname's Block 58 revenues are 3-5 years behind. The lesson from Guyana for Suriname is clear: oil revenues are necessary but not sufficient for electricity sector transformation — institutional capacity (utility management, project procurement, regulatory governance) must be built simultaneously with fiscal capacity, or the electricity sector reforms will lag the oil revenues by a decade.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Suriname's Afobaka hydro — built to power an aluminum smelter that closed in 2015 — is the Caribbean's most striking example of industrial energy infrastructure being repurposed for public electricity service, and its 189 MW is the most valuable single energy asset in Suriname's grid despite the profound environmental and social harm caused by the reservoir's construction.</strong> The Brokopondo reservoir's ecological and human cost (1,500 km² flooded, 6,000 Saramaka displaced, IACHR judgment) is an unresolved justice issue that predates Suriname's independence. The energy asset cannot be undone; its value for current and future Surinamese is real. Managing this dual reality — using the dam while acknowledging its harm and pursuing Saramaka community reparations — is a governance challenge with no clean resolution.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Block 58 FID timeline is the single most consequential variable for every dimension of Suriname's energy policy for the next decade — more important than any RE target, utility reform, or tariff adjustment — because without offshore oil revenues, Suriname cannot fund EBS recapitalisation, gas-to-power infrastructure, solar rollout, or interior electrification at meaningful scale.</strong> Suriname's government has correctly identified energy sector reform as a priority; its IMF programme has reasonable conditionality. But reform without revenue is politically impossible — tariff increases that hurt consumers cannot be sustained without visible service quality improvement, which requires investment, which requires capital. Block 58 is the capital source. Its delay is an energy policy delay.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Suriname's interior gold mining economy — consuming an estimated 50-70 million litres of diesel/year for artisanal gold processing — is an unacknowledged energy policy issue that represents both a significant source of mercury pollution (often associated with diesel-powered gold separation equipment) and an energy market that could be partially served by solar if regulatory frameworks permitted.</strong> Artisanal and small-scale gold mining (ASGM) in Suriname's interior employs tens of thousands of Brazilian and Surinamese miners and generates ~US$1B/year in informal gold exports. ASGM diesel consumption is almost entirely informal and untaxed. Solar-powered gold processing equipment (solar-diesel hybrid mills) exists commercially and would reduce ASGM diesel costs and mercury emissions. A Suriname ASGM clean energy programme — conditional on mercury-free processing commitments — would achieve energy, environment, and fiscal co-benefits.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Suriname's 35% RE target by 2035 — primarily solar and small hydro additions — is achievable technically and economically but depends critically on EBS tariff reform creating a viable PPA market for private RE developers, without which solar projects cannot obtain bankable revenue streams.</strong> At current subsidised EBS tariffs (~US$0.06/kWh equivalent), new solar projects at US$0.07-0.09/kWh PPA cost cannot be contracted profitably without government subsidy. Tariff reform to US$0.12-0.15/kWh (still below actual cost of HFO generation) would immediately make solar PPAs viable for private developers — potentially unlocking 50-100 MW of utility-scale solar investment without any public capital. The RE target and tariff reform are inseparable; one cannot be achieved without the other.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Suriname's unique ethnic and linguistic diversity — Dutch-speaking creole communities, Maroon forest communities, Amerindian villages, Javanese descendants, Hindustani diaspora — means that energy access and electricity service quality have strong equity dimensions that aggregate national statistics (92% urban access) systematically obscure.</strong> Maroon communities in the interior have dramatically lower electricity access quality than the Surinamese average; some remain entirely off-grid or dependent on EBS diesel mini-grids with 8-12 hours/day service. These are precisely the communities most affected by the Afobaka dam's construction and by the IACHR's unimplemented reparation orders. An energy equity lens — not just access rates but service quality and affordability by community type — is essential for honest assessment of Suriname's electricity sector.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EBS (Energie Bedrijven Suriname) — annual report 2024 ·
-      Suriname Energy Authority (EAS) — energy statistics ·
-      Staatsolie — annual report and Block 58 updates ·
-      TotalEnergies — Suriname Block 58 development ·
-      IMF — Suriname Article IV Consultation 2024 ·
-      World Bank — Suriname energy access project ·
-      IDB — Suriname energy sector ·
-      IRENA — Caribbean energy data 2025 ·
-      IACHR — Saramaka People vs. Suriname judgment (2007)
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">700</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.74</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Staatsolie reports that SPCS supplied 1.41 TWh in 2024, 67% of demand, which implies about 2.1 TWh against Ember's 1.74 TWh. Both put hydro at about 0.9 TWh, so the gap is in thermal output.</p>
+<ul>
+  <li>Hydro (26% of capacity, 52% of generation in 2024): the Afobaka plant on the Suriname River, fed by the Brokopondo reservoir. SPCS lists it at 189 MW.</li>
+  <li>Oil (73% of capacity, 46% of generation): SPCS's 96 MW Tout Lui Faut plant, which burns heavy fuel oil (HFO) and supplies steam to Staatsolie's refinery, and EBS's diesel and HFO plants, including DPP2 at Bemland (126 MW after an expansion contracted in 2020).</li>
+  <li>Solar (1% of capacity): 16 MW at the end of 2025 according to IRENA, mostly small plants and village mini-grids. Ember also records about 1% each from gas and bioenergy.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>The Energy Authority Suriname (EAS) links demand growth to economic activity, wider use of electricity and air-conditioning in hotter weather. World Bank WDI data put access at 100% in urban and 97.1% in rural areas in 2024, while the IDB counted about 20,000 rural households without supply or relying on small diesel generators.</p>
+<div class="callout"><strong>Tariffs (2024):</strong> Under State Decree S.B. 2024 no. 41, households paid SRD 1.785/kWh for the first 400 kWh a month, rising in blocks to SRD 4.944/kWh above 1,500 kWh (March 2024). From June 2024 the charge is adjusted each quarter for the exchange rate and fuel prices.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>EBS runs seven isolated public grids; EPAR, around Paramaribo, carries most of the load. Since mid-2024 EBS has been building a 110 kV line within EPAR.</p>
+<table>
+  <tr><th>Grid</th><th>Capacity</th><th>Main plants</th><th>Owner and status</th></tr>
+  <tr><td><strong>EPAR: Paramaribo, Wanica, Para, Commewijne, Saramacca</strong></td><td>Peak about 280 MW (2026)</td><td>Afobaka hydro (189 MW), Tout Lui Faut HFO (96 MW), EBS diesel and HFO plants including DPP2 (126 MW after the expansion contracted in 2020)</td><td>SPCS and EBS plants; EBS grid</td></tr>
+  <tr><td><strong>Nickerie (ENIC)</strong></td><td>20.6 MW thermal (2018)</td><td>Clarapolder plant on HFO and diesel; 2 MW solar project (2018)</td><td>EBS</td></tr>
+  <tr><td><strong>Albina, Apoera, Coronie, Moengo, Wageningen</strong></td><td>About 23 MW in total (2018)</td><td>Diesel plants; 300 kW solar at Coronie</td><td>EBS</td></tr>
+  <tr><td><strong>Interior villages</strong></td><td>About 130 villages (2018)</td><td>Small diesel sets; solar, battery and diesel hybrid plants since 2019</td><td>Ministry of Natural Resources (DEV); EBS mini-grid tender (2026)</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>n/a</td><td>No link to Guyana, French Guiana or Brazil</td></tr>
+</table>
+<p class="fig-caption">Sources: IDB, Consolidating a Sustainable Energy Sector, project profile SU-L1055 (2018); Staatsolie, SPCS (2026); Power Engineering (2020); Key News (2024, 2026); pv magazine (2024, 2026).</p>
+
+<h3>2.4 Fuel supply, gas and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oil products <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">The thermal plants of EBS and SPCS burn HFO and diesel. Since June 2024 a fuel clause passes the previous quarter's fuel prices into the tariff for the thermal share of supply. In early 2025, with reservoir inflows at a quarter of normal, diesel plants supplied over half of electricity and burned about one million litres a day.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Natural gas <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">On 26 November 2026 Petronas (80%) and Staatsolie (20%) took the investment decision on the KrakaWi gas project in Block 52, with a floating LNG unit and first gas targeted for 2030. A government round table in June 2026 agreed to use gas from 2030 for power; the investment announcements did not cover supply to the domestic grid.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Arco Norte <span class="trade-badge trade-badge-grey">Study</span></div>
+      <p class="trade-body">The IDB's Arco Norte study (2016–2017) assessed a line linking Guyana, Suriname, French Guiana and northern Brazil and proposed a Guyana–Suriname study first. No line was under construction in 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EBS, owned by the state, runs the public grids and its own thermal plants, sells to all grid customers and buys the output of SPCS, which covered 69% of EPAR demand in 2025. The Electricity Act and the Energy Authority Act of 2016 created EAS as regulator and provide for an Electricity Sector Plan, cost-reflective tariffs, separate generation, transmission and distribution units within EBS, and public tenders for new generation. Tariffs are set by state decree. The government approved the sector plan in 2026, when no large solar plant had yet been built through a tender.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Natural Resources</strong></td><td>Energy policy, tariff decrees, rural electrification (DEV)</td><td>Government</td></tr>
+  <tr><td><strong>EAS</strong></td><td>Regulator: supervision, Electricity Sector Plan, tariff advice</td><td>Statutory authority (2016 Act)</td></tr>
+  <tr><td><strong>EBS</strong></td><td>Seven grids, thermal plants, single buyer, retail</td><td>State-owned company</td></tr>
+  <tr><td><strong>Staatsolie</strong></td><td>Onshore oil and refinery; 20% of GranMorgu and KrakaWi</td><td>State-owned</td></tr>
+  <tr><td><strong>SPCS</strong></td><td>Afobaka hydro (189 MW), Tout Lui Faut HFO (96 MW); sells to EBS</td><td>Staatsolie subsidiary</td></tr>
+  <tr><td><strong>TotalEnergies, APA</strong></td><td>GranMorgu oil project, Block 58 (50% each before Staatsolie's entry)</td><td>Private (France, United States)</td></tr>
+  <tr><td><strong>Petronas</strong></td><td>KrakaWi gas project, Block 52 (80%, operator)</td><td>State-owned (Malaysia)</td></tr>
+  <tr><td><strong>PowerChina</strong></td><td>Contractor for village hybrid solar plants</td><td>State-owned (China)</td></tr>
+  <tr><td><strong>IDB</strong></td><td>Loans for grids, sector reform and village mini-grids</td><td>Multilateral</td></tr>
+  <tr><td><strong>IMF</strong></td><td>Extended Fund Facility 2021–2025, tariff conditions</td><td>Multilateral</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Surinamese electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, policy and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Staatsolie</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">State oil company</text>
+<rect x="195" y="18" width="190" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">Min. Natural Resources</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Policy · tariff decrees</text>
+<rect x="410" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="490" y="34" text-anchor="middle" dominant-baseline="central">EAS</text>
+<text class="ns" x="490" y="54" text-anchor="middle" dominant-baseline="central">Regulator · sector plan</text>
+<rect x="595" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="670" y="34" text-anchor="middle" dominant-baseline="central">IMF, IDB</text>
+<text class="ns" x="670" y="54" text-anchor="middle" dominant-baseline="central">EFF 2021–25 · loans</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">owns SPCS</text>
+<line x1="230" y1="70" x2="230" y2="118" class="arrd"/>
+<text class="lbl" x="237" y="100">policy</text>
+<line x1="450" y1="70" x2="450" y2="118" class="arrd"/>
+<text class="lbl" x="457" y="100">supervises</text>
+<line x1="640" y1="70" x2="640" y2="118" class="arrd"/>
+<text class="lbl" x="647" y="100">conditions · loans</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">SPCS + EBS plants</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EBS single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">buys SPCS output</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EBS grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">EPAR + 6 other grids</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EBS distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">retail · billing</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Grid customers</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Cuts from Aug 2026</text>
+
+<!-- ROW 3: plants -->
+<path d="M95 190 L95 226 M72 226 L298 226 M72 226 L72 238 M185 226 L185 238 M298 226 L298 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#1E9AF5"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Afobaka</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">SPCS · hydro</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">189 MW</text>
+<rect x="133" y="240" width="105" height="72" rx="6" fill="#7A7068"/>
+<text class="nt" x="185" y="258" text-anchor="middle" dominant-baseline="central">Tout Lui Faut</text>
+<text class="ns" x="185" y="274" text-anchor="middle" dominant-baseline="central">SPCS · HFO</text>
+<text class="ns" x="185" y="290" text-anchor="middle" dominant-baseline="central">96 MW</text>
+<rect x="246" y="240" width="105" height="72" rx="6" fill="#7A7068"/>
+<text class="nt" x="298" y="258" text-anchor="middle" dominant-baseline="central">EBS plants</text>
+<text class="ns" x="298" y="274" text-anchor="middle" dominant-baseline="central">HFO, diesel</text>
+<text class="ns" x="298" y="290" text-anchor="middle" dominant-baseline="central">DPP2 126 MW</text>
+
+<!-- ROW 3: offshore gas and interior -->
+<rect x="400" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="258" text-anchor="middle" dominant-baseline="central">Offshore gas</text>
+<text class="ns" x="475" y="274" text-anchor="middle" dominant-baseline="central">KrakaWi, Block 52</text>
+<text class="ns" x="475" y="290" text-anchor="middle" dominant-baseline="central">first gas 2030</text>
+<line x1="400" y1="276" x2="353" y2="276" class="arrd"/>
+<text class="lbl" x="376" y="268" text-anchor="middle">plan</text>
+<line x1="620" y1="190" x2="620" y2="238" class="arrd"/>
+<text class="lbl" x="627" y="222">mini-grid tender</text>
+<rect x="580" y="240" width="160" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="660" y="258" text-anchor="middle" dominant-baseline="central">Interior villages</text>
+<text class="ns" x="660" y="274" text-anchor="middle" dominant-baseline="central">DEV diesel sets,</text>
+<text class="ns" x="660" y="290" text-anchor="middle" dominant-baseline="central">solar mini-grids</text>
+<rect x="760" y="240" width="140" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="830" y="258" text-anchor="middle" dominant-baseline="central">PowerChina</text>
+<text class="ns" x="830" y="274" text-anchor="middle" dominant-baseline="central">village hybrid</text>
+<text class="ns" x="830" y="290" text-anchor="middle" dominant-baseline="central">solar plants</text>
+<line x1="760" y1="276" x2="742" y2="276" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / owner / other</text>
+<rect x="185" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="199" y="349">Regulator</text>
+<rect x="265" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="279" y="349">Grid / single buyer</text>
+<rect x="400" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="414" y="349">Generation</text>
+<rect x="485" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="499" y="349">Distribution</text>
+<rect x="580" y="340" width="10" height="10" rx="2" fill="#1E9AF5"/><text class="lbl" x="594" y="349">Hydro</text>
+<rect x="640" y="340" width="10" height="10" rx="2" fill="#7A7068"/><text class="lbl" x="654" y="349">Oil</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate / plan</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Surinamese electricity sector. Plant capacities from SPCS (2026) and Power Engineering (2020). Interior villages outside the EBS grids are supplied by the Ministry of Natural Resources.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Drought and the capacity shortfall</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Main grid (EPAR): hydro output, available supply and peak demand (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 5. Afobaka installed capacity and output in October 2026, supply available in September 2026, and peak demand in 2025 (midpoint of the 230–240 MW range given by EAS) and 2026. Sources: Staatsolie, SPCS (2026); Key News, EAS warns Suriname lacks up to 80 MW of power capacity (2026); The Rio Times (October and November 2026), citing the Minister of Natural Resources.</p>
+<p>Inflows to the Brokopondo reservoir fell to 48% of normal in December 2024 and 25% in late January 2025, and SPCS leased emergency generators. EAS notes that generating capacity was last expanded around 2020. EBS began rotating cuts of at least three hours on 25 August 2026 across EPAR. On 30 October 2026 the government put the shortfall at about 80 MW, possibly 120–140 MW by 2030. Staatsolie has proposed two generators of 34 MW in total for about US$54 million, and the government is considering 28 MW of solar and 100 MW of thermal capacity. The minister put investment needs at about US$500 million over two to three years.</p>
+
+<h3>4.2 Tariffs, subsidies and EBS finances</h3>
+<p>Under the IMF Extended Fund Facility (December 2021 to March 2025), household tariffs rose by more than 80% from early 2023 and commercial tariffs reached cost recovery in June 2024. The drought and rented generators raised subsidy spending in 2024, one reason the end-2024 fiscal target was missed. Tariff adjustments were then paused; in its 2025 Article IV consultation the IMF estimated that cost-recovery tariffs by end-2026 would save about 2% of GDP. Staatsolie offsets amounts owed by EBS against its dividends to the state.</p>
+
+<h3>4.3 Electricity in the interior</h3>
+<p>In 2018 about 130 interior villages had small diesel generators run by DEV, the ministry's rural electrification service, planned for six hours a day at an estimated cost of US$0.63 to US$1.00 per kWh, according to the IDB. PowerChina began solar, battery and diesel hybrid plants for 25 villages at Daume, Kajana and Galibi in December 2024. In October 2024 the IDB approved a US$135 million water, energy and telecommunications programme for indigenous communities, whose first US$45 million loan funds solar mini-grids for 1,200 households. EBS tendered mini-grids for 26 communities under it in September 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>The 189 MW Afobaka hydro plant, run by SPCS since 2020, produced 52% of 2024 generation, and oil-fired plants most of the rest.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Low reservoir inflows in 2024–2025 and demand growth left the main grid about 80 MW short, and EBS began rotating cuts on 25 August 2026.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Household tariffs rose by more than 80% from early 2023 under the IMF programme, but adjustments were paused in 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>EBS runs seven isolated grids and buys SPCS output, and by 2026 no large solar plant had been built through a tender under the 2016 Electricity Act.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>GranMorgu oil (2028) and KrakaWi gas (2030) are under development, and the government plans to use gas from 2030 for power.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Suriname: 2025 Article IV Consultation, Staff Report (2026) &nbsp;·&nbsp; IMF, Suriname: Staff Concluding Statement of the 2025 Article IV Mission (2025) &nbsp;·&nbsp; IMF, Suriname: Final Review under the Extended Fund Facility Arrangement (2025) &nbsp;·&nbsp; Republic of Suriname, Staatsbesluit S.B. 2024 no. 41, wijziging Besluit Elektriciteitstarieven (2024) &nbsp;·&nbsp; Staatsolie, Staatsolie Power Company Suriname (SPCS) (2026) &nbsp;·&nbsp; Staatsolie, Annual Report 2024 (2025) &nbsp;·&nbsp; Staatsolie, Staatsolie ends 2025 strong with a focus on sustainable growth (2025) &nbsp;·&nbsp; IDB, Consolidating a Sustainable Energy Sector (SU-L1055), project profile (2018) &nbsp;·&nbsp; IDB, Arco Norte Electrical Interconnection Study (2016–2017) &nbsp;·&nbsp; TotalEnergies, Final Investment Decision for the GranMorgu development on Block 58 (2024) &nbsp;·&nbsp; OilNOW, Suriname sanctions first offshore gas development at Block 52 (2026) &nbsp;·&nbsp; Power Engineering, MAN Energy Solutions expands power plant in Suriname (2020) &nbsp;·&nbsp; Key News Suriname, Voortgang aanleg 110kV-transmissielijn door EBS (2024) &nbsp;·&nbsp; Key News Suriname, EAS warns Suriname lacks up to 80 MW of power capacity (2026) &nbsp;·&nbsp; Climate Tracker Caribbean and Key News, Suriname's energy crisis: the impact of drought and rising demand (2025) &nbsp;·&nbsp; The Rio Times, Suriname government plans gas and solar shift to end blackouts (2026) &nbsp;·&nbsp; The Rio Times, Suriname power shortfall could reach 140 MW (2026) &nbsp;·&nbsp; Smart Water Magazine, Suriname to expand electricity, water and telecom access with IDB support (2024) &nbsp;·&nbsp; pv magazine, Suriname starts building hybrid solar microgrids to power 25 villages (2024) &nbsp;·&nbsp; pv magazine, Suriname tenders solar-storage minigrids (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (Afobaka dam)', 'Heavy fuel oil (EBS, Paramaribo)', 'Diesel (interior communities)', 'Solar PV (growing)'],
-    datasets: [{ data: [40, 44, 11, 5], backgroundColor: ['#1B6CA8','#8B4513','#555','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/SUR.json)
+legend('leg1',['Hydro','Oil &amp; other fossil','Gas','Solar','Bioenergy'],['#1E9AF5','#7A7068','#9A7040','#FFD700','#52C860']);
+const L1=['Oil & other fossil','Hydro','Solar'];
+const C1=['#7A7068','#1E9AF5','#FFD700'];
+const D1=[510,180,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Oil & other fossil','Gas','Solar','Bioenergy'];
+const C2=['#1E9AF5','#7A7068','#9A7040','#FFD700','#52C860'];
+const D2=[900,800,20,10,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const hydro=[470,780,920,990,950,970,990,920,900,900];
+const oil=[1360,1010,860,870,1050,1040,1060,1150,790,800];
+const gas=[10,10,10,20,20,20,20,20,20,20];
+const solar=[10,10,10,10,10,10,10,10,10,10];
+const bio=[10,10,10,10,10,10,10,10,10,10];
+const dem=[1860,1820,1810,1900,2040,2050,2090,2110,1730,1740];
+legend('leg3',['Hydro','Oil &amp; other fossil','Gas','Solar','Bioenergy','Demand'],['#1E9AF5','#7A7068','#9A7040','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: EPAR capacity and peak demand, MW (SPCS 2026; EAS via Key News Aug 2026; minister via The Rio Times Oct-Nov 2026)
+const L5=['Afobaka installed','Afobaka output, Oct 2026','Available supply, Sep 2026','Peak demand, 2025','Peak demand, 2026'];
+const D5=[189,110,254,235,280];
+const C5=['#1E9AF5','rgba(30,154,245,.55)','#2E75B6','#1B3A5C','#1B3A5C'];
+legend('leg5',['Afobaka hydro','Available supply','Peak demand'],['#1E9AF5','#2E75B6','#1B3A5C']);
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:L5,datasets:[{data:D5,backgroundColor:C5,borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x} MW`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

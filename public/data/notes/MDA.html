@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moldova Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Moldova Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,100 +63,305 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Moldova</div>
-    <div class="doc-sub">~1.2 GW nominal &middot; most supply from the Cuciurgan plant in Transnistria &middot; synchronised with Continental Europe since March 2022 &middot; Vulc&auml;ne&#537;ti&ndash;Chi&#537;in&auml;u line</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~6.4 TWh</div><div class="kpi-lbl">Consumption (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~80%</div><div class="kpi-lbl">Historically from Cuciurgan</div></div>
-    <div class="kpi"><div class="kpi-val">2022</div><div class="kpi-lbl">ENTSO-E synchronisation</div></div>
-    <div class="kpi"><div class="kpi-val">~100%</div><div class="kpi-lbl">Electrification rate</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Moldovan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.8 GW</div><div class="kpi-lbl">Installed capacity, both banks (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">4.3 TWh</div><div class="kpi-lbl">Final consumption, right bank (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">3.3 TWh</div><div class="kpi-lbl">Imports, right bank (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">26%</div><div class="kpi-lbl">Renewables share of right-bank consumption (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Moldova's electricity question is geopolitical before it is technical. For decades the country bought the large majority of its power from the <strong>Cuciurgan (Moldavskaya GRES)</strong> plant, a roughly 2,500 MW gas-fired station located in <strong>Transnistria</strong>, the breakaway region on the left bank of the Dniester, running on Russian gas supplied without payment to Chi&#537;in&auml;u.</p>
-    <p>That arrangement made cheap electricity a lever. When supply was reduced or priced up, as during the 2022 energy crisis and again during the gas cut-off at the start of 2025, Moldova had to buy emergency volumes from Romania at far higher cost, with immediate fiscal and political consequences.</p>
-    <p>The structural response has been integration westward. Moldova and Ukraine <strong>synchronised with the Continental European grid in March 2022</strong>, an emergency operation completed in weeks rather than the years it normally takes, and Moldova joined ENTSO-E's observer arrangements. The <strong>Vulc&auml;ne&#537;ti&ndash;Chi&#537;in&auml;u 400 kV line</strong> and its back-to-back converter, the first real import capacity from Romania, is the physical expression of that shift.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Domestic installed capacity, right bank (approximate)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Gas-fired CHP</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1 GW</div>
-            <div class="chart-center-lbl">right bank</div>
-          </div>
-        </div>
-        <p class="fig-caption">Excludes the ~2,500 MW Cuciurgan plant in Transnistria. Source: ANRE; Moldelectrica; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Cuciurgan: ~2,500 MW</strong>Gas-fired, in Transnistria, Russian-owned; nominally the dominant supplier of Moldovan electricity and the single largest lever any external actor holds over the country's energy security</div>
-        <div class="stat-item"><strong>Vulc&auml;ne&#537;ti&ndash;Chi&#537;in&auml;u 400 kV</strong>The back-to-back interconnection with Romania, financed by international partners and commissioned to give Moldova genuine western import capacity for the first time</div>
-        <div class="stat-item"><strong>March 2022 synchronisation</strong>Moldova and Ukraine disconnected from the Russian and Belarusian systems and synchronised with Continental Europe in an emergency operation; a technical achievement that normally takes years of trial operation</div>
-        <div class="stat-item"><strong>Right-bank generation</strong>Domestic plants on the government-controlled bank are mostly gas-fired CHP in Chi&#537;in&auml;u and B&auml;l&#539;i, with a small but growing wind and solar fleet, and are insufficient to cover demand alone</div>
-        <div class="stat-item"><strong>2025 gas cut-off</strong>The interruption of Russian gas transit left Transnistria without fuel and Moldova without its usual supply, forcing costly emergency imports and rolling restrictions on the left bank</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Moldova produces no oil, gas or coal. Its power system was built in Soviet times around the 2,520 MW Moldavskaya GRES (MGRES) at Cuciurgan, owned by a subsidiary of Inter RAO of the Russian Federation and located in Transnistria, on the left bank of the Dniester, a region the government in Chișinău does not control. Burning gas from Gazprom, MGRES supplied 66% of the electricity bought for the right bank in 2024 (3,069 GWh). Moldova and Ukraine left the grid shared with the Russian Federation and Belarus on 24 February 2022 and were synchronised with continental Europe on 16 March 2022. After Gazprom stopped gas deliveries on 1 January 2025, the MGRES contract was not extended, and the right bank turned to imports from Romania and Ukraine and to new solar and wind plants.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Ministry of Energy:</strong> Created as a standalone ministry in 2023, a sign of how far energy security rose up the political agenda after 2022.</li>
-      <li><strong>ANRE:</strong> The National Agency for Energy Regulation sets tariffs and licenses market participants. Its independence has been contested and reinforced in successive reform rounds tied to EU accession commitments.</li>
-      <li><strong>Moldelectrica:</strong> The transmission system operator, responsible for the synchronisation with Continental Europe and for the Romanian interconnections.</li>
-      <li><strong>Energocom:</strong> The state trader, which became the central procurement vehicle during the crises, buying on regional markets when Cuciurgan supply was interrupted.</li>
-      <li><strong>Energy Community and EU accession:</strong> Moldova is an Energy Community contracting party and an EU candidate, so market design, unbundling and network codes are converging on the EU acquis under a fixed timetable.</li>
-      <li><strong>Transnistria:</strong> The left bank operates its own arrangements, consumes gas it does not pay for, and hosts the dominant plant. Any durable Moldovan energy settlement runs through that unresolved status.</li>
-    </ul>
-
-    <div class="callout">
-      Moldova is the clearest European example of electricity as an instrument of influence. A single plant in a breakaway region, fuelled by unpaid gas, supplied most of the country's power. Synchronisation with Continental Europe and the Romanian interconnection do not remove that dependence overnight, but for the first time they give Chi&#537;in&auml;u an alternative it controls.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Synchronisation was a security decision executed at emergency speed.</strong> Joining the Continental European system in March 2022 took weeks instead of years. It is the strongest demonstration available that grid integration timetables are political constraints as much as technical ones.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Import capacity is worth more than domestic capacity here.</strong> Moldova cannot realistically build its way to self-sufficiency at this scale. The Romanian interconnections change its bargaining position more than any plant it could construct.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Dependence on Cuciurgan is a governance problem, not a market one.</strong> No tariff design fixes a supply relationship that runs through an unrecognised authority and unpaid gas. Diversification is the only available answer, and it is being pursued.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>EU accession is driving the sector's rulebook.</strong> Unbundling, regulator independence and market coupling are being adopted on an accession timetable rather than on a domestic one, which accelerates reform but also imports design choices made for much larger systems.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Renewables are small, growing and strategically useful.</strong> Wind and solar are a few hundred megawatts, but every domestic megawatt-hour substitutes for an import bought under pressure. Their value to Moldova is measured in leverage, not only in cost.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ANRE &mdash; Raport anual &middot; Moldelectrica &middot; Ministry of Energy of the Republic of Moldova &middot; Energy Community Secretariat &mdash; Implementation Report &middot; ENTSO-E &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.8</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">2.9</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025, both banks of the Dniester. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Ember covers both banks, including MGRES. ANRE reports more right-bank solar (688 GWh, including 139 GWh fed in by consumers) and wind (361 GWh) in 2025 than Ember's 230 GWh each.</p>
+<ul>
+  <li>Coal and gas (73% of capacity, 64% of generation in 2025): mostly MGRES, which can burn gas, coal or fuel oil. It switched to coal when gas ran short in January 2025 and March 2026, and has supplied only the left bank since January 2025.</li>
+  <li>Right-bank gas: the state-owned combined heat and power (CHP) plants of Termoelectrica in Chișinău (601 GWh in 2025) and CET-Nord in Bălți (105 GWh).</li>
+  <li>Solar (19% of capacity, 8% of generation): 719 MW on the right bank at the end of 2025, up from 68 MW in 2022, of which 200 MW at consumers' sites.</li>
+  <li>Wind (7% of capacity, 8% of generation): 240 MW at the end of 2025. A 2025 auction gave 15-year contracts to 105 MW of wind and 60 MW of solar.</li>
+  <li>Hydro (2% of capacity, 12% of generation): Costești on the Prut (16 MW) and Dubăsari on the Dniester (48 MW), on the left bank.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, both banks, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Right-bank consumption rose 1.4% to 4,305 GWh in 2025, while Ember's demand for both banks fell 9%. The fall was on the left bank, where industry shut down when gas ran out in January 2025. Households took 44.5% of right-bank consumption, and network losses were 10.3%. Access was 100% in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs:</strong> ANRE raised regulated household prices by about 75% in January 2025, to 4.10 lei/kWh for Premier Energy (centre and south) and 4.68 lei/kWh for FEE Nord (north). After cuts in 2025, it raised them on 25 November 2026 from 3.56 to 4.58 lei/kWh and from 3.95 to 4.99 lei/kWh.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Moldelectrica runs 4,067 km of 35–400 kV lines and 183 substations (2025). Until November 2026 power from Romania reached central Moldova through the MGRES node on the left bank. The draft transmission plan for 2025–2034 assumes net transfer capacity of 450 MW from Romania and 600 MW from Ukraine in 2028.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Use</th></tr>
+  <tr><td><strong>Isaccea (Romania)–Vulcănești</strong></td><td>400 kV, in service</td><td>Main link to Romania</td></tr>
+  <tr><td><strong>Vulcănești–Chișinău</strong></td><td>400 kV, 157 km, commissioned November 2026</td><td>Up to 630 MVA from the Romanian border to Chișinău, avoiding the left bank</td></tr>
+  <tr><td><strong>Bălți–Suceava (Romania)</strong></td><td>400 kV, 47.5 km in Moldova, tendered 2025</td><td>Second 400 kV link to Romania</td></tr>
+  <tr><td><strong>Strășeni–Gutinaș (Romania)</strong></td><td>400 kV, in preparation</td><td>Third 400 kV link to Romania</td></tr>
+  <tr><td><strong>110 kV lines (Romania)</strong></td><td>Four lines, reserve</td><td>Used when Isaccea–Vulcănești was out in March 2026</td></tr>
+  <tr><td><strong>330 kV lines (Ukraine)</strong></td><td>In service, partly through the left bank (Podolsk–Rîbnița)</td><td>Synchronous link since March 2022. Second Bălți–Dnestrovsk circuit planned</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Romania <span class="trade-badge">Main supplier</span></div>
+      <p class="trade-body">Energocom buys on Romania's OPCOM exchange and under bilateral contracts. Until Romania lifted its price caps in July 2025, part of this supply came at a capped RON 400/MWh. On 24 March 2026 attacks in southern Ukraine took the Isaccea–Vulcănești line out, and Moldelectrica brought four 110 kV lines from Romania into service.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ukraine <span class="trade-badge trade-badge-grey">Synchronous neighbour</span></div>
+      <p class="trade-body">Ukrenergo allocates capacity on the Ukrainian border and Transelectrica on the Romanian border. Moldova's ambassador to Ukraine said Ukraine supplied almost as much as Romania in the third quarter of 2026. A second Bălți–Dnestrovsk 330 kV circuit became a Project of Energy Community Interest in November 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">MGRES and the left bank <span class="trade-badge trade-badge-grey">No sales since 2025</span></div>
+      <p class="trade-body">Since February 2025 the left bank has received gas from Hungary's MET through Moldovagaz, paid for with Russian support according to the Transnistrian authorities. When flows fell in March 2026, MGRES switched to coal and gas to the largest plants in the region was cut.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Moldova has been an Energy Community contracting party since 2010 and an EU candidate since June 2022, and ANRE certified Moldelectrica as an unbundled TSO in July 2023. Two regulated suppliers of universal service, Premier Energy (74.3% of retail sales in 2025) and FEE Nord (23.6%), serve almost all customers. Energocom, a state company, buys the output of supported renewable plants as central supplier and, under a public service obligation set in December 2023, bought about 3.4 TWh in 2025, mostly imports. Moldelectrica opened balancing and system services markets on 22 September 2025, and OPEM, a subsidiary of Romania's OPCOM, opened day-ahead trading for delivery on 11 December 2025 and intraday trading on 17 December 2025.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Policy, auctions. Founder of Moldelectrica</td><td>Government (since February 2023)</td></tr>
+  <tr><td><strong>ANRE</strong></td><td>Tariffs, licences, market rules</td><td>Independent public authority</td></tr>
+  <tr><td><strong>Moldelectrica</strong></td><td>TSO, dispatch, balancing market</td><td>State enterprise, becoming a joint-stock company (2026)</td></tr>
+  <tr><td><strong>Energocom</strong></td><td>Central supplier, public service purchases, imports, gas supply</td><td>State-owned</td></tr>
+  <tr><td><strong>OPEM</strong></td><td>Day-ahead and intraday markets</td><td>Subsidiary of OPCOM (Romania)</td></tr>
+  <tr><td><strong>Termoelectrica, CET-Nord</strong></td><td>Gas CHPs in Chișinău and Bălți</td><td>State (Public Property Agency)</td></tr>
+  <tr><td><strong>Premier Energy Distribution, Premier Energy</strong></td><td>Distribution and universal supply, centre and south</td><td>Private (Premier Energy group)</td></tr>
+  <tr><td><strong>RED Nord, FEE Nord</strong></td><td>Distribution and universal supply, north</td><td>State-owned</td></tr>
+  <tr><td><strong>MGRES</strong></td><td>2,520 MW plant on the left bank</td><td>Inter RAO subsidiary (Russian Federation)</td></tr>
+  <tr><td><strong>World Bank, EBRD, EIB, EU</strong></td><td>Finance for 400 kV lines and substations</td><td>Development partners</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Moldovan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: regulator, policy, EU layer, state shareholder -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">ANRE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · auctions</text>
+<rect x="370" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="34" text-anchor="middle" dominant-baseline="central">EU · Energy Community</text>
+<text class="ns" x="470" y="54" text-anchor="middle" dominant-baseline="central">Rules · ENTSO-E observer</text>
+<rect x="595" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="695" y="34" text-anchor="middle" dominant-baseline="central">Public Property Agency</text>
+<text class="ns" x="695" y="54" text-anchor="middle" dominant-baseline="central">State shareholder</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">regulates</text>
+<line x1="250" y1="70" x2="250" y2="118" class="arrd"/>
+<text class="lbl" x="257" y="100">owns</text>
+<path d="M300 70 L300 96 L420 96 L420 118" class="arrd"/>
+<text class="lbl" x="360" y="90" text-anchor="middle">owns</text>
+<line x1="500" y1="70" x2="500" y2="118" class="arrd"/>
+<text class="lbl" x="507" y="100">network codes</text>
+<line x1="640" y1="70" x2="640" y2="118" class="arrd"/>
+<text class="lbl" x="647" y="100">owns RED Nord, FEE Nord</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Right bank: CHPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">solar, wind, hydro</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Energocom</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Central supplier</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">public service buyer</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Moldelectrica</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · balancing</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Premier Energy Distr.</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">RED Nord</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Premier Energy, FEE Nord</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">4.3 TWh (2025)</text>
+
+<!-- ROW 3: right-bank generators -->
+<path d="M95 190 L95 226 M75 226 L195 226 M75 226 L75 238 M195 226 L195 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">Gas CHPs</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">Termoelectrica,</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">CET-Nord (state)</text>
+<rect x="140" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="195" y="258" text-anchor="middle" dominant-baseline="central">Solar, wind</text>
+<text class="ns" x="195" y="274" text-anchor="middle" dominant-baseline="central">959 MW</text>
+<text class="ns" x="195" y="290" text-anchor="middle" dominant-baseline="central">end of 2025</text>
+
+<!-- ROW 3: left bank, imports, exchange -->
+<rect x="270" y="240" width="175" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="357" y="258" text-anchor="middle" dominant-baseline="central">MGRES (left bank)</text>
+<text class="ns" x="357" y="274" text-anchor="middle" dominant-baseline="central">2,520 MW · Inter RAO</text>
+<text class="ns" x="357" y="290" text-anchor="middle" dominant-baseline="central">No sales since 2025</text>
+<rect x="465" y="240" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="565" y="258" text-anchor="middle" dominant-baseline="central">Romania, Ukraine</text>
+<text class="ns" x="565" y="274" text-anchor="middle" dominant-baseline="central">Imports 3,287 GWh</text>
+<text class="ns" x="565" y="290" text-anchor="middle" dominant-baseline="central">OPCOM, bilateral (2025)</text>
+<rect x="685" y="240" width="215" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="792" y="258" text-anchor="middle" dominant-baseline="central">OPEM</text>
+<text class="ns" x="792" y="274" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="792" y="290" text-anchor="middle" dominant-baseline="central">since December 2025</text>
+<path d="M792 240 L792 215 L300 215 L300 192" class="arr"/>
+<line x1="565" y1="240" x2="565" y2="215" stroke="#6B7280" stroke-width="1.4"/>
+<text class="lbl" x="420" y="209" text-anchor="middle">imports, exchange trades</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency / external</text>
+<rect x="215" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="229" y="349">Regulator</text>
+<rect x="295" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="309" y="349">Grid</text>
+<rect x="345" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="359" y="349">Market / buyers</text>
+<rect x="460" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="474" y="349">Generation</text>
+<rect x="545" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="559" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Moldovan electricity sector (right bank). Capacity and imports from ANRE, 2025.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The end of MGRES purchases</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity bought for the right bank from MGRES and from imports, 2020–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Purchases from MGRES and imports for the right bank, 2020–2025. Source: ANRE, Raportul de activitate 2025 (2026).</p>
+<p>ANRE's average purchase price rose from 1.68 lei/kWh in 2024 to 2.39 lei/kWh in 2025 as imports replaced MGRES. On 4 February 2025 the European Commission and Moldova agreed a two-year energy independence strategy with €250 million for 2025, which paid part of household bills for up to 110 kWh a month until December 2025. A €60 million offer for the left bank was tied to conditions, including market prices for energy there. The National Bank of Moldova notes that MGRES power had counted as domestic production, so its replacement raised recorded imports.</p>
+
+<h3>4.2 400 kV lines to Romania</h3>
+<p>The Vulcănești–Chișinău line was first due in December 2024. Construction ended in November 2025, and the line entered service in November 2026 after delays at the two substations. It is financed under the World Bank's Power System Development Project (US$70 million loan, approved in May 2019), which also pays for the substation works and dispatch upgrades. The Bălți–Suceava line costs €77 million, financed by EBRD and EIB loans of €30.8 million each and a €15.4 million EU grant, with contractors due to be selected in 2026.</p>
+
+<h3>4.3 Renewables and new markets</h3>
+<p>Right-bank renewable capacity rose from 198 MW in 2022 to 983 MW in 2025 (ANRE), mostly solar under fixed tariffs, net metering and net billing. Fixed-tariff quotas under Government Decision 401/2021 ran out for ground-mounted solar in 2022, rooftop solar in 2024 and wind in 2025, and the quotas to 2030 (Decision 599/2025) give none to solar or wind, so new plants depend on auctions or market sales. Moldelectrica held connection permits for 1,352 MW at the end of 2025, mostly wind, solar and storage.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>MGRES on the left bank supplied 66% of the electricity bought for the right bank in 2024, and none since January 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Right-bank imports rose from 746 GWh in 2024 to 3,287 GWh in 2025, and the average purchase price rose about 40%.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar and wind on the right bank reached 959 MW at the end of 2025, and renewables met about 26% of consumption.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The Vulcănești–Chișinău 400 kV line, in service since November 2026, is the first route from Romania to Chișinău that avoids the left bank.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Day-ahead, intraday and balancing markets opened in late 2025, but two regulated suppliers still hold 98% of retail sales and Energocom buys most wholesale supply.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+ANRE, Raportul de activitate 2025 (2026) &nbsp;·&nbsp; Moldelectrica, Raport de activitate al Consiliului de administrație pentru anul 2025 (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, Moldova Power System Development Project, P160829 (2019) &nbsp;·&nbsp; EBRD, Supporting Moldova's energy security with €30.8 million loan for electricity network development (2024) &nbsp;·&nbsp; National Bank of Moldova, Reorientation of the energy market in the Republic of Moldova, Inflation Report box (2025) &nbsp;·&nbsp; Energy Community Secretariat and Tetra Tech, Modelling and Analysis of Moldova's Power System for the integration of Renewables and Energy Storage Solutions: Task 1 Stocktaking and data inputs report (2025) &nbsp;·&nbsp; European Commission, European Commission and Moldova agree 2-year comprehensive strategy for energy independence and resilience (2025) &nbsp;·&nbsp; OPCOM, Successful launch of the Day-Ahead Electricity Market (2025) &nbsp;·&nbsp; Ministry of Energy of the Republic of Moldova, Short history (2026) &nbsp;·&nbsp; Moldpres, Energocom company purchases over 3,400 thousand MWh of electricity in 2025 (2025) &nbsp;·&nbsp; Moldpres, Isaccea-Vulcanesti power line remains disconnected, authorities activate alternative supply routes (2026) &nbsp;·&nbsp; Interfax, Moldova commissions 400 kV Vulcanesti-Chisinau power line (2026) &nbsp;·&nbsp; Interfax, Gas supplies to Transdniestria fall to critical level, MGRES switches to coal (2026) &nbsp;·&nbsp; bne IntelliNews, Moldova's separatist Transnistria region hit by blackouts and industrial shutdowns after gas cut off (2025) &nbsp;·&nbsp; Logos Press, Electricity prices have risen again (2026) &nbsp;·&nbsp; Logos Press, Ukraine has drawn level with Romania in terms of the volume of electricity supplied to Moldova (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Gas-fired CHP', 'Hydropower', 'Solar PV', 'Wind', 'Biomass'],
-    datasets: [{ data: [700, 64, 120, 130, 20], backgroundColor: ['#9A7040', '#1E9AF5', '#FFD700', '#44DAEC', '#52C860'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh, both banks (public/data/supply/MDA.json)
+legend('leg1',['Coal','Gas','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy'],['#808890','#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860']);
+const L1=['Coal','Gas','Solar','Wind','Hydro','Bioenergy'];
+const C1=['#808890','#9A7040','#FFD700','#44DAEC','#1E9AF5','#52C860'];
+const D1=[1400,1380,710,250,60,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Hydro','Solar','Wind','Oil & other fossil','Bioenergy'];
+const C2=['#9A7040','#1E9AF5','#FFD700','#44DAEC','#7A7068','#52C860'];
+const D2=[1850,350,230,230,220,20];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh, both banks
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gas=[5760,5590,4630,5050,5320,5820,6180,4630,5440,5200,1850];
+const oil=[10,20,20,10,0,0,40,190,300,220,220];
+const hydro=[260,230,280,270,300,280,320,290,320,320,350];
+const solar=[0,0,0,0,0,0,10,50,90,100,230];
+const wind=[0,0,10,20,40,50,80,140,190,210,230];
+const bio=[10,10,20,30,30,30,30,30,10,20,20];
+const dem=[6060,5850,6090,6340,6330,6350,6820,6170,6430,6060,5520];
+legend('leg3',['Gas','Oil &amp; other fossil','Hydro','Solar','Wind','Bioenergy','Demand'],['#9A7040','#7A7068','#1E9AF5','#FFD700','#44DAEC','#52C860','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: ANRE, electricity bought for the right bank from MGRES and imports, GWh
+const yrs4=['2020','2021','2022','2023','2024','2025'];
+const mgres=[3251,3446,2706,3278,3069,0];
+const imp=[167,161,955,457,746,3287];
+legend('leg4',['MGRES (left bank)','Imports'],['#9A7040','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs4,datasets:[
+  {label:'MGRES',data:mgres,backgroundColor:'#9A7040'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Singapore Electricity Sector — Briefing Note</title>
+<title>Singapore Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,95 +63,307 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — AIMS (Southeast Asia)</div>
-    <div class="doc-title">Singapore</div>
-    <div class="doc-sub">~10,000 MW installed · Natural gas ~93% + solar ~6% + other ~1% · Liberalised market: SP Group (grid), EMA (regulator), private generators (Senoko, Tuas, YTL) · 5.9 million people, 728 km² · High-income city-state: GDP/capita ~US$84,000 · 2 GW solar target by 2030 (floating + rooftop) · Low Carbon Electricity Imports (LECI): 4 GW from Indonesia/Malaysia/Australia by 2035 · S$25→S$80/tCO₂ carbon tax 2024→2030 · Singapore Green Plan 2030 · Net zero 2050 · Data centre electricity load surge · Tengeh Reservoir 60 MW floating solar (2021)</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~6%</div><div class="kpi-lbl">Solar share 2024 (domestic); natural gas ~93%</div></div>
-    <div class="kpi"><div class="kpi-val">4 GW</div><div class="kpi-lbl">Low-Carbon Electricity Import target by 2035</div></div>
-    <div class="kpi"><div class="kpi-val">S$80/t</div><div class="kpi-lbl">Carbon tax trajectory by 2030 (from S$25 in 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">Net zero</div><div class="kpi-lbl">2050 commitment (Singapore Green Plan 2030)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Singaporean electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">13.5 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">60.2 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">91%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">9.25 GW</div><div class="kpi-lbl">Import projects with conditional approval (Aug 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Singapore — a 728 km² city-state at the southern tip of the Malay Peninsula with 5.9 million people and a GDP per capita of approximately US$84,000 — is the most anomalous entry in this SIDS electricity series. Unlike every other country in these briefing notes, Singapore is not energy-poor, does not face electricity access challenges, and does not have a diesel-dependency problem. It is one of the world's most sophisticated electricity markets, with near-zero outage rates (SAIDI &lt;1 minute/year), a fully liberalised retail market (since 2001), an independent regulator (Energy Market Authority, EMA), and a generation fleet that runs almost entirely on natural gas — the cleanest available fossil fuel, selected deliberately for energy security and emissions reasons when Singapore shifted away from oil in the 1990s.</p>
-    <p>Singapore's inclusion in the SIDS classification reflects its geographic status as a small island developing state, though its development level is categorically different from other SIDS. Its energy challenges are those of a high-income, highly urbanised, land-constrained, resource-import-dependent city-state: how to decarbonise a ~50 TWh/year electricity system that has no wind resource (equatorial doldrums), no hydro (flat, densely built), no geothermal, and severely limited solar land area, in a context of surging data centre load and a carbon tax rising to S$80-100/tCO₂ by 2030. <strong>SP Group</strong> (Singapore Power, state-linked) operates the transmission and distribution network; generation is provided by private companies (Senoko Energy, Tuas Power, YTL PowerSeraya, Sembcorp). The LNG supply chain: Singapore's two LNG terminals (Jurong Island) receive LNG from Qatar, Australia, the US, and spot market, supplying gas-fired combined-cycle power stations (~93% of generation).</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Singapore generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT — combined cycle gas turbines)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (floating + rooftop + ground-mounted)</span>
-          <span><span class="lsq" style="background:#555"></span>Other (waste-to-energy, small diesel backup)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~6%</div>
-            <div class="chart-center-lbl">Solar RE 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Domestic generation only. Does not include Low Carbon Electricity Imports (LECI) from regional grid interconnection (4 GW target by 2035). Source: EMA Singapore Energy Statistics 2024; SP Group 2024; IRENA 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Solar in a land-constrained city-state: floating, rooftop, and the 2 GW target</strong>Singapore's solar programme is a master class in constrained RE deployment. Tengeh Reservoir floating solar (60 MW, 2021 — one of the world's largest freshwater floating solar installations at commissioning) demonstrated large-scale floating solar viability; five reservoirs are under development or assessment. HDB (Housing Development Board) rooftop programme: solar panels on government public housing blocks (~1 million HDB flats) — target 540 MWp by 2030, approximately 200 MWp installed by 2024. Commercial and industrial rooftops: SolarNova programme incentivises private rooftop solar; currently ~800 MWp installed. Total domestic solar 2024: approximately 1.5 GWp, generating ~5-6% of electricity. 2 GWp by 2030 target: achievable if HDB and rooftop programmes continue. Beyond 2 GW, domestic solar potential is essentially exhausted — no more flat land or reservoirs without major land reclamation (which Singapore does regularly, but at high cost and environmental impact).</div>
-        <div class="stat-item"><strong>Low Carbon Electricity Imports (LECI): Singapore's primary decarbonisation pathway</strong>EMA's LECI framework — first conditional approvals 2023-2024 — targets 4 GW of RE electricity imports by 2035 via submarine cables from regional partners. The pipeline: (1) Sun Cable AAPowerLink (Australia-Asia Power Link): 20 GW solar farm in Northern Territory + 4,200 km underwater cable from Darwin to Singapore (Sun Cable recapitalised after 2023 administration with Gina Rinehart and Mike Cannon-Brookes as backers; EMA conditional approval 2023, targeting completion ~2031-2035); (2) LTMS-PIP: 100 MW Lao hydro exported to Singapore via Thailand and Malaysia (operational 2022 — first ASEAN Power Grid RE trade to Singapore; expanding to 1 GW+); (3) Indonesia: Riau Islands and Sumatra solar + wind + cable projects (2 GW+ conditional approvals); (4) Malaysia: solar from Peninsular Malaysia. The LECI programme is Singapore's answer to the post-2025 domestic solar plateau — once the island's rooftops and reservoirs are covered, further domestic RE expansion requires land reclamation or sea-based technology that is expensive and distant. LECI from regional partners is cheaper and faster.</did></div>
-        <div class="stat-item"><strong>Carbon tax: S$5→S$25→S$80-100/tCO₂ trajectory and industrial implications</strong>Singapore introduced carbon tax in 2019 at S$5/tCO₂ (among Asia's first national carbon taxes). Raised to S$25/tCO₂ in January 2024, scheduled to rise to S$45 in 2026 and S$80-100 by 2030. The carbon tax applies to approximately 50 large industrial emitters (Jurong Island petrochemicals, power stations, manufacturing) who emit approximately 80% of Singapore's domestic CO₂. For electricity: the tax directly increases gas-fired generation cost, making solar and LECI imports increasingly cost-competitive. It also makes Singapore one of the most carbon-price-competitive markets in Asia for low-carbon industrial relocation (data centres, clean manufacturing) — attracting businesses from higher-emitting Asian jurisdictions. The S$80-100/tCO₂ trajectory is calibrated to align with EU CBAM levels by 2030, ensuring Singapore-manufactured exports to Europe face no CBAM adjustment disadvantage.</div>
-        <div class="stat-item"><strong>Data centre load: the fastest-growing electricity demand sector in Singapore</strong>Singapore is Southeast Asia's premier data centre hub — home to hyperscaler facilities (Google, Meta, Microsoft, AWS, Equinix, Digital Realty) serving regional cloud computing demand. Data centres consume approximately 7-8% of Singapore's electricity (~3-4 TWh/year in 2024) growing at approximately 10-15%/year as AI workloads (GPU clusters) join standard cloud compute. Singapore imposed a moratorium on new data centre capacity in 2019-2022 due to energy concerns; lifted in 2022 with green data centre requirements (PUE ≤ 1.3; 80% carbon-free energy by 2025). New data centres must demonstrate sourced renewable energy — creating major corporate demand for LECI certificates. Google has invested in SembCorp's Singapore-Indonesia cable; Meta in an Indonesia solar project. By 2030, data centres may reach 10-12% of Singapore's electricity, making them the largest single sector after Jurong Island industrial load.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Singapore is a high-income city-state of about 6 million people with no oil, gas, coal or hydropower of its own, little wind and limited land for solar, so it imports almost all its energy. Power plants moved from fuel oil to piped gas from Malaysia and Indonesia in the 1990s and 2000s, and LNG has arrived through a terminal on Jurong Island since May 2013. The state power utility was corporatised as Singapore Power in 1995, the Energy Market Authority (EMA) was created in 2001 and a wholesale market opened in 2003. Gas still produces about 95% of electricity, and the government is adding gas plants, approving electricity imports and raising solar targets.</p>
 
-    <h2>Singapore as ASEAN Power Grid Hub</h2>
-    <p>Singapore's LECI programme is driving the most significant multilateral electricity trading framework in Southeast Asia since the original ASEAN Power Grid concept (1997). The LTMS-PIP — 100 MW of Lao hydro delivered to Singapore across 1,700 km and four countries — is the first ASEAN Power Grid trade to reach Singapore and demonstrates that cross-border electricity trade in Southeast Asia is technically and commercially feasible. Singapore's role: as the buyer of premium low-carbon electricity (paying an LGC — Large-scale Generation Certificate — premium above spot price), Singapore provides the revenue signal that makes upstream RE investment in Lao PDR, Indonesia, and Australia financeable. Singapore is acting as the demand anchor for a regional low-carbon electricity market — a role analogous to what Germany played in stimulating European renewable development in the 2000s-2010s.</p>
-    <div class="callout">
-      Singapore's electricity sector is the most technically sophisticated, commercially developed, and policy-innovative in the SIDS universe — but it is also the most geographically constrained and import-dependent. Its decarbonisation pathway is regional rather than domestic: the LECI programme, targeting 4 GW of renewable electricity from Australia, Indonesia, Lao PDR, and Malaysia by 2035, is not just a Singapore energy policy — it is the catalyst for a regional low-carbon electricity market that would benefit every country along the supply chain. Singapore is building a regional RE market with its electricity wallet, which is a form of climate finance that mainstream discussions rarely credit.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Singapore's LECI programme — targeting 4 GW of low-carbon electricity imports by 2035 — is the most consequential electricity sector development in Southeast Asia this decade, because it creates a bankable revenue stream for large-scale RE investment in Indonesia, Lao PDR, and Australia that these countries' domestic markets cannot provide at the scale and price certainty that cross-border submarine cable projects require, effectively making Singapore's import demand the financial backbone of Southeast Asia's RE transition.</strong> The LECI framework sets a price for low-carbon electricity imports (LGCs) approximately S$0.03-0.06/kWh above spot price — the premium that makes remote RE + cable projects financially viable where they wouldn't be on domestic tariff alone. Indonesia's Riau Island solar + cable projects and Sun Cable's Darwin solar are only financeable because Singapore has committed to buy. This demand anchor role deserves explicit recognition in ASEAN Power Grid and COP finance discussions as a form of regional climate finance mobilisation that multilateral climate finance has not yet credited.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The LTMS-PIP multilateral power trading project — delivering 100 MW of Lao hydro to Singapore across 1,700 km and four countries — is the ASEAN Power Grid's most important proof-of-concept trade and should be scaled from 100 MW to 1,000+ MW as the primary near-term LECI pathway, because it uses existing transmission infrastructure in Thailand and Malaysia (lower capital cost than new submarine cables), engages ASEAN multilateral institutions, and provides revenue to Lao PDR that supports continued investment in its large hydro potential while reducing Lao dependence on China as the dominant hydro financier.</strong> LTMS-PIP reached first electricity delivery in 2022 and has operated continuously, demonstrating that cross-border electricity trade through multiple transmission operators, currencies, and regulatory regimes is manageable. Scaling to 1 GW requires additional Lao hydro capacity (under development), transmission upgrades in Thailand and Malaysia (both being planned), and expanded Singapore import licences under LECI (EMA has pre-approved the scale-up). The cost per MW is substantially lower than submarine cables from Australia or Indonesia and can be mobilised within 3-5 years vs. 8-12 years for AAPowerLink.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Singapore's rising carbon tax (S$25 in 2024 → S$80-100 by 2030) is Southeast Asia's most credible carbon pricing signal and will make Singapore's gas-to-RE transition commercially self-financing — but its full effectiveness requires that carbon tax revenue be recycled into a clean energy transition fund supporting Jurong Island industrial decarbonisation and the upstream supply chain (worker transition, LECI cable co-financing) rather than general fiscal revenue, which would reduce the tax's sectoral impact and its political sustainability.</strong> Singapore's carbon tax currently raises approximately S$1-1.5B/year at S$25/tCO₂; at S$80/tCO₂ it will raise S$4-6B/year. Recycling a significant fraction into a Green Economy Fund (targeted at industrial decarbonisation, clean hydrogen R&amp;D, LECI cable financing, and petrochemical worker reskilling) would create a virtuous cycle: carbon revenue funds the clean transition that reduces carbon exposure and eventually reduces carbon tax obligations. EMA's current Enterprise Sustainability Programme grants represent a start; the allocation should be expanded and explicitly directed at electricity sector decarbonisation.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Singapore's data centre sector — consuming 7-8% of electricity and growing at 10-15%/year driven by AI GPU workloads — requires a dedicated policy framework that goes beyond the current PUE standard to include mandatory renewable energy procurement percentages, mandatory LECI certificate sourcing, and demand response obligations, because without explicit policy the data centre boom will absorb the decarbonisation gains from LECI imports and domestic solar faster than they are deployed.</strong> EMA's 2022 Green Data Centre requirements (PUE ≤ 1.3, 80% carbon-free energy) are good but incomplete: the 80% carbon-free requirement for new data centres relies on LGC procurement that is currently only loosely defined in terms of additionality. If Singapore's data centres collectively consume 10 TWh/year by 2030, they require approximately 8 TWh/year of verified low-carbon electricity — approximately 2-3× Singapore's current total domestic solar generation. Without mandatory LECI certificate sourcing tied to data centre operating licences, data centres will consume certificates without driving new RE capacity, inflating certificate prices for all other corporate buyers without environmental benefit.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Singapore's position as an SIDS at the highest income end of the SIDS spectrum — sharing classification with Tuvalu, Comoros, and Vanuatu — creates an opportunity Singapore has not fully exploited: using its electricity sector policy innovations (LECI, carbon tax, floating solar, data centre green standards) as a demonstration and technical assistance platform for lower-income SIDS in its immediate regional neighbourhood, many of whom (Indonesia, Philippines, Pacific) could benefit from Singapore's grid design, market regulation, and climate finance structuring expertise that the LECI programme has generated.</strong> Singapore already provides technical assistance through multilateral contributions (GCF, AIIB, ADB) and bilateral partnerships. But the electricity sector — where Singapore has genuine technical leadership (market design, carbon pricing, floating solar, data centre standards, LECI structuring) — is underrepresented in Singapore's development cooperation portfolio. An ESMAP-Singapore energy technical assistance programme targeted at Pacific SIDS and lower-income ASEAN neighbours would cost Singapore relatively little (the expertise is in EMA, SP Group, and Singapore's engineering universities) while delivering disproportionate development impact relative to its size as a climate finance donor.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EMA (Energy Market Authority, Singapore) — Singapore Energy Statistics 2024; LECI programme ·
-      SP Group — Annual Report 2024 ·
-      Singapore government — Singapore Green Plan 2030; NDC 2022; Long-Term Low-Emissions Development Strategy 2050 ·
-      EMA — Carbon Tax Annual Report 2024 ·
-      Sun Cable — AAPowerLink project documentation ·
-      LTMS-PIP — Lao-Thailand-Malaysia-Singapore Power Integration Project, ASEAN 2024 ·
-      IRENA — Singapore energy profile 2025 ·
-      BCA — SolarNova programme 2024 · HDB — Solar programme statistics 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">13.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">60.2</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>EMA reports solar in peak watts: its 2 GWp target for 2030 was reached in 2025, which matches Ember's 1.5 GW once converted to alternating current, and about 2.3 GWp was installed by October 2026.</p>
+<ul>
+  <li>Gas (86.8% of capacity, 91.1% of generation in 2025): more than 20 combined-cycle, cogeneration and trigeneration plants. EMA's own fuel mix put gas at 93.1% in the first half of 2025.</li>
+  <li>Solar (11.3% of capacity, 2.7% of generation): rooftop systems, many on public housing blocks, and floating arrays such as the 60 MWp Tengeh reservoir plant (2021).</li>
+  <li>Bioenergy (2.8% of generation): waste-to-energy incineration plants.</li>
+  <li>Oil and other fossil fuels (2.4%): fuel oil, diesel and refinery by-products. Gas plants can switch to diesel when gas is short.</li>
+  <li>Coal (0.9%): the coal and biomass cogeneration plant of Tuas Power on Jurong Island.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>System peak demand reached 8,189 MW in July 2025, and EMA projects 9.9–13 GW by 2031 as semiconductor plants, data centres and electric vehicles add load.</p>
+<div class="callout"><strong>Tariffs (Q4 2026):</strong> SP Group's regulated household tariff is 28.59 Singapore cents/kWh before GST. Of this, 22.18 cents is the energy cost, revised every quarter with gas prices, which are mostly tied to oil, and 6.10 cents is the network charge.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>SP PowerAssets owns the transmission and distribution network, with about 7,700 km of transmission cables in October 2026. EMA plans 9,100 km by 2030 and up to S$5.3 billion of grid investment.</p>
+<table>
+  <tr><th>Link or project</th><th>Capacity and status</th><th>Use</th></tr>
+  <tr><td><strong>Singapore–Peninsular Malaysia</strong></td><td>Up to 1 GW, in service</td><td>LTMS-PIP 2.0 trade, up to 200 MW</td></tr>
+  <tr><td><strong>Second Malaysia interconnector</strong></td><td>Up to 2 GW. Feasibility study under an October 2025 joint development agreement (SGEI, SP Group, TNB)</td><td>Target 2030</td></tr>
+  <tr><td><strong>Johor (Malaysia)</strong></td><td>900 MW, conditional approval August 2026</td><td>Solar and batteries: Sembcorp 300 MW, Southern Solar Alliance 600 MW, around 2029</td></tr>
+  <tr><td><strong>Sarawak (Malaysia)</strong></td><td>1 GW, conditional approval</td><td>Subsea cable</td></tr>
+  <tr><td><strong>Indonesia</strong></td><td>Six projects with conditional licences</td><td>Subsea cables</td></tr>
+  <tr><td><strong>Australia (Sun Cable)</strong></td><td>1.75 GW, conditional approval 2024</td><td>Solar and batteries in the Northern Territory</td></tr>
+  <tr><td><strong>Viet Nam and Malaysia (Sembcorp)</strong></td><td>1.3 GW, conditional approval October 2026</td><td>Offshore wind and solar, by 2035</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Natural gas <span class="trade-badge">Main fuel</span></div>
+      <p class="trade-body">About half of Singapore's gas comes by pipeline from Malaysia and Indonesia and half as LNG through the Jurong Island terminal, which has a peak send-out of about 11 million tonnes a year. Gas makes up almost half of the regulated tariff. A second terminal, a 5 million tonne floating unit at Jurong Port, is due by 2030.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Malaysia and Lao PDR <span class="trade-badge trade-badge-grey">Up to 200 MW</span></div>
+      <p class="trade-body">Under the Lao PDR–Thailand–Malaysia–Singapore Power Integration Project (LTMS-PIP), Keppel Electric imported up to 100 MW of Lao hydropower through Thailand and Malaysia from 2022. Since 2024 it also buys up to 100 MW from TNB, and EDL, EGAT and TNB renewed the Lao wheeling for two years in January 2026. Ember's data imply net imports of 0.3 TWh in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Bangladesh (UN Comtrade) <span class="trade-badge trade-badge-grey">Data</span></div>
+      <p class="trade-body">UN Comtrade, the source of the explorer's trade data, records exports from Singapore to Bangladesh of 137–334 GWh a year in 2020–2023, declared at US$1.3–2.8 per MWh. Singapore has no power link to Bangladesh, so these records do not describe physical flows. Imports from Lao PDR were reported by value only (US$24.0 million in 2022) and are missing from the explorer.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generators sell into the National Electricity Market of Singapore (NEMS), a half-hourly wholesale market run since 2003 by Energy Market Company (EMC). EMA licenses and regulates the sector, operates the power system and plans new capacity. SP Group holds the only transmission licence and, through SP Services, supplies households at the regulated tariff; consumers can instead choose one of 18 licensed retailers. Since April 2025 Gasco buys gas for the power sector and Singapore Energy Interconnections (SGEI) develops import cables. The Ministry of Trade and Industry, which oversees EMA, became the Ministry of Energy, Trade and Industry (METI) on 1 October 2026.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>METI</strong></td><td>Energy policy, parent ministry of EMA</td><td>Government</td></tr>
+  <tr><td><strong>EMA</strong></td><td>Regulator, Power System Operator, capacity planning, import approvals</td><td>Statutory board under METI</td></tr>
+  <tr><td><strong>NEA</strong></td><td>Carbon tax, waste-to-energy plants</td><td>Statutory board</td></tr>
+  <tr><td><strong>EMC</strong></td><td>Runs the NEMS wholesale market</td><td>Singapore Exchange (since 2014)</td></tr>
+  <tr><td><strong>SP Group</strong></td><td>Transmission and distribution (SP PowerAssets), market support and regulated tariff (SP Services)</td><td>Temasek</td></tr>
+  <tr><td><strong>Gasco</strong></td><td>Single buyer of gas for power (since April 2025)</td><td>State-owned</td></tr>
+  <tr><td><strong>SGEI</strong></td><td>Develops and owns import interconnectors (since April 2025)</td><td>Government-linked</td></tr>
+  <tr><td><strong>Tuas Power, Senoko Energy, YTL PowerSeraya</strong></td><td>Three largest generators, 51.4% of the market (2024)</td><td>China Huaneng; Sembcorp and Marubeni (50% each); YTL (Malaysia)</td></tr>
+  <tr><td><strong>Keppel, Sembcorp, PacificLight</strong></td><td>Generators, building three of the four new CCGTs</td><td>Keppel and Sembcorp listed in Singapore; PacificLight private</td></tr>
+  <tr><td><strong>18 retailers</strong></td><td>Retail price plans</td><td>Private</td></tr>
+  <tr><td><strong>TNB, EDL, EGAT</strong></td><td>LTMS-PIP sellers and wheeling</td><td>State-controlled utilities of Malaysia, Lao PDR, Thailand</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Singaporean electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, ownership -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">NEA</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Carbon tax S$45/t</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">METI</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Energy policy</text>
+<rect x="370" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="450" y="34" text-anchor="middle" dominant-baseline="central">EMA</text>
+<text class="ns" x="450" y="54" text-anchor="middle" dominant-baseline="central">Regulator · PSO · planner</text>
+<rect x="555" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="635" y="34" text-anchor="middle" dominant-baseline="central">Temasek</text>
+<text class="ns" x="635" y="54" text-anchor="middle" dominant-baseline="central">State investor</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="345" y1="44" x2="368" y2="44" class="arrd"/>
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">carbon tax</text>
+<path d="M400 70 L400 96 L290 96 L290 118" class="arrd"/>
+<text class="lbl" x="345" y="90" text-anchor="middle">regulates</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<path d="M635 70 L635 100 L505 100 L505 118" class="arrd"/>
+<text class="lbl" x="642" y="92">owns SP Group</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">21 licensees</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">~95% gas (EMA)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">NEMS (EMC)</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Half-hourly prices</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">SGX subsidiary</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="160" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="450" y="145" text-anchor="middle" dominant-baseline="central">SP PowerAssets</text>
+<text class="ns" x="450" y="163" text-anchor="middle" dominant-baseline="central">Grid · 7,700 km cables</text>
+<text class="ns" x="450" y="178" text-anchor="middle" dominant-baseline="central">SP Group</text>
+<line x1="530" y1="155" x2="553" y2="155" class="arr"/>
+<rect x="555" y="120" width="160" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="635" y="145" text-anchor="middle" dominant-baseline="central">Retail supply</text>
+<text class="ns" x="635" y="163" text-anchor="middle" dominant-baseline="central">SP Services (tariff)</text>
+<text class="ns" x="635" y="178" text-anchor="middle" dominant-baseline="central">18 retailers</text>
+<line x1="715" y1="155" x2="738" y2="155" class="arr"/>
+<rect x="740" y="120" width="160" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="820" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="820" y="163" text-anchor="middle" dominant-baseline="central">Peak 8.2 GW (2025)</text>
+
+<!-- ROW 3: generators, gas, imports -->
+<path d="M95 190 L95 226 M85 226 L225 226 M85 226 L85 238 M225 226 L225 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="130" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="85"  y="258" text-anchor="middle" dominant-baseline="central">Big three</text>
+<text class="ns" x="85"  y="274" text-anchor="middle" dominant-baseline="central">Tuas, Senoko, YTL</text>
+<text class="ns" x="85"  y="290" text-anchor="middle" dominant-baseline="central">51% of market (2024)</text>
+<rect x="160" y="240" width="130" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="225" y="258" text-anchor="middle" dominant-baseline="central">New CCGTs</text>
+<text class="ns" x="225" y="274" text-anchor="middle" dominant-baseline="central">2.47 GW</text>
+<text class="ns" x="225" y="290" text-anchor="middle" dominant-baseline="central">2027–2029</text>
+
+<rect x="320" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="395" y="258" text-anchor="middle" dominant-baseline="central">Gasco</text>
+<text class="ns" x="395" y="274" text-anchor="middle" dominant-baseline="central">Central gas buyer</text>
+<text class="ns" x="395" y="290" text-anchor="middle" dominant-baseline="central">Half LNG, half piped</text>
+<path d="M340 240 L340 210 L160 210 L160 192" class="arr"/>
+<text class="lbl" x="250" y="204" text-anchor="middle">gas supply</text>
+
+<rect x="490" y="240" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="590" y="258" text-anchor="middle" dominant-baseline="central">Imports via SGEI</text>
+<text class="ns" x="590" y="274" text-anchor="middle" dominant-baseline="central">Malaysia link: up to 1 GW</text>
+<text class="ns" x="590" y="290" text-anchor="middle" dominant-baseline="central">9.25 GW approved (Aug 2026)</text>
+<line x1="510" y1="240" x2="510" y2="192" class="arr"/>
+<text class="lbl" x="503" y="222" text-anchor="end">imports</text>
+
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">TNB · EDL · EGAT</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">LTMS-PIP 2.0</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">up to 200 MW</text>
+<line x1="720" y1="276" x2="692" y2="276" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Retail and distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Singaporean electricity sector. Market share from EMA (2024); import approvals as of August 2026 (METI). SP PowerAssets owns the distribution network as well as the transmission grid.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas supply and the 2026 price shock</h3>
+<p>The war involving Iran from late February 2026 shut Qatar's Ras Laffan LNG plant, which in a normal year supplies about 9% of Singapore's gas. Gasco bought replacement cargoes from Australia, the United States and Mozambique for the rest of 2026, and the government is raising its gas and diesel reserves. The household tariff rose 17.0% in July–September and fell 10.4% in October; SP Group expects a rise in early 2027 if fuel prices stay high. In October 2026 Gasco opened its first tender for term LNG, against a projected gap of about 3 million tonnes a year in 2028–2029, and Indonesia cut pipeline exports to Singapore by 31 million cubic feet a day.</p>
+
+<h3>4.2 New capacity and reserve margin</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Projected supply and peak demand, 2025–2034 (GW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Projected electricity supply without imports (bars) and system peak demand, base and upper-bound forecasts (lines), 2025–2034. Source: EMA, Electricity Demand and Supply Outlook (November 2025).</p>
+<p>Under its Centralised Process, EMA asks private firms to bid for new plants when supply five years ahead would fall below peak demand plus a 27% reserve margin. Keppel Sakra Cogen and Sembcorp Cogen (600 MW each) are due by 2027, YTL PowerSeraya (600 MW) by 2028 and PacificLight Power (670 MW) by 2029. About 0.7 GW of older plants may retire in 2031, and an April 2026 tender seeks units of at least 600 MW for 2031–2032. EMA's October 2026 plan counts five new plants by 2031, adding about 26% to today's 12 GW, and studies a cluster of gas plants and an LNG terminal on Pulau Tekong.</p>
+
+<h3>4.3 Imports, solar and the carbon tax</h3>
+<p>Power generation produces about 40% of Singapore's carbon emissions. The government aims to import about 6 GW of low-carbon electricity by 2035, around a third of demand then, and by August 2026 EMA had approved 13 projects for 9.25 GW from Australia, Cambodia, Indonesia, Malaysia and Viet Nam, none yet in operation. In 2026 the solar target was raised to 3 GWp by 2030 and 4 GWp by 2035, and storage is to grow from 350 MWh to over 1 GWh by 2030. The carbon tax rose from S$25 to S$45 per tonne in 2026; the Prime Minister said in the 2026 Budget that the 2030 rate, set at S$50–80, could be at the lower end. Nuclear power is under study, with an IAEA review mission planned for 2027 and no decision taken.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Natural gas produced 91% of Singapore's electricity in 2025, about half of it piped from Malaysia and Indonesia and half imported as LNG.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The loss of Qatari LNG in 2026 raised the household tariff by 17.0% in the third quarter before it fell 10.4% in the fourth.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>EMA expects peak demand of 9.9–13 GW by 2031, against 8.2 GW in 2025, and five new gas-fired plants by then.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>By August 2026 EMA had approved import projects for 9.25 GW toward a 6 GW target for 2035, while trade in 2026 is up to 200 MW.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Solar passed 2 GWp in 2025, with targets of 3 GWp by 2030 and 4 GWp by 2035, and the carbon tax is S$45 per tonne in 2026–2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Energy Market Authority, Electricity Demand and Supply Outlook (2025) &nbsp;·&nbsp; Energy Market Authority, Powering Singapore's Next Energy Chapter: energy infrastructure plan (2026) &nbsp;·&nbsp; Energy Market Authority, Singapore Energy Statistics (2025) &nbsp;·&nbsp; Energy Market Authority, EMA grants Conditional Approvals for 900MW of electricity trade between Peninsular Malaysia and Singapore (2026) &nbsp;·&nbsp; Energy Market Authority, EMA grants Conditional Approval to Sembcorp Utilities for 1.3GW of electricity imports (2026) &nbsp;·&nbsp; Energy Market Authority, Update: EMA review of Sembcorp proposed acquisition of Senoko (2025) &nbsp;·&nbsp; Energy Market Authority, SGX completes acquisition of Energy Market Company (2014) &nbsp;·&nbsp; Ministry of Energy, Trade and Industry, Low-Carbon Electricity Import (2026) &nbsp;·&nbsp; Ministry of Energy, Trade and Industry, Natural Gas (2026) &nbsp;·&nbsp; Prime Minister's Office, Changes to Cabinet and Other Appointments, and the Renaming of the Ministry of Trade and Industry (2026) &nbsp;·&nbsp; Ministry of Home Affairs, Ministerial Statement on the Impact of the Middle East Situation on Singapore (2026) &nbsp;·&nbsp; National Environment Agency, Carbon Tax (2026) &nbsp;·&nbsp; SP Group, Tariff Information (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; UN Comtrade, HS 2716 Electrical energy: Singapore (2024) &nbsp;·&nbsp; EGAT, EDL, EGAT and TNB advance ASEAN Power Grid through Energy Wheeling Agreement Phase 2 under LTMS-PIP 2.0 (2026) &nbsp;·&nbsp; Economic Development Board, New government-linked firm could speed up Singapore's clean energy import plans (2025) &nbsp;·&nbsp; Chambers and Partners, Power Generation, Transmission &amp; Distribution 2026: Singapore, Trends and Developments (2026) &nbsp;·&nbsp; Allen &amp; Gledhill, SIEW 2026: New energy infrastructure, decarbonisation, and regulatory initiatives (2026) &nbsp;·&nbsp; S&amp;P Global, Singapore secures LNG to replace Qatar supply through 2026, regulator says (2026) &nbsp;·&nbsp; The Star (Reuters), S'pore launches first LNG tender, eyes third terminal (2026) &nbsp;·&nbsp; Malay Mail, Singapore households to get 10.4pc electricity tariff cut from October as fuel costs ease (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (CCGT — combined cycle gas turbines)', 'Solar PV (floating + rooftop + ground-mounted)', 'Other (waste-to-energy, small diesel backup)'],
-    datasets: [{ data: [93, 6, 1], backgroundColor: ['#C85020','#FFD700','#555'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/SGP.json)
+legend('leg1',['Gas','Solar','Oil &amp; other fossil','Bioenergy','Coal'],['#9A7040','#FFD700','#7A7068','#52C860','#808890']);
+const L1=['Gas','Solar','Oil & other fossil','Bioenergy'];
+const C1=['#9A7040','#FFD700','#7A7068','#52C860'];
+const D1=[11700,1520,210,50];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Gas','Bioenergy','Solar','Oil & other fossil','Coal'];
+const C2=['#9A7040','#52C860','#FFD700','#7A7068','#808890'];
+const D2=[54810,1660,1640,1470,570];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gas=[47890,49110,49720,50470,51760,50840,52940,52540,53060,54930,54810];
+const oil=[330,360,370,320,220,210,560,1480,1090,1170,1470];
+const coal=[600,620,680,690,650,530,670,570,570,570,570];
+const bio=[1460,1410,1390,1350,1320,1190,1220,1660,1660,1660,1660];
+const solar=[0,90,120,140,190,300,400,670,940,1280,1640];
+const dem=[50280,51590,52280,52970,54140,53070,55790,57100,57400,59630,60440];
+legend('leg3',['Gas','Oil &amp; other fossil','Coal','Bioenergy','Solar','Demand'],['#9A7040','#7A7068','#808890','#52C860','#FFD700','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: EMA Electricity Demand and Supply Outlook (Nov 2025), GW
+const fy=['2025','2026','2027','2028','2029','2030','2031','2032','2033','2034'];
+const supply=[10.9,11.7,12.9,13.5,14.2,14.3,13.5,13.5,13.6,13.6];
+const peakBase=[8.2,8.5,8.7,8.9,9.2,9.4,9.6,9.8,10.0,10.2];
+const peakUp=[8.6,8.9,9.3,9.7,10.3,10.8,11.4,11.9,12.2,12.5];
+legend('leg4',['Projected supply, without imports','Peak demand, base','Peak demand, upper bound'],['#B0B8C4','#1B3A5C','#C0392B'],[0,1,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:fy,datasets:[
+  {label:'Projected supply',data:supply,backgroundColor:'#B0B8C4',order:2},
+  {label:'Peak demand, base',data:peakBase,type:'line',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false,order:1},
+  {label:'Peak demand, upper bound',data:peakUp,type:'line',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,borderDash:[5,3],pointRadius:3,tension:0.3,fill:false,order:1}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} GW`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'GW',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Morocco Electricity Sector — Briefing Note</title>
+<title>Morocco Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,302 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Morocco</div>
-    <div class="doc-sub">~12 GW total capacity · 45% renewable · MASEN + ONEE · Noor Ouarzazate CSP · 2.4 GW wind · 52% RE target 2030 · Green hydrogen · Europe export ambitions</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~12 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">45.4%</div><div class="kpi-lbl">Renewable capacity share (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">9.3 GW</div><div class="kpi-lbl">Solar+wind target by 2029</div></div>
-    <div class="kpi"><div class="kpi-val">52%</div><div class="kpi-lbl">RE capacity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div style="background:#EEF3F8;border-bottom:1px solid #C9D6E4;padding:12px 56px;font-family:'Open Sans',sans-serif;font-size:12px;line-height:1.6;color:#33465C"><strong style="color:#1B3A5C">Status note.</strong> Figures reported for Morocco follow the reporting boundary used by the national utility and may include generating assets located in Western Sahara, a territory whose final status is unresolved and which the United Nations lists as a non-self-governing territory. The Foum El Oued wind farm cited below is located in Western Sahara. Nothing in this note implies a position on status.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Moroccan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">10.9 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">47.9 TWh</div><div class="kpi-lbl">Demand (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">62%</div><div class="kpi-lbl">Coal share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">3.7 TWh</div><div class="kpi-lbl">Net imports from Spain, REE (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Morocco has approximately <strong>12 GW</strong> of installed electricity capacity, of which <strong>5.5 GW (45.4%) is renewable</strong> as of end-2025: 2.1 GW hydro, 2.4 GW wind, and ~961 MW solar. The remaining ~6.5 GW is predominantly coal (Jorf Lasfar and Safi), gas, and oil. Morocco is simultaneously one of Africa's most ambitious renewable energy developers and one of its largest coal importers — a tension that defines its current transition period. The national target is <strong>52% renewable in installed capacity by 2030</strong>, with ANRE approving a build-out from ~3.4 GW wind+solar today to <strong>9.3 GW by 2029</strong>.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#3A3A3A"></span>Coal</span>
-          <span><span class="lsq" style="background:#C85020"></span>Gas / oil</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar (CSP + PV)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~12 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ANRE; IEA-PVPS Morocco; Enerdata; pv-magazine</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Jorf Lasfar Coal: 2,056 MW</strong>Largest power plant in Morocco; CEB-operated; coal imported; significant carbon liability; TAQA Morocco operates under long-term PPA with ONEE</div>
-        <div class="stat-item"><strong>Noor Ouarzazate CSP: ~580 MW</strong>World's largest concentrated solar power complex; Noor I (160 MW), Noor II (200 MW), Noor III (150 MW), Noor IV PV (70 MW); MASEN flagship; parabolic trough + tower + PV</div>
-        <div class="stat-item"><strong>Wind: 2.4 GW</strong>Tarfaya (300 MW, largest wind farm in Africa), Loukous (270 MW), Akhfenir, Foum El Oued; MASEN + private IPPs; excellent Atlantic coast resource</div>
-        <div class="stat-item"><strong>Hydro: 2.1 GW</strong>Pumped storage + run-of-river; Afourer (460 MW pumped storage); crucial for seasonal balancing; drought risk from decreasing Atlas snowpack</div>
-        <div class="stat-item"><strong>ANRE 2029 targets</strong>Solar: 1,515 → 5,163 MW; Wind: 935 → 4,175 MW; requires ~6 GW new wind+solar in 4 years</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Morocco has about 37 million people (2024 census) and little oil, gas or coal of its own, so most power-plant fuel is imported. The national utility, ONEE, has bought power from private plants since Jorf Lasfar passed to a private operator in 1997, and imported coal became the main fuel after the Safi plant (1,386 MW) opened in 2018. The 2009 energy strategy set a target of 42% renewable capacity by 2020, and in 2015 the target became 52% by 2030. Since 2021 Morocco has lost its gas supply from Algeria and become a net importer from Spain again. In 2025–2026 it set a coal exit date, moved distribution to regional companies and prepared a tariff reform for 2027.</p>
 
-    <h2>ONEE, MASEN &amp; Market Structure</h2>
-    <p>Morocco's electricity sector is organised around two key institutions:</p>
-    <ul>
-      <li><strong>ONEE (Office National de l'Électricité et de l'Eau Potable):</strong> Vertically integrated state utility; transmission, distribution, and legacy thermal generation; purchases renewable power from MASEN projects and private IPPs under PPAs; managing financial stress from subsidised tariffs vs. imported fuel costs.</li>
-      <li><strong>MASEN (Moroccan Agency for Sustainable Energy):</strong> Independent agency managing renewable energy development; procures, structures, and oversees utility-scale RE projects; runs competitive tenders for solar, wind, and CSP; acts as offtaker or pass-through to ONEE.</li>
-      <li><strong>Private IPPs:</strong> Nareva (ONA group), TAQA Morocco, EDF Renouvelables, Acciona, EDF EN, and international developers active across wind and solar; Morocco has one of the most active RE IPP markets in Africa.</li>
-      <li><strong>Interconnections:</strong> Two 400 kV AC cables to Spain (Tarifa); interconnection with Algeria operational but limited; aspirations for subsea HVDC cable to France/Iberia for large-scale clean energy export.</li>
-    </ul>
-
-    <div class="callout">
-      Morocco is often cited as a model for African energy transition, and for good reason: the combination of MASEN's institutional capacity, competitive renewable tenders, world-class wind and solar resources, and proximity to European electricity markets creates a compelling clean energy development platform. Yet the headline 52% renewables target co-exists with two operational coal plants (Jorf Lasfar 2,056 MW + Safi 1,386 MW) that will not retire before 2030. The real transition story lies in what happens after 2030 — when Morocco's green hydrogen export ambitions come online and European carbon border adjustment mechanisms create financial pressure to close fossil capacity.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Morocco's 9.3 GW solar+wind target by 2029 requires near-tripling current capacity in four years — an unprecedented procurement rate for the country.</strong> ANRE's approval of detailed annual targets creates regulatory certainty, but the bottleneck is ONEE's financial capacity to absorb PPAs and the development of a domestic equipment manufacturing base. Morocco has been building EPC and O&amp;M expertise through MASEN projects; scaling to 1.5–2 GW/year will test whether that expertise is deep enough.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Noor CSP complex remains Morocco's most distinctive clean energy asset globally but is not replicable at lower cost.</strong> CSP with thermal storage (Noor III parabolic trough + molten salt) provides dispatchable clean electricity after dark — a capability PV alone cannot replicate. But costs ($0.15–0.20/kWh) far exceed PV + battery alternatives, and Morocco will likely not build more large-scale CSP. The Noor complex is a sunk-cost strategic asset that differentiates Morocco in a PV-dominated world.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The coal exit question defines Morocco's credibility as a clean energy leader.</strong> Jorf Lasfar (2,056 MW) and Safi (1,386 MW) are Morocco's two largest power plants, both coal-fired, both under long-term PPAs extending beyond 2030. Retiring them early requires compensating investors; keeping them makes Morocco's 2030 renewable targets a capacity fiction without a generation reality. The EU carbon border adjustment mechanism — applying to Moroccan electricity exports — creates a financial incentive to accelerate the coal exit that did not exist before.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Morocco's green hydrogen ambitions could be transformative but face the "first mover" challenge.</strong> The government is targeting large-scale green hydrogen production from Atlantic wind for export to Europe — leveraging the best wind resources in North Africa. But the entire green hydrogen value chain (electrolysers, pipelines or ammonia conversion, European import terminals) must develop simultaneously. The first projects will set costs and de-risk the supply chain for followers; Morocco's early mover advantage is real but the timing risk is high.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The proposed Morocco–Europe subsea HVDC cable would make Morocco the electricity equivalent of Norway for southern Europe.</strong> Like Norway's offshore wind and hydro connected to Britain via subsea HVDC, a Morocco-Europe cable would allow Iberian and French grids to draw on Moroccan solar and Atlantic wind during peak hours — and Morocco to earn export revenue while European grids decarbonise. The economic logic is compelling; the financing and political alignment across multiple countries is the hard part.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ANRE Morocco — Wind and Solar Capacity Target 2029 (9.3 GW) · Enerdata ·
-      pv-magazine — Morocco installs 204 MW utility-scale solar in 2025 (Feb 2026) ·
-      IEA-PVPS — Morocco country profile ·
-      OilPrice.com — Morocco Emerging as Renewable Energy Superpower ·
-      MASEN — Noor Ouarzazate Complex documentation ·
-      Germany-Morocco Energy Partnership — Electricity Market Overview ·
-      Mordor Intelligence — Morocco Power Market Analysis
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">10.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">44.2</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>ONEE reports 12,314 MW at end-2025, 46.1% renewable, including 814 MW of pumped storage (Afourer, Abdelmoumen) that Ember probably leaves out. Both include plants in Western Sahara, such as the Boujdour wind farm; the United Nations lists the territory as non-self-governing, and Morocco administers most of it.</p>
+<ul>
+  <li>Coal (62% of generation in 2025): Jorf Lasfar (2,056 MW, TAQA Morocco), Safi (1,386 MW) and ONEE's Jerada unit (350 MW).</li>
+  <li>Wind (15%): Tarfaya (301 MW, 2014), Boujdour (300 MW), Jbel Lahdid (270 MW, 2024) and Midelt (210 MW).</li>
+  <li>Gas (11%): the Tahaddart (384 MW) and Ain Beni Mathar (472 MW) combined cycles.</li>
+  <li>Solar (6%): Noor Ouarzazate (580 MW, 2016–2018), mostly concentrated solar power with storage.</li>
+  <li>Hydro and oil (6%): 1.3 GW of dams, which produced 520 GWh in the 2023 drought, and 1.0 GW of oil-fired units used at peak.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>ONEE put 2025 demand at 49 TWh, up 7.4%, and peak load at 7,990 MW; the peak reached 8,400 MW in July 2026. Desalination supplied 13% of drinking water in 2025, and the first phase of the Casablanca plant (200 million m³ a year) is due in February 2027. Access was 100% in 2024 (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs (2026):</strong> Retail prices are set by ministerial order, in rising blocks for households, and were held when VAT on electricity rose to 20% in January 2026. ANRE's grid charges are 6.85 centimes/kWh for transmission and 6.07 for distribution.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ONEE owns and runs the grid and all interconnections. The 400 kV corridor from the southern wind zones carried about 1,500 MW and was saturated in 2025; a further 400 kV line adding 900 MW was under construction in late 2025.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Spain (Fardioua–Tarifa)</strong></td><td>Two 400 kV AC subsea cables, 1997 and 2006</td><td>900 MW to Morocco, 600 MW to Spain (REE, December 2026). Net flows to Morocco since 2022</td></tr>
+  <tr><td><strong>Spain, third cable</strong></td><td>400 kV, agreed in 2019. Cost re-estimated at €434.6 million, studies in 2026</td><td>Similar to each existing cable</td></tr>
+  <tr><td><strong>Algeria</strong></td><td>225 kV and 400 kV lines (1988, 2008), intact</td><td>No exchanges since 31 October 2021</td></tr>
+  <tr><td><strong>Portugal</strong></td><td>Subsea link, planned</td><td>EU Project of Common Interest status sought (July 2026)</td></tr>
+  <tr><td><strong>Mauritania</strong></td><td>High-voltage link, ONEE–SOMELEC agreement of 4 February 2025</td><td>Studies</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity exports and imports by partner, 2015–2023 (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Electricity exports and imports by partner, 2015–2023. Source: UN Comtrade+, HS 2716 (2023), as shown in this explorer. Comtrade records no imports from Spain after 2020, while Red Eléctrica reports net flows to Morocco every year since 2022.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Spain <span class="trade-badge">Main link</span></div>
+      <p class="trade-body">Red Eléctrica reports net flows to Morocco of 2,537 GWh in 2024 and 3,743 GWh in 2025, about 8% of Morocco's demand. Morocco was a net exporter in 2019, after Safi came on line. On 28 April 2025 ONEE sent power to Spain to help restart its grid after the Iberian blackout.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Algeria <span class="trade-badge trade-badge-grey">Halted</span></div>
+      <p class="trade-body">Algeria cut diplomatic ties on 24 August 2021 and on 31 October 2021 stopped gas deliveries through the Maghreb–Europe pipeline and electricity trade. Since 2022 Morocco has bought LNG, regasified in Spain and piped south in reverse flow.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United Kingdom (Xlinks) <span class="trade-badge trade-badge-grey">Not supported</span></div>
+      <p class="trade-body">Xlinks planned 3.6 GW of HVDC cables from an 11.5 GW wind and solar site in Guelmim-Oued Noun to Devon. The UK government declined a contract for difference in June 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>ONEE is the single buyer: it owns and dispatches the grid, runs its own plants and buys from private producers and MASEN under long-term PPAs. There is no wholesale market. Under Law 13-09 private renewable producers sell directly to high-voltage customers, and since March 2026 to medium-voltage ones; self-production under Law 82-21 began in June 2026. ANRE (Law 48-15) approved the accounting separation of ONEE in February 2025, and Laws 40-19 and 82-21 provide for an independent grid operator. Under Law 83-21, 12 regional multi-service companies (SRMs) took over distribution from ONEE, municipal utilities and concessions such as Lydec in 2024–2025.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MTEDD</strong></td><td>Ministry of Energy Transition and Sustainable Development: policy, permits, retail price orders</td><td>Government</td></tr>
+  <tr><td><strong>ANRE</strong></td><td>Grid tariffs, grid code, hosting capacity, disputes</td><td>Independent regulator (Law 48-15)</td></tr>
+  <tr><td><strong>ONEE</strong></td><td>Single buyer, transmission, dispatch, interconnections, own plants (44.6% of capacity in 2024)</td><td>State-owned public utility</td></tr>
+  <tr><td><strong>MASEN</strong></td><td>Renewable tenders, stakes in Noor plants, sells to ONEE</td><td>State, ONEE, Hassan II Fund, SIE</td></tr>
+  <tr><td><strong>TAQA Morocco</strong></td><td>Jorf Lasfar coal plant (2,056 MW)</td><td>TAQA (Abu Dhabi), listed in Casablanca</td></tr>
+  <tr><td><strong>Safi Energy Company</strong></td><td>Safi coal plant (1,386 MW)</td><td>Engie, Nareva, Mitsui</td></tr>
+  <tr><td><strong>Nareva</strong></td><td>Wind plants (Tarfaya, Integrated Wind Project), south–centre HVDC consortium</td><td>Al Mada (private holding)</td></tr>
+  <tr><td><strong>ACWA Power</strong></td><td>Noor Ouarzazate, Noor Midelt II and III</td><td>Saudi, listed</td></tr>
+  <tr><td><strong>12 SRMs</strong></td><td>Distribution and retail supply, rural electrification from 2026</td><td>State and local authorities (Law 83-21)</td></tr>
+  <tr><td><strong>Ministry of Interior</strong></td><td>Leads the distribution reform, oversees SRMs</td><td>Government</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 410" role="img">
+<title>Moroccan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, agencies and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">MASEN</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Renewable tenders</text>
+<rect x="215" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="300" y="34" text-anchor="middle" dominant-baseline="central">MTEDD</text>
+<text class="ns" x="300" y="54" text-anchor="middle" dominant-baseline="central">Energy policy · permits</text>
+<rect x="410" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="495" y="34" text-anchor="middle" dominant-baseline="central">ANRE</text>
+<text class="ns" x="495" y="54" text-anchor="middle" dominant-baseline="central">Grid tariffs · grid code</text>
+<rect x="605" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="690" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Interior</text>
+<text class="ns" x="690" y="54" text-anchor="middle" dominant-baseline="central">Distribution reform</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="105" y1="70" x2="105" y2="118" class="arrd"/>
+<text class="lbl" x="112" y="100">tenders, stakes</text>
+<line x1="280" y1="70" x2="280" y2="118" class="arrd"/>
+<text class="lbl" x="287" y="100">supervises ONEE</text>
+<line x1="470" y1="70" x2="470" y2="118" class="arrd"/>
+<text class="lbl" x="477" y="100">regulates</text>
+<line x1="650" y1="70" x2="650" y2="118" class="arrd"/>
+<text class="lbl" x="657" y="100">contracts</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ONEE, IPPs, MASEN</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">ONEE single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs · imports</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ONEE grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">400/225 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">SRMs</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">12 regional companies</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">since 2024–2025</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Regulated tariffs</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">100% access (2024)</text>
+
+<!-- ROW 3: main generators -->
+<path d="M95 190 L95 226 M70 226 L286 226 M70 226 L70 238 M178 226 L178 238 M286 226 L286 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">TAQA Morocco</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">Jorf Lasfar</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">2,056 MW coal</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">SAFIEC</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">Safi</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">1,386 MW coal</text>
+<rect x="236" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="286" y="258" text-anchor="middle" dominant-baseline="central">Nareva, ACWA</text>
+<text class="ns" x="286" y="274" text-anchor="middle" dominant-baseline="central">Wind, solar</text>
+<text class="ns" x="286" y="290" text-anchor="middle" dominant-baseline="central">under PPAs</text>
+
+<!-- ROW 3: Spain interconnection -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Spain (REE)</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">2 × 400 kV cables</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">3.7 TWh net (2025)</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="222">imports / exports</text>
+
+<!-- ROW 3: large customers -->
+<line x1="810" y1="190" x2="810" y2="238" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Large customers</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">High and medium voltage</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Law 13-09 contracts</text>
+<path d="M286 312 L286 332 L790 332 L790 314" class="arr"/>
+<text class="lbl" x="540" y="348" text-anchor="middle">direct renewable sales over ONEE's grid</text>
+
+<!-- Legend -->
+<rect x="20"  y="366" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="375">Ministry / agency</text>
+<rect x="140" y="366" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="375">Regulator</text>
+<rect x="225" y="366" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="375">Grid / single buyer</text>
+<rect x="355" y="366" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="375">Generation</text>
+<rect x="445" y="366" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="375">Distribution</text>
+<line x1="20"  y1="392" x2="42"  y2="392" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="396">power / money</text>
+<line x1="160" y1="392" x2="182" y2="392" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="396">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Moroccan electricity sector. Plant capacities from TAQA Morocco and Chambers and Partners (2026). The links with Algeria, idle since 2021, are not shown.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Coal exit and gas supply</h3>
+<p>Morocco joined the Powering Past Coal Alliance in 2023, and its September 2025 NDC sets a coal power exit by 2040 with adequate international support, or in the 2040s otherwise. In January 2020 ONEE extended the PPA for Jorf Lasfar units 1–4 from 2027 to 2044. ONEE's 2026–2030 plan includes 3,744 MW of gas-fired flexibility capacity. In December 2025 the energy ministry tendered a floating LNG terminal at Nador West Med and pipelines to Kenitra and Mohammedia (MAD 9.5 billion), then suspended the tenders in February 2026.</p>
+
+<h3>4.2 Renewables, storage and the south–centre link</h3>
+<p>ONEE's 2026–2030 plan of MAD 248 billion, 72% of it from private investors, includes 11.6 GW of renewables and 2.6 GW of storage, including 2,230 MWh of batteries and the El Menzel pumped-storage plant (360 MW). ANRE sets the grid's hosting capacity for new renewables at 3,886 MW in 2026 and 10,429 MW by 2030. ACWA Power won Noor Midelt II and III (800 MW of PV, 1,200 MWh of batteries) in August 2025. In July 2026 the World Bank approved US$265 million, with AfDB co-financing, for the 300 MW Ifahsa pumped-storage plant. Five investors were selected in March 2025 for six green hydrogen projects in the south (MAD 319 billion). In May 2025 the State, ONEE, TAQA Morocco, Nareva and the Mohammed VI Investment Fund agreed on a 1,400 km, 3,000 MW HVDC line from Dakhla to Casablanca (US$3 billion) before 2030. ONEE also tendered a 1,000 km, 2 GW AC line from Boujdour to Tensift for 2028.</p>
+
+<h3>4.3 ONEE finances, tariffs and distribution reform</h3>
+<p>ONEE's electricity branch lost more than MAD 31 billion in 2022–2023 as fuel prices rose, according to the Competition Council. The State paid ONEE MAD 17 billion over 2022–2025 to hold tariffs, and ONEE lost about MAD 7 billion in 2025. In 2025 the EBRD lent ONEE €300 million, and the EIB, KfW and the EU €300 million for the grid. ANRE plans a tariff reform for 1 March 2027 to bring prices closer to costs while protecting low-consumption households. The Economic, Social and Environmental Council has questioned the finances of the SRMs, which plan MAD 134.4 billion of investment in 2026–2030.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Coal produced 62% of electricity in 2025 under contracts that run into the 2040s, and the 2025 NDC sets a coal exit by 2040 conditional on international support.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Wind and solar supplied 21% of generation in 2025, and ONEE plans 11.6 GW of renewables and 2.6 GW of storage in 2026–2030.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Morocco imported a net 3.7 TWh from Spain in 2025, about 8% of demand, and has had no trade with Algeria since October 2021.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>ONEE remains single buyer and grid owner, distribution passed to 12 regional companies in 2024–2025, and a tariff reform is planned for March 2027.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Moving southern wind and solar power to the centre depends on a 3 GW HVDC line and a 2 GW AC line planned for 2028–2030.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; UN Comtrade+, HS 2716 Electrical energy (2025) &nbsp;·&nbsp; Red Eléctrica, The Spanish Electricity System in 2025 (2026) &nbsp;·&nbsp; Red Eléctrica, Electricity interconnections: commercial exchange capacity (2026) &nbsp;·&nbsp; Chambers and Partners (Gide Loyrette Nouel), Power Generation, Transmission &amp; Distribution 2026: Morocco (2026) &nbsp;·&nbsp; Le360, Morocco's ONEE to invest MAD 248 billion in energy transition and water security by 2030 (2026) &nbsp;·&nbsp; Le360, Autoroute électrique sud-centre: les dessous du deal entre l'ONEE et le consortium Taqa-Nareva-FM6I (2025) &nbsp;·&nbsp; pv magazine, Morocco opens tender for 1,000 km UHV transmission line (2025) &nbsp;·&nbsp; Powering Past Coal Alliance, Morocco sets conditional date to phase out coal power by 2040 (2025) &nbsp;·&nbsp; TAQA, TAQA Morocco extends the contract of the Jorf Lasfar power plant for an additional 17 years (2020) &nbsp;·&nbsp; Enerdata, ONEE fully commissions 300 MW wind project (2024) &nbsp;·&nbsp; Enerdata, Morocco starts operations of 270 MW Jbel Lahdid wind project (2024) &nbsp;·&nbsp; pv magazine, Acwa Power secures two solar-plus-storage projects in Morocco (2025) &nbsp;·&nbsp; World Bank, World Bank Group and Morocco partner to unlock the power of next-generation hydropower (2026) &nbsp;·&nbsp; Enerdata, Morocco selects five consortiums to develop its green H2 sector (2025) &nbsp;·&nbsp; Morocco World News, Morocco suspends $1 billion Nador West Med LNG terminal project (2026) &nbsp;·&nbsp; Bladi.net, Morocco-Algeria electricity exchange halted since 2021 gas pipeline closure (2024) &nbsp;·&nbsp; Morocco World News, Spanish FM Albares thanks Morocco for critical support during blackout (2025) &nbsp;·&nbsp; pv-tech, UK government will not sign CfD for 11.5GW Xlinks Morocco-UK interconnector (2025) &nbsp;·&nbsp; Le Matin, L'ONEE signe l'accord d'interconnexion électrique Maroc-Mauritanie (2025) &nbsp;·&nbsp; Le360, Morocco and Portugal push to secure EU backing for power link (2026) &nbsp;·&nbsp; Medias24, 4 milliards pour l'ONEE, mais quid du contrat-programme? (2024) &nbsp;·&nbsp; Le Matin, PLF 2027: 17 MMDH à l'ONEE pour soutenir la stabilité des tarifs électricité (2026) &nbsp;·&nbsp; Le Matin, Électricité: une refonte en profondeur des tarifs à l'horizon 2027 (2025) &nbsp;·&nbsp; EBRD, EBRD provides €300 million first sustainability-linked loan to ONEE in Morocco (2025) &nbsp;·&nbsp; EIB, L'ONEE lève 300 millions d'euros auprès de la BEI, la KfW et l'UE (2025) &nbsp;·&nbsp; Maroc.ma, Les SRM mettent en place un programme d'investissement (2025) &nbsp;·&nbsp; Le Matin, Eau-électricité: les SRM mobilisent 134,4 MMDH d'investissements d'ici 2030 (2026) &nbsp;·&nbsp; Hespress, SRM: le CESE alerte sur les défis de la viabilité financière (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Coal', 'Gas / oil', 'Hydro', 'Wind', 'Solar (CSP + PV)'],
-    datasets: [{ data: [3440, 3060, 2100, 2400, 1000], backgroundColor: ['#3A3A3A','#C85020','#1E9AF5','#6AB0DE','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/MAR.json)
+const L1=['Coal','Gas','Oil & other fossil','Hydro','Wind','Solar','Bioenergy'];
+const C1=['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860'];
+legend('leg1',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy'],C1);
+const D1=[4090,870,1030,1310,2450,1090,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[27520,4780,1570,920,6740,2580,40];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Coal':[17110,16990,17550,21260,26900,27210,28280,29000,27150,26180,27520],
+  'Gas':[5780,5910,5840,5200,4700,3460,3460,690,4260,4330,4780],
+  'Oil & other fossil':[2210,2880,3490,1250,790,690,1380,4190,1830,1540,1570],
+  'Hydro':[2280,1660,1570,2000,1650,1290,1210,680,520,810,920],
+  'Wind':[2520,3020,3040,3860,4720,4590,5110,5360,6550,7090,6740],
+  'Solar':[0,400,410,950,1580,1520,1820,1450,2110,2410,2580],
+  'Bioenergy':[10,10,40,40,40,40,40,40,40,40,40]
+};
+const dem=[34880,36020,37840,37930,39450,39030,41140,42810,44310,44940,47880];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Demand'],[...C1,'#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...L1.map((f,i)=>({label:f,data:gen[f],backgroundColor:C1[i],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: UN Comtrade+ HS 2716 flows, 2015-2023, GWh (public/data/trade/MAR.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
+const expES=[4.2,0,0,122.1,1103.4,0,434.2,286.5,332.2];
+const impES=[5030.0,4645.8,7412.7,3726.9,319.9,502.1,0,0,0];
+const impDZ=[142.5,191.1,420.7,54.4,35.5,11.7,0,0,0];
+legend('leg4',['Exports to Spain','Imports from Spain','Imports from Algeria'],['#2E75B6','#B0B8C4','#5A6474']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Exports to Spain',data:expES,backgroundColor:'#2E75B6'},
+  {label:'Imports from Spain',data:impES,backgroundColor:'#B0B8C4'},
+  {label:'Imports from Algeria',data:impDZ,backgroundColor:'#5A6474'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',false)}});
 </script>
 </body>
 </html>

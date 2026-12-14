@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paraguay Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Paraguay Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,96 +63,287 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Paraguay</div>
-    <div class="doc-sub">~8.8 GW installed &middot; effectively 100% hydro &middot; Itaip&uacute; and Yacyret&aacute; binational &middot; large structural export surplus &middot; ANDE vertically integrated</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~8.8 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~100%</div><div class="kpi-lbl">Hydropower share</div></div>
-    <div class="kpi"><div class="kpi-val">~53 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">2023</div><div class="kpi-lbl">Itaip&uacute; debt retired</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Paraguayan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">8.9 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">45.4 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">99.8%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">5,280 MW</div><div class="kpi-lbl">Peak demand, ANDE (Dec 2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Paraguay is the most unusual power system in South America. Essentially <strong>all</strong> of its electricity comes from three hydroelectric plants, two of them binational, and the country consumes only a fraction of its entitlement. The surplus is sold to Brazil and Argentina under treaty terms rather than at market prices, which has made the value of Paraguay's hydro a national political question for fifty years.</p>
-    <p><strong>Itaip&uacute;</strong>, shared with Brazil, is 14,000 MW across twenty units, ten of them at 50 Hz for Paraguay and ten at 60 Hz for Brazil. <strong>Yacyret&aacute;</strong>, shared with Argentina, adds 3,200 MW. Paraguay owns half of each and uses well under half of what that entitles it to, so the remainder is ceded to the partner country under the founding treaties.</p>
-    <p>The <strong>retirement of Itaip&uacute;'s construction debt in 2023</strong> changed the arithmetic. With the debt service gone, the cost of energy from the plant falls sharply, and Annex C of the 1973 treaty, which governs the tariff and the terms of surplus sales, reopened for renegotiation. What Paraguay obtains there determines its fiscal position and whether roughly 7 GW of firm low-cost hydro becomes tradable in the region.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Thermal (backup)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~8.8 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ANDE; Itaip&uacute; Binacional; EBY (Yacyret&aacute;); GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Itaip&uacute;: 14,000 MW</strong>Paran&aacute; River, shared equally with Brazil; for decades the largest hydroelectric plant in the world by annual output; Paraguay's half is 7,000 MW against a national peak demand far below that</div>
-        <div class="stat-item"><strong>Yacyret&aacute;: 3,200 MW</strong>Paran&aacute; River, shared equally with Argentina; Argentina takes almost all the energy and pays Paraguay for the ceded half; the Ay&uacute; a&Ntilde;&aacute; raising project would add output</div>
-        <div class="stat-item"><strong>Acaray: 210 MW</strong>Paraguay's only fully national plant, on the Acaray River; small, but the one asset whose output Paraguay controls without a treaty partner</div>
-        <div class="stat-item"><strong>Annex C renegotiation</strong>Reopened after the 2023 debt retirement; the issues are the tariff level, whether Paraguay may sell its surplus to third parties, and how the plant's revenues are allocated between the two states</div>
-        <div class="stat-item"><strong>Crypto mining demand</strong>Cheap surplus power attracted large-scale mining operations, legal and illegal; ANDE has attributed substantial losses to illegal connections while also contracting authorised load as a way to monetise surplus</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Paraguay is a landlocked farm-export economy with no oil, gas or coal production. Almost all of its electricity comes from two hydropower plants on the Paraná River built under 1973 treaties, Itaipú with Brazil and Yacyretá with Argentina, and from the Acaray plant of the state utility, the Administración Nacional de Electricidad (ANDE). Each treaty gives Paraguay half of the output, and the energy it does not use is ceded to the partner on treaty terms. Itaipú's construction debt was repaid in 2023, which opened a review of the treaty's financial annex (Annex C) that was still under negotiation in December 2026. Demand grew by 58% between 2021 and 2025, which shrinks the export surplus, and ANDE opened its first private solar tender in 2026.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>ANDE:</strong> The Administraci&oacute;n Nacional de Electricidad is a vertically integrated state utility handling generation, transmission and distribution. Paraguay has no wholesale market, no independent regulator and no private generation of significance.</li>
-      <li><strong>Itaip&uacute; Binacional and EBY:</strong> Each binational plant is governed by its own treaty entity with equal representation from both states, standing outside normal national regulation. Their finances are, in effect, a second energy budget.</li>
-      <li><strong>No market, one buyer:</strong> Because ANDE is the only purchaser and the binationals the only suppliers of consequence, the price Paraguayan consumers pay is an administrative decision rather than a market outcome.</li>
-      <li><strong>Transmission is the domestic constraint:</strong> The 500 kV backbone from Itaip&uacute; to Asunci&oacute;n and the Chaco has been reinforced repeatedly, but distribution losses remain high and quality of supply outside the capital is a standing complaint.</li>
-      <li><strong>Interconnections:</strong> The links to Brazil and Argentina exist inside the binational plants themselves. Paraguay has no independent interconnection it controls, which is precisely why third-party sales require treaty change rather than a commercial decision.</li>
-    </ul>
-
-    <div class="callout">
-      Paraguay is the only country in the hemisphere whose principal export is electricity it is not free to sell. Two treaties written in the 1970s, when the country had neither the demand nor the capital to use its share, still govern roughly 7 GW of firm hydro. Renegotiating them is less an energy question than a sovereignty and fiscal one, and its resolution would reshape Southern Cone power trade.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Annex C is the highest-value negotiation in South American power.</strong> The difference between the current treaty tariff and a market price for Paraguay's surplus is measured in hundreds of millions of dollars a year, against a small economy. No generation project anywhere in the Southern Cone moves as much value as this text does.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Surplus without market access is not wealth.</strong> Paraguay has enormous firm capacity and almost no ability to monetise it at market value, because every export path runs through a partner that is also the counterparty. Third-party sales rights matter more to Paraguay than any new megawatt.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Domestic demand is growing into the surplus, slowly and unevenly.</strong> Industrial load, electrification and data centre or mining demand are raising national consumption, which reduces the ceded volume but also exposes ANDE's distribution weaknesses. The binding constraint at home is the network, not generation.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Total hydro dependence is a climate risk with no hedge.</strong> A system that is effectively 100% run-of-river on two rivers has no fuel diversification at all. Prolonged low flow on the Paran&aacute;, as in 2021, cuts output and export revenue simultaneously, and Paraguay holds no thermal or renewable alternative of any scale.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Paraguay is the natural supplier of firm clean energy to a variable regional grid.</strong> As Brazil, Chile and Argentina add solar and wind, the scarce product becomes dispatchable low-carbon energy in the evening. Paraguayan hydro is exactly that, which makes the commercial case for opening its surplus stronger now than when the treaties were written.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ANDE &mdash; Memoria Anual &middot; Itaip&uacute; Binacional &mdash; Informe Anual &middot; Entidad Binacional Yacyret&aacute; &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">8.9</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">45.4</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Ember counts half of each binational plant, the share that belongs to Paraguay.</p>
+<ul>
+  <li>Hydro (99.4% of capacity and 99.5% of generation in 2025): half of Itaipú (14,000 MW in 20 units, ten of them at 50 Hz for Paraguay) and of Yacyretá (3,200 MW), plus Acaray (about 220 MW). Of the 29,419 GWh ANDE supplied in 2025, Itaipú provided 87.6%, Yacyretá 10.5% and Acaray 1.9%.</li>
+  <li>Bioenergy and oil: Ember lists 20 MW of biomass and 30 MW of oil-fired capacity.</li>
+  <li>Solar: almost none on the grid. ANDE's first tender, for a 140 MWac plant at Loma Plata in the Chaco, opened in June 2026, with operation planned for 2029.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Generation varies with the flow of the Paraná. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>ANDE reports demand of 29,419 GWh in 2025, up 12.5%, and a record peak of 5,280 MW on 15 December 2025. It attributes the growth to industry and economic activity, and crypto-miners held 943.8 MW of contracted capacity in April 2026.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> ANDE's average tariff is US$49.2/MWh and its low-voltage tariff US$55.8/MWh. A household using 200 kWh a month paid US$46/MWh before tax, the lowest of 13 countries in the 2025 CIER tariff survey.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ANDE owns and operates the grid, whose 500 kV lines carry power from Itaipú and Yacyretá to the Asunción area, where about half of national demand is located. The Valenzuela 500 kV substation, financed by FONPLATA, opened in May 2025, and in March 2026 ANDE had 11 transmission works worth about US$360 million under way, including a second Itaipú–Valenzuela line and a 220 kV line to the Chaco.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Itaipú (Brazil)</strong></td><td>500 kV from the plant's Paraguayan substation to Villa Hayes, Yguazú (2023) and Valenzuela (2025)</td><td>Paraguay's 50 Hz units; ANDE took 25,768 GWh and ENBPar 46,679 GWh in 2025</td></tr>
+  <tr><td><strong>Yacyretá (Argentina)</strong></td><td>500 kV Yacyretá–Ayolas–Villa Hayes, built 2018, connected to the plant December 2019</td><td>ANDE took 3,081 GWh in 2025; CAMMESA takes the rest</td></tr>
+  <tr><td><strong>Clorinda (Argentina)</strong></td><td>220 kV, in service</td><td>About 20 MW at peak hours (2024)</td></tr>
+  <tr><td><strong>Acaray converter (Brazil)</strong></td><td>50/60 Hz frequency converter, out of service; a new one under study (2024)</td><td>Supplied about 75 MW to Copel, 1998–2007</td></tr>
+  <tr><td><strong>Villa Hayes–Formosa (Argentina)</strong></td><td>500 kV, study stage (2023)</td><td>Larger sales to Argentina</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazil: Itaipú <span class="trade-badge">Treaty</span></div>
+      <p class="trade-body">Each country may use half of Itaipú's output and must offer the rest to the other. Of 72,879 GWh produced in 2025, ANDE took 25,768 GWh, about 71% of Paraguay's half, and Brazil's ENBPar 46,679 GWh. Paraguay received US$246.5 million in royalties and US$165.1 million for ceded energy, and ANDE paid on average US$26.61/MWh against ENBPar's US$49.94/MWh.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Argentina: Yacyretá and Clorinda <span class="trade-badge">Treaty</span></div>
+      <p class="trade-body">An agreement of 19 May 2025 between the Entidad Binacional Yacyretá (EBY), ANDE and Argentina's energy secretariat set the price paid by ANDE and CAMMESA at US$28/MWh, up from about US$22 and US$16. The treaty's Annex C review, due in 2014, has not taken place. Sales through Clorinda fetched around US$100/MWh in 2024.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazilian free market <span class="trade-badge trade-badge-grey">Pending</span></div>
+      <p class="trade-body">Brazil's energy ministry issued rules in October 2024 for up to 120 MW of Paraguayan imports into its free market. ANDE's tender for 100 average MW of Acaray energy drew a best bid of US$21.03/MWh in September 2024, and nothing had been awarded by June 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Paraguay has no wholesale market. ANDE, created by Law 966 of 1964, generates at Acaray, buys Paraguay's share of the binational plants and runs transmission, dispatch and distribution. There is no separate regulator: ANDE sets tariffs by resolution, and the Ministry of Public Works and Communications (MOPC) sets policy through its Vice-Ministry of Mines and Energy. Law 7599/2025, implemented in May 2026, lets private non-hydro generators sell to ANDE through tenders or to large consumers. Itaipú Binacional and the EBY are owned equally by ANDE and the partner state and governed by the treaties.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MOPC (Vice-Ministry of Mines and Energy)</strong></td><td>Energy policy, authority for Law 7599/2025</td><td>Government</td></tr>
+  <tr><td><strong>ANDE</strong></td><td>Acaray plant, single buyer, grid, dispatch, distribution, tariffs</td><td>State-owned (Law 966/1964)</td></tr>
+  <tr><td><strong>Itaipú Binacional</strong></td><td>14,000 MW on the Paraná</td><td>ANDE 50%, ENBPar (Brazil) 50%</td></tr>
+  <tr><td><strong>EBY (Yacyretá)</strong></td><td>3,200 MW; Aña Cuá extension</td><td>Paraguay and Argentina, 50% each</td></tr>
+  <tr><td><strong>ENBPar (Brazil)</strong></td><td>Takes Brazil's share and the ceded Itaipú energy</td><td>Brazilian state company</td></tr>
+  <tr><td><strong>CAMMESA (Argentina)</strong></td><td>Buys Argentina's share of Yacyretá</td><td>Argentine wholesale market operator</td></tr>
+  <tr><td><strong>Ministry of Industry and Commerce</strong></td><td>Leads the Itaipú Annex C negotiation</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of Economy and Finance</strong></td><td>Receives Itaipú royalties and compensation, guarantees ANDE loans</td><td>Government</td></tr>
+  <tr><td><strong>Large users</strong></td><td>Crypto-miners (943.8 MW, 41 customers), Kuntur data centre (up to 286 MW), ATOME Villeta</td><td>Private</td></tr>
+  <tr><td><strong>IDB, EIB, FONPLATA</strong></td><td>Loans for 500 kV substations and lines</td><td>Multilateral lenders</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Paraguayan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, tariffs, lenders -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">MOPC (VMME)</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · Law 7599/2025</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">No regulator</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">ANDE sets tariffs</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">Lenders</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">IDB, EIB, FONPLATA</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">renewables rules</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">tariff resolutions</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">grid loans</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Itaipú, Yacyretá,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Acaray (ANDE)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">ANDE</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">single buyer</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">vertically integrated</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ANDE grid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">500/220 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">ANDE distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">losses 20% (2025)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">29.4 TWh (2025)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">peak 5,280 MW</text>
+
+<!-- ANDE ownership of the binational plants (dashed down) -->
+<line x1="270" y1="190" x2="270" y2="238" class="arrd"/>
+<path d="M320 190 L320 214 L445 214 L445 238" class="arrd"/>
+<text class="lbl" x="330" y="207">ANDE owns 50% of each</text>
+
+<!-- ROW 3: binational plants and partner buyers -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">ENBPar (Brazil)</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">ceded Itaipú energy</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">46.7 TWh (2025)</text>
+<line x1="195" y1="276" x2="172" y2="276" class="arr"/>
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">Itaipú Binacional</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">14,000 MW</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">ANDE · ENBPar</text>
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Yacyretá (EBY)</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">3,200 MW</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">Paraguay · Argentina</text>
+<line x1="520" y1="276" x2="543" y2="276" class="arr"/>
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">CAMMESA</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">Argentina</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">US$28/MWh (2025)</text>
+<line x1="810" y1="190" x2="810" y2="238" class="arr"/>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Electro-intensive users</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">crypto 944 MW (2026)</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">data centre 286 MW</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / lender / buyer</text>
+<rect x="190" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="204" y="349">Regulator</text>
+<rect x="275" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="289" y="349">Grid / single buyer</text>
+<rect x="415" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="429" y="349">Generation</text>
+<rect x="505" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="519" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Paraguayan electricity sector. Flows from Itaipú's 2025 annual report; contracted loads from ANDE as reported in 2026. Distribution losses as reported by ANDE.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Itaipú Annex C review</h3>
+<p>The treaty provides for Annex C to be revised after 50 years, from August 2023. In 2024 the two governments set the tariff at US$19.28/kW-month for 2024–2026, below the US$22.70 Paraguay sought, and agreed on a cost-based tariff of about US$10–12 from 2027. Paraguay suspended the talks on 1 April 2025 after Brazil acknowledged an intelligence operation against Paraguayan officials, and they resumed in December 2025. Paraguay seeks free sale of its surplus, including in Brazil, and opposes a lower tariff, while Brazil wants the tariff limited to operating costs. No 2027 tariff had been agreed by December 2026: ANEEL's staff proposed a provisional US$12.76/kW-month, and technical teams were due to meet on 16 December.</p>
+
+<h3>4.2 Demand growth and the export surplus</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Net exports and domestic demand as a share of generation, 2015–2025</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Net exports (generation minus demand, GWh, bars) and demand as a share of generation (%, line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Crypto-miners paid ANDE US$295 million in 2025, and their special contracts end on 31 December 2027. In October 2026 ANDE set a data-centre tariff of US$48.91/MWh at 220 kV and signed a 15-year contract with Kuntur for up to 286 MW at Yguazú; other inquiries totalled some 6,000 MW. ATOME's 145 MW green fertiliser plant at Villeta signed US$420 million of debt in March 2026. The Institute of Paraguayan Electricity Sector Professionals (IPPSE) projects that domestic use will take all of Paraguay's Itaipú and Yacyretá energy by 2030. ANDE plans about 500 MW of solar tenders a year, and the first unit of Yacyretá's 276 MW Aña Cuá extension is expected in 2028.</p>
+
+<h3>4.3 Losses and ANDE finances</h3>
+<p>ANDE's total losses fell from 28.5% in 2023 to 24.5% in 2025, and distribution losses from 23.4% to 20.0%; it closed 37 illegal mining sites (91.8 MW) in 2024–2025. ANDE invested a record US$349.2 million in 2025, and in March 2026 signed US$140 million of IDB and EIB loans for the Emboscada 500 kV substation. A tariff study by CEARE, financed by the IDB, projects an average tariff of US$68.6/MWh over 2026–2030, 39% above the current level, and puts ANDE's long-term debt at US$1,664 million in 2026, against US$343 million in 2010.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Paraguay's electricity is almost all hydro: its half of Itaipú and Yacyretá plus Acaray gave 8.9 GW of capacity and 45.4 TWh in 2025.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Demand rose 58% between 2021 and 2025 to 29.4 TWh, and net exports implied by Ember fell from 30.4 TWh in 2023 to 15.7 TWh in 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The Itaipú Annex C review, due since 2023, was suspended for eight months in 2025 and had not set a tariff for 2027 by December 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Crypto-miners held 943.8 MW of contracts in 2026, which end in 2027, and ANDE signed a 286 MW data-centre contract in October 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>ANDE sets its own tariffs, averaging US$49.2/MWh, with no separate regulator, and opened its first private solar tender (140 MW) under Law 7599/2025 in 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; La Nación (Paraguay), Demanda de energía eléctrica registró 12,5% de crecimiento en 2025 (2026) &nbsp;·&nbsp; ABC Color, Itaipú: Brasil publica informe anual 2025 y señala que Paraguay paga casi la mitad por la energía (2026) &nbsp;·&nbsp; ABC Color, Itaipú cubrió casi el 88% del consumo paraguayo, según informe anual 2025 (2026) &nbsp;·&nbsp; MercoPress, Lula and Peña agree to accelerate Itaipú treaty review (2026) &nbsp;·&nbsp; Última Hora, Las conversaciones sobre el Anexo C están oficialmente reanudadas (2025) &nbsp;·&nbsp; IstoÉ, Brasil e Paraguai marcam reunião para discutir tarifa de Itaipu (2026) &nbsp;·&nbsp; eixos, Área técnica da Aneel recomenda tarifa de Itaipu provisória 27,7% menor em 2027 (2026) &nbsp;·&nbsp; EconoJournal, Yacyretá: Milei y Peña acuerdan pagar más cara la energía generada en la represa (2025) &nbsp;·&nbsp; ABC Color, No podrán revisar el Anexo C del Tratado de Yacyretá antes del 2029 (2025) &nbsp;·&nbsp; La Nación (Paraguay), Peña verifica avance del 76% de Aña Cuá y ratifica que la primera turbina operará en 2028 (2026) &nbsp;·&nbsp; ABC Color, ANDE exporta energía a la Argentina a US$ 100/MWh, pero Brasil ofrece máximo US$ 21,03/MWh (2024) &nbsp;·&nbsp; La Nación (Paraguay), Brasil publicó oficialmente normativa que permite la venta de energía paraguaya en su mercado (2024) &nbsp;·&nbsp; ABC Color, Pasó un año del anuncio de venta de energía al Brasil, pero nada se decidió aún (2025) &nbsp;·&nbsp; ABC Color, Paraguay estudia importar electricidad, también, del Brasil (2024) &nbsp;·&nbsp; Última Hora, Proyectan una nueva línea de interconexión (2023) &nbsp;·&nbsp; Reporte Minero, Paraguay inaugura subestación Valenzuela (2025) &nbsp;·&nbsp; La Nación (Paraguay), La ANDE anuncia financiamiento por USD 140 millones del BID y BEI para fortalecer el sistema eléctrico (2026) &nbsp;·&nbsp; Inter-American Development Bank, Paraguay ampliará su sistema de transmisión de alta tensión con apoyo del BID (2025) &nbsp;·&nbsp; Energía Estratégica, No serán solo 140 MW: Paraguay revela que la meta es licitar cerca de 500 MW solares por año (2026) &nbsp;·&nbsp; La Nación (Paraguay), ANDE avanza con primera licitación solar y atrae interés de más de 380 actores del sector (2026) &nbsp;·&nbsp; La Nación (Paraguay), ANDE logró una reducción del 4% en pérdidas eléctricas (2026) &nbsp;·&nbsp; ABC Color, La ANDE pudo facturar solo el 72% de la energía que compró y generó (2025) &nbsp;·&nbsp; ABC Color, Criptominería inyectará US$ 350 millones a la ANDE en 2026 (2026) &nbsp;·&nbsp; Última Hora, ANDE reglamenta tarifas para centros de datos e IA (2026) &nbsp;·&nbsp; Última Hora, Paraguay se enchufa a la carrera de la IA (2026) &nbsp;·&nbsp; ABC Color, ANDE: estudio internacional proyecta un aumento de la tarifa de hasta 45,6% (2026) &nbsp;·&nbsp; IFC, IFC backs Paraguay's first green fertilizer plant (2026) &nbsp;·&nbsp; Ammonia Energy Association, ATOME closes in on full funding for Paraguay renewable fertilizer project (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Thermal (backup)'],
-    datasets: [{ data: [8760, 30], backgroundColor: ['#1E9AF5', '#7A7068'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/PRY.json)
+legend('leg1',['Hydro','Bioenergy','Oil &amp; other fossil'],['#1E9AF5','#52C860','#7A7068']);
+const L1=['Hydro','Oil & other fossil','Bioenergy'];
+const C1=['#1E9AF5','#7A7068','#52C860'];
+const D1=[8820,30,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Bioenergy'];
+const C2=['#1E9AF5','#52C860'];
+const D2=[45110,240];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[55740,63770,59680,59210,49450,46370,40570,43870,52800,42170,45110];
+const bio=[150,170,140,130,140,260,270,240,240,240,240];
+const dem=[14760,15520,16190,17130,17840,18630,19120,20160,22650,26410,29650];
+legend('leg3',['Hydro','Bioenergy','Demand'],['#1E9AF5','#52C860','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: net exports (generation minus demand) and demand as a share of generation, from the same Ember series
+const gen=hydro.map((h,i)=>h+bio[i]);
+const net=gen.map((g,i)=>g-dem[i]);
+const share=gen.map((g,i)=>+(100*dem[i]/g).toFixed(1));
+legend('leg4',['Net exports (GWh)','Demand as % of generation'],['#2E75B6','#C0392B'],[0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Net exports',data:net,backgroundColor:'#2E75B6',yAxisID:'y'},
+  {label:'Demand as % of generation',data:share,type:'line',yAxisID:'y1',borderColor:'#C0392B',backgroundColor:'#C0392B',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y1'?` ${c.dataset.label}: ${c.parsed.y}%`:` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y1:{position:'right',min:0,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

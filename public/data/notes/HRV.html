@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Croatia Electricity Sector — Briefing Note</title>
+<title>Croatia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,310 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Croatia</div>
-    <div class="doc-sub">~5 GW installed · Hydro ~45% (Dinaric cascade) · Wind ~14% (Dalmatian coast) · Krško nuclear 50% share (344 MW net) · Solar growing · No coal · HOPS TSO · HEP utility (state) · Co-investor Krško 2 · Adriatic offshore wind potential</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~5 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~45%</div><div class="kpi-lbl">Hydro share of generation (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">~14%</div><div class="kpi-lbl">Wind share (Dalmatian coast + Velebit)</div></div>
-    <div class="kpi"><div class="kpi-val">~70%</div><div class="kpi-lbl">Low-carbon share (hydro + nuclear + wind)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Croatian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">7.0 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">14.7 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">27%</div><div class="kpi-lbl">Net imports, share of demand (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">92%</div><div class="kpi-lbl">HEP share of retail supply (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Croatia's electricity system is among the Western Balkans' cleanest, combining <strong>Dinaric Alps hydropower (~45% of generation)</strong>, onshore wind along the Dalmatian coast (~14%), and a 50% share of the Krško Nuclear Power Plant in Slovenia (~10% of Croatian generation). The country has no coal in its power system and gas provides peak and backup generation (~20%). Solar has grown rapidly since 2022 but from a small base. The dominant utility is <strong>HEP (Hrvatska elektroprivreda)</strong> — a fully state-owned vertically integrated company operating hydro, thermal, and distribution assets. The TSO is <strong>HOPS (Hrvatski operator prijenosnog sustava)</strong>. Croatia's long Adriatic coastline, Dinaric ridge wind resource, and Mediterranean solar irradiance give it strong RE fundamentals — though it remains a net electricity importer in most years due to seasonal hydro variability.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Dinaric cascade)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Dalmatian + Velebit)</span>
-          <span><span class="lsq" style="background:#7B2D8B"></span>Nuclear (Krško 50% share)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~45%</div>
-            <div class="chart-center-lbl">hydro 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: HOPS (Croatian TSO) operational data 2024; HROTE (energy market operator); HEP annual report; IEA; Ember Croatia</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>HEP: state utility with full vertical integration</strong>Hrvatska elektroprivreda operates generation (hydro, thermal), transmission (via HOPS subsidiary), and distribution; ~2,000 MW hydro; 50% Krško nuclear; gas CCGT and CHP; 2.3 million electricity customers; revenues ~€3B; expanding solar and wind assets. HEP is Croatia's largest company. State ownership (100%) creates political pricing pressures — Croatia capped electricity tariffs during 2022-23 energy crisis, affecting HEP revenues.</div>
-        <div class="stat-item"><strong>Dinaric hydro cascade</strong>The Dinaric Alps' karst rivers (Cetina, Krka, Neretva, Zrmanja, Dobra, Mrežnica, Korana, Una) feed Croatia's hydro fleet. Largest plants: Orlovac (237 MW, Cetina), Zakučac (486 MW, Cetina — Croatia's largest), HE Peruča (60 MW), TE-TO Zagreb CHP (440 MW gas+steam). Total hydro ~2,100 MW. Hydro variability is significant: wet years produce 8+ TWh, dry years 5 TWh — driving import volatility. Pumped storage development is planned at Đale on the Cetina (300 MW).</div>
-        <div class="stat-item"><strong>Dalmatian wind: among Mediterranean's best</strong>The Velebit ridge and Dalmatian coast experience the Bora (NE cold wind) and Maestral (summer NW sea breeze) at sustained high speeds. Wind farms on Velebit and inland Dalmatia have capacity factors of 35-40%. Croatia has ~900 MW onshore wind; pipeline of ~2 GW in various planning stages. Adriatic offshore wind (bottom-fixed in northern Adriatic shallows, floating in deeper south) being studied for post-2030 development.</div>
-        <div class="stat-item"><strong>Krško 2 co-investment (50% Croatia)</strong>Croatia approved co-investment in Krško 2 (1150 MW new unit, shared with Slovenia) in 2024. HEP's 50% share (~€4-5B) is Croatia's largest ever energy investment commitment. Financing under development: HEP equity + green bonds + EU fund access. Croatia's NECP 2023-2030 shows Krško 2 as central to its post-2030 clean baseload strategy. HEP's financial capacity is somewhat stronger than GEN energija (Slovenia) — Croatia may carry proportionally more of the early capital burden.</div>
-        <div class="stat-item"><strong>Gas import dependency and Krk LNG</strong>Croatia opened the Krk Floating Storage and Regasification Unit (FSRU) in January 2021 — becoming the Adriatic's first LNG import terminal. Capacity: 2.9 BCM/year (expandable to 6.1 BCM). The Krk LNG serves not only Croatia but also Hungary, Slovenia, Austria, and indirectly supplies the Southern Gas Corridor to the Balkans. This gives Croatia significant strategic leverage as a regional gas hub — and has become more valuable since Russian gas supply disruptions post-2022.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Croatia, a country of about 3.9 million people, joined the EU in 2013 and the euro area in January 2023. Its energy resources are hydropower, wind and sun on the Adriatic coast, and gas fields that covered 26% of gas demand of about 2.6 billion cubic metres in 2025. The Krk LNG terminal, opened in 2021, began testing a new regasification unit in November 2025 that doubles its capacity to 6.1 billion cubic metres a year. The power sector is built around Hrvatska elektroprivreda (HEP), a state-owned group that runs most hydro and thermal plants, the grid and retail supply, and owns half of the Krško nuclear plant in Slovenia. Domestic plants do not cover demand. Solar capacity grew by 417 MW in 2025, a grid connection fee was set in April 2026, and a nuclear law adopted in May 2026 prepares a larger nuclear share.</p>
 
-    <h2>The Adriatic Energy Hub Opportunity</h2>
-    <p>Croatia's geographic position — at the intersection of Central Europe and the Western Balkans, with Adriatic coast and LNG terminal access — creates an emerging regional energy hub role that extends beyond electricity:</p>
-    <ul>
-      <li><strong>Krk LNG: Southern European gas hub:</strong> The Krk FSRU processes LNG from the US, Qatar, and Norway for Croatian domestic use and for pipeline delivery to Hungary, Slovenia, and Austria via the JANAF pipeline system. Croatia has announced plans to expand Krk's capacity and develop an onshore LNG terminal, positioning Adriatic Croatia as the primary gas import gateway for Central and Southeastern Europe — a role Russia's TurkStream pipeline previously filled for part of this market.</li>
-      <li><strong>Western Balkans grid connector:</strong> Croatia's HOPS grid interconnects with Slovenia, Hungary, Bosnia & Herzegovina, and Serbia. Croatia is an important transit country for Balkan power flows and plays a balancing role for Bosnia's thermal-heavy system (which exports cheap coal power at night). As Bosnia and Serbia decarbonise, Croatia's hydro flexibility will be increasingly valuable for regional balancing.</li>
-      <li><strong>Adriatic offshore wind:</strong> The northern Adriatic (Gulf of Quarnero, Zadar coast) has water depths of 30-80m — suitable for conventional monopile offshore wind. Southern Adriatic depths exceed 200m, requiring floating technology. Croatia has included 1.5 GW of Adriatic offshore in its 2030 NECP — early-stage planning, with no auction completed as of mid-2026.</li>
-      <li><strong>Solar: Mediterranean irradiance advantage:</strong> Croatia's Adriatic coast receives 1,400-1,600 kWh/m²/year of solar irradiance — among the highest in the EU. Utility-scale solar is growing rapidly in Dalmatia and Slavonia. Combined with wind, this gives Croatia a RE profile that is less seasonal than Nordic countries — generating meaningfully in winter months when hydro is typically low.</li>
-    </ul>
-
-    <div class="callout">
-      Croatia's energy story in the 2020s is about transformation: from a hydro-and-gas system with Russian energy exposure, to a diversified clean energy hub with LNG import capacity, growing wind and solar, and a major nuclear co-investment commitment. HEP's parallel management of the Krk LNG strategic asset and the Krško 2 co-investment makes it one of the most strategically positioned utilities in the Western Balkans — provided Croatia's government maintains consistent energy policy through the construction decade of the 2030s.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Croatia's Krk LNG terminal — opened in 2021, before Russia's Ukraine invasion made it strategically critical — is now the most important new energy infrastructure built in Southeastern Europe in a decade, providing gas supply security to six countries and directly reducing Russian energy leverage over the Western Balkans.</strong> The Krk FSRU was controversial at construction (environmental groups objected; LNG was seen as locking in fossil gas); it became indisputably valuable within 18 months of opening. The terminal's expansion to 6.1 BCM and potential conversion to hydrogen-capable infrastructure makes it a long-duration strategic asset. Croatia's early commitment to LNG import infrastructure is a case study in energy security investment that appeared premature and proved prescient.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Croatia's Dinaric hydro cascade — producing 6-8 TWh in normal years from karst rivers that drain the Alps into the Adriatic — is structurally irreplaceable as baseload and balancing capacity for a country with limited alternative storage options, making hydro preservation (not just maintenance, but watershed protection) the most important long-term energy policy priority.</strong> Karst hydro is sensitive to precipitation patterns and groundwater recharge; Mediterranean climate warming reduces winter snowpack and summer rainfall — directly threatening hydro output volumes. Zakučac's 486 MW on the Cetina is Croatia's largest generator; its output variability drives Croatia's import/export position more than any other single factor. Climate adaptation planning for Croatian hydro is underinvested relative to its strategic importance.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Croatia's decision to co-invest in Krško 2 with Slovenia is the right strategic call for a country with Croatia's resource endowment — but HEP's financing capacity will be tested by simultaneously managing Krk LNG expansion, Krško 2 equity commitment, solar/wind deployment, and grid upgrade requirements across a single decade.</strong> HEP's revenue base (~€3B/year) and state ownership give it access to EU and EIB financing — but committing €4-5B to Krško 2 while also investing €1-2B in domestic RE and grid will require substantial debt leverage. Credit rating management, green bond issuance timing, and EU grant maximisation (CEF, InvestEU, RRF) are the critical success factors for HEP's capital programme through 2035.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Dalmatian coast wind resource — Bora-driven, high-capacity-factor, and historically underexploited — represents Croatia's largest single untapped low-carbon generation opportunity, with a realistic pipeline of 3-5 GW onshore + offshore that could transform Croatia from a net electricity importer to a significant exporter within a decade.</strong> Croatia's current wind capacity (~900 MW) is small relative to its resource. If the 2 GW onshore pipeline clears planning (sensitive landscapes in Dalmatia complicate permitting) and Adriatic offshore develops from 2030, Croatia could generate 15-20 TWh of wind annually — doubling its current total generation. This would make Croatia a net electricity exporter to Bosnia, Serbia, and Hungary, generating significant export revenue through HOPS interconnections.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Croatia's electricity system serves a distinctive demand profile — winter peak from heating, summer peak from Adriatic coastal tourism — that requires flexible generation capacity precisely when hydro output is most variable, making the wind-solar-nuclear combination of the 2030s a structurally better fit for Croatian demand than the current hydro-gas system.</strong> Summer tourism demand (Adriatic coast, Istria, Dalmatian islands) spikes in July-August — when solar production is highest. Winter heating demand peaks in January-February — when hydro may be low and nuclear (Krško) provides firmness. Wind fills the spring/autumn shoulder periods when solar and hydro are both transitioning. The Krško 2 + solar + Dalmatian wind portfolio, if fully built by 2038, would match Croatian demand seasonality better than any alternative technology combination.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      HOPS — Croatian Transmission System Operator, annual report 2024 ·
-      HROTE — Croatian Energy Market Operator ·
-      HEP — Hrvatska elektroprivreda annual report 2024 ·
-      IEA — Croatia energy data ·
-      Ember — Croatia electricity mix 2025 ·
-      HERA (Croatian Energy Regulatory Agency) — annual report ·
-      Ministry of Economy and Sustainable Development Croatia — NECP 2023-2030
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.0</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">14.7</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The figures leave out HEP's half of Krško (348 MW) in Slovenia. Ember classes 1,260 MW of thermal capacity as oil and other fossil, which produced almost nothing in 2025.</p>
+<ul>
+  <li>Hydro (31% of capacity, 39% of generation): HEP plants, the largest being Zakučac on the Cetina, and the Velebit pumped-storage plant (276 MW).</li>
+  <li>Wind (20% of capacity, 21% of generation): mostly private farms in Dalmatia, with 1,114 MW on the transmission grid at end-2024.</li>
+  <li>Solar (19% of capacity, 9% of generation): mostly small plants on the distribution grid, where about 11,000 solar systems with 334 MW were added in 2024.</li>
+  <li>Gas (5% of capacity, 19% of generation): HEP's cogeneration plants in Zagreb, Osijek and Sisak. The newest unit is the 150 MW combined cycle at EL-TO Zagreb.</li>
+  <li>Coal (5% of capacity and of generation): Plomin 2 in Istria, the last coal unit in operation. HEP plans to stop burning coal by 2033.</li>
+  <li>Bioenergy (7% of generation): biomass and biogas plants under HROTE's support scheme.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>HERA put consumption at 18,943 GWh in 2024, up 4%, and linked the rise to economic growth, the weather and capped prices. Load peaks in summer with tourism and cooling: the 2024 transmission peak came on 17 July, and the system peak was 3,589 MW. World Bank data show universal access to electricity in 2024.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> The government decree set the household energy price at €0.0794/kWh until October 2025 and €0.0913/kWh from 1 November 2025, for up to 3,000 kWh per six months. Higher network charges raised bills by 3.5% on average in January 2026.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>HOPS operated 1,247 km of 400 kV, 1,268 km of 220 kV and 5,377 km of 110 kV lines and 191 substations at end-2024, and invested €125.9 million that year. With Slovenia and Bosnia and Herzegovina, Croatia forms the SLO–HR–BIH control block of ENTSO-E.</p>
+<table>
+  <tr><th>Border</th><th>Exports 2024 (GWh)</th><th>Imports 2024 (GWh)</th><th>Main links</th></tr>
+  <tr><td><strong>Hungary</strong></td><td>267</td><td>3,892</td><td>Double 400 kV lines Žerjavinec–Hévíz and Ernestinovo–Pécs. Day-ahead coupling since June 2022</td></tr>
+  <tr><td><strong>Slovenia</strong></td><td>992</td><td>4,723</td><td>400 kV Tumbri–Krško and Melina–Divača, 220 kV lines. Day-ahead coupling since 2018</td></tr>
+  <tr><td><strong>Bosnia and Herzegovina</strong></td><td>2,566</td><td>997</td><td>400 kV Ernestinovo–Ugljevik and Konjsko–Mostar, 220 kV and 110 kV lines</td></tr>
+  <tr><td><strong>Serbia</strong></td><td>1,324</td><td>595</td><td>400 kV Ernestinovo–Sremska Mitrovica 2</td></tr>
+</table>
+<p class="fig-caption">Flows: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer. HOPS reports gross flows of 13.0 TWh in and 8.0 TWh out for 2024, with the same net imports of 5.1 TWh. Lines: HOPS transmission grid map (2025).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Cross-border physical flows, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Exports, imports and net imports across all borders, 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2025), as shown in this explorer. HOPS counts HEP's share of Krško output as imports.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">SDAC</span></div>
+      <p class="trade-body">The day-ahead market of the CROPEX power exchange has been coupled with the EU market on the Slovenian border since 2018 and the Hungarian border since June 2022. In 2025 it traded 11.1 TWh at an average base price of €102.75/MWh, against €94.69/MWh in 2024. HOPS earned €97.2 million from cross-zonal capacity in 2024.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Krško, Slovenia <span class="trade-badge trade-badge-grey">50% share</span></div>
+      <p class="trade-body">HEP and Slovenia's GEN energija each own half of the 696 MW plant, in operation since 1983, and take half of its output. HEP's share supplies about 16% of Croatia's electricity. Operation is approved until 2043, and an extension to 2063 is under study.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Bosnia and Herzegovina and Serbia <span class="trade-badge trade-badge-grey">Non-EU borders</span></div>
+      <p class="trade-body">Intraday capacity on these borders is not yet allocated through coordinated market procedures. Since January 2026, electricity imports from both countries fall under the EU Carbon Border Adjustment Mechanism (CBAM), and the Energy Community Secretariat recorded lower exchanges between the Western Balkans and the EU in the first half of 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>HEP d.d., wholly state-owned, controls generation (HEP Proizvodnja), transmission (HOPS, an independent transmission operator inside the group), distribution (HEP ODS) and supply (HEP Elektra, HEP Opskrba). Its suppliers sold 92% of electricity to final customers in 2024, and 90% of household sales were under the universal service, priced by government decree. HROTE, the market operator, runs the renewable support scheme, which paid €345.9 million for 1.9 TWh from 1,232 producers in 2024. HERA sets network tariffs and connection fees, and the Ministry of Economy sets energy policy.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Economy</strong></td><td>Energy policy, price decree compensation, energy permits</td><td>Government</td></tr>
+  <tr><td><strong>HERA</strong></td><td>Regulator: network tariffs, connection fees, market monitoring</td><td>Independent agency, reports to Parliament</td></tr>
+  <tr><td><strong>HROTE</strong></td><td>Market operator: renewable support, tenders, market contracts</td><td>State-owned</td></tr>
+  <tr><td><strong>CROPEX</strong></td><td>Power exchange: day-ahead and intraday markets</td><td>HROTE and HOPS</td></tr>
+  <tr><td><strong>HEP d.d.</strong></td><td>Group holding: generation, transmission, distribution, supply</td><td>Republic of Croatia 100%</td></tr>
+  <tr><td><strong>HOPS</strong></td><td>TSO, independent transmission operator</td><td>HEP 100%</td></tr>
+  <tr><td><strong>HEP ODS</strong></td><td>Distribution system operator</td><td>HEP 100%</td></tr>
+  <tr><td><strong>HEP Elektra, HEP Opskrba</strong></td><td>Universal and guaranteed supply; market supply</td><td>HEP 100%</td></tr>
+  <tr><td><strong>NEK</strong></td><td>Krško nuclear plant, 696 MW</td><td>HEP 50%, GEN energija 50%</td></tr>
+  <tr><td><strong>Private producers</strong></td><td>Most wind and solar capacity</td><td>Private</td></tr>
+  <tr><td><strong>LNG Hrvatska</strong></td><td>Krk LNG terminal</td><td>HEP 75%</td></tr>
+  <tr><td><strong>ACER, ENTSO-E</strong></td><td>EU regulators' agency; European TSO network</td><td>EU agency; TSO association</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Croatian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, market operator, regulation, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry of Economy</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · price decree</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">HROTE</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Market operator · RES</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">HERA</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="545" y1="44" x2="522" y2="44" class="arrd"/>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="45" y1="70" x2="45" y2="128" class="arrd"/>
+<text class="lbl" x="51" y="92">permits</text>
+<path d="M220 70 L220 106 L140 106 L140 128" class="arrd"/>
+<text class="lbl" x="180" y="100" text-anchor="middle">RES support</text>
+<line x1="300" y1="70" x2="300" y2="128" class="arrd"/>
+<text class="lbl" x="306" y="100">co-owns</text>
+<line x1="470" y1="70" x2="470" y2="128" class="arrd"/>
+<text class="lbl" x="476" y="96">regulates</text>
+<path d="M760 70 L760 110 L505 110 L505 128" class="arrd"/>
+<text class="lbl" x="640" y="104" text-anchor="middle">member</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">HEP Proizvodnja,</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">wind and solar IPPs</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">CROPEX</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">Power exchange</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">SDAC, SIDC coupling</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">HOPS</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSO · ITO in HEP</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">400/220/110 kV</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">HEP ODS</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">system operator</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">HEP Elektra, HEP Opskrba</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">92% of supply (2024)</text>
+
+<!-- ROW 3: Krško, neighbours, HEP holding -->
+<rect x="20"  y="250" width="160" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="100" y="268" text-anchor="middle" dominant-baseline="central">NEK Krško</text>
+<text class="ns" x="100" y="284" text-anchor="middle" dominant-baseline="central">696 MW nuclear, Slovenia</text>
+<text class="ns" x="100" y="300" text-anchor="middle" dominant-baseline="central">HEP 50%, GEN 50%</text>
+<line x1="60" y1="250" x2="60" y2="202" class="arr"/>
+<text class="lbl" x="66" y="232">half of output</text>
+
+<rect x="300" y="250" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="390" y="268" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="390" y="284" text-anchor="middle" dominant-baseline="central">Hungary, Slovenia, Serbia,</text>
+<text class="ns" x="390" y="300" text-anchor="middle" dominant-baseline="central">Bosnia and Herzegovina</text>
+<line x1="410" y1="250" x2="410" y2="202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="404" y="232" text-anchor="end">cross-border flows</text>
+
+<rect x="580" y="250" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="680" y="268" text-anchor="middle" dominant-baseline="central">HEP d.d.</text>
+<text class="ns" x="680" y="284" text-anchor="middle" dominant-baseline="central">100% Republic of Croatia</text>
+<text class="ns" x="680" y="300" text-anchor="middle" dominant-baseline="central">Group holding</text>
+<line x1="640" y1="250" x2="640" y2="202" class="arrd"/>
+<line x1="760" y1="250" x2="760" y2="202" class="arrd"/>
+<text class="lbl" x="700" y="232" text-anchor="middle">owns</text>
+<path d="M580 270 L500 270 L500 202" class="arrd"/>
+<text class="lbl" x="540" y="264" text-anchor="middle">owns</text>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Ministry / owner</text>
+<rect x="140" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="359">Regulators</text>
+<rect x="230" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="359">Grid / market</text>
+<rect x="330" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="359">Generation</text>
+<rect x="420" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="359">Distribution</text>
+<rect x="520" y="350" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="534" y="359">Market / consumers</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Croatian electricity sector. HEP d.d. also owns HEP Proizvodnja. Ownership from HEP Group consolidated financial statements 2025; supply share from HERA (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Grid connection fees</h3>
+<p>HERA adopted a method for connection fees in 2022 but set the unit charges only on 27 April 2026. Until then developers could not price their connection, and in January 2026 the renewables association OIEH counted about 3.5 GW of renewable and storage projects on hold. The charges, in force since 1 May 2026, are the same nationwide: €193/kW on low voltage, €96.50/kW on medium voltage and €19/kW for technical conditions on high voltage, below what HOPS and HEP ODS had proposed. HROTE's 2024 market-premium tender awarded 404 MW, almost all solar, and no wind project won. A 2026 national report identified 22 grid sites for up to 1,700 MW of batteries.</p>
+
+<h3>4.2 Price caps and HEP's finances</h3>
+<p>Since 2022 the government has capped, in decrees renewed every six months, retail electricity, gas and heat prices for households, public institutions and small businesses. Suppliers claim the gap between their costs and the capped price from the Ministry of Economy, with costs recognised up to €140/MWh since April 2025. Capped prices rose by 13% in late 2024 and by about 6.5% in November 2025. HEP's net profit fell from €254.7 million in 2024 to €122.2 million in 2025, on sales of €3.0 billion. In March 2026 a €450 million support package kept the caps until 30 September 2026.</p>
+
+<h3>4.3 Nuclear plans and coal</h3>
+<p>The Law on the Development of Nuclear Energy for Civil Use, published on 27 May 2026, gives a legal basis to the government's goal of at least 30% nuclear electricity by 2040. It requires a development plan within a year but does not start a project. Slovenia plans a final investment decision in 2029 on a second Krško unit of up to 2,400 MW, and in September 2025 it denied media reports that it had sent Croatia an official offer of a stake. In October 2024 the environment ministry refused to change the Plomin 2 permit over boron in waste water, and HEP went to court.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro, wind and solar produced about 70% of generation in 2025, and net imports, including HEP's share of Krško, covered 27% of demand.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The state-owned HEP group owns most generation, the TSO, the DSO and the suppliers that sold 92% of electricity in 2024.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Retail prices have been capped by decree since 2022, and HEP's net profit halved to €122.2 million in 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Grid connection charges were set in April 2026, more than three and a half years after the 2022 method, with about 3.5 GW of projects on hold.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A 2026 law sets a goal of at least 30% nuclear power by 2040, against about 16% from Krško today.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; HERA, Annual Report 2024: Summary (2025) &nbsp;·&nbsp; HOPS, Electricity data (2026) &nbsp;·&nbsp; HOPS, Croatian power system: basic data 2024 (2025) &nbsp;·&nbsp; HEP Group, Annual Consolidated Financial Statements and Independent Auditors' Report 2025 (2026) &nbsp;·&nbsp; CROPEX, Annual Report 2025 (2026) &nbsp;·&nbsp; Croatia Week, OIEH data on electricity production and consumption in 2025 (2026) &nbsp;·&nbsp; Balkan Green Energy News, Croatia finally sets grid connection fee (2026) &nbsp;·&nbsp; Balkan Green Energy News, HEP eyes hydrogen production at site of its lone coal power plant Plomin (2023) &nbsp;·&nbsp; Clean Energy Wire, Dispatch from Croatia, October '25 (2025) &nbsp;·&nbsp; Clean Energy Wire, Dispatch from Croatia, March '26 (2026) &nbsp;·&nbsp; Kinstellar (Mondaq), Legal update in Croatia: new Law on Nuclear Energy Development, NN 55/2026 (2026) &nbsp;·&nbsp; World Nuclear Association, Nuclear Power in Slovenia (2026) &nbsp;·&nbsp; Energy Community Secretariat, CBAM Quarterly Report 2026/2 (2026) &nbsp;·&nbsp; Pipeline &amp; Gas Journal, Croatia's Krk LNG terminal tests new unit to double regasification capacity (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (Dinaric cascade)', 'Natural gas', 'Wind (Dalmatian + Velebit)', 'Nuclear (Krško 50% share)', 'Solar PV + other'],
-    datasets: [{ data: [45, 20, 14, 10, 11], backgroundColor: ['#1B6CA8','#C85020','#6AB0DE','#7B2D8B','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/HRV.json)
+legend('leg1',['Hydro','Wind','Solar','Gas','Coal','Oil &amp; other fossil','Bioenergy'],['#1E9AF5','#44DAEC','#FFD700','#9A7040','#808890','#7A7068','#52C860']);
+const L1=['Hydro','Wind','Solar','Oil & other fossil','Gas','Coal','Bioenergy'];
+const C1=['#1E9AF5','#44DAEC','#FFD700','#7A7068','#9A7040','#808890','#52C860'];
+const D1=[2190,1380,1320,1260,350,340,160];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Wind','Gas','Solar','Bioenergy','Coal'];
+const C2=['#1E9AF5','#44DAEC','#9A7040','#FFD700','#52C860','#808890'];
+const D2=[5780,3140,2760,1290,1000,730];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Hydro':[6390,6850,5310,7700,5830,5660,7130,5460,8160,6730,5780],
+  'Wind':[800,1010,1200,1340,1470,1720,2060,2140,2590,2680,3140],
+  'Solar':[60,70,80,70,80,100,150,150,410,820,1290],
+  'Bioenergy':[270,430,530,670,880,980,1100,1130,1050,1000,1000],
+  'Other renewables':[0,0,0,0,90,90,90,70,20,0,0],
+  'Gas':[1200,1590,3090,2250,2630,3440,3100,3510,3860,3250,2760],
+  'Coal':[2310,2600,1370,1450,1640,1220,1460,1560,1330,800,730],
+  'Oil & other fossil':[210,50,190,40,30,20,20,80,20,10,0]
+};
+const gcol={'Hydro':'#1E9AF5','Wind':'#44DAEC','Solar':'#FFD700','Bioenergy':'#52C860','Other renewables':'#D4A820','Gas':'#9A7040','Coal':'#808890','Oil & other fossil':'#7A7068'};
+const dem=[18030,18130,18720,18910,18780,17870,19070,18790,19020,19650,20020];
+legend('leg3',['Hydro','Wind','Solar','Bioenergy','Other renewables','Gas','Coal','Oil &amp; other fossil','Demand'],['#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820','#9A7040','#808890','#7A7068','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+const ds3=Object.keys(gen).map(k=>({label:k,data:gen[k],backgroundColor:gcol[k],stack:'gen'}));
+ds3.push({label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:ds3},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: ENTSO-E cross-border physical flows, all borders, 2015-2024, GWh (public/data/trade/HRV.json)
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const exp=[2631,3178,1955,3965,2276,2986,4626,3867,4994,5148];
+const imp=[10233,9480,9294,10057,8409,8024,8972,9152,7229,10206];
+const net=imp.map((v,i)=>v-exp[i]);
+legend('leg4',['Exports','Imports','Net imports'],['#2E75B6','#B0B8C4','#1B3A5C'],[0,0,1]);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Net imports',data:net,type:'line',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',false)}});
 </script>
 </body>
 </html>

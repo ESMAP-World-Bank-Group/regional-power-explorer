@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argentina Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Argentina Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,102 +63,311 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Argentina</div>
-    <div class="doc-sub">~43 GW installed &middot; gas ~55% of generation &middot; CAMMESA single buyer &middot; Yacyret&aacute; and Salto Grande binational &middot; deep subsidy reform under way</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~43 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~55%</div><div class="kpi-lbl">Gas share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">~98.4%</div><div class="kpi-lbl">Electrification rate</div></div>
-    <div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Nuclear reactors</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Argentine electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">46.5 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">153 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">54%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">98.4%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Argentina's power system is built on natural gas. Roughly <strong>55&ndash;60% of generation</strong> comes from thermal plants burning domestic gas, increasingly from the <strong>Vaca Muerta</strong> shale formation in Neuqu&eacute;n, with hydro supplying most of the balance and a small but established nuclear fleet providing firm baseload.</p>
-    <p>The sector's defining feature for two decades has not been technical but fiscal. End-user tariffs were frozen far below cost, and the gap was absorbed by the treasury through <strong>CAMMESA</strong>, the wholesale market administrator that functions as a single buyer. The result was a chronic transfer that at its peak consumed a significant share of the federal deficit, starved distribution networks of investment, and left generators owed large arrears.</p>
-    <p>Since late 2023 the government has pursued the sharpest correction in the sector's history: large tariff increases, a shift from blanket subsidies to targeted social tariffs, and a stated intention to move from the CAMMESA single-buyer model toward direct contracting between generators and large consumers. The transition is incomplete and politically contested, but the direction is a genuine break.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas and combined cycle</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Oil and diesel</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~43 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: CAMMESA Informe Mensual; Secretar&iacute;a de Energ&iacute;a; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Yacyret&aacute;: 3,200 MW</strong>Binational with Paraguay on the Paran&aacute;; Argentina takes almost all of the output, buying Paraguay's unused half under the treaty, which makes it in practice one of Argentina's largest single supply sources</div>
-        <div class="stat-item"><strong>Salto Grande: 1,890 MW</strong>Binational with Uruguay on the Uruguay River; shared equally, and the physical anchor of the Argentina&ndash;Uruguay interconnection</div>
-        <div class="stat-item"><strong>Vaca Muerta</strong>Shale gas output has grown enough to displace LNG imports in most months and reopen winter exports to Chile; the power sector's fuel security now depends on the pipeline build-out from Neuqu&eacute;n more than on any generation project</div>
-        <div class="stat-item"><strong>Nuclear: Atucha I, Atucha II, Embalse</strong>About 1,760 MW combined, operated by Nucleoel&eacute;ctrica Argentina; Embalse completed a life extension, and Atucha I's own extension has been the subject of repeated schedule slippage</div>
-        <div class="stat-item"><strong>RenovAr and MATER</strong>The RenovAr auctions of 2016&ndash;2019 brought the first large wind and solar build; since then growth has come mainly through MATER, the regime that lets large private consumers contract renewables directly, which is now the most active segment of the market</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Argentina has about 46 million people and gets most of its gas from the Vaca Muerta shale formation in Neuquén, which supplied 66% of gas output in the third quarter of 2025. Law 24.065 of 1991 unbundled and privatised the power sector and created CAMMESA to run the wholesale market. After the 2002 crisis tariffs were frozen and the state paid the gap through CAMMESA, and energy subsidies reached US$12.3 billion in 2022. Shale output turned energy trade into a record surplus of US$7.8 billion in 2025. Since December 2023 the government has raised tariffs, narrowed subsidies and sold state stakes in hydro plants and transmission.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Secretar&iacute;a de Energ&iacute;a:</strong> Sets policy and, in practice, sets prices, since seasonal programming resolutions determine what generators are paid and what distributors are charged.</li>
-      <li><strong>CAMMESA:</strong> Administers the wholesale market (MEM), dispatches the system and acts as counterparty to almost all transactions. Its accumulated payables to generators have been a recurring source of sector stress.</li>
-      <li><strong>ENRE:</strong> Regulates transmission and the federal distribution concessions of Edenor and Edesur in greater Buenos Aires; provincial distributors answer to provincial regulators, which fragments tariff policy.</li>
-      <li><strong>Transener:</strong> Operates the 500 kV backbone. Transmission investment lagged generation for years, and congestion between the Comahue region and Buenos Aires is a persistent constraint on both hydro and wind.</li>
-      <li><strong>Interconnections:</strong> Back-to-back converters at Garabi and Paso de los Libres link Argentina to Brazil; Salto Grande and Concepci&oacute;n del Uruguay to Uruguay; Yacyret&aacute; to Paraguay; and several lines to Chile, historically used for gas-linked trade in the north.</li>
-      <li><strong>Rural access gap:</strong> National access is about 98.4%, but rural access is near 80%, one of the widest urban-rural gaps in the Southern Cone and concentrated in the northern provinces and Patagonia.</li>
-    </ul>
-
-    <div class="callout">
-      Argentina is the clearest case in the region of a power sector whose problems are financial rather than physical. The country has abundant gas, world-class wind resources in Patagonia, and enough installed capacity to meet demand. What it has lacked is a price that clears, and the institutional credibility for private capital to commit to fifteen-year contracts. The current adjustment tests whether that can be rebuilt without a social rupture that reverses it again.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Subsidy reform is the sector's single determining variable.</strong> Every other question, generation investment, distribution quality, arrears to generators, follows from whether tariffs converge to cost and stay there. Previous attempts were reversed within an electoral cycle, which is why investors discount the current one until it survives one.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Dismantling the single buyer is harder than announcing it.</strong> Moving from CAMMESA-mediated trade to bilateral contracts requires a creditworthy counterparty structure, functioning collateral, and distributors able to buy at market prices. None of those conditions is fully in place, so the reform is likely to proceed by widening the MATER carve-out rather than by a clean break.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Vaca Muerta makes Argentina a potential regional gas and power exporter.</strong> Reversed pipeline flows already let Argentina export gas to Chile and, intermittently, to Brazil via Bolivia. Sustained shale output would let Argentina supply both molecules and electricity across the Southern Cone, which would change the regional trade balance more than any transmission project.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Patagonian wind is stranded by transmission, not by resource.</strong> Capacity factors in Santa Cruz and Chubut are among the best onshore anywhere, but the 500 kV corridor north is full. Without new lines the resource cannot reach demand, and the MATER queue keeps allocating capacity that cannot be evacuated.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The rural access gap is the quiet equity issue.</strong> With urban access effectively universal and rural access near 80%, the remaining unserved population is dispersed, poor and politically marginal. Closing that gap is a distribution and off-grid problem that no wholesale market reform addresses.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      CAMMESA &mdash; Informe Mensual y Anual &middot; Secretar&iacute;a de Energ&iacute;a &mdash; Balance Energ&eacute;tico Nacional &middot; ENRE &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">46.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">153</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>CAMMESA counted 43,839 MW on the grid at the end of September 2025. It includes only Argentina's firm 1,550 MW of Yacyretá, and Ember counts about 3 GW more thermal plant.</p>
+<ul>
+  <li>Gas (49% of capacity, 54% of generation in 2025): 15,077 MW of combined-cycle plants. Central Puerto, Pampa Energía and YPF Luz were the largest generators by output in 2024.</li>
+  <li>Hydro (20%, 17%): Yacyretá and Salto Grande, both binational, and the Comahue plants, including Piedra del Águila (1,400 MW).</li>
+  <li>Wind (10%, 12%): 4,496 MW at the end of 2025 by CAMMESA's count, with a record output of 3,990 MW in November 2025.</li>
+  <li>Solar (6%, 3%): 2,464 MW at the end of 2025 by CAMMESA's count.</li>
+  <li>Nuclear (4%, 7%): Atucha I, Atucha II and Embalse. Atucha I has been offline since 2024 for a life extension due to end in 2027.</li>
+  <li>Oil and other fossil (10%, 4%): diesel engines and turbines used when gas runs short.</li>
+  <li>Coal (650 MW) and bioenergy (430 MW): 2.8% of generation.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source, 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>CAMMESA reports wholesale demand of 141.2 TWh in 2025, up 0.7%, with households taking 47.6% in the third quarter. Demand peaks in summer heat, with a record of 30,257 MW on 10 February 2025. Renewables under Law 27.191, which excludes hydro above 50 MW, met about 19% of demand in 2025 against a 20% target. Access was 100% in urban areas and 79.8% in rural areas in 2024.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> In the third quarter of 2025 distributors paid an average seasonal price of AR$60,707/MWh against a wholesale cost of AR$113,347/MWh, and the Treasury paid the difference through CAMMESA. From January 2026 only registered low-income households are subsidised (Decree 943/2025).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Transener runs more than 12,600 km of 500 kV lines spanning about 3,700 km from Jujuy to Santa Cruz, and regional companies run the 132–220 kV networks. Argentina's grid runs at 50 Hz and Brazil's at 60 Hz, so the links to Brazil use converter stations.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and capacity</th><th>Status and use</th></tr>
+  <tr><td><strong>Rincón Santa María–Garabí (Brazil)</strong></td><td>500 kV, 2,200 MW converter</td><td>In service. Main import route</td></tr>
+  <tr><td><strong>Paso de los Libres–Uruguaiana (Brazil)</strong></td><td>132/230 kV, 50 MW converter</td><td>In service</td></tr>
+  <tr><td><strong>Colonia Elía–San Javier (Uruguay)</strong></td><td>500 kV, 2,000 MW</td><td>In service</td></tr>
+  <tr><td><strong>Salto Grande (Uruguay)</strong></td><td>500 kV, 1,890 MW binational plant</td><td>In service. Output shared equally</td></tr>
+  <tr><td><strong>Concepción del Uruguay–Paysandú (Uruguay)</strong></td><td>132/150 kV, 100 MW</td><td>In service</td></tr>
+  <tr><td><strong>Yacyretá (Paraguay)</strong></td><td>500 kV, 3,100 MW binational plant</td><td>In service. Aña Cuá extension (270 MW) due 2028</td></tr>
+  <tr><td><strong>Clorinda–Guarambaré, El Dorado–Carlos A. López (Paraguay)</strong></td><td>220/132 kV, 80 MW and 34 MW</td><td>In service, little used since 2011</td></tr>
+  <tr><td><strong>Cobos–Andes (Chile)</strong></td><td>345 kV, 643 MW, 408 km</td><td>Trade resumed 2022. Radial link to a Chilean solar park</td></tr>
+  <tr><td><strong>Tartagal–Yaguacua (Bolivia)</strong></td><td>132 kV, 120 MW</td><td>In service. Bolivian sales since 2022</td></tr>
+  <tr><td><strong>Río Diamante–Ancoa (Chile)</strong></td><td>500 kV</td><td>Under study</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Monthly electricity imports by origin and exports, 2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Monthly imports by origin and exports (negative), 2025. Imports totalled 4.3 TWh, 3.1 TWh of them from Brazil; exports 0.5 TWh, mostly to Uruguay. Flows include power in transit from Brazil to Uruguay; monthly values read from a CNEA chart. Source: CNEA, Síntesis del Mercado Eléctrico Mayorista, December 2025 (2026), from CAMMESA data.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Brazil <span class="trade-badge">Main supplier</span></div>
+      <p class="trade-body">The Garabí converter can carry 2,200 MW, but the corridor from Yacyretá to Buenos Aires limits average imports to about 1,500 MW. Argentina sold to Brazil during Brazil's 2020–2021 drought and imported steadily from May 2022 to October 2023, when Argentine rivers were low and fuel costly. About 1,500 MW came from Brazil at the February 2025 peak.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Uruguay and Paraguay <span class="trade-badge trade-badge-grey">Binational hydro</span></div>
+      <p class="trade-body">Salto Grande's output is shared equally, and Argentina buys Uruguay's surplus at 50% of its own marginal cost. Each country is entitled to half of Yacyretá's output, and Paraguay ceded 56% of its share to Argentina from January to August 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Chile and Bolivia <span class="trade-badge trade-badge-grey">Small links</span></div>
+      <p class="trade-body">Trade on the Cobos–Andes line resumed in September 2022 under a CAMMESA and AES Andes agreement, with limits of 200 MW to Chile and 80 MW back. The line now serves a Chilean solar park cut off from Chile's grid. Bolivia has sold small volumes since 2022.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The Secretaría de Energía, in the Ministry of Economy, sets policy and the seasonal prices paid by distributors. CAMMESA, owned 20% by the state and 80% by sector associations, dispatches the system and settles the wholesale market (MEM). Under Resolution 400/2025, from November 2025 hydro, nuclear, imports and plants with CAMMESA contracts supply regulated demand through an assigned market, large users buy spot or by contract, and CAMMESA no longer centralises fuel purchases. In December 2025 the assigned market carried 49.6% of supply, the spot market 39.7% and contracts 10.6%. A merged gas and electricity regulator (ENRGE, Decree 452/2025) began work in May 2026, and provinces regulate their own distributors.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Secretaría de Energía</strong></td><td>Policy, seasonal prices, tenders</td><td>Government (Ministry of Economy)</td></tr>
+  <tr><td><strong>ENRGE</strong></td><td>Federal regulator: transmission, Edenor and Edesur. Replaces ENRE and ENARGAS</td><td>State body (Decree 452/2025)</td></tr>
+  <tr><td><strong>Provincial regulators</strong></td><td>Tariffs of provincial distributors</td><td>Provinces</td></tr>
+  <tr><td><strong>CAMMESA</strong></td><td>Dispatch, wholesale market, assigned market contracts</td><td>State 20%, sector associations 80%</td></tr>
+  <tr><td><strong>Transener</strong></td><td>500 kV transmission</td><td>Controlled by Citelec: Genneia and Edison (since 2026), Pampa Energía</td></tr>
+  <tr><td><strong>Private generators</strong></td><td>Thermal plants, hydro concessions, wind and solar</td><td>Central Puerto, Pampa Energía, YPF Luz, Genneia, MSU and others</td></tr>
+  <tr><td><strong>Nucleoeléctrica Argentina</strong></td><td>Atucha I, Atucha II, Embalse</td><td>State. 44% offered for sale since November 2025</td></tr>
+  <tr><td><strong>EBY, CTM Salto Grande</strong></td><td>Yacyretá and Salto Grande plants</td><td>Binational with Paraguay and Uruguay</td></tr>
+  <tr><td><strong>Edenor, Edesur</strong></td><td>Distribution in Greater Buenos Aires</td><td>Private concessionaires</td></tr>
+  <tr><td><strong>Provincial distributors</strong></td><td>Distribution in the provinces</td><td>Provincial companies, cooperatives, private firms</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Argentine electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, money and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Secretaría de Energía</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Policy · seasonal prices</text>
+<rect x="215" y="18" width="130" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">Treasury</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Subsidies</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENRGE</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">Federal regulator</text>
+<rect x="600" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="685" y="34" text-anchor="middle" dominant-baseline="central">Provincial regulators</text>
+<text class="ns" x="685" y="54" text-anchor="middle" dominant-baseline="central">Provincial tariffs</text>
+
+<!-- mandate, money and regulation arrows -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders, concessions</text>
+<line x1="280" y1="70" x2="280" y2="118" class="arr"/>
+<text class="lbl" x="287" y="100">pays gap</text>
+<line x1="430" y1="70" x2="430" y2="118" class="arrd"/>
+<text class="lbl" x="423" y="100" text-anchor="end">regulates</text>
+<path d="M505 70 L505 96 L580 96 L580 118" class="arrd"/>
+<line x1="660" y1="70" x2="660" y2="118" class="arrd"/>
+<text class="lbl" x="667" y="100">regulate</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Gas, hydro, wind,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">nuclear, solar</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">CAMMESA</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · MEM</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">assigned, spot, term</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Transener</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">500 kV grid</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">+ regional firms</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Edenor, Edesur,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">provincial, co-ops</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Households, firms</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">large users (contracts)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L322 226 M72 226 L72 238 M194 226 L194 238 M322 226 L322 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Private firms</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">Central Puerto,</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">Pampa, YPF Luz</text>
+<rect x="134" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="194" y="258" text-anchor="middle" dominant-baseline="central">Nucleoeléctrica</text>
+<text class="ns" x="194" y="274" text-anchor="middle" dominant-baseline="central">3 reactors, 1.75 GW</text>
+<text class="ns" x="194" y="290" text-anchor="middle" dominant-baseline="central">State, 44% for sale</text>
+<rect x="262" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="322" y="258" text-anchor="middle" dominant-baseline="central">Binational hydro</text>
+<text class="ns" x="322" y="274" text-anchor="middle" dominant-baseline="central">Yacyretá (EBY)</text>
+<text class="ns" x="322" y="290" text-anchor="middle" dominant-baseline="central">Salto Grande (CTM)</text>
+
+<!-- ROW 3: grid owners and imports -->
+<rect x="400" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="258" text-anchor="middle" dominant-baseline="central">Citelec</text>
+<text class="ns" x="475" y="274" text-anchor="middle" dominant-baseline="central">Genneia and Edison</text>
+<text class="ns" x="475" y="290" text-anchor="middle" dominant-baseline="central">with Pampa Energía</text>
+<line x1="475" y1="240" x2="475" y2="192" class="arrd"/>
+<text class="lbl" x="468" y="222" text-anchor="end">controls</text>
+<rect x="575" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="258" text-anchor="middle" dominant-baseline="central">Imports</text>
+<text class="ns" x="650" y="274" text-anchor="middle" dominant-baseline="central">Brazil, Uruguay,</text>
+<text class="ns" x="650" y="290" text-anchor="middle" dominant-baseline="central">Bolivia: 4.3 TWh</text>
+<path d="M600 240 L600 215 L505 215 L505 192" class="arr"/>
+<text class="lbl" x="552" y="209" text-anchor="middle">imports</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / other</text>
+<rect x="150" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="164" y="349">Regulator</text>
+<rect x="235" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="249" y="349">Grid / market</text>
+<rect x="340" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="354" y="349">Generation</text>
+<rect x="430" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="444" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Argentine electricity sector. Imports for 2025 from CNEA, based on CAMMESA data. ENRE and ENARGAS keep operating until ENRGE approves its structure.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Subsidies and tariffs</h3>
+<p>Energy subsidies fell to US$6.3 billion in 2024, according to the consultancy Economía &amp; Energía, but in January–April 2026 they doubled from a year earlier to US$1.24 billion, 74% of it paid to CAMMESA. A US$500 million World Bank loan (November 2024) improved the subsidy registry (RASE), which reclassified 1.2 million households, and US$300 million more (December 2025) targets gas subsidies. From January 2026 Decree 943/2025 replaced the RASE's three income levels with one scheme for households earning less than three basic consumption baskets.</p>
+
+<h3>4.2 Privatisations and nuclear</h3>
+<p>Under the 2024 Ley Bases the state is selling most of its holdings in the sector. In December 2025 it awarded 30-year concessions for four Comahue hydro plants after bids of about US$685 million: Central Puerto kept Piedra del Águila, a group led by Edison Inversiones took Alicurá and Cerros Colorados, and BML Inversora (MSU Energy) took El Chocón. In May 2026 Genneia and Edison bought the state's stake in Citelec, which controls Transener, for US$356 million. The sale of 44% of Nucleoeléctrica began in November 2025, the state keeping 51%, and a tender for the Manuel Belgrano and José de San Martín thermal plants was reported to open in December 2026. ENRGE has had no president since June 2026.</p>
+
+<h3>4.3 Transmission and storage</h3>
+<p>Wind and solar output was curtailed by 64 GWh in October 2025. The national transmission plan lists 16 private projects with 5,610 km of 500 kV lines and over US$6.6 billion of investment. Bids for the first, AMBA I (about 270 km of lines and a substation at Plomer, about US$800 million), are due in December 2026, backed by a US$200 million IDB guarantee approved in October 2026. In March 2026 IFC arranged US$110 million for PCR's 185.6 MW Olavarría wind farm, the first renewable project with privately financed transmission on the national grid. Battery tenders awarded 713 MW in Greater Buenos Aires (2025) and 700.5 MW elsewhere (2026).</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 54% of electricity in 2025, and Vaca Muerta shale gave Argentina a record energy trade surplus of US$7.8 billion that year.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Argentina imported 4.3 TWh in 2025, mostly from Brazil in winter, and exported 0.5 TWh, mostly to Uruguay.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Since November 2025 regulated demand is served through an assigned market and large users buy spot or by contract, and since January 2026 only registered low-income households are subsidised.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The state awarded four Comahue hydro concessions in 2025, sold its Transener stake in 2026 and is selling 44% of Nucleoeléctrica.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>AMBA I, the first of 16 private transmission projects in the national plan, is due to be awarded in early 2027.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Secretaría de Energía, Informe Trimestral de Coyuntura Energética: Tercer trimestre de 2025 (2025) &nbsp;·&nbsp; CNEA, Síntesis del Mercado Eléctrico Mayorista de la República Argentina, Diciembre 2025 (2026) &nbsp;·&nbsp; OLADE, Electricity Integration in South America: Technical Note (2024) &nbsp;·&nbsp; Boletín Oficial, Decreto 452/2025 (2025) &nbsp;·&nbsp; Boletín Oficial, Resolución SE 400/2025: Reglas para la Normalización del MEM (2025) &nbsp;·&nbsp; Boletín Oficial, Decreto 943/2025: Subsidios Energéticos Focalizados (2025) &nbsp;·&nbsp; Ministerio de Economía, Avanzan con éxito las privatizaciones del gobierno (2026) &nbsp;·&nbsp; World Bank, Supporting the Transition to a Sustainable Electricity Sector, press releases (2024, 2025) &nbsp;·&nbsp; IFC, IFC supports landmark wind power and transmission project (2026) &nbsp;·&nbsp; Energía Estratégica, El BID aprobó una garantía de USD 200 millones para la ampliación del sistema de transmisión (2026) &nbsp;·&nbsp; Energía Estratégica, Argentina attracts USD 685 million in bids to privatize major hydropower assets (2025) &nbsp;·&nbsp; Diario de Cuyo, El Gobierno adjudicó cuatro represas hidroeléctricas (2025) &nbsp;·&nbsp; Marval O'Farrell Mairal, Proyecto de transmisión eléctrica AMBA I: licitación (2026) &nbsp;·&nbsp; EconoJournal, Las energías renovables sumaron más de 1.000 MW en 2025 (2026) &nbsp;·&nbsp; elEconomista, Fundelec: demanda eléctrica de diciembre y cierre de 2025 (2026) &nbsp;·&nbsp; elEconomista, Subsidios energéticos se duplican (2026) &nbsp;·&nbsp; elEconomista, Economía &amp; Energía: subsidios energéticos 2024 (2025) &nbsp;·&nbsp; LM Neuquén, Balanza energética récord: el 2025 cerró con un superávit de US$7.800 millones (2026) &nbsp;·&nbsp; Buenos Aires Times, Milei moves forward with privatisation of Nucleoeléctrica Argentina (2025) &nbsp;·&nbsp; La Nación, El Gobierno completó el directorio del ente que reemplazará al Enargas y al ENRE (2026) &nbsp;·&nbsp; Energy-Storage.news, Argentina awards 667MW in first energy storage tender (2025) &nbsp;·&nbsp; ESS News, Argentina awards 700.5 MW of battery storage across critical grid nodes (2026) &nbsp;·&nbsp; ABC Color, Aumenta la cesión de energía paraguaya en Itaipú y Yacyretá (2025) &nbsp;·&nbsp; Última Hora, Proyecto Aña Cuá alcanza el 76% de ejecución (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas and combined cycle', 'Hydropower', 'Wind', 'Solar PV', 'Nuclear', 'Oil and diesel', 'Biomass'],
-    datasets: [{ data: [24000, 11000, 3600, 1800, 1760, 1500, 300], backgroundColor: ['#9A7040', '#1E9AF5', '#44DAEC', '#FFD700', '#C8A8F0', '#7A7068', '#52C860'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/ARG.json)
+const L1=['Gas','Hydro','Wind','Solar','Nuclear','Oil & other fossil','Coal','Bioenergy'];
+const C1=['#9A7040','#1E9AF5','#44DAEC','#FFD700','#C8A8F0','#7A7068','#808890','#52C860'];
+legend('leg1',['Gas','Hydro','Wind','Solar','Nuclear','Oil &amp; other fossil','Coal','Bioenergy'],C1);
+const D1=[22940,9190,4500,2590,1750,4450,650,430];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[82150,26250,18620,5140,10760,5920,1340,2950];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Gas':[79110,84280,91210,95350,91310,88720,89930,76600,76320,81950,82150],
+  'Hydro':[32340,29750,31590,32280,27500,23670,19650,22770,31490,29670,26250],
+  'Wind':[590,550,610,1410,5000,9410,12940,14160,14480,16170,18620],
+  'Solar':[10,10,20,110,800,1340,2200,2940,3280,3970,5140],
+  'Nuclear':[7040,8280,6090,6870,8440,10010,10170,7470,8960,10450,10760],
+  'Oil & other fossil':[22450,21200,12620,7310,3830,7650,13630,16930,9800,6360,5920],
+  'Coal':[2390,1930,2010,2030,1170,1640,2380,2340,1830,1310,1340],
+  'Bioenergy':[1490,1180,1460,1420,1480,2200,2250,2400,2400,2630,2950]
+};
+legend('leg3',['Gas','Hydro','Wind','Solar','Nuclear','Oil &amp; other fossil','Coal','Bioenergy'],C1);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:L1.map((f,i)=>({label:f,data:gen[f],backgroundColor:C1[i],stack:'gen'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: CNEA (CAMMESA data), monthly imports by origin and exports, 2025, GWh
+const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const impBra=[263.1,481.0,111.9,0,11.4,596.0,1133.4,336.3,35.6,114.3,0,25.5];
+const impUry=[0,4.9,3.1,0,27.9,138.0,161.7,245.1,301.6,0,7.3,8.6];
+const impBol=[41.8,45.9,21.7,0,0,15.2,21.3,0,14.7,0,0,8.6];
+const impOth=[11.8,10.4,10.2,9.9,10.5,11.1,11.1,9.2,11.9,10.5,10.4,10.3];
+const exp=[-51.4,-39.4,-116.5,-150.7,-29.7,-5.8,0,0,-3.4,-21.4,-8.9,-81.0];
+const C4=['#2E75B6','#0F7B72','#B7770D','#B0B8C4','#C0392B'];
+legend('leg4',['Imports: Brazil','Imports: Uruguay','Imports: Bolivia','Imports: Paraguay and Chile','Exports'],C4);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:mo,datasets:[
+  {label:'Imports: Brazil',data:impBra,backgroundColor:C4[0],stack:'t'},
+  {label:'Imports: Uruguay',data:impUry,backgroundColor:C4[1],stack:'t'},
+  {label:'Imports: Bolivia',data:impBol,backgroundColor:C4[2],stack:'t'},
+  {label:'Imports: Paraguay and Chile',data:impOth,backgroundColor:C4[3],stack:'t'},
+  {label:'Exports',data:exp,backgroundColor:C4[4],stack:'t'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
 </script>
 </body>
 </html>

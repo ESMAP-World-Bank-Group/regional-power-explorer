@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Costa Rica Electricity Sector — Briefing Note</title>
+<title>Costa Rica Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,118 +64,292 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Costa Rica</div>
-    <div class="doc-sub">SIEPAC member · ICE state utility · 98.6% renewable (2025) · Reventazón 305 MW · Drought vulnerability · 2,462 MW PEG 2026–40 · Net exporter</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Costa Rican electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">3,626 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">98.6%</div><div class="kpi-lbl">Renewable generation (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">305 MW</div><div class="kpi-lbl">Reventazón HPP (2016)</div></div>
-    <div class="kpi"><div class="kpi-val">2,353 MW</div><div class="kpi-lbl">Hydropower capacity</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3,659 MW</div><div class="kpi-lbl">Installed capacity, ICE (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">98.6%</div><div class="kpi-lbl">Renewable share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">1,331 GWh</div><div class="kpi-lbl">Thermal generation, ICE (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">99.8%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Costa Rica operates one of the cleanest power systems in the world, with <strong>98.6% of electricity generated from renewable sources in 2025</strong> — recovering from an El Niño-driven dip to 86.8% in 2024. Total installed capacity reached <strong>3,626 MW</strong>, of which hydropower accounts for 2,353 MW (65%), followed by geothermal, wind, solar, and biomass (combined 751 MW), with 486 MW of thermal capacity held as a reliability reserve. The country has operated on near-100% renewable electricity for most of the past decade, positioning ICE and Costa Rica as the regional benchmark for clean power systems.</p>
+<h2>1. Energy context</h2>
+<p>Costa Rica has about 5 million people and no oil, gas or coal production. Oil products, mostly for transport, supplied 69.4% of the energy consumed in 2023, while electricity comes almost entirely from hydro, geothermal and wind. The state-owned Instituto Costarricense de Electricidad (ICE), founded in 1949, built most of the power system; private generators have sold to ICE since 1990 within legal caps. Renewables produced more than 90% of electricity every year from 2015 to 2023, 89.4% in the 2024 El Niño drought and 98.6% in 2025. Demand rose 9.5% from 2022 to 2025 and capacity 6.3%, so ICE is renting diesel units and building a 200 MW thermal plant, while a bill to open the market failed in October 2026.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#E07020"></span>Geothermal</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-          <span><span class="lsq" style="background:#C85020"></span>Thermal (backup)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#5CB85C"></span>Biomass</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">3,626 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: ICE PEG 2024–40; Tico Times; Low Carbon Power 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Reventazón HPP: 305.5 MW (2016)</strong>Reventazón River, Limón province; largest hydropower plant in Central America; run-of-river with daily pondage; ICE-owned</div>
-        <div class="stat-item"><strong>Arenal Complex: ~460 MW</strong>Arenal reservoir + Corobicí + Sandillal cascade; key seasonal storage; oldest large hydro system in CR</div>
-        <div class="stat-item"><strong>Miravalles geothermal: ~163 MW</strong>Cinco unidades; Guanacaste province; flagship geothermal; plus Las Pailas ~85 MW = ~248 MW total geothermal</div>
-        <div class="stat-item"><strong>Wind: ~280 MW</strong>Multiple farms in Guanacaste wind corridor; strong Pacific-coast trades; expanding</div>
-        <div class="stat-item"><strong>Thermal reserve: 486 MW</strong>Diesel/bunker plants; rarely dispatched (used only in drought emergency); 2024 El Niño required activation — first significant thermal use in years</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2023)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.6</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>ICE — A Unique State Utility Model</h2>
-    <p>The <strong>Instituto Costarricense de Electricidad (ICE)</strong> is the dominant actor in Costa Rica's electricity sector, with an unusual degree of vertical integration for a developed market:</p>
-    <ul>
-      <li><strong>Generation:</strong> ICE is the largest generator, with the Reventazón, Arenal, Cachí, Angostura, and dozens of other hydro plants, plus the Miravalles and Las Pailas geothermal complexes, wind farms, and a growing solar portfolio.</li>
-      <li><strong>Transmission:</strong> ICE holds a legal monopoly on the national transmission system (SNT — Sistema Nacional de Transmisión); no private access to transmission ownership.</li>
-      <li><strong>Distribution:</strong> ICE distributes in much of the country; some regions are served by distribution cooperatives (COOPELESCA, COOPEGUANACASTE, etc.) and the CNFL (ICE subsidiary for the San José metro area).</li>
-      <li><strong>ICE as regional exporter:</strong> In wet years, ICE exports significant surpluses to Panama and Nicaragua through SIEPAC, making Costa Rica the primary regional balancing actor.</li>
-    </ul>
-
-    <div class="callout">
-      Costa Rica's near-100% renewable electricity is frequently cited as proof that clean power systems are achievable. The nuance: Costa Rica's hydrology gives it a natural advantage unavailable to most countries — abundant rainfall, favourable topography, and numerous rivers have enabled 65% of installed capacity to be hydro. The real test — now underway through the PEG 2024–40 plan — is whether Costa Rica can maintain near-100% renewables as demand grows and the best hydro sites are exhausted, requiring massive solar and wind additions backed by storage.
-    </div>
-
-    <h2>Drought Risk &amp; PEG 2024–40</h2>
-    <p>The <strong>2024 El Niño drought</strong> reduced ICE's hydro basin flows by up to 50%, dropping renewable generation share from over 99% (2023) to 86.8% (2024), requiring thermal backup activation. Costa Rica's hydro-centric system has an intrinsic vulnerability to rainfall variability:</p>
-    <ul>
-      <li>ICE's <strong>Plan de Expansión de la Generación 2024–40 (PEG)</strong> addresses this by planning 2,462 MW of new capacity 2026–40: 1,221 MW solar, 632 MW wind, 173 MW hydro, 141 MW geothermal, 120 MW battery storage, 95 MW thermal, 80 MW biomass.</li>
-      <li>The solar + battery strategy explicitly targets drought resilience — solar provides daytime energy independence from hydro, while batteries extend renewable dispatch into evening hours.</li>
-      <li>Costa Rica closed 2025 with 98.6% renewable generation — a recovery enabled partly by returning La Niña rains and the rented thermal backup contracted in advance.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Costa Rica's near-100% renewable electricity record is genuine but hydro-dependent in ways that create systemic risk.</strong> The 2024 drought was a preview of a future with more frequent El Niño events and declining glacial snowpack. Diversifying toward solar, wind, geothermal, and storage — as PEG 2024–40 prescribes — is the right response, but it requires sustained political commitment and ICE capital mobilisation over 15 years.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The PEG 2024–40 solar push (1,221 MW) will transform Costa Rica's generation profile in ways ICE must manage carefully.</strong> Adding 1.2 GW of solar to a system with 3.6 GW total capacity — against a backdrop of 2.35 GW of hydro — will create midday surpluses, duck-curve dispatch challenges, and grid management complexity. ICE's transmission monopoly gives it the authority to manage this; whether it has the commercial flexibility and digitalisation to do so efficiently is the key operational question.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Costa Rica is Central America's indispensable balancing provider in wet years.</strong> When ICE's reservoirs are full, Costa Rica exports significant surpluses to Panama and Nicaragua — acting as the regional system's hydro battery. As Central America builds more variable wind and solar, this balancing role becomes even more valuable. Pricing it appropriately through the MER is a policy priority that benefits all SIEPAC members.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>ICE's transmission monopoly is both a strength (unified planning) and a weakness (investment bottleneck).</strong> With 100% control of transmission, ICE can optimise grid planning holistically — a genuine advantage. But it also means that grid expansion is subject to ICE's balance sheet constraints and bureaucratic speed. As private solar and wind proliferate, the tension between ICE's monopoly transmission ownership and third-party generators' access needs will intensify.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Panama–Costa Rica SIEPAC corridor is the most commercially active bilateral trade link in the region.</strong> Power flows between these two countries — Costa Rica exporting hydro surplus northward, Panama exporting gas capacity southward in drought — illustrate SIEPAC's value at its best. Reinforcing this interconnection (ETESA/ICE bilateral upgrade) would increase trade volumes and deepen regional energy security for both countries.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ICE — Plan de Expansión de la Generación 2024–2040 ·
-      Tico Times — Costa Rica closed 2025 with 98.6% renewable electricity (March 2026) ·
-      Tico Times — Costa Rica faces historic drop in renewable production (April 2024) ·
-      Climatescope 2025 — Costa Rica ·
-      Low Carbon Power Data — Costa Rica Generation Mix 2025 ·
-      IEA — Costa Rica Countries &amp; Regions ·
-      Hydropower.org — Reventazón case study ·
-      IRENA — Renewable Energy Laws Costa Rica 2026 ·
-      IDB — SIEPAC and MER regional integration
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">12.8</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity (2023, Ember's latest year) and generation by source (2025). Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>CENCE, ICE's system operator, reports 3,659 MW at end-2025 and 13.4 TWh of production in 2025, close to Ember. For 2024 Ember records 10 GWh of oil-fired output against CENCE's 1,331 GWh, so the explorer's 2024 generation is about 12% below the national figure. Shares below are CENCE's for 2025.</p>
+<ul>
+  <li>Hydro (2,342 MW, 75.6% of production): Reventazón (305.5 MW, 2016) produced a record 1,139 GWh in 2025. Arenal, at the head of the Arenal–Dengo–Sandillal cascade, is the main seasonal reservoir.</li>
+  <li>Geothermal (263 MW, 10.7%): ICE's Miravalles and Las Pailas fields in Guanacaste.</li>
+  <li>Wind (437 MW, 11.6%): farms in Guanacaste.</li>
+  <li>Thermal (531 MW, 1.4%): fuel-oil and diesel units, mainly at Moín and Garabito; 10.6% of output in 2024.</li>
+  <li>Bagasse (71 MW) and grid solar (15.5 MW); two solar plants added 38 MW by August 2026.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Ember's 2024 figures leave out most thermal output. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>CENCE puts 2025 demand at 12,995 GWh, against Ember's 12.5 TWh, and peak demand reached a record 2,041 MW in June 2026. ICE estimated in 2022 that air conditioning accounted for more than 400 MW of the summer peak; it expects 13,745 GWh in 2027. Access was 99.9% in urban and 99.4% in rural areas in 2024.</p>
+<div class="callout"><strong>Tariffs:</strong> ARESEP sets them on cost of service for each distributor. It cut 2026 tariffs by 4.9% to 16.4%, citing less thermal output and more exports, and in December 2026 proposed 2027 rises of about 8% for ICE and 5.6% for CNFL customers.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ICE owns the transmission grid, and CENCE dispatches all plants and schedules trade with the Regional Electricity Market (MER). The 230 kV SIEPAC line, about 1,800 km from Guatemala to Panama and completed in 2014, crosses the country; ICE and its subsidiary CNFL are shareholders of its owner, the Empresa Propietaria de la Red (EPR).</p>
+<table>
+  <tr><th>Link</th><th>Lines</th><th>Transfer limits and status</th></tr>
+  <tr><td><strong>Nicaragua</strong></td><td>SIEPAC 230 kV La Virgen–Cañas, and Amayo–Liberia</td><td>300 MW each way on the Costa Rican side; Nicaragua takes 200–290 MW (EOR, November 2025)</td></tr>
+  <tr><td><strong>Panama</strong></td><td>Two lines from Río Claro, one of them SIEPAC; Cahuita–Changuinola on the Caribbean side</td><td>200 MW from Panama; 10 MW into Panama, limited by a line inside Panama (EOR, November 2025)</td></tr>
+  <tr><td><strong>Second SIEPAC circuit</strong></td><td>La Virgen–Fortuna (Nicaragua–Costa Rica)</td><td>Works tendered by EPR in August 2026, bids due 30 September 2026, partly financed by BCIE</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Regional Electricity Market (MER) <span class="trade-badge">Two-way</span></div>
+      <p class="trade-body">Costa Rica trades through the MER under regional contracts and on the short-term opportunity market. It was a net importer in 2023 and 2024 (462 GWh and 361 GWh of imports) and a net exporter in 2025 (about 530 GWh out, 175 GWh in). In May 2024 it imported from Guatemala and El Salvador.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Panama <span class="trade-badge trade-badge-grey">Sales halted</span></div>
+      <p class="trade-body">On 21 May 2026 President José Raúl Mulino halted Panamanian electricity sales to Costa Rica, in a dispute over Panama's sanitary restrictions on Costa Rican farm products, on which a WTO panel ruled for Costa Rica in December 2024 (DS599). ICE said it had no firm contracts with Panama and no plan to import from it in 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>ICE is vertically integrated: it owns most generation, all transmission and the largest distribution network, runs dispatch through CENCE and buys the output of private plants. Law 7200 of 1990 lets private plants of up to 20 MW sell to ICE within 15% of national capacity, and a chapter added in 1995 allows a further 15% for build-operate-transfer plants of up to 50 MW; in June 2026 these held 259 MW and 267 MW. In 2024 ICE produced 69.1% of electricity, private generators 17.8% and cooperatives 6.3%. Eight utilities hold exclusive distribution areas: ICE (46% of 2024 consumption), CNFL (31%), the municipal JASEC and ESPH, and four cooperatives. ARESEP regulates tariffs and the Ministry of Environment and Energy (MINAE) sets policy.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MINAE</strong></td><td>Energy policy and planning</td><td>Government</td></tr>
+  <tr><td><strong>ARESEP</strong></td><td>Tariffs and service quality for all distributors and ICE</td><td>Autonomous regulator (Law 7593, 1996)</td></tr>
+  <tr><td><strong>Legislative Assembly</strong></td><td>Sets the private generation caps; rejected bill 23.414 in 2026</td><td>57 deputies</td></tr>
+  <tr><td><strong>ICE</strong></td><td>69.1% of generation (2024), transmission, dispatch (CENCE), distribution, buyer of private output</td><td>State-owned autonomous institution (1949)</td></tr>
+  <tr><td><strong>CNFL</strong></td><td>Distribution in the San José area (31% of consumption), some generation</td><td>ICE subsidiary</td></tr>
+  <tr><td><strong>JASEC, ESPH</strong></td><td>Distribution and generation in Cartago and Heredia</td><td>Municipal</td></tr>
+  <tr><td><strong>Coopelesca, Coopeguanacaste, Coopesantos, Coopealfaroruiz</strong></td><td>Rural distribution and generation (6.3% of 2024 output)</td><td>Cooperatives</td></tr>
+  <tr><td><strong>Private generators (ACOPE)</strong></td><td>526 MW under Law 7200 (June 2026)</td><td>Private</td></tr>
+  <tr><td><strong>EPR, EOR, CRIE</strong></td><td>SIEPAC line owner, regional operator and regional regulator</td><td>Regional; ICE and CNFL hold EPR shares</td></tr>
+  <tr><td><strong>BCIE, JICA</strong></td><td>Loans for Moín IV (US$400 million) and Borinquen I (¥25.991 billion)</td><td>Development banks</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Costa Rican electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: law, policy and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Legislative Assembly</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Laws · private caps</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">MINAE</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Policy · planning</text>
+<rect x="390" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="470" y="34" text-anchor="middle" dominant-baseline="central">ARESEP</text>
+<text class="ns" x="470" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · quality</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">caps private MW</text>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="297" y="100">policy</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">tariffs</text>
+<path d="M530 70 L530 96 L620 96 L620 118" class="arrd"/>
+<text class="lbl" x="627" y="110">tariffs, quality</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">ICE, private IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">coops, municipal</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">ICE as buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Buys IPP output,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">sells to distributors</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">ICE transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">CENCE dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">8 utilities,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">exclusive areas</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">2.0 million meters</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">end-2024</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M70 226 L178 226 M70 226 L70 238 M178 226 L178 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">ICE plants</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">69% of output</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">2024</text>
+<rect x="128" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="178" y="274" text-anchor="middle" dominant-baseline="central">526 MW</text>
+<text class="ns" x="178" y="290" text-anchor="middle" dominant-baseline="central">Law 7200</text>
+
+<!-- ROW 3: regional market -->
+<rect x="370" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="455" y="258" text-anchor="middle" dominant-baseline="central">Regional market</text>
+<text class="ns" x="455" y="274" text-anchor="middle" dominant-baseline="central">SIEPAC · EOR · CRIE</text>
+<text class="ns" x="455" y="290" text-anchor="middle" dominant-baseline="central">Exports 0.53 TWh (2025)</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="220">trade</text>
+
+<!-- ROW 3: distributors -->
+<path d="M620 190 L620 226 M615 226 L760 226 M615 226 L615 238 M760 226 L760 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="560" y="240" width="110" height="72" rx="6" fill="#C0392B"/>
+<text class="nt" x="615" y="258" text-anchor="middle" dominant-baseline="central">ICE, CNFL</text>
+<text class="ns" x="615" y="274" text-anchor="middle" dominant-baseline="central">77% of sales</text>
+<text class="ns" x="615" y="290" text-anchor="middle" dominant-baseline="central">2024</text>
+<rect x="690" y="240" width="140" height="72" rx="6" fill="#C0392B"/>
+<text class="nt" x="760" y="258" text-anchor="middle" dominant-baseline="central">Local utilities</text>
+<text class="ns" x="760" y="274" text-anchor="middle" dominant-baseline="central">JASEC, ESPH,</text>
+<text class="ns" x="760" y="290" text-anchor="middle" dominant-baseline="central">4 cooperatives</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / assembly</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="245" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="259" y="349">Grid / market</text>
+<rect x="350" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="364" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Costa Rican electricity sector. Shares of output and sales for 2024; private capacity from ICE, June 2026.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The 2024 drought and thermal backup</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Thermal generation, imports and exports, 2023–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Thermal generation, imports and exports, 2023–2025. Exports are production less the energy used in Costa Rica. Source: ICE CENCE, Informes de atención de demanda y producción de electricidad con fuentes renovables (2024–2026).</p>
+<p>Low rainfall in 2024 cut hydro output. ICE declared a rationing alert on 6 May 2024 and lifted it on 17 May without cuts, after rains returned, the Miravalles III geothermal unit restarted and imports arrived. Thermal plants produced 1,331 GWh that year, 10.4% of demand, at a cost of about ¢96 billion (US$187 million). After a tender failed in November 2025, ICE began an urgent direct purchase in May 2026 of 273 MW of rented diesel units for 30 months, estimated at US$416 million, citing a risk of shortfalls in 2027–2029. In August 2026 it signed a US$485 million facility with BCIE, US$400 million of it for Moín IV, a 200 MW thermal plant due in 2030.</p>
+
+<h3>4.2 New renewable capacity</h3>
+<p>ICE's 2024–2040 generation expansion plan (January 2025) called for more than 500 MW of new capacity in 2025–2028 and 120 MW of four-hour batteries in 2031 and 2034. ICE is developing three solar plants of 154 MW in total, and 380 MW of private wind and solar from 2023–2025 tenders is due in 2026–2028. The 55 MW Borinquen I geothermal plant, financed by a ¥25.991 billion JICA loan signed in 2017, was over 55% complete in June 2026 and is now due in early 2030. With 526 MW in place against a cap of 30% of 3,607 MW (June 2026), private generators had room for about 550 MW more.</p>
+
+<h3>4.3 Market reform bill (file 23.414)</h3>
+<p>The executive presented the Electricity System Harmonisation bill in October 2022. It would have created a national wholesale market open to generators, distributors, retailers and large consumers, and moved system operation and planning from ICE to a new autonomous body, Ecosen. The Assembly passed it in a first vote on 26 May 2026 by 27 to 24. On 19 October 2026 it received 31 votes in the second vote, short of the 38 (two-thirds) needed to create an autonomous institution, and was archived. Opponents said it would raise household tariffs; four business chambers asked for the reform to be revived.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro, geothermal and wind produced 98.6% of electricity in 2025, but the 2024 drought pushed thermal output to 1,331 GWh, 10.4% of demand.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>ICE produced 69.1% of 2024 output, owns all transmission and buys from private plants capped by law at 30% of capacity.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Demand grew 9.5% from 2022 to 2025, faster than capacity, so ICE is renting 273 MW of diesel units and building the 200 MW Moín IV plant.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Costa Rica was a net importer on the regional market in 2023 and 2024 and a net exporter in 2025, and Panama halted its sales in May 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The bill to create a wholesale market and move system operation out of ICE failed in October 2026 for lack of a two-thirds majority.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+ICE, CENCE, Informe de atención de demanda y producción de electricidad con fuentes renovables, Costa Rica 2025 (2026) &nbsp;·&nbsp; ICE, CENCE, Informe de atención de demanda y producción de electricidad con fuentes renovables, Costa Rica 2024 (2025) &nbsp;·&nbsp; ICE, CENCE, Informe de atención de demanda y producción de electricidad con fuentes renovables, Costa Rica 2023 (2024) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Ente Operador Regional, Máximas capacidades de transferencia de potencia, noviembre 2025 (2025) &nbsp;·&nbsp; Programa Estado de la Nación, XXX Informe Estado de la Nación (2024) &nbsp;·&nbsp; IFC, Reventazón HPP: summary of investment information (2012) &nbsp;·&nbsp; JICA, Signing of Japanese ODA loan agreement with Costa Rica: Borinquen I Geothermal Project (2017) &nbsp;·&nbsp; IEA, Generation expansion plan (2024-2040), Policies database (2025) &nbsp;·&nbsp; Delfino, ICE presenta informe ejecutivo de Plan de Expansión de la Generación Eléctrica 2024-2040 (2025) &nbsp;·&nbsp; Delfino, Generación eléctrica renovable cayó en 2024 por debajo del 90% por primera vez en 10 años (2025) &nbsp;·&nbsp; Delfino, Grupo ICE anuncia cancelación de alerta de racionamientos eléctricos (2024) &nbsp;·&nbsp; Delfino, Casi la mitad de los medidores eléctricos en el país operan con tecnologías obsoletas (2025) &nbsp;·&nbsp; Delfino, Aresep aprueba rebaja en tarifas eléctricas de hasta el 16% para 2026 (2025) &nbsp;·&nbsp; Delfino, ICE reporta producción récord de la planta hidroeléctrica Reventazón en 2025 (2026) &nbsp;·&nbsp; Delfino, Sin discusión por el fondo, ley de armonización eléctrica se va al archivo tras no obtener 38 votos (2026) &nbsp;·&nbsp; La Nación, Demanda eléctrica crece más rápido que la capacidad de generación y pone a prueba el sistema eléctrico de Costa Rica (2026) &nbsp;·&nbsp; Semanario Universidad, ICE corre para alquilar plantas térmicas privadas ante riesgo de desabastecimiento en verano del 2027 (2026) &nbsp;·&nbsp; Semanario Universidad, Cifras del ICE desmienten la prisa por abrir el mercado de generación eléctrica (2026) &nbsp;·&nbsp; Teletica, ICE firma acuerdo con BCIE para construir nueva planta eléctrica en Limón (2026) &nbsp;·&nbsp; The Tico Times, Costa Rica's Borinquen geothermal plant advances with major contract (2026) &nbsp;·&nbsp; Diario Extra, Tarifas de electricidad subirán en 2027: así será su impacto al bolsillo (2026) &nbsp;·&nbsp; CR Hoy, ¿Por qué Costa Rica compra energía a Panamá y a los otros países de la región? (2026) &nbsp;·&nbsp; Bloomberg Línea, Un diferendo comercial de larga data vuelve a tensar a Panamá y Costa Rica (2026) &nbsp;·&nbsp; Energía Estratégica, SIEPAC avanza con su segundo circuito: EPR abre licitación para obras en tres países de Centroamérica (2026) &nbsp;·&nbsp; POWER Magazine, Modernizing Central America's multinational high-voltage backbone (2025)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro', 'Geothermal', 'Wind', 'Thermal (backup)', 'Solar PV', 'Biomass'],
-    datasets: [{ data: [2353, 248, 280, 486, 130, 93], backgroundColor: ['#1E9AF5','#E07020','#6AB0DE','#C85020','#FFD700','#5CB85C'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember, capacity 2023 (MW) and generation 2025 (GWh), public/data/supply/CRI.json
+// Ember "Other Renewables" is geothermal in Costa Rica; "Other Fossil" is oil.
+legend('leg1',['Hydro','Geothermal','Wind','Solar','Bioenergy','Oil &amp; other fossil'],['#1E9AF5','#D4A820','#44DAEC','#FFD700','#52C860','#7A7068']);
+const L1=['Hydro','Wind','Oil & other fossil','Geothermal','Bioenergy','Solar'];
+const C1=['#1E9AF5','#44DAEC','#7A7068','#D4A820','#52C860','#FFD700'];
+const D1=[2370,410,380,260,80,70];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Wind','Geothermal','Solar','Bioenergy'];
+const C2=['#1E9AF5','#44DAEC','#D4A820','#FFD700','#52C860'];
+const D2=[9580,1550,1530,90,60];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[7990,7950,8590,8260,7750,8290,9290,9450,8540,8000,9580];
+const geo=[1380,1340,1120,970,1510,1690,1600,1480,1530,1600,1530];
+const wind=[1080,1150,1290,1800,1800,1460,1570,1370,1490,1240,1550];
+const solar=[30,30,40,60,70,70,80,80,90,90,90];
+const bio=[180,200,200,190,190,190,190,60,60,60,60];
+const oil=[110,190,40,160,100,20,0,0,10,10,0];
+const dem=[10660,11040,11080,11200,11440,11210,11730,11720,12070,11220,12450];
+legend('leg3',['Hydro','Geothermal','Wind','Solar','Bioenergy','Oil &amp; other fossil','Demand'],['#1E9AF5','#D4A820','#44DAEC','#FFD700','#52C860','#7A7068','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Geothermal',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: ICE CENCE annual reports, GWh. Exports = production less demand served from domestic plants.
+const yrs4=['2023','2024','2025'];
+const thermal=[608,1331,181];
+const imp=[462,361,175];
+const exp=[111,137,532];
+legend('leg4',['Thermal generation','Imports','Exports'],['#7A7068','#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs4,datasets:[
+  {label:'Thermal generation',data:thermal,backgroundColor:'#7A7068'},
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

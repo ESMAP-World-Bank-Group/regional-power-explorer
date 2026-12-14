@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Germany Electricity Sector — Briefing Note</title>
+<title>Germany Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,349 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Germany</div>
-    <div class="doc-sub">~250 GW installed · Wind+Solar 45% (2025 — first time leading) · Nuclear exit April 2023 · 80% RE target 2030 · Coal phase-out 2038 · 4 TSOs · Energiewende · 100 GW solar · 70 GW wind</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~250 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">45%</div><div class="kpi-lbl">Wind + Solar share 2025 (first time #1)</div></div>
-    <div class="kpi"><div class="kpi-val">Apr 2023</div><div class="kpi-lbl">Final nuclear reactors closed</div></div>
-    <div class="kpi"><div class="kpi-val">80%</div><div class="kpi-lbl">Renewable electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The German electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">268 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">500 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">55.1%</div><div class="kpi-lbl">Renewables in gross consumption (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">29.2 TWh</div><div class="kpi-lbl">Net physical imports (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Germany's electricity system reached a historic milestone in 2025: <strong>wind and solar became the leading source of net electricity generation for the first time</strong>, with wind at 27% (132 TWh) and solar at 18% (87 TWh net fed-in) — combined 45% of total generation. This followed the <strong>final shutdown of Germany's last three nuclear reactors in April 2023</strong>, ending a policy debate that had lasted decades. Coal fell from 52% of generation historically to <strong>21% in 2025</strong>. Variable renewables exceeded 60% of generation in 2024. Germany's total installed capacity stands at roughly 250 GW — including ~100 GW solar, ~70 GW wind, ~40 GW gas, and declining coal. The target is <strong>80% renewable electricity by 2030</strong> and 100% by 2035.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore + offshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#3A3A3A"></span>Coal (lignite + hard)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / biogas</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">45%</div>
-            <div class="chart-center-lbl">wind+solar 2025</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Fraunhofer ISE 2026; IEA Germany 2025; LowCarbonPower.org; Ember Germany</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>4 TSOs: Amprion, TenneT, 50Hertz, TransnetBW</strong>Germany is the only major European country with four TSOs; Amprion (RWE legacy, west), TenneT (Netherlands state, north/south), 50Hertz (Elia/Taqa, east), TransnetBW (EnBW, southwest); coordination via Netzregelverbund; major source of grid expansion delays</div>
-        <div class="stat-item"><strong>Nuclear exit: April 2023</strong>Isar 2, Emsland, Neckarwestheim 2 closed April 15, 2023; ~13 GW of firm zero-carbon generation removed; decision predates Ukraine war but was reconsidered and upheld; Germany now imports nuclear-generated electricity from France and Czech Republic</div>
-        <div class="stat-item"><strong>EEG 2023: 650 GW RE by 2040</strong>Renewable Energies Act mandates solar from 100 GW → 400 GW by 2040; onshore wind from ~70 GW → ~160 GW; offshore wind to ~70 GW; community energy provisions; grid connection guarantees; auctions by technology type</div>
-        <div class="stat-item"><strong>Coal: 21% in 2025 (from 52% peak)</strong>Lignite (RWE, Leag) and hard coal declining; legally mandated phase-out by 2038 (acceleratable to 2030); lignite in Rhenish + Lusatian regions; just transition fund €40B for affected regions; West Germany coal employment was ~100,000 at peak</div>
-        <div class="stat-item"><strong>Bundesnetzagentur: regulator + crisis manager</strong>Federal Network Agency; became public figure during 2022 energy crisis (Müller as "gas tsar"); regulates electricity, gas, telecoms, post; oversees grid access, tariffs, and auction frameworks; published weekly gas storage bulletins during 2022 crisis that became market benchmarks</div>
-      </div>
+<h2>1. Energy context</h2>
+<p>Germany is the largest economy and electricity market in the European Union. Its domestic energy sources are lignite from the Rhineland and Lusatia, wind, solar and biomass; hard coal mining ended in 2018 and almost all gas is imported. The Renewable Energy Sources Act (EEG) of 2000 built up wind and solar with feed-in tariffs, and the last three nuclear reactors closed on 15 April 2023. Russian pipeline gas, the main source of gas imports, stopped in 2022, and floating LNG terminals opened from December 2022. The CDU/CSU and SPD coalition in office since May 2025 has kept the targets of 80% renewable electricity by 2030 and climate neutrality by 2045, with more attention to system costs, gas-fired backup and industrial prices.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">268</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>The Energiewende: Results and Tensions</h2>
-    <p>The Energiewende — Germany's energy transition policy launched in the early 2000s — is simultaneously Europe's most ambitious and most debated energy transformation:</p>
-    <ul>
-      <li><strong>What worked:</strong> Solar and wind scaled from near-zero to 170+ GW combined in two decades. Feed-in tariff (EEG) created the global solar industry by guaranteeing markets. German technology exports (turbines, inverters, components) funded global RE deployment. Coal share halved.</li>
-      <li><strong>What struggled:</strong> Electricity prices among Europe's highest for consumers (EEG surcharge 2000–2022). Grid expansion (north-to-south HV lines for wind) took 15+ years vs. planned 3-5. The simultaneous exit of coal and nuclear (no carbon-free firm power) required gas imports that backfired in 2022. Wholesale prices collapsed during surplus periods, stressed conventional generators, and created negative price events.</li>
-      <li><strong>The 2022 inflection:</strong> Russia's gas cutoff after Ukraine invasion exposed Germany's core vulnerability — dependence on Russian pipeline gas for ~55% of supply. Emergency LNG terminals commissioned within months. Gas storage mandatory minimums introduced. The crisis cost German households and industry an estimated €100B+ in higher energy bills.</li>
-      <li><strong>Industry challenge:</strong> High electricity prices and gas insecurity accelerated deindustrialisation in energy-intensive sectors (chemicals, glass, ceramics, steel). BASF, Thyssenkrupp, and Volkswagen all cited energy costs in restructuring decisions 2023-25. Germany risks hollowing out the industrial base the Energiewende was designed to decarbonise.</li>
-    </ul>
-
-    <div class="callout">
-      Germany's simultaneous exits from both nuclear and coal — without sufficient firm zero-carbon capacity to bridge the gap — is the most consequential single energy policy decision in European history. The 2022 gas crisis demonstrated the vulnerability this created. Wind and solar are now leading generation sources, but their variability means Germany remains dependent on gas for system balancing — gas it now imports as LNG rather than via Russian pipelines. The lesson: energy transition sequencing (which technologies exit when) matters as much as the destination.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Germany's Energiewende created the global solar industry — the feed-in tariff guaranteed markets that drove Chinese manufacturers to scale, reducing solar costs by 90% globally — but Germany itself paid among the highest electricity prices in Europe for doing so.</strong> The EEG surcharge (€0.06/kWh at peak) transferred ~€30B/year from German consumers to RE developers. This cross-subsidy was politically sustainable until it wasn't. The lesson for developing countries: feed-in tariff mechanisms designed for early markets must have sunset clauses and transition paths to competitive procurement; otherwise they become permanent consumer cost burdens.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The nuclear exit of April 2023 — politically decided in 2011 after Fukushima, reversed briefly in 2022 after Ukraine, then upheld — will cost Germany an estimated €10–15B in additional carbon costs over the 2023–2030 period compared with keeping the reactors running.</strong> The three reactors that closed in 2023 (4.3 GW combined) produced firm, zero-carbon baseload at marginal cost of ~€10/MWh. Replacing them requires gas at ~€80/MWh or RE with balancing costs. The decision was not irrational (public acceptance of nuclear was genuinely low), but the cost of the decision was real and is now being paid through higher prices and emissions.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Germany's four-TSO structure is the primary institutional bottleneck for grid expansion — and a cautionary tale for countries designing their electricity market governance.</strong> The four TSOs (Amprion, TenneT, 50Hertz, TransnetBW) result from the deregulation of the VEBA/RWE/EnBW/E.ON monopolies in the 1990s. They operate different grid management systems, have different incentive structures, and coordinate imperfectly on long-distance transmission projects. The north-to-south HV lines needed to deliver offshore wind from the North Sea to Bavaria (the SuedLink and SuedOstLink) required 15+ years from planning to partial operation — primarily due to institutional complexity, not engineering difficulty.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Germany's industrial electricity demand — the largest in Europe — is the central challenge of its energy transition: how to decarbonise energy-intensive industries while maintaining their competitiveness against regions with cheaper, abundant clean power.</strong> BASF (chemicals), ArcelorMittal and Thyssenkrupp (steel), Wacker (silicon), Covestro (polymers) all consume 5–20+ TWh/year. Green hydrogen (from electrolysis) is the primary decarbonisation pathway for these industries — but at current German power prices (€80–120/MWh industrial), green hydrogen costs €5–8/kg vs. grey hydrogen at €1.5–2/kg. The economics will not work without either much cheaper electricity or substantial carbon pricing.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Wind and solar leading German generation for the first time in 2025 is a genuine milestone — but the system still needs 40% of generation from gas and coal on annual average, rising to 60%+ in winter low-wind periods.</strong> The challenge is not the annual average (where RE wins) but the residual load — the GW that must be served when wind drops to near-zero and solar is dark. Germany currently covers this with gas peakers and coal. Decarbonising this residual requires hydrogen turbines, long-duration storage, demand response, or nuclear — none of which are available at the scale needed before 2035 at the earliest.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Fraunhofer ISE — German Public Electricity Generation 2025 (press release, Jan 2026) ·
-      IEA — Germany 2025 Energy Policy Review ·
-      LowCarbonPower.org — Germany generation mix 2025 ·
-      Ember — Germany country data ·
-      Business Sweden — Germany energy system upgrades, Dec 2025 ·
-      Watson Farley &amp; Williams — Energy Outlook Germany 2025</div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">500</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Ember counts gross generation, including industrial plants; the Bundesnetzagentur's net figure for 2025 was 437.6 TWh.</p>
+<ul>
+  <li>Wind (29.0% of capacity, 27.2% of generation in 2025): 68.1 GW onshore and 9.5 GW offshore at the end of 2025. The August 2025 tender for 2.5 GW of offshore sites drew no bids.</li>
+  <li>Solar (39.6%, 17.9%): 16.4 GW was added in 2025. The Bundesnetzagentur's register counts 117 GW at the end of the year, more than Ember's 106 GW.</li>
+  <li>Coal (11.9%, 20.6%): lignite produced 67.2 TWh net, mainly at RWE's Neurath, Niederaußem and Weisweiler plants in the Rhineland and LEAG's Jänschwalde, Boxberg and Schwarze Pumpe in Lusatia; hard coal produced 28.2 TWh.</li>
+  <li>Gas (12.1%, 16.5%): public net output rose 6.4% to 60.6 TWh in 2025.</li>
+  <li>Bioenergy (10.1% of generation), hydro (3.9%) and waste and other fossil fuels (3.8%).</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Output of the energy-intensive industries was 15.2% lower in March 2026 than in February 2022 (Destatis). Heat pumps, electric cars and data centres add load more slowly than planned: a September 2025 report for the economy ministry put 2030 demand at 600–700 TWh, against 750 TWh assumed in the EEG. Access is universal (100% in 2024, World Bank WDI).</p>
+<div class="callout"><strong>Prices:</strong> BDEW puts the household price at 37.3 ct/kWh in 2026 (to October), including 9.2 ct of network charges; small and medium industry paid 17.9 ct/kWh. The day-ahead price averaged €89.32/MWh in 2025, with 573 hours of negative prices.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Four transmission system operators (TSOs) run the extra-high-voltage grid in separate control areas: 50Hertz in the east, Amprion in the west, TenneT from the North Sea to Bavaria and TransnetBW in Baden-Württemberg. SuedLink, a 4 GW direct-current line of about 700 km to carry northern wind power south, was fully approved in October 2025 and is due at the end of 2028.</p>
+<table>
+  <tr><th>Neighbour</th><th>Main links</th><th>Flows 2024, GWh (out / in)</th></tr>
+  <tr><td><strong>France</strong></td><td>400 kV AC lines (Amprion, TransnetBW)</td><td>589 / 20,360</td></tr>
+  <tr><td><strong>Denmark</strong></td><td>AC lines to Jutland; Kontek (600 MW) and Kriegers Flak (400 MW) to Zealand</td><td>3,543 / 10,946</td></tr>
+  <tr><td><strong>Switzerland</strong></td><td>380 kV and 220 kV AC lines</td><td>4,776 / 9,690</td></tr>
+  <tr><td><strong>Netherlands</strong></td><td>380 kV AC lines (TenneT, Amprion)</td><td>7,648 / 7,599</td></tr>
+  <tr><td><strong>Austria</strong></td><td>380 kV and 220 kV AC lines; separate bidding zone since October 2018</td><td>9,293 / 7,207</td></tr>
+  <tr><td><strong>Norway</strong></td><td>NordLink HVDC cable, 1,400 MW (2021)</td><td>1,219 / 6,998</td></tr>
+  <tr><td><strong>Belgium</strong></td><td>ALEGrO HVDC cable, 1,000 MW (2020)</td><td>1,770 / 5,270</td></tr>
+  <tr><td><strong>Czechia</strong></td><td>400 kV AC lines with phase-shifting transformers</td><td>8,227 / 4,353</td></tr>
+  <tr><td><strong>Sweden</strong></td><td>Baltic Cable HVDC, 600 MW</td><td>371 / 2,993</td></tr>
+  <tr><td><strong>Poland</strong></td><td>400 kV AC lines with phase-shifting transformers</td><td>9,514 / 707</td></tr>
+  <tr><td><strong>Great Britain</strong></td><td>NeuConnect HVDC cable, 1,400 MW, under construction</td><td>Due in 2028</td></tr>
+  <tr><td><strong>Luxembourg</strong></td><td>Same bidding zone as Germany</td><td>Not shown</td></tr>
+</table>
+<p class="fig-caption">Interconnections by neighbour. Links: TSOs, SMARD and NeuConnect (2021–2026). Flows: ENTSO-E Transparency Platform (2024), as shown in this explorer.</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Physical exports and imports, 2019–2024 (GWh)</div>
+    <div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-title">Net imports by neighbour, 2024 (GWh)</div>
+    <div class="chart-wrap" style="height:210px"><canvas id="c5"></canvas></div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 4–5. Physical exports and imports on Germany's borders, 2019–2024, and net imports by neighbour in 2024 (negative values are net exports). 2018 is left out because the series covers only part of that year; flows with Luxembourg are not included. Source: ENTSO-E Transparency Platform (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge">SDAC · SIDC</span></div>
+      <p class="trade-body">Germany and Luxembourg form one bidding zone, separated from Austria on 1 October 2018. It joined day-ahead coupling in February 2014, intraday coupling in June 2018 and flow-based coupling in the Core region on 8 June 2022. In 2025 imports were 76.2 TWh and exports 54.3 TWh (Bundesnetzagentur).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">France, Denmark and Norway <span class="trade-badge">Net imports</span></div>
+      <p class="trade-body">Germany has been a net importer since 2023, the year its last reactors closed. Poland and Czechia, the main destinations of net exports, use phase-shifting transformers to limit unscheduled flows from Germany.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Great Britain <span class="trade-badge trade-badge-grey">Under construction</span></div>
+      <p class="trade-body">NeuConnect, a 1.4 GW cable from Wilhelmshaven to Kent, will be the first link between Germany and Great Britain. Half of its 700 km of cable had been laid by July 2026, and operation is planned for 2028.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The 1998 Energy Industry Act opened the market, and network operators are unbundled from generation and supply. Power is traded on EPEX SPOT and, for futures, on EEX. About 830 network operators reported to the Bundesnetzagentur for 2024, most of them municipal utilities (Stadtwerke). The five largest operators of controllable plants had a 53% market share in 2025, RWE the largest, and 6.7 million customers changed supplier. Wind and solar receive a market premium set in Bundesnetzagentur auctions, paid from the federal budget since the EEG surcharge on bills ended in July 2022.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>BMWE</strong></td><td>Federal Ministry for Economic Affairs and Energy: policy, EEG, coal exit, capacity tenders</td><td>Government</td></tr>
+  <tr><td><strong>Bundesnetzagentur</strong></td><td>Regulator: network charges, grid plans, renewable and capacity auctions</td><td>Federal agency</td></tr>
+  <tr><td><strong>Bundeskartellamt</strong></td><td>Competition authority; market monitoring with the Bundesnetzagentur</td><td>Federal agency</td></tr>
+  <tr><td><strong>50Hertz</strong></td><td>TSO, east</td><td>Elia Group 80%, KfW 20%</td></tr>
+  <tr><td><strong>Amprion</strong></td><td>TSO, west</td><td>M31 investor consortium 74.9%, RWE 25.1%</td></tr>
+  <tr><td><strong>TenneT Germany</strong></td><td>TSO, North Sea to Bavaria; SuedLink with TransnetBW</td><td>TenneT Holding (Dutch state), KfW 25.1%, APG, GIC and Norges Bank up to 46%</td></tr>
+  <tr><td><strong>TransnetBW</strong></td><td>TSO, Baden-Württemberg</td><td>EnBW 50.1%, KfW 24.95%, municipal consortium 24.95%</td></tr>
+  <tr><td><strong>EPEX SPOT, EEX</strong></td><td>Spot and futures exchanges</td><td>EEX Group (Deutsche Börse)</td></tr>
+  <tr><td><strong>RWE</strong></td><td>Largest generator: lignite, gas, wind, solar</td><td>Listed</td></tr>
+  <tr><td><strong>LEAG</strong></td><td>Lignite plants and mines in Lusatia, new gas plants</td><td>EPH group</td></tr>
+  <tr><td><strong>EnBW</strong></td><td>Generation, grids, supply</td><td>Baden-Württemberg 46.75%, OEW (districts) 46.75%</td></tr>
+  <tr><td><strong>Uniper</strong></td><td>Gas and coal plants, gas trading</td><td>Federal state about 99%, sale started 2026</td></tr>
+  <tr><td><strong>E.ON and Stadtwerke</strong></td><td>Distribution networks and supply</td><td>E.ON listed; Stadtwerke mostly municipal</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, market rules, regulatory oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>German electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, EU layer and regulation -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">BMWE</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Policy · EEG · tenders</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU TSO association</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">Bundesnetzagentur</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Regulator · auctions</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">Bundeskartellamt</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">Competition authority</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">coal exit, tenders</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">market rules</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="438" y="100" text-anchor="end">network codes</text>
+<path d="M585 70 L585 96 L495 96 L495 118" class="arrd"/>
+<line x1="640" y1="70" x2="640" y2="118" class="arrd"/>
+<text class="lbl" x="647" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">RWE, LEAG, EnBW,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Uniper, IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EPEX SPOT · EEX</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">power exchanges</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">DE-LU price zone</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Four TSOs</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">50Hertz, Amprion,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">TenneT, TransnetBW</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">about 830 operators</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">E.ON, Stadtwerke</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">via suppliers</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">6.7m switched in 2025</text>
+
+<!-- ROW 3: main generators -->
+<path d="M95 190 L95 226 M65 226 L353 226 M65 226 L65 238 M161 226 L161 238 M257 226 L257 238 M353 226 L353 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="65"  y="258" text-anchor="middle" dominant-baseline="central">RWE</text>
+<text class="ns" x="65"  y="274" text-anchor="middle" dominant-baseline="central">Lignite, gas,</text>
+<text class="ns" x="65"  y="290" text-anchor="middle" dominant-baseline="central">wind, solar</text>
+<rect x="116" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="161" y="258" text-anchor="middle" dominant-baseline="central">LEAG</text>
+<text class="ns" x="161" y="274" text-anchor="middle" dominant-baseline="central">East lignite,</text>
+<text class="ns" x="161" y="290" text-anchor="middle" dominant-baseline="central">new gas plants</text>
+<rect x="212" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="257" y="258" text-anchor="middle" dominant-baseline="central">EnBW</text>
+<text class="ns" x="257" y="274" text-anchor="middle" dominant-baseline="central">Gas, coal,</text>
+<text class="ns" x="257" y="290" text-anchor="middle" dominant-baseline="central">wind, grids</text>
+<rect x="308" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="353" y="258" text-anchor="middle" dominant-baseline="central">Uniper</text>
+<text class="ns" x="353" y="274" text-anchor="middle" dominant-baseline="central">Gas and coal</text>
+<text class="ns" x="353" y="290" text-anchor="middle" dominant-baseline="central">state 99%</text>
+
+<!-- ROW 3: federal stakes in TSOs -->
+<rect x="410" y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="258" text-anchor="middle" dominant-baseline="central">KfW</text>
+<text class="ns" x="470" y="274" text-anchor="middle" dominant-baseline="central">Federal stakes</text>
+<text class="ns" x="470" y="290" text-anchor="middle" dominant-baseline="central">in 3 of 4 TSOs</text>
+<line x1="470" y1="240" x2="470" y2="192" class="arrd"/>
+
+<!-- ROW 3: neighbouring TSOs -->
+<rect x="560" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="258" text-anchor="middle" dominant-baseline="central">Neighbour TSOs</text>
+<text class="ns" x="650" y="274" text-anchor="middle" dominant-baseline="central">France, Denmark, Norway,</text>
+<text class="ns" x="650" y="290" text-anchor="middle" dominant-baseline="central">Poland, Austria, others</text>
+<path d="M610 240 L610 212 L500 212 L500 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="557" y="206" text-anchor="middle">cross-border flows</text>
+
+<!-- ROW 3: prosumers -->
+<rect x="760" y="240" width="140" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="830" y="258" text-anchor="middle" dominant-baseline="central">Prosumers</text>
+<text class="ns" x="830" y="274" text-anchor="middle" dominant-baseline="central">rooftop solar,</text>
+<text class="ns" x="830" y="290" text-anchor="middle" dominant-baseline="central">home batteries</text>
+<line x1="830" y1="240" x2="830" y2="192" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / TSO</text>
+<rect x="315" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="329" y="349">Market / consumers</text>
+<rect x="450" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="464" y="349">Generation</text>
+<rect x="540" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="554" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 6. Actor map of the German electricity sector. KfW holds 25.1% of TenneT Germany, 20% of 50Hertz and 24.95% of TransnetBW for the federal government (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Coal exit and new gas plants</h3>
+<p>The 2020 coal exit law ends coal power by 2038, and a 2022 agreement with RWE ends lignite in North Rhine-Westphalia in 2030. In September 2026 the Bundesnetzagentur found that closures already exceeded the 2029 target, so no forced closures were ordered; the review of the timetable has slipped to 2027. The European Commission approved the capacity mechanism of the Electricity Supply Security and Capacity Act (StromVKG) on 2 September 2026. In the first auction, 41 bids for about 12 GW of derated capacity competed for 4.5 GW; on 3 November 2026 eleven projects of 5.2 GW won, among them RWE (2.1 GW) and LEAG. The plants are due by the end of 2031, and their 15-year payments are recovered through a levy on consumers.</p>
+
+<h3>4.2 Grid congestion and the single price zone</h3>
+<p>When northern wind output exceeds what the north–south lines can carry, grid operators order plants north of the bottlenecks to cut output and plants in the south to raise it. These measures cost about €3.07 billion in 2025 (provisional), and 9.4 TWh of renewable output, 3.5% of the total, was curtailed. The TSOs' bidding zone review of April 2025 recommended splitting Germany and Luxembourg into five zones, with gains of €251–339 million a year. Germany rejected a split in 2025 and adopted an action plan for faster grid building instead. In July 2026 KfW bought 25.1% of TenneT Germany for about €3.3 billion.</p>
+
+<h3>4.3 Public funding of renewables, grids and industry</h3>
+<p>The federal budget paid about €16.5 billion into the EEG account in 2025 to cover the gap between renewable payments and market revenue. A federal grant of €6.5 billion to the TSOs cut transmission charges in 2026, and a bill approved by the Bundestag's economy committee in November 2026 sets €5.53 billion a year for 2027–2029. On 16 April 2026 the European Commission approved an industrial electricity price for 91 electricity-intensive sectors: it pays the gap between the market price and 5 ct/kWh on half of a company's consumption, with up to €3.8 billion until 2028.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Wind and solar produced 45% of generation in 2025, and renewables covered 55.1% of gross consumption against a target of 80% by 2030.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Nuclear power ended in April 2023, and coal, 21% of generation in 2025, is closing ahead of the 2038 legal deadline.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Germany has been a net importer since 2023, mainly from France, Denmark and Norway.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Congestion management cost about €3.07 billion in 2025, and Germany keeps one price zone while SuedLink (4 GW) is due at the end of 2028.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The federal budget pays for renewable support and part of transmission charges, and 5.2 GW of new gas plants won 15-year capacity payments in November 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Bundesnetzagentur, Bundesnetzagentur publishes 2025 electricity market data (2026) &nbsp;·&nbsp; Bundesnetzagentur, Growth in renewable energy in 2025 (2026) &nbsp;·&nbsp; Bundesnetzagentur and Bundeskartellamt, Monitoring Report 2026: challenges for competition and regulation on the energy markets in times of change (2026) &nbsp;·&nbsp; Bundesnetzagentur, Coal phaseout: once again, no coal-fired operation ban required (2026) &nbsp;·&nbsp; Bundesnetzagentur (SMARD), Volume of measures stable in the year as a whole (2026) &nbsp;·&nbsp; Bundesnetzagentur, Milestone: SuedLink power line fully approved (2025) &nbsp;·&nbsp; Bundesnetzagentur, Versorgungsunterbrechungen Strom in 2024 gegenüber Vorjahr gesunken (2025) &nbsp;·&nbsp; Bundesnetzagentur (SMARD), NordLink news item (2021) &nbsp;·&nbsp; Umweltbundesamt, Indicator: Share of renewables in gross electricity consumption (2026) &nbsp;·&nbsp; Fraunhofer ISE, German Public Electricity Generation in 2025: Wind and Solar Power Take the Lead For the First Time (2026) &nbsp;·&nbsp; BDEW, BDEW-Strompreisanalyse Oktober 2026 (2026) &nbsp;·&nbsp; Destatis, Energieintensive Industriezweige mit Produktionsrückgang um 15,2 % von Februar 2022 bis März 2026 (2026) &nbsp;·&nbsp; EWI and BET, Energiewende effizient machen: Monitoringbericht (2025) &nbsp;·&nbsp; Enerdata, German capacity auction secures 5.2 GW of new gas-fired power capacity (2026) &nbsp;·&nbsp; Clean Energy Wire, Government pushes German coal exit stocktake to 2027 (2026) &nbsp;·&nbsp; Clean Energy Wire, Germany continues to reject power price zone split, vows to fix grid bottlenecks (2025) &nbsp;·&nbsp; Government of the Netherlands, The Dutch state sells part of TenneT Germany to the German state (2026) &nbsp;·&nbsp; Deutscher Bundestag, Zuschuss zu Übertragungsnetzkosten soll reduziert werden (2026) &nbsp;·&nbsp; pv magazine, EEG-Konto schließt 2025 mit mehr als 1,5 Milliarde Euro Überschuss ab (2026) &nbsp;·&nbsp; Clean Energy Wire, EU approves German industry electricity price, companies say more relief needed (2026) &nbsp;·&nbsp; Enerdata, Germany starts process to privatise Uniper by selling its shares (2026) &nbsp;·&nbsp; offshoreWIND.biz, Germany's 2.5 GW offshore wind tender fails to attract bids (2025) &nbsp;·&nbsp; NeuConnect, NeuConnect's huge 700km cabling programme reaches halfway point (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore + offshore)', 'Solar PV', 'Coal (lignite + hard)', 'Natural gas', 'Biomass / biogas', 'Hydro + other'],
-    datasets: [{ data: [27, 18, 21, 14, 9, 11], backgroundColor: ['#6AB0DE','#FFD700','#3A3A3A','#C85020','#4CAF50','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/DEU.json)
+const L1=['Solar','Wind','Gas','Coal','Bioenergy','Hydro','Oil & other fossil','Other renewables'];
+const C1=['#FFD700','#44DAEC','#9A7040','#808890','#52C860','#1E9AF5','#7A7068','#D4A820'];
+legend('leg1',['Solar','Wind','Gas','Coal','Bioenergy','Hydro','Oil &amp; other fossil','Other renewables'],C1);
+const D1=[106270,77810,32440,31970,8980,5690,4130,1090];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[89620,136030,82670,103150,50530,19560,18910,0];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[272200,261750,241260,228160,171450,134600,164650,179930,124780,106330,103150];
+const nuclear=[91790,84630,76320,76000,75070,64380,69130,34710,7220,0,0];
+const gas=[61470,80620,86040,81560,90000,95000,90310,79050,76660,78410,82670];
+const oil=[25570,25390,25160,23630,22400,21280,22240,21650,20960,20390,18910];
+const bio=[50330,50930,50920,50790,50130,50930,49100,48600,51260,51080,50530];
+const hydro=[18980,20550,20150,17690,19730,18720,19660,17620,21240,23830,19560];
+const other=[130,170,160,180,200,230,240,210,190,220,0];
+const wind=[80620,79920,105690,109950,125890,132110,114160,124810,140540,141600,136030];
+const solar=[38080,37560,38760,44320,45220,49500,49340,60300,63870,74130,89620];
+const dem=[590890,591000,592000,583540,567420,547720,560250,539620,515940,522260,520010];
+legend('leg3',['Coal','Nuclear','Gas','Oil &amp; other fossil','Bioenergy','Hydro','Other renewables','Wind','Solar','Demand'],['#808890','#C8A8F0','#9A7040','#7A7068','#52C860','#1E9AF5','#D4A820','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Nuclear',data:nuclear,backgroundColor:'#C8A8F0',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Other renewables',data:other,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows, all borders, 2019-2024, GWh (public/data/trade/DEU.json; 2018 partial, left out)
+const tyrs=['2019','2020','2021','2022','2023','2024'];
+const exp=[66150,59376,63395,70190,52696,46950];
+const imp=[36123,43363,47376,46205,65142,76123];
+legend('leg4',['Exports','Imports'],['#2E75B6','#B7770D']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'},
+  {label:'Imports',data:imp,backgroundColor:'#B7770D'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
+
+// Fig. 5: net imports (imports minus exports) by neighbour, 2024, GWh
+const nb=['France','Denmark','Norway','Switzerland','Belgium','Sweden','Netherlands','Austria','Czechia','Poland'];
+const net=[19770,7403,5779,4915,3499,2622,-50,-2086,-3874,-8808];
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:nb,datasets:[{label:'Net imports',data:net,backgroundColor:net.map(v=>v>=0?'#B7770D':'#2E75B6')}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` Net imports: ${c.parsed.x.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

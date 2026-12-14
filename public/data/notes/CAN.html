@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canada Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Canada Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,103 +63,310 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Canada</div>
-    <div class="doc-sub">~155 GW installed &middot; ~641 TWh generated &middot; ~60% hydro &middot; over 80% non-emitting &middot; provincial jurisdiction &middot; exports north to south, not east to west</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~155 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~641 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">~60%</div><div class="kpi-lbl">Hydro share</div></div>
-    <div class="kpi"><div class="kpi-val">~50 TWh</div><div class="kpi-lbl">Net exports to the US</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Canadian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">156 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">652 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">52.8%</div><div class="kpi-lbl">Hydro share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.8 TWh</div><div class="kpi-lbl">Net exports to the US (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Canada generates roughly <strong>60% of its electricity from hydropower</strong> and about 15% from nuclear, giving it one of the cleanest large power systems in the world at over 80% non-emitting. That position was inherited from twentieth century hydro development rather than bought with recent policy, which shapes the whole sector: the decarbonisation problem here is not the existing fleet but the cost of the next increment of firm clean capacity.</p>
-    <p>Electricity is a <strong>provincial responsibility</strong>. There is no national utility, no national market and no national grid operator. Each province built its own system around its own resource, so Qu&eacute;bec, British Columbia, Manitoba and Newfoundland are hydro systems, Ontario is hydro and nuclear, and Alberta and Saskatchewan are gas and coal systems in transition. Federal authority reaches the sector mainly through carbon pricing, environmental regulation, and permitting of interprovincial and international lines.</p>
-    <p>The trade pattern follows that history. Interprovincial transfer capability is thin, but <strong>north to south links into the United States are strong</strong>, and Canada is a consistent net exporter of around 50 TWh a year, overwhelmingly from Qu&eacute;bec, British Columbia, Ontario and Manitoba. Hydro reservoirs make those exports flexible, which is worth more to New England and New York as their own variable renewable share rises.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Gas</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#C8A8F0"></span>Nuclear</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Oil</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~155 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Canada Energy Regulator; Statistics Canada; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Hydro-Qu&eacute;bec: ~37 GW</strong>The largest hydro utility in North America, with the La Grande and Churchill Falls complexes at its core. Its export contracts with New England and New York, and the renegotiation of the Churchill Falls arrangement with Newfoundland, are the defining commercial questions in Canadian power</div>
-        <div class="stat-item"><strong>Ontario: nuclear refurbishment</strong>Bruce and Darlington are being refurbished unit by unit through the 2030s, and Darlington hosts the first grid-scale SMR under construction in the G7. Ontario is also the only province to have fully phased out coal, which it did by 2014</div>
-        <div class="stat-item"><strong>Alberta: the one liberalised market</strong>An energy-only wholesale market with no capacity mechanism, now coal-free ahead of schedule after conversions to gas. It carries the fastest renewable build in the country alongside the most contested provincial siting policy</div>
-        <div class="stat-item"><strong>East to west transfer is weak</strong>Provinces are far better connected to American neighbours than to each other. Proposals for an Atlantic Loop, or for stronger Manitoba to Saskatchewan and Qu&eacute;bec to Ontario links, recur and stall on cost allocation between provinces with very different resource endowments</div>
-        <div class="stat-item"><strong>Clean Electricity Regulations</strong>Federal rules pushing the grid toward net zero emissions by 2035, softened in consultation to accommodate gas with abatement and peaking flexibility. Alberta and Saskatchewan have contested them on jurisdictional grounds, which is itself the central federal-provincial fault line</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Canada is a federation in which the provinces own their natural resources and run their own power systems, so there is no national utility, market or grid operator. Hydro schemes built from the 1960s in Québec, British Columbia, Manitoba and Labrador, and Ontario's CANDU nuclear fleet, made 80% of 2023 generation non-emitting, against 40% in the United States. Ontario closed its last coal plant in 2014 and Alberta stopped burning coal for power in 2024. Low precipitation since 2023 has cut hydro output, and net exports to the United States fell from 51 TWh in 2022 to 6.8 TWh in 2025. Federal Clean Electricity Regulations, finalised in December 2024, limit emissions from 2035, while provincial planners expect demand to grow with electrification and new industrial loads.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Provincial jurisdiction:</strong> Provinces own and regulate their utilities and set resource policy. Most operate vertically integrated Crown corporations: Hydro-Qu&eacute;bec, BC Hydro, Manitoba Hydro, SaskPower, NB Power and Nalcor.</li>
-      <li><strong>Ontario:</strong> The IESO runs a wholesale market and centralised procurement, Ontario Power Generation owns the nuclear and large hydro fleet, and Hydro One owns transmission. It is a hybrid of market and state planning rather than either one.</li>
-      <li><strong>Alberta:</strong> The AESO operates the only genuine energy-only competitive market, with a price cap, no capacity mechanism, and retail competition. Market design reform and restrictions on renewable siting are both live.</li>
-      <li><strong>Canada Energy Regulator:</strong> Federal oversight of interprovincial and international power lines and of export permits. It is a permitting authority, not a market regulator.</li>
-      <li><strong>Carbon pricing:</strong> The federal output-based pricing system applies to generators in provinces without an equivalent, and is the main economic driver against unabated gas. Its durability has become a political question.</li>
-      <li><strong>NERC and NPCC:</strong> Canadian systems sit inside the North American reliability framework and follow NERC standards through provincial adoption, which is what makes the dense cross-border interconnection operationally straightforward.</li>
-    </ul>
-
-    <div class="callout">
-      Canada's advantage is a clean, dispatchable hydro fleet; its constraint is that the fleet is provincial. The cheapest continental decarbonisation option would pair Qu&eacute;bec, Manitoba and British Columbia reservoirs with wind and solar across a much wider area, but almost every route for doing that crosses either a provincial boundary with no line or an international one with a better line. Whether Canada builds east to west or keeps selling north to south is the question that decides its role in the North American transition.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>The clean baseline is inherited.</strong> Over 80% non-emitting generation came from mid-century hydro investment. It gives Canada a head start on decarbonisation and very little recent institutional practice at building new firm clean capacity.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Growth, not replacement, is the challenge.</strong> Electrification of heat, transport and industry implies roughly a doubling of generation by 2050 on most official scenarios, a build programme without modern precedent in the country.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Interprovincial transmission is the missing market.</strong> Every serious least-cost study finds value in east to west transfer. None has yet found a cost allocation that provinces accept.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Exports are a strategic asset.</strong> Flexible hydro exported into markets with rising variable renewable shares earns a rising premium. It also ties Canadian revenue to American market design decisions.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Federal-provincial friction is structural.</strong> Carbon pricing and the Clean Electricity Regulations meet provincial ownership of the sector. Expect continued negotiation rather than resolution.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Canada Energy Regulator &mdash; Canada's Energy Future &middot; Statistics Canada &middot; IESO and AESO market reports &middot; Hydro-Qu&eacute;bec and BC Hydro annual reports &middot; Environment and Climate Change Canada &mdash; Clean Electricity Regulations &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker. Capacity figures are approximate.
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">156</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">652</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Statistics Canada's own survey gives 625 TWh of generation for 2025, with hydro at 54.9%.</p>
+<ul>
+  <li>Hydro (53.9% of capacity, 52.8% of generation): over 85% of 2023 generation in Newfoundland and Labrador, Manitoba, Québec and British Columbia. The largest plants are Robert-Bourassa (5,616 MW) and Churchill Falls (5,428 MW); Site C (1,100 MW) reached full output in August 2025.</li>
+  <li>Gas (17.4% of capacity, 17.9% of generation): mainly Alberta, which converted most of its coal units to gas, Ontario and Saskatchewan.</li>
+  <li>Nuclear (8.1% of capacity, 13.1% of generation): CANDU reactors at Bruce, Darlington and Pickering in Ontario and Point Lepreau in New Brunswick.</li>
+  <li>Wind and solar (15.2% of capacity, 9.5% of generation): mostly in Ontario, Alberta and Québec. Travers (465 MW) in Alberta is the largest solar plant.</li>
+  <li>Coal (2.2% of capacity, 4.0% of generation): Saskatchewan, Nova Scotia and New Brunswick, to end by 2030 under federal rules.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (TWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Demand rose 3.4% in 2025, and World Bank data put access at 100% in 2024. The IESO expects Ontario's demand to rise from 152 TWh in 2026 to 250 TWh in 2050, and Hydro-Québec's Action Plan 2035 adds 8,000–9,000 MW. In July 2025 the AESO allocated Alberta's full 1,200 MW interim limit for large loads such as data centres.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> Hydro-Québec raised residential rates by 3% on 1 April 2026. Ontario's regulated time-of-use prices from 1 November 2026 run from 9.1 ¢/kWh off-peak to 18.9 ¢/kWh on-peak, before a provincial rebate.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Provincial grids follow NERC reliability standards and most are synchronised with neighbouring US systems; Québec's grid is not, and trades through direct-current links and radial connections. Transfer capacity between provinces is limited, and the Atlantic Loop, which would have carried Québec and Labrador hydro to the Maritimes, has not gone ahead.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Québec–New England</strong></td><td>Phase II HVDC, in service. NECEC (Québec–Maine–Massachusetts), commercial operation 16 January 2026</td><td>2,000 MW and 1,200 MW. NECEC sells 1,090 MW firm under 20-year contracts</td></tr>
+  <tr><td><strong>Québec–New York</strong></td><td>CHPE HVDC to New York City, commercial operation 13 May 2026. Older AC ties</td><td>1,250 MW. Contract deliveries from 1 June 2026</td></tr>
+  <tr><td><strong>Ontario–Michigan, New York, Minnesota</strong></td><td>Several AC ties</td><td>13.9 TWh of exports in 2023</td></tr>
+  <tr><td><strong>Manitoba–Minnesota, North Dakota</strong></td><td>AC ties, incl. 500 kV Great Northern line (2020)</td><td>7.2 TWh of exports in 2023, 3.5 TWh in 2025</td></tr>
+  <tr><td><strong>British Columbia–Washington</strong></td><td>500 kV ties to the Pacific Northwest</td><td>Net imports of 10.2 TWh in 2023</td></tr>
+  <tr><td><strong>Alberta–Montana</strong></td><td>Montana–Alberta Tie Line, 230 kV</td><td>Under 1 TWh each way in 2023</td></tr>
+  <tr><td><strong>Labrador–Newfoundland–Nova Scotia</strong></td><td>Labrador–Island Link HVDC (Muskrat Falls, 824 MW) and Maritime Link, domestic</td><td>Muskrat Falls power to the island and Nova Scotia</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Québec and the US Northeast <span class="trade-badge">Long-term contracts</span></div>
+      <p class="trade-body">Hydro-Québec sells to New England and New York under long-term contracts and in the ISO-NE and NYISO markets. Québec's exports fell from 25.9 TWh in 2019 to 13.3 TWh in 2023, and its imports rose 91.5% in 2025. Hydro-Québec halted NECEC deliveries on 24 January 2026, during a cold spell, citing demand in Québec.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ontario and Manitoba <span class="trade-badge trade-badge-grey">Midwest and New York</span></div>
+      <p class="trade-body">On 10 March 2025 Ontario put a 25% surcharge, about CAD 10/MWh, on exports to Michigan, New York and Minnesota in response to US tariffs, and suspended it the next day after the US threatened higher steel and aluminium tariffs. Manitoba's exports fell 42.3% in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">British Columbia and Alberta <span class="trade-badge trade-badge-grey">Western US</span></div>
+      <p class="trade-body">BC Hydro trades in the Pacific Northwest and California through its subsidiary Powerex. British Columbia imported a net 10.2 TWh in 2023, during a record drought. Canadian exports to the western US averaged CAD 125/MWh in 2024, against CAD 59/MWh to the eastern US.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Most provinces have a vertically integrated Crown corporation whose rates a provincial regulator approves: Hydro-Québec, BC Hydro, Manitoba Hydro, SaskPower, NB Power and Newfoundland and Labrador Hydro. Nova Scotia Power belongs to the listed company Emera. In Ontario the IESO runs the wholesale market, to which it added a day-ahead market in May 2025, and signs long-term supply contracts; Ontario Power Generation (OPG) owns the nuclear and large hydro fleet and Hydro One most transmission. Alberta has an energy-only market with private generators and retail competition, which a law of May 2025 restructures from mid-2027. The Canada Energy Regulator permits international lines and exports.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>NRCan, ECCC</strong></td><td>Federal energy policy, Clean Electricity Regulations</td><td>Federal government</td></tr>
+  <tr><td><strong>Canada Energy Regulator</strong></td><td>International lines, export permits</td><td>Federal regulator</td></tr>
+  <tr><td><strong>Provincial regulators</strong></td><td>Rates and licences (OEB, Régie de l'énergie, AUC, BCUC)</td><td>Provincial agencies</td></tr>
+  <tr><td><strong>Hydro-Québec</strong></td><td>Generation, transmission (TransÉnergie), distribution, exports</td><td>Québec government</td></tr>
+  <tr><td><strong>BC Hydro, Manitoba Hydro, SaskPower, NB Power, NL Hydro</strong></td><td>Integrated provincial utilities</td><td>Provincial Crown corporations</td></tr>
+  <tr><td><strong>OPG</strong></td><td>Darlington and Pickering nuclear, hydro, SMR builder</td><td>Ontario government</td></tr>
+  <tr><td><strong>Bruce Power</strong></td><td>Runs the Bruce nuclear station, leased from OPG</td><td>Private (OMERS, TC Energy)</td></tr>
+  <tr><td><strong>IESO</strong></td><td>Ontario market and system operator, procurement</td><td>Ontario statutory body</td></tr>
+  <tr><td><strong>Hydro One</strong></td><td>Ontario transmission and rural distribution</td><td>Listed, Ontario holds about 47%</td></tr>
+  <tr><td><strong>AESO</strong></td><td>Alberta market and system operator</td><td>Alberta statutory body</td></tr>
+  <tr><td><strong>TransAlta, Capital Power</strong></td><td>Gas, wind and solar generation, mainly Alberta</td><td>Listed private companies</td></tr>
+  <tr><td><strong>NERC, NPCC</strong></td><td>Reliability standards</td><td>North American non-profit bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 395" role="img">
+<title>Canadian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Provincial governments</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Own Crown utilities</text>
+<rect x="205" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">Provincial regulators</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">OEB · Régie · AUC · BCUC</text>
+<rect x="390" y="18" width="180" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="480" y="34" text-anchor="middle" dominant-baseline="central">Canada Energy Regulator</text>
+<text class="ns" x="480" y="54" text-anchor="middle" dominant-baseline="central">Intl. lines, export permits</text>
+<rect x="595" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="680" y="34" text-anchor="middle" dominant-baseline="central">Federal government</text>
+<text class="ns" x="680" y="54" text-anchor="middle" dominant-baseline="central">NRCan · ECCC</text>
+<line x1="595" y1="44" x2="572" y2="44" class="arrd"/>
+<rect x="780" y="18" width="120" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="840" y="34" text-anchor="middle" dominant-baseline="central">NERC · NPCC</text>
+<text class="ns" x="840" y="54" text-anchor="middle" dominant-baseline="central">Reliability rules</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">own Crown utilities</text>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="297" y="100">rates, market rules</text>
+<line x1="460" y1="70" x2="460" y2="118" class="arrd"/>
+<text class="lbl" x="467" y="100">intl. lines</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Crown utilities, OPG,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Bruce Power, IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Market operators</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">IESO, AESO; elsewhere</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">integrated utilities</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">HQ TransÉnergie,</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Hydro One, AltaLink</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Crown utilities,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">local utilities (Ont.)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">646 TWh demand</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(Ember, 2025)</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M95 226 L445 226 M95 226 L95 238 M270 226 L270 238 M445 226 L445 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="165" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="102" y="258" text-anchor="middle" dominant-baseline="central">Crown utilities</text>
+<text class="ns" x="102" y="274" text-anchor="middle" dominant-baseline="central">Hydro-Québec, BC Hydro,</text>
+<text class="ns" x="102" y="290" text-anchor="middle" dominant-baseline="central">Manitoba Hydro, SaskPower</text>
+<rect x="195" y="240" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">OPG, Bruce Power</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">Ontario nuclear</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">and hydro</text>
+<rect x="370" y="240" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">TransAlta, Capital</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">Power, wind, solar</text>
+
+<!-- ROW 3: trade partners and large loads -->
+<rect x="545" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="635" y="258" text-anchor="middle" dominant-baseline="central">US markets</text>
+<text class="ns" x="635" y="274" text-anchor="middle" dominant-baseline="central">ISO-NE, NYISO, MISO,</text>
+<text class="ns" x="635" y="290" text-anchor="middle" dominant-baseline="central">Pacific Northwest</text>
+<path d="M590 240 L590 215 L480 215 L480 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="537" y="209" text-anchor="middle">exports / imports</text>
+<rect x="750" y="240" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="825" y="258" text-anchor="middle" dominant-baseline="central">Large loads</text>
+<text class="ns" x="825" y="274" text-anchor="middle" dominant-baseline="central">Data centres: 1,200 MW</text>
+<text class="ns" x="825" y="290" text-anchor="middle" dominant-baseline="central">allocated (AESO, 2025)</text>
+<line x1="825" y1="190" x2="825" y2="238" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / agency</text>
+<rect x="160" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="349">Regulator</text>
+<rect x="245" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="259" y="349">Grid / market</text>
+<rect x="350" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="364" y="349">Generation</text>
+<rect x="440" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Canadian electricity sector. Structures differ by province: Ontario and Alberta have wholesale markets, other provinces integrated Crown utilities.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Drought and falling net exports</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Net electricity exports, 2015–2025 (TWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Net exports (generation minus demand), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. The Canada Energy Regulator reports the same values for 2023 (27.8 TWh) and 2024 (12.4 TWh).</p>
+<p>Low reservoir inflows in Québec, Manitoba and British Columbia coincided with low US gas-fired power prices. The US Energy Information Administration reports that the United States became a net exporter to Canada in September 2023 and stayed one in five of the next nine months. Canada's average import price fell to CAD 56/MWh in 2024 from CAD 89/MWh in 2023, while exports earned CAD 81/MWh. Statistics Canada reports that exports fell 10.4% to 32.1 TWh in 2025 and imports rose 8.2% to 25.2 TWh.</p>
+
+<h3>4.2 Churchill Falls and Gull Island</h3>
+<p>Churchill Falls sells most of its output to Hydro-Québec under a 1969 contract, at 0.2 cents/kWh, that runs to 2041. Newfoundland and Labrador Hydro and Hydro-Québec signed a memorandum to replace it in December 2024 and a cooperation and implementation agreement on 17 August 2026. The agreement would end the 1969 contract, add about 1,275 MW at Churchill Falls, build Gull Island (2,250 or 2,700 MW) downstream and let Newfoundland and Labrador keep up to 2,350 MW, with CAD 10 billion of federal financing. The province's House of Assembly voted to proceed on 17 September 2026. Long-form agreements were still under negotiation in late October 2026, and the Parti Québécois, which formed a minority government in Québec after the 5 October 2026 election, had said it would review the deal.</p>
+
+<h3>4.3 Federal emission rules and new nuclear</h3>
+<p>The Clean Electricity Regulations set annual emission limits for fossil units from 1 January 2035, with pooled compliance and banked credits, and aim at net zero by 2050. Their constitutionality is before the courts. A Canada–Alberta memorandum of November 2025 suspended them in Alberta pending a carbon pricing deal, and a May 2026 implementation agreement set lower industrial carbon price paths for the province. OPG finished refurbishing the four Darlington units in March 2026 and holds an April 2025 licence to build the first of four 300 MW BWRX-300 small modular reactors at the same site, due by the end of the decade.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydro and nuclear produced two-thirds of Canada's 652 TWh in 2025, and each province runs its own system.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Drought cut net exports to the United States from 51 TWh in 2022 to 6.8 TWh in 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>NECEC (January 2026) and CHPE (May 2026) added 2,450 MW of links from Québec to New England and New York City while Québec's own demand grows.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The August 2026 Churchill Falls agreement would replace the 1969 contract and add Gull Island, but long-form agreements were unsigned in late October 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Federal emission limits start in 2035 but are suspended in Alberta, while Ontario is building the first of four small modular reactors at Darlington.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Statistics Canada, Electricity generation from combustibles and renewables sharply increase amid another dry year: Electricity year in review 2025 (2026) &nbsp;·&nbsp; Canada Energy Regulator, Market Snapshot: Annual Trade Summary – Electricity (2025) &nbsp;·&nbsp; Canada Energy Regulator, Market Snapshot: Overview of 2025 Canada-U.S. Energy Trade (2026) &nbsp;·&nbsp; Canada Energy Regulator, Market Snapshot: Electricity trade trends affected by recent low precipitation (2024) &nbsp;·&nbsp; Natural Resources Canada, Energy Fact Book 2025–2026 (2025) &nbsp;·&nbsp; U.S. Energy Information Administration, U.S. electricity exports to Canada have increased since September 2023 (2024) &nbsp;·&nbsp; Environment and Climate Change Canada, Powering Canada's Future: Canada's final Clean Electricity Regulations (2024) &nbsp;·&nbsp; Prime Minister of Canada, Canada-Alberta Memorandum of Understanding (2025) &nbsp;·&nbsp; Prime Minister of Canada, Implementation Agreement: Canada-Alberta Memorandum of Understanding (2026) &nbsp;·&nbsp; Government of Newfoundland and Labrador, News release on the Churchill Falls and Gull Island agreement, 17 August 2026 (2026) &nbsp;·&nbsp; BLG, New Churchill Falls agreement: key terms (2026) &nbsp;·&nbsp; IESO, 2026 Annual Planning Outlook (2026) &nbsp;·&nbsp; IESO, Transition to Renewed Market Successfully Completed (2025) &nbsp;·&nbsp; AESO, 2025 Annual Report (2026) &nbsp;·&nbsp; Hydro-Québec, Action Plan 2035 (2023) &nbsp;·&nbsp; BC Hydro, Site C full operation (2025) &nbsp;·&nbsp; Avangrid, New England Clean Energy Connect project is complete and energized (2026) &nbsp;·&nbsp; S&amp;P Global, 1,250-MW CHPE transmission line into NYC reaches commercial operation early (2026) &nbsp;·&nbsp; S&amp;P Global, Hydro-Québec halts New England power deliveries to maintain reliability (2026) &nbsp;·&nbsp; Canadian Nuclear Safety Commission, Darlington New Nuclear Project (2025) &nbsp;·&nbsp; American Nuclear Society, OPG completes Darlington refurbishment construction (2026) &nbsp;·&nbsp; CBC News, Ontario suspends levy on U.S.-bound electricity as Ford set to meet with Trump official (2025) &nbsp;·&nbsp; Hydro One, Electricity pricing and costs (2026) &nbsp;·&nbsp; CTV News, Quebec election: historic night as PQ wins minority (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower', 'Gas', 'Wind', 'Nuclear', 'Coal', 'Solar', 'Biomass', 'Oil'],
-    datasets: [{ data: [85000, 23000, 18500, 14000, 4500, 4500, 2500, 2000], backgroundColor: ['#1E9AF5', '#9A7040', '#44DAEC', '#C8A8F0', '#808890', '#FFD700', '#52C860', '#7A7068'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/CAN.json)
+legend('leg1',['Hydro','Gas','Nuclear','Wind','Coal','Solar','Bioenergy','Oil &amp; other fossil'],['#1E9AF5','#9A7040','#C8A8F0','#44DAEC','#808890','#FFD700','#52C860','#7A7068']);
+const L1=['Hydro','Gas','Wind','Nuclear','Solar','Coal','Bioenergy','Oil & other fossil'];
+const C1=['#1E9AF5','#9A7040','#44DAEC','#C8A8F0','#FFD700','#808890','#52C860','#7A7068'];
+const D1=[84130,27190,17740,12670,5930,3380,2670,2280];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Gas','Nuclear','Wind','Coal','Bioenergy','Solar','Oil & other fossil'];
+const C2=['#1E9AF5','#9A7040','#C8A8F0','#44DAEC','#808890','#52C860','#FFD700','#7A7068'];
+const D2=[344740,116610,85320,51480,26050,10450,10170,7610];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh shown in TWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const tw=a=>a.map(v=>Math.round(v/100)/10);
+const hydro=tw([382190,385430,394590,385890,381770,386550,382430,397730,360740,343200,344740]);
+const nuclear=tw([101100,100720,100600,100030,100490,97510,91980,86630,88430,85470,85320]);
+const gas=tw([67980,65820,61460,70740,72940,75590,83600,90440,102880,109600,116610]);
+const coal=tw([64960,65020,62810,53020,50140,39040,34830,26490,23740,25140,26050]);
+const wind=tw([26970,30930,31510,33470,32880,35760,37300,39480,40510,46830,51480]);
+const solar=tw([2890,3010,3310,3490,3750,4070,5110,5740,8400,9420,10170]);
+const bio=tw([9990,11360,11150,10540,10310,10410,10550,9520,9800,9830,10450]);
+const oil=tw([5000,4840,3920,4020,3420,6960,6600,8050,6890,7300,7610]);
+const dem=tw([601550,603330,607110,613000,608620,598250,605110,612970,613630,624360,645630]);
+legend('leg3',['Hydro','Nuclear','Gas','Coal','Wind','Solar','Bioenergy','Oil &amp; other fossil','Demand'],['#1E9AF5','#C8A8F0','#9A7040','#808890','#44DAEC','#FFD700','#52C860','#7A7068','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Nuclear',data:nuclear,backgroundColor:'#C8A8F0',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} TWh`}}},scales:axes('TWh')}});
+
+// Fig. 5: net exports = Ember generation minus demand, TWh
+const net=[59.5,63.8,62.2,48.2,47.1,57.6,47.3,51.1,27.8,12.4,6.8];
+legend('leg4',['Net exports'],['#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Net exports',data:net,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} TWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'TWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

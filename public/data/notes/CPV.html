@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cabo Verde Electricity Sector — Briefing Note</title>
+<title>Cabo Verde Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,97 +63,295 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — AIMS (Atlantic)</div>
-    <div class="doc-title">Cabo Verde</div>
-    <div class="doc-sub">~170 MW installed · Diesel ~52% + wind ~30% + solar ~16% + other ~2% · ELECTRA (state majority utility) · 9 inhabited islands, each independent grid · ~580,000 people · Cabeólica wind farm (25.5 MW across 4 islands, 2011 — one of West Africa's first utility wind farms) · SWRO desalination electricity load: water-energy nexus · 100% RE 2030 target · Tourism economy (~800,000 visitors, Sal and Boa Vista) · Atlantic aviation hub · ECOWAS member · Portuguese-speaking</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~48%</div><div class="kpi-lbl">National RE share 2024 (wind + solar)</div></div>
-    <div class="kpi"><div class="kpi-val">25.5 MW</div><div class="kpi-lbl">Cabeólica wind (4 islands, 2011) — West Africa pioneer</div></div>
-    <div class="kpi"><div class="kpi-val">9 islands</div><div class="kpi-lbl">Each electrically isolated — no inter-island grid cables</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">National target by 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Cabo Verdean electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">220 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">98.4%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">~20%</div><div class="kpi-lbl">Renewable share of generation, government estimate (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">US$0.34</div><div class="kpi-lbl">Average tariff per kWh (April 2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Cabo Verde — ten volcanic islands (nine inhabited) in the Atlantic Ocean 570 km off the West African coast, with a population of approximately 580,000 and a tourism- and remittance-driven economy — is one of the most advanced electricity transition stories among African SIDS. Its exceptional Atlantic trade wind resource (annual average 7-9 m/s across the northern and eastern islands), strong solar irradiation (1,900-2,200 kWh/kWp/year), and political stability (a model democracy in the African context since independence in 1975) have combined to make Cabo Verde a genuine RE leader in its region. The 2011 commissioning of the <strong>Cabeólica wind farm</strong> — 25.5 MW across four islands (Santiago, São Vicente, Sal, Boavista), financed by IFC, African Development Bank, and the Portuguese development bank — was one of the first utility-scale wind projects in West Africa and a landmark demonstration that island states in the Atlantic tropics could achieve significant wind generation at commercial scale.</p>
-    <p><strong>ELECTRA</strong> (Empresa de Electricidade e Água de Cabo Verde), the state majority utility (with Engie and other private shareholders holding minority stakes), operates nine independent island grids — each island has its own diesel generators, wind turbines (where installed), and solar capacity, with no submarine cables connecting islands. This isolation is both a constraint (each island must maintain its own generation reserve margin) and a design feature: Cabo Verde's RE transition must be achieved island by island, not by connecting RE-rich islands to RE-poor ones. The largest grids: Santiago (Praia capital, ~220,000 people, ~80 MW); São Vicente (Mindelo, ~80,000, ~35 MW); Sal (Espargos/Santa Maria, tourism hub, ~25 MW); Fogo (São Filipe, ~35,000, ~12 MW). National RE share (2024): approximately 48% (wind: 30%, solar: 16%, small hydro: 2%) — a remarkable achievement from near-zero RE in 2005.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">National generation mix (2024 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (island generation plants)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Cabeólica + newer island wind)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (utility + rooftop, all islands)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Small hydro + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="genChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~48%</div>
-            <div class="chart-center-lbl">National RE 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Aggregate across 9 independent island grids. RE shares vary significantly by island: São Vicente ~60% RE (strong wind); Fogo ~20% RE (limited wind). Source: ELECTRA 2024; ARE (Autoridade Reguladora) 2024; IRENA 2025; Cabeólica 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Cabeólica: Africa's island wind pioneer and its 13-year operational legacy</strong>Cabeólica, S.A. — a joint venture between the Cabo Verde government (35%), InfraAfrica (35%), and Électricité de France (EDF, 30%) — commissioned 25.5 MW of Vestas V52 wind turbines across four islands in 2011. The project was financed by IFC, African Development Bank, and EIB — a landmark development finance structure for an island RE project in Africa. Thirteen years of operation have demonstrated: (1) Santiago wind average 7.2 m/s — consistently above design assumption; (2) annual capacity factor: 32-35%, well above global onshore wind average (~27%); (3) saltwater/high humidity accelerates blade and nacelle corrosion, but has been managed within the O&amp;M budget; (4) Cabeólica provides approximately 22-25% of Cabo Verde's total electricity generation. IFC's equity exit (2021, sold to InfraAfrica) confirmed commercial viability. Cabeólica is now planning turbine repowering (V52 → larger turbines) for post-2030.</div>
-        <div class="stat-item"><strong>Water-energy nexus: SWRO desalination as electricity load and RE opportunity</strong>Cabo Verde is semi-arid — Sal and Boavista (flat, tourist-dominated) receive ~100-150 mm/year. Water is predominantly produced by seawater reverse osmosis (SWRO) desalination operated by ELECTRA and tourist resort operators. SWRO is the largest single industrial electricity load in Cabo Verde — estimated at 15-20% of national electricity consumption. ELECTRA has experimented with using SWRO as demand response: running desalination at full capacity during high-wind/high-solar periods (cheapest electricity) and reducing output during peak diesel hours. This dispatchable demand approach — treating SWRO as a virtual battery — is an underexplored pathway for managing RE variability in island systems with large desalination loads, and has shown 12-18% diesel displacement improvement in pilot testing on São Vicente.</div>
-        <div class="stat-item"><strong>Island grid variability: RE shares from 20% to 60% depending on island</strong>Cabo Verde's national average RE (48%) masks enormous variation by island: São Vicente achieves approximately 55-60% RE from its strong wind resource and Cabeólica turbines; Santiago reaches approximately 45-50% from Cabeólica + expanding solar; Sal and Boavista achieve 40-50% from wind + solar. Fogo (volcanic, variable wind): approximately 20% RE. Santo Antão and São Nicolau (mountainous, some hydro potential): 25-35%. The islands with the lowest RE shares are the ones where diesel costs are highest (remoteness, smaller volumes) — creating the strongest economic case for faster RE deployment precisely where it is most logistically challenging. The per-island RE investment case differs substantially from the national average and requires island-specific planning rather than national aggregation.</div>
-        <div class="stat-item"><strong>Tourism electricity load: Sal and Boavista resort demand drives island grid sizing</strong>Sal and Boavista together host approximately 60-70% of Cabo Verde's 800,000+ annual visitors in all-inclusive beach resorts (TUI, Thomas Cook, Club Med). These resorts have extremely high electricity intensity: air conditioning, pools, desalination, kitchens, laundry, and entertainment create loads of 500-800 kW per large resort. The seasonal visitor pattern (European winter peak: November-March) creates pronounced seasonality on these island grids. Cabo Verde's tourists are arriving by short-haul from Europe in a context where European aviation decarbonisation pressure is growing — the carbon cost of Sal/Boavista tourism makes the RE share of resort electricity a reputational issue for European tour operators, which is an underutilised leverage point for accelerating resort rooftop solar installation and ELECTRA RE investment on these tourist-critical islands.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Cabo Verde is an Atlantic archipelago of ten islands, nine of them inhabited, with about 0.5 million people in 2024 and an economy based on tourism; GDP grew 7.2% in 2024. It has no oil, gas or coal, and plants burning imported fuel oil and diesel produced about 80% of its electricity in 2024, on a separate grid on each island. The 25.5 MW Cabeólica wind farms on four islands, owned by an independent producer, have run since 2012, and household access rose from 86% in 2015 to 98% in 2024. The state utility Electra was split in law into generation, system operation and distribution companies by mid-2024, ahead of a planned sale of majority stakes. The PAICV, which won the May 2026 election, placed energy in a new Ministry of Environment, Climate Action and Energy.</p>
 
-    <h2>Path to 100% RE: Wind, Solar, and BESS</h2>
-    <p>Cabo Verde's 100% RE by 2030 target requires moving from 48% (2024) to 100% — on nine separate island grids, in 6 years. The technical pathway is clear: each island needs additional wind and/or solar + BESS to reach the point where RE can supply 24/7 demand with diesel only as emergency backup. ADB and EIB have both committed to Cabo Verde RE expansion financing (ARE/ELECTRA tender for 30 MW solar + 15 MW BESS national programme, 2024-2026). The binding constraint is not wind or solar resource — both are excellent on all inhabited islands — but BESS capacity and ELECTRA's grid management capability at high RE penetration (>70% instantaneous RE share creates frequency and voltage stability challenges on small island grids without sufficient BESS).</p>
-    <div class="callout">
-      Cabo Verde in 2026 sits at a transition inflection point: nearly 50% RE nationally, with strong wind and solar resources, a functioning regulatory framework (ARE), a commercially oriented utility (ELECTRA), and a clear 100% RE 2030 target. The 50%→100% step requires BESS at scale on all nine island grids — an investment of approximately €80-120M nationally — and the grid management capability to run each island system at >80% instantaneous RE without frequency collapse. Both are achievable with EIB, ADB, and Climate Fund financing that is now in the pipeline. Cabo Verde is close to the finish line, and accelerating BESS deployment is the decisive step.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Cabo Verde's SWRO desalination load — estimated at 15-20% of national electricity consumption — should be operated as dispatchable demand response (running at maximum capacity during high-wind/high-solar periods, reducing during diesel-peak hours), which would effectively provide 15-30 MWh/day of implicit storage across the national system without any battery investment, and ELECTRA's operational teams should be trained and incentivised to manage SWRO dispatch as a grid flexibility tool rather than treating it as a fixed base load.</strong> SWRO demand response has been piloted on São Vicente and shown 12-18% diesel displacement improvement. Scaling it to Sal and Santiago — where SWRO loads are largest and RE variability is highest — would materially improve the economics of the 100% RE transition at each island grid level, reducing the BESS capacity needed and therefore the total capital cost. IFC should fund an ELECTRA SWRO demand response programme (estimated cost: US$2-3M for metering, control software, and operator training) as a low-cost complement to the much larger BESS investment.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Cabeólica's planned turbine repowering (V52 turbines, commissioned 2011, approaching end of 20-year design life by 2030-2031) is the highest-stakes electricity asset decision in Cabo Verde's near-term energy planning: repowering with larger turbines (2.5-3.5 MW per unit) would increase wind generation by 50-80% on the four host islands at significantly lower O&amp;M cost per kWh, but requires renegotiating land access agreements, ARE licensing, and ELECTRA power purchase agreements — all of which should be initiated in 2025-2026 to avoid a generation gap as the V52s approach decommissioning.</strong> Repowering 30 V52 turbines (850 kW each) with 12-15 modern 2.5-3.5 MW turbines would deliver approximately 35-50 MW on the same land footprint — a 40-100% increase in wind capacity with fewer, quieter, more efficient turbines. The repowering business case is strong, but each component of Cabo Verde's multi-party RE structure (Cabeólica shareholders, ELECTRA PPA, ARE tariff regulation, municipal land access) must separately approve the repowering concept. Coordination risk is the primary barrier, not economics.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Cabo Verde's isolation from the West African mainland grid — unlike continental ECOWAS members who can access cross-border electricity trade — means that each island's grid must be self-sufficient in generation reserve, creating a permanent structural cost premium relative to mainland peers that can share reserves across borders, and this isolation premium should be explicitly quantified and presented to ECOWAS and COP climate finance forums as a SIDS-specific funding gap that standard ECOWAS grid investment frameworks do not address.</strong> ECOWAS's West African Power Pool (WAPP) is building cross-border high voltage transmission between mainland countries. Cabo Verde cannot connect to WAPP by definition — 570 km of open ocean separates it from Senegal. Every reserve margin percentage point that Cabo Verde must maintain on each island represents generation capacity that a mainland country can share with its neighbours. The isolation premium (estimated 8-15% of total system cost) is a structural feature of Cabo Verde's geography that justifies dedicated SIDS island isolation grant financing beyond standard ECOWAS programmes.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The EU-Cabo Verde Special Partnership gives Cabo Verde privileged access to EU climate finance, EIB project finance, and EU regulatory frameworks — including the potential for Cabo Verde to join EU renewable energy certification schemes — which ELECTRA and ARE should exploit to align Cabo Verde's RE certification with European standards that enable resort operators to credibly claim 100% RE electricity to their European customers and tour operators, creating commercial pull for the RE transition rather than relying solely on regulatory push.</strong> European tour operators increasingly face pressure from EU Taxonomy and ESG reporting to disclose the carbon footprint of their supply chains including hotel electricity. If Cabo Verde resort electricity carries an internationally recognised RE certificate (GO — Guarantee of Origin, or equivalent), TUI/Thomas Cook/Club Med can market their Cabo Verde resorts as carbon-neutral holidays. This creates a direct commercial incentive for resorts to install rooftop solar and for ELECTRA to accelerate grid RE — linking EU tourism decarbonisation policy to Cabo Verde RE investment with no additional public funding required.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Cabo Verde's combination of political stability, regulatory maturity (ARE), an experienced and commercially oriented utility (ELECTRA), strong RE resources, and demonstrated first-mover success (Cabeólica 2011) makes it the most investment-ready SIDS electricity market in the Atlantic AIMS region — and it should be actively positioned by IFC, ADB, and ESMAP as the Atlantic AIMS reference case for private RE investment in island states, attracting merchant solar+BESS developers rather than relying exclusively on concessional development finance for the final 50%→100% RE step.</strong> Cabo Verde's ARE regulatory framework has tariff-setting processes, independent dispute resolution, and 10+ year PPA track records that are prerequisites for private investment risk appetite. The 100% RE 2030 target creates a clear regulatory signal. IFC's role should be as a mobiliser of private finance rather than as a direct lender, reserving concessional capital for the outer islands (Brava, Maio, São Nicolau) where commercial finance will not go independently.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      ELECTRA — Annual Report 2024 ·
-      ARE (Autoridade Reguladora Multissectorial da Economia, Cabo Verde) — Energy Statistics 2024 ·
-      Cabeólica, S.A. — operational data 2024 ·
-      ADB — Cabo Verde RE programme ·
-      EIB — Cabo Verde energy financing ·
-      IFC — Cabeólica project documentation ·
-      IRENA — Cabo Verde energy profile 2025 ·
-      Cabo Verde government — NDC 2022; Energy Policy 2021-2030 ·
-      ECOWAS/WAPP — West Africa Power Pool status 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">220</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">520</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer. Ember rounds to 10 MW and 10 GWh.</p>
+<p>A government report of April 2026 counts 221 MW of available capacity, close to Ember, but puts renewables at about 110 GWh, or 20% of generation, in 2024, against 31% in Ember's data. Most of the gap is solar: Ember's 80 GWh from 30 MW implies a load factor near 30%.</p>
+<ul>
+  <li>Fuel oil and diesel (73% of capacity, 69% of generation in Ember's 2024 data): Palmarejo in Praia is the largest plant (69 MW available in 2020), backed by mobile units while its Caterpillar sets are repaired; a new plant was built at Palmeira on Sal.</li>
+  <li>Wind (14% of capacity, 15% of generation): Cabeólica's farms on four islands (39 MW since the December 2025 expansion on Santiago) and Electric Wind's 0.5 MW on Santo Antão.</li>
+  <li>Solar (14% of capacity, 15% of generation): Palmarejo (4.4 MWp, being repowered to 10 MWp), 2.3 MW on Sal, small plants on other islands and 17.6 MWp built by firms for their own use in 2017–2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Ember records no imports, so demand equals generation. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>National data show 482.6 GWh generated in 2023 and growth of 3.1% a year. Output fell by 5% in 2020, during the COVID-19 pandemic, and recovered after 2021 as tourism returned.</p>
+<div class="callout"><strong>Tariffs.</strong> The average tariff was US$0.34/kWh in April 2024. Households on the social tariff (17,300 beneficiaries) get a 50% discount, and VAT on electricity was cut from 15% to 8%.</div>
+
+<h3>2.3 Island grids</h3>
+<p>EDEC distributes power on eight islands and AEB on Boa Vista. A high-voltage ring is being closed on Santiago as part of the pumped storage project, and SCADA control is being extended to Boa Vista (€2 million from Luxembourg) and the five remaining islands.</p>
+<table>
+  <tr><th>Island</th><th>Generation, 2020 (GWh)</th><th>Available capacity, 2020 (MW)</th><th>Main plants (MW, 2020)</th><th>Added or planned since 2020</th></tr>
+  <tr><td><strong>Santiago</strong></td><td>244</td><td>84.3</td><td>Palmarejo fuel oil and diesel 69.1; Cabeólica wind 9.4; Palmarejo solar 4.3; Assomada diesel 1.5</td><td>Cabeólica wind +13.5 MW and batteries (2025); Palmarejo solar to 10 MWp; solar IPP; pumped storage 20 MW (2029)</td></tr>
+  <tr><td><strong>São Vicente</strong></td><td>78</td><td>26.0</td><td>Lazareto 16.0 and Matiota 4.0, fuel oil and diesel; Cabeólica wind 6.0</td><td>Solar IPP; batteries</td></tr>
+  <tr><td><strong>Sal</strong></td><td>51</td><td>25.8</td><td>Palmeira 9.5; APP units 6.3; Cabeólica wind 7.7; solar 2.3</td><td>New Palmeira plant; solar IPP; batteries</td></tr>
+  <tr><td><strong>Boa Vista</strong></td><td>n.a.</td><td>18.1</td><td>AEB fuel oil and diesel 15.5; Cabeólica wind 2.6</td><td>Solar IPP; batteries; SCADA</td></tr>
+  <tr><td><strong>Santo Antão</strong></td><td>17</td><td>5.3</td><td>Porto Novo diesel 4.8; Electric Wind 0.5</td><td>Solar with batteries at Porto Novo and Monte Trigo</td></tr>
+  <tr><td><strong>Fogo</strong></td><td>15</td><td>5.1</td><td>São Filipe fuel oil and diesel 5.1</td><td>Solar with batteries; more thermal capacity</td></tr>
+  <tr><td><strong>São Nicolau</strong></td><td>7</td><td>3.5</td><td>Tarrafal diesel 3.5</td><td>Solar with batteries; more thermal capacity</td></tr>
+  <tr><td><strong>Maio</strong></td><td>4</td><td>1.6</td><td>Torril diesel 1.6</td><td>Solar with batteries; two diesel units</td></tr>
+  <tr><td><strong>Brava</strong></td><td>3</td><td>1.4</td><td>Favatal diesel 1.4</td><td>Solar with batteries; plant rehabilitated</td></tr>
+</table>
+<p class="fig-caption">Sources: World Bank, REIUP Project Appraisal Document (2021), island data for 2020 (Boa Vista: AEB capacity, no generation figure); Government of Cabo Verde, Governo em Ação: Energia (2026); AfDB and EIB (2025).</p>
+
+<h3>2.4 Fuel imports and interconnection</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel imports <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Power plants use heavy fuel oil (grades 180 and 380) and diesel. Refined petroleum products were 11% of imports in 2021, worth US$93.5 million. Enacol, which holds the petroleum market concession, and Vivo Energy distribute fuel at prices set monthly by ARME. The government estimates that renewables now save about 24,000 tonnes of fuel a year.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel prices and tariffs, 2026 <span class="trade-badge">Fiscal cost</span></div>
+      <p class="trade-body">The government adopted exceptional energy measures in March 2026 in response to the situation in the Middle East. When ARME raised EDEC and AEB tariffs on 1 July 2026, the state paid 70% of the increase for most consumers and all of it for social-tariff users, at a cost of CVE 130 million (€1.18 million) in July.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Interconnection <span class="trade-badge trade-badge-grey">Study</span></div>
+      <p class="trade-body">No cable links the islands to each other or to the mainland. In August 2024 Luxembourg's LuxDev awarded RTE International, COBA and 4C Offshore a €297,929 pre-feasibility study of linking the islands.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Electra held the national concession for electricity and water; on Boa Vista, AEB has operated under a sub-concession from Electra since 2007. A 2022 decree-law created EDEC as a spin-off, and by mid-2024 Electra had been split in law into EPEC (generation), ONSEC (transmission, dispatch and single buyer), EDEC (distribution and retail) and a residual Electra keeping water and legacy debt, although the IMF found in early 2026 that they did not yet operate independently. ONSEC is to stay public, while majority stakes in EPEC and EDEC are to be offered in two international tenders, prepared with the adviser CPCS after a market sounding in May–July 2025. Cabeólica sells under a 20-year power purchase and storage agreement signed for its 2025 expansion, and ARME sets tariffs for six-month periods.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Environment, Climate Action and Energy</strong></td><td>Energy policy, Master Plan 2018–2040, IPP tenders</td><td>Government (since June 2026)</td></tr>
+  <tr><td><strong>ARME</strong></td><td>Electricity tariffs, fuel prices, licences</td><td>Multisector regulator</td></tr>
+  <tr><td><strong>ONSEC</strong></td><td>Transmission, dispatch, single buyer</td><td>State, to remain public</td></tr>
+  <tr><td><strong>EPEC</strong></td><td>State thermal and solar plants</td><td>State; majority stake to be tendered</td></tr>
+  <tr><td><strong>EDEC</strong></td><td>Distribution and retail outside Boa Vista</td><td>State; majority stake to be tendered</td></tr>
+  <tr><td><strong>Electra (residual)</strong></td><td>Water, legacy liabilities</td><td>State</td></tr>
+  <tr><td><strong>AEB</strong></td><td>Generation and distribution on Boa Vista</td><td>SDTIBM 60%, Bucan 30%, Promomax 10% (2021)</td></tr>
+  <tr><td><strong>Cabeólica</strong></td><td>Wind IPP, 39 MW, batteries on four islands</td><td>AFC (majority), A.P. Moller Capital, Cabo Verdean public entities</td></tr>
+  <tr><td><strong>Electric Wind</strong></td><td>Wind IPP on Santo Antão</td><td>Private</td></tr>
+  <tr><td><strong>Enacol, Vivo Energy</strong></td><td>Fuel import and distribution</td><td>Companies; Enacol under state concession</td></tr>
+  <tr><td><strong>World Bank, AfDB, EIB, AFC</strong></td><td>Loans for wind, solar, storage and reform</td><td>Development finance institutions</td></tr>
+  <tr><td><strong>LuxDev</strong></td><td>Interconnection study, SCADA on Boa Vista</td><td>Luxembourg development agency</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Cabo Verdean electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, ownership -->
+<rect x="20"  y="18" width="185" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="112" y="34" text-anchor="middle" dominant-baseline="central">Energy ministry</text>
+<text class="ns" x="112" y="54" text-anchor="middle" dominant-baseline="central">Environment, Climate Action</text>
+<rect x="225" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="310" y="34" text-anchor="middle" dominant-baseline="central">ARME</text>
+<text class="ns" x="310" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · fuel prices</text>
+<rect x="420" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="505" y="34" text-anchor="middle" dominant-baseline="central">State (Treasury)</text>
+<text class="ns" x="505" y="54" text-anchor="middle" dominant-baseline="central">US$150m recapitalisation</text>
+<rect x="615" y="18" width="185" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="707" y="34" text-anchor="middle" dominant-baseline="central">Electra (residual)</text>
+<text class="ns" x="707" y="54" text-anchor="middle" dominant-baseline="central">Water, legacy debt</text>
+<line x1="590" y1="44" x2="613" y2="44" class="arrd"/>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">IPP tenders</text>
+<line x1="310" y1="70" x2="310" y2="118" class="arrd"/>
+<text class="lbl" x="317" y="100">regulates</text>
+<line x1="480" y1="70" x2="480" y2="118" class="arrd"/>
+<text class="lbl" x="487" y="100">owns EPEC, ONSEC, EDEC</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">EPEC, IPPs,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">self-producers</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="170" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="280" y="145" text-anchor="middle" dominant-baseline="central">ONSEC</text>
+<text class="ns" x="280" y="163" text-anchor="middle" dominant-baseline="central">Single buyer, dispatch</text>
+<text class="ns" x="280" y="178" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<line x1="365" y1="155" x2="388" y2="155" class="arr"/>
+<rect x="390" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="465" y="145" text-anchor="middle" dominant-baseline="central">EDEC</text>
+<text class="ns" x="465" y="163" text-anchor="middle" dominant-baseline="central">Distribution, retail</text>
+<text class="ns" x="465" y="178" text-anchor="middle" dominant-baseline="central">8 islands</text>
+<line x1="540" y1="155" x2="563" y2="155" class="arr"/>
+<rect x="565" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="640" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="640" y="163" text-anchor="middle" dominant-baseline="central">Regulated tariffs</text>
+<text class="ns" x="640" y="178" text-anchor="middle" dominant-baseline="central">17,300 on social tariff</text>
+<line x1="740" y1="155" x2="717" y2="155" class="arr"/>
+<rect x="740" y="120" width="160" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="820" y="145" text-anchor="middle" dominant-baseline="central">AEB</text>
+<text class="ns" x="820" y="163" text-anchor="middle" dominant-baseline="central">Boa Vista utility</text>
+<text class="ns" x="820" y="178" text-anchor="middle" dominant-baseline="central">Sub-concession</text>
+
+<!-- ROW 3: generators, financiers and fuel -->
+<path d="M95 190 L95 226 L355 226 M220 226 L220 238 M355 226 L355 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="80"  y="258" text-anchor="middle" dominant-baseline="central">Financiers</text>
+<text class="ns" x="80"  y="274" text-anchor="middle" dominant-baseline="central">World Bank, AfDB</text>
+<text class="ns" x="80"  y="290" text-anchor="middle" dominant-baseline="central">EIB, AFC</text>
+<line x1="140" y1="276" x2="153" y2="276" class="arr"/>
+<rect x="155" y="240" width="130" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="220" y="258" text-anchor="middle" dominant-baseline="central">IPPs</text>
+<text class="ns" x="220" y="274" text-anchor="middle" dominant-baseline="central">Cabeólica wind</text>
+<text class="ns" x="220" y="290" text-anchor="middle" dominant-baseline="central">39 MW + batteries</text>
+<rect x="300" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="355" y="258" text-anchor="middle" dominant-baseline="central">EPEC</text>
+<text class="ns" x="355" y="274" text-anchor="middle" dominant-baseline="central">State thermal</text>
+<text class="ns" x="355" y="290" text-anchor="middle" dominant-baseline="central">and solar plants</text>
+<line x1="425" y1="276" x2="412" y2="276" class="arr"/>
+<rect x="425" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="510" y="258" text-anchor="middle" dominant-baseline="central">Enacol, Vivo Energy</text>
+<text class="ns" x="510" y="274" text-anchor="middle" dominant-baseline="central">Imported fuel oil, diesel</text>
+<text class="ns" x="510" y="290" text-anchor="middle" dominant-baseline="central">Prices set by ARME</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / state / other</text>
+<rect x="190" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="204" y="349">Regulator</text>
+<rect x="280" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="294" y="349">Grid / single buyer</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="439" y="349">Generation</text>
+<rect x="515" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="529" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="195" y1="366" x2="217" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="223" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Cabo Verdean electricity sector, after the legal unbundling of Electra (2024). Sources: IMF (2026); AICEP Portugal Global (2025); AfDB (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Electra's finances and unbundling</h3>
+<p>Electra lost CVE 505 million in 2020 and had negative equity of CVE 5.0 billion, and sector debt was about US$265 million, 14.9% of GDP. Unpaid bills from public bodies and losses above the tariff allowance were among the causes. In June 2024, after the legal split, the state recapitalised Electra with US$150 million. The IMF counts the utilities among the main fiscal risks, and its Resilience and Sustainability Facility included a cost-recovery tariff method due by end-2025. The new companies still need state support: the Treasury approved a bank loan to EDEC in December 2024 and guaranteed a CVE 600 million loan to EPEC in 2025. In January 2026 the PAICV, then in opposition, asked the government to suspend the privatisations announced at the end of its term.</p>
+
+<h3>4.2 Losses on Santiago</h3>
+<p>Technical and commercial losses were 24.8% of generation in 2019 and 26.1% in 2020, against 23.3% allowed in tariffs. Santiago, with losses of 36.2%, accounted for 81% of the national total in 2020. The 2025 market sounding for the sale of EPEC and EDEC still put losses above 24%. The 2026 budget pays for prepaid or smart meters for poor households, and the World Bank's 2026 project supports the new companies in cutting commercial losses.</p>
+
+<h3>4.3 Renewables and storage programme</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Renewable and storage investment by island, 2017–2026 (€ million)</div>
+<div class="chart-wrap" style="height:260px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Public and private investment in renewables and storage, completed or under way, 2017–2026; the pumped storage plant is due in 2029. Source: Government of Cabo Verde, Governo em Ação: Energia (2026).</p>
+<p>The outgoing government's targets were 35% renewable generation in 2026, more than 50% in 2030 and more than 80% in 2040. It counted €182 million invested in 2017–2026, with storage rising from 1 MWh to 32 MWh. Cabeólica's expansion added 13.5 MW of wind and 26 MWh of batteries, financed by AFC, the AfDB (€19.6 million) and the EIB (€39 million). The 20 MW pumped storage plant at Chã Gonçalves on Santiago (€79 million) was tendered from December 2024 with EU Global Gateway support. In January 2026 the World Bank approved US$13.3 million of IDA financing for 68 MW of solar and wind, 12 MWh of batteries, 1,800 household connections and a risk mitigation facility expected to bring in US$108 million of private capital.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Plants burning imported fuel oil and diesel produced about 80% of Cabo Verde's electricity in 2024, on nine separate island grids.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Electra was split in law by mid-2024 and recapitalised with US$150 million, and majority stakes in its generation and distribution companies are to be tendered.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Losses were 26.1% of generation in 2020 and 36.2% on Santiago, and the 2025 market sounding still put them above 24%.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Cabeólica added 13.5 MW of wind and 26 MWh of batteries in December 2025, and a 20 MW pumped storage plant on Santiago is due in 2029.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Tariffs averaged US$0.34/kWh in April 2024, and the state paid most of the July 2026 increase.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Government of Cabo Verde, Governo em Ação: Energia (2026) &nbsp;·&nbsp; World Bank, Cabo Verde Renewable Energy and Improved Utility Performance Project, Project Appraisal Document (2021) &nbsp;·&nbsp; World Bank, World Bank scales up support to Cabo Verde's energy transition and universal access (2026) &nbsp;·&nbsp; IMF, Cabo Verde: 2025 Article IV Consultation and Seventh Review under the Extended Credit Facility (2026) &nbsp;·&nbsp; IMF, Cabo Verde: Technical Assistance Report (2024) &nbsp;·&nbsp; AICEP Portugal Global, Reforma do setor elétrico em Cabo Verde: prospeção de mercado (2025) &nbsp;·&nbsp; African Development Bank, AfDB approves €19.6 million to scale up Cabo Verde's pioneer in wind and battery storage capacity (2025) &nbsp;·&nbsp; European Investment Bank, Cabo Verde Wind Power Expansion (2025) &nbsp;·&nbsp; Africa Finance Corporation, Cabo Verde inaugurates major expansion of Cabeólica wind farm and battery storage (2025) &nbsp;·&nbsp; AICEP Portugal Global, Concurso público: Global Gateway, bombagem hídrica (2024) &nbsp;·&nbsp; LuxDev, Pre-feasibility study for electrical interconnection of the Cabo Verde islands (2024) &nbsp;·&nbsp; ARME, Deliberação n.º 29/CA/2026 (2026) &nbsp;·&nbsp; Lusa, ARME keeps electricity tariff mitigation measures (2026) &nbsp;·&nbsp; Notícias ao Minuto (Lusa), Empresa de distribuição de eletricidade com OK em empréstimo (2024) &nbsp;·&nbsp; Inforpress, PAICV and UCID call for suspension of privatizations ahead of elections (2026) &nbsp;·&nbsp; RTP (Lusa), New government of Cabo Verde with 18 members (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('genChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (island generation plants)', 'Wind (Cabeólica + newer island wind)', 'Solar PV (utility + rooftop, all islands)', 'Small hydro + other'],
-    datasets: [{ data: [52, 30, 16, 2], backgroundColor: ['#8B4513','#6AB0DE','#FFD700','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/CPV.json)
+legend('leg1',['Oil &amp; other fossil','Wind','Solar'],['#7A7068','#44DAEC','#FFD700']);
+const L1=['Oil & other fossil','Wind','Solar'];
+const C1=['#7A7068','#44DAEC','#FFD700'];
+const D1=[160,30,30];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[360,80,80];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[340,360,350,340,360,350,350,360,360,360];
+const wind=[80,80,70,80,70,60,70,70,70,80];
+const solar=[10,10,10,10,10,10,10,70,70,80];
+const dem=[430,450,430,430,440,420,430,500,500,520];
+legend('leg3',['Oil &amp; other fossil','Wind','Solar','Demand'],['#7A7068','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: renewable and storage investment by island, 2017-2026, EUR million (Governo em Ação: Energia, 2026)
+const isl=['Santiago','São Vicente','Sal','Boa Vista','Brava','Fogo','Santo Antão','Maio','São Nicolau'];
+const invSolar=[15.4,5.0,5.0,5.0,1.2,1.2,1.2,0.5,0.5];
+const invBess=[6.0,7.0,6.0,6.0,2.5,1.8,1.5,1.2,1.2];
+const invWind=[35,0,0,0,0,0,0,0,0];
+const invPump=[79,0,0,0,0,0,0,0,0];
+legend('leg4',['Solar parks and repowering','Batteries','Wind expansion','Pumped storage'],['#FFD700','#2E75B6','#44DAEC','#1E9AF5']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:isl,datasets:[
+  {label:'Solar parks and repowering',data:invSolar,backgroundColor:'#FFD700'},
+  {label:'Batteries',data:invBess,backgroundColor:'#2E75B6'},
+  {label:'Wind expansion',data:invWind,backgroundColor:'#44DAEC'},
+  {label:'Pumped storage',data:invPump,backgroundColor:'#1E9AF5'}
+]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: €${c.parsed.x.toLocaleString('en-GB')} million`}}},scales:{x:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'€ million',color:tc,font:{size:10}}},y:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kosovo Electricity Sector — Briefing Note</title>
+<title>Kosovo Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -69,216 +64,295 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Kosovo</div>
-    <div class="doc-sub">Energy Community member · ~90% lignite generation · Oldest coal fleet in Europe · Urgent diversification imperative</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Kosovo electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~1 500 MW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~90%</div><div class="kpi-lbl">Lignite share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">Kosovo A+B</div><div class="kpi-lbl">1 330 MW total lignite</div></div>
-    <div class="kpi"><div class="kpi-val">EU candidate</div><div class="kpi-lbl">Energy Community member</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.57 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">91%</div><div class="kpi-lbl">Coal share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">28%</div><div class="kpi-lbl">Imports, share of demand (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">1,624 MW</div><div class="kpi-lbl">Peak load (2025)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div style="background:#EEF3F8;border-bottom:1px solid #C9D6E4;padding:12px 56px;font-family:'Open Sans',sans-serif;font-size:12px;line-height:1.6;color:#33465C"><strong style="color:#1B3A5C">Status note.</strong> This designation is without prejudice to positions on status, and is in line with United Nations Security Council Resolution 1244 (1999) and the International Court of Justice Advisory Opinion on the Kosovo declaration of independence.</div>
 <div class="body">
 
-    <h2>Generation Mix (2024)</h2>
-    <p>Kosovo has the most coal-dependent electricity system in the Western Balkans and one of the highest lignite shares of any country in Europe. In 2023–2024, approximately 90–92% of electricity generation came from two ageing lignite power stations — Kosovo A and Kosovo B — with small hydro contributing the remainder. The coal plants sit on the Kosovo lignite basin, among the largest lignite deposits in Europe. As of end-2024, only 14 MW of solar had been installed — making Kosovo's renewable transition the most lagged in the region.</p>
+<h2>1. Energy context</h2>
+<p>Kosovo produces no oil or gas and has no gas network. Its electricity comes from lignite mined near Obiliq and burned in the Kosova A and Kosova B plants of the state utility KEK, built in the 1970s and 1980s. Transmission was separated from KEK as KOSTT in 2006, and distribution and supply were privatised in 2013. Coal produced 91% of electricity in 2024, the highest coal share in Ember's global data. In 2025 output fell 12.6% to 5,298 GWh during the modernisation of a Kosova B unit while demand rose 5%, and imports covered 28% of demand. The Energy Strategy 2022–2031 excludes new lignite plants and targets about 1,600 MW of renewable capacity by 2031.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#808890"></span>Lignite (Kosovo A+B)</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~1 450 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: KOSTT, Energy Community IR 2024, Wikipedia</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Kosovo A: 650 MW (5 units; 3 operational)</strong>Commissioned 1962–1975; oldest active coal plant in the Balkans. Units 1 and 2 decommissioned; units 3, 4, 5 still operating despite planned closure obligations.</div>
-        <div class="stat-item"><strong>Kosovo B: 680 MW (2 units; both operational)</strong>Commissioned 1983–1984; in better condition than Kosovo A; performs the bulk of reliable generation.</div>
-        <div class="stat-item"><strong>Small hydro: ~85 MW</strong>Several small run-of-river plants; limited storage; White Drin river basin.</div>
-        <div class="stat-item"><strong>Solar: 14 MW (end-2024)</strong>Minimal deployment to date; rapidly growing pipeline of utility-scale projects in permitting.</div>
-        <div class="stat-item"><strong>Kosovo lignite basin</strong>Estimated 12–14 billion tonnes of reserves — one of Europe's largest — giving coal a powerful economic and political constituency regardless of climate commitments.</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.57</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>Market Structure &amp; Key Actors</h2>
-    <p>Kosovo's energy sector was restructured under international supervision following the 1999 conflict. The vertically integrated KEK was unbundled into separate generation, transmission, and distribution entities during the 2000s, with distribution subsequently privatised.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> ERO (Energy Regulatory Office) — sets tariffs, issues licences, monitors Energy Community compliance.</li>
-      <li><strong>KEK (Kosovo Energetic Corporation):</strong> State-owned generator; operates Kosovo A and Kosovo B; sole large-scale generator; central to any discussion of energy security or transition.</li>
-      <li><strong>KOSTT:</strong> Transmission System Operator — state-owned; manages Kosovo's 110/220/400 kV grid; operates the electricity market; full ENTSO-E observer since 2016.</li>
-      <li><strong>KEDS:</strong> Kosovo Energy Distribution and Supply — privatised DSO; majority stake held by Çalık Energy (Türkiye) and ACREM (Albania); serves ~450,000 customers across most of Kosovo.</li>
-      <li><strong>Elektrosever:</strong> New distribution and supply operator for northern Kosovo (Serb-majority areas), operational from 2024 — a politically sensitive milestone that reduced system distribution losses from ~17% to 15.6%.</li>
-    </ul>
-
-    <div class="callout">
-      Kosovo's electricity sector was built under Yugoslav planning for a resource-rich economy that no longer exists. The lignite plants are ageing, polluting, and maintained on minimal budgets. Kosovo A closure has been "planned" for years but repeatedly deferred because no alternative baseload exists. Without significant investment in gas, renewables, or demand response, Kosovo faces a supply cliff when Kosovo A finally retires.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-        <rect x="0" y="0" width="760" height="280" fill="#F4F5F7" rx="8"/>
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600">REGULATION</text>
-        <text x="12" y="82" font-size="9.5" fill="#8A94A6" font-weight="600">TRANSMISSION / MARKET</text>
-        <text x="12" y="152" font-size="9.5" fill="#8A94A6" font-weight="600">GENERATION</text>
-        <text x="12" y="232" font-size="9.5" fill="#8A94A6" font-weight="600">DISTRIBUTION / SUPPLY</text>
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="95" x2="760" y2="95" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="175" x2="760" y2="175" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="250" x2="760" y2="250" stroke="#E2E6EA" stroke-width="1"/>
-
-        <rect x="300" y="42" width="160" height="38" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="57" text-anchor="middle" fill="white" font-weight="600" font-size="12">ERO</text>
-        <text x="380" y="72" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy Regulatory Office</text>
-
-        <rect x="300" y="103" width="160" height="38" rx="5" fill="#2E75B6"/>
-        <text x="380" y="118" text-anchor="middle" fill="white" font-weight="600" font-size="12">KOSTT</text>
-        <text x="380" y="133" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO + Market Operator</text>
-
-        <!-- KEK Kosovo A -->
-        <rect x="60" y="183" width="175" height="60" rx="5" fill="#808890" opacity="0.7"/>
-        <text x="147" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">KEK — Kosovo A</text>
-        <text x="147" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">650 MW lignite (1962–75)</text>
-        <text x="147" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">3 of 5 units operational; closure pending</text>
-
-        <!-- KEK Kosovo B -->
-        <rect x="250" y="183" width="175" height="60" rx="5" fill="#808890" opacity="0.9"/>
-        <text x="337" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">KEK — Kosovo B</text>
-        <text x="337" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">680 MW lignite (1983–84)</text>
-        <text x="337" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">Both units operational; primary workhorse</text>
-
-        <!-- Hydro + Solar -->
-        <rect x="440" y="183" width="175" height="60" rx="5" fill="#1E9AF5" opacity="0.75"/>
-        <text x="527" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">Hydro + Solar IPPs</text>
-        <text x="527" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">~85 MW SHP + 14 MW solar</text>
-        <text x="527" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">Growing RE pipeline</text>
-
-        <!-- KEDS + Elektrosever -->
-        <rect x="130" y="258" width="200" height="16" rx="3" fill="#1B3A5C" opacity="0.8"/>
-        <text x="230" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">KEDS (privatised — Çalık/ACREM)</text>
-        <rect x="345" y="258" width="180" height="16" rx="3" fill="#3A6098" opacity="0.8"/>
-        <text x="435" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">Elektrosever (north, 2024)</text>
-
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/></marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#808890"/></marker>
-        </defs>
-        <line x1="380" y1="80" x2="380" y2="102" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <line x1="147" y1="183" x2="330" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="337" y1="183" x2="365" y2="141" stroke="#808890" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="527" y1="183" x2="420" y2="141" stroke="#1E9AF5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-      </svg>
-    </div>
-    <p class="fig-caption">KEK holds ~90% of generation; KEDS (privatised) handles distribution; KOSTT is nominally independent TSO.</p>
-
-    <!-- TRANSITION CHALLENGE -->
-    <h2>The Energy Transition Challenge</h2>
-    <p>Kosovo's energy transition faces unique constraints that set it apart from other Western Balkans countries. The combination of a very poor lignite fleet, minimal RE deployment, lack of gas infrastructure, and serious political complications around the north make this among the most difficult reform situations in the region.</p>
-
-    <h3>Kosovo A closure obligation</h3>
-    <p>Under the Energy Community Treaty, Kosovo committed to decommissioning Kosovo A by specific deadlines — obligations that have been repeatedly extended. Units 1 and 2 are offline but units 3–5 continue to operate. Kosovo A emits at roughly 3–4× the EU LCP limits for SOx and NOx per MWh. The plant's closure without a replacement baseload source would create a supply gap of several hundred MW.</p>
-
-    <h3>New Kosovo Power Plant (NKPP)</h3>
-    <p>Plans for a replacement coal plant — NKPP ("Kosovo e Re") — were pursued through the 2010s with US company ContourGlobal as lead developer. The project collapsed in 2020 when the government terminated the agreement, citing cost escalation and incompatibility with climate commitments. No credible replacement baseload plan has been advanced since.</p>
-
-    <div class="callout">
-      Kosovo's dilemma is stark: Kosovo A must close (legally and technically), but there is no plan for what replaces its baseload contribution. A large-scale gas import (Kosovo has no pipeline connection), aggressive solar + storage buildout, or demand-side management are all theoretically possible but none has advanced to implementation. This supply-security gap is the defining energy policy crisis Kosovo faces in the late 2020s.
-    </div>
-
-    <!-- INTERCONNECTIONS -->
-    <h2>Cross-Border Interconnections</h2>
-    <p>Kosovo is surrounded by five neighbours and has interconnections with all of them, though capacities are limited. KOSTT became a full ENTSO-E observer member in 2016 but Kosovo's disputed sovereignty complicates full membership and bilateral agreements with non-recognising states (notably Serbia).</p>
-
-    <table>
-      <thead>
-        <tr><th>Neighbour</th><th>Approximate NTC</th><th>Notes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Albania</strong></td><td>~400 MW</td><td>New interconnector operational by 2024; primary bilateral; significant trade flows</td></tr>
-        <tr><td><strong>North Macedonia</strong></td><td>~400 MW</td><td>Major import source when Kosovo generation falls short</td></tr>
-        <tr><td><strong>Montenegro</strong></td><td>~200 MW</td><td>Bilateral; secondary route</td></tr>
-        <tr><td><strong>Serbia</strong></td><td>~400 MW</td><td>Politically sensitive; operated under technical protocols; sovereignty dispute complicates formal agreements</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>Kosovo A's eventual closure will create a supply crisis unless a replacement plan is in place.</strong> The plant is among Europe's oldest and most polluting active coal stations. Its closure is legally obligated, technically inevitable, and financially unplanned. Every year of deferral narrows the window for an orderly transition.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>Kosovo has the resources to become a solar powerhouse but has barely started.</strong> With high solar irradiance, flat terrain in Kosovo Polje, and abundant lignite-adjacent land that could be repurposed, Kosovo has a credible solar + storage future. The 14 MW installed at end-2024 represents a missed decade of deployment.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>The cancellation of the new coal plant (NKPP) in 2020 left a policy vacuum.</strong> ContourGlobal's exit removed the only concrete replacement-baseload plan. No government since has presented a credible alternative. This is not an energy planning failure — it is a governance failure that energy planning alone cannot solve.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>KEDS privatisation and Elektrosever's launch represent real institutional progress.</strong> Private distribution management has improved commercial performance; Elektrosever's operation in the north (reducing system losses from ~17% to ~15.6% in one year) demonstrates that political normalisation and technical improvements can advance in parallel — slowly.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>Kosovo's disputed status is an underappreciated energy constraint.</strong> Non-recognition by Serbia (and five EU member states) complicates ENTSO-E membership, bilateral grid agreements, and access to EU energy financing instruments. Any energy security upgrade — whether gas, grid interconnection, or RE investment — must navigate a political context that has no near-term resolution.</div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      KOSTT — Annual reports and market data ·
-      ERO (Energy Regulatory Office of Kosovo) — tariff and licensing decisions ·
-      Energy Community Secretariat — Kosovo Annual Implementation Report 2024 ·
-      Kosovo Energy Strategy 2022–2031 ·
-      IMF — Kosovo Electricity Sector Challenges and Opportunities, 2023 ·
-      Bankwatch — Energy sector in Kosovo·
-      U.S. Commercial Service — Kosovo Energy Guide ·
-      OECD — Energy Prices and Subsidies in Kosovo (Western Balkans series)
-    </div>
-
   </div>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">6.75</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember, Yearly Electricity Data (2026 release). Ember has no 2025 capacity figures for Kosovo.</p>
+<p>ERO, the regulator, counts 1,593 MW installed at the end of 2025, of which 1,249 MW was in operation, including 960 MW of lignite units.</p>
+<ul>
+  <li>Lignite (82% of capacity, 91% of generation): units A3–A5 at Kosova A and B1–B2 at Kosova B. B2 was rated at 318 MW after its modernisation in 2025, and B1 at 277 MW.</li>
+  <li>Wind (9% of capacity, 5% of generation): Selac (104.1 MW), Kitka (32.4 MW) and Golesh (1.35 MW). Zatriq (70 MW), owned by Çalık Renewables and Eurokos, delivered its first power in August 2026.</li>
+  <li>Hydro (8% of capacity, 3% of generation): the Ujmani reservoir plant and small run-of-river plants.</li>
+  <li>Solar (1% of capacity): six plants of 21.5 MW started in 2025, and prosumers added 11 MW.</li>
+</ul>
 
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and demand (line), 2015–2024. Source: Ember, Yearly Electricity Data (2026 release). Ember's demand is generation plus net imports, so it includes the plants' own use. Its 2022 values repeat those of 2021.</p>
+<p>ERO puts national demand, including network losses, at 6,944 GWh in 2025; households took 59.7% of the electricity sold. Peak load reached 1,624 MW on 31 December 2025. The lignite units cannot follow load, so Kosovo imports at daytime peaks and exports at night.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> ERO raised regulated tariffs by 16.1% in 2025, to an average 8.17 euro cents/kWh for households excluding VAT, and kept them unchanged for 2026. Households pay 9.05 cents/kWh by day up to 800 kWh a month and 15.43 cents above.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>KOSTT runs the 400, 220 and 110 kV grid. Since December 2020 it has been a separate control area in a block with Albania's OST, under a connection agreement with the Continental Europe TSOs. It is not an ENTSO-E member but publishes its data on the ENTSO-E Transparency Platform.</p>
+<table>
+  <tr><th>Neighbour</th><th>Lines</th><th>Status and use</th></tr>
+  <tr><td><strong>Albania</strong></td><td>400 kV Kosova B–Tirana 2; 220 kV Prizren 2–Fierza</td><td>Shared control block and coupled day-ahead market. Fierza–Prizren is often congested; a second 400 kV line is on the preliminary 2024 PECI list</td></tr>
+  <tr><td><strong>North Macedonia</strong></td><td>400 kV</td><td>Import route. MEPSO and KOSTT agreed in June 2025 to prepare a 400 kV Tetovo–Prizren line</td></tr>
+  <tr><td><strong>Montenegro</strong></td><td>400 kV</td><td>Import route. Capacity prices on this border rose in 2025</td></tr>
+  <tr><td><strong>Serbia</strong></td><td>400 kV, 220 kV and two 110 kV lines, including Kosova B–Niš and Podujeva–Kruševac</td><td>No capacity allocated by EMS since December 2020</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Albania <span class="trade-badge">Coupled market</span></div>
+      <p class="trade-body">The day-ahead markets of Kosovo and Albania were coupled through ALPEX on 31 January 2024. In 2025 the joint market cleared 1.64 TWh at an average €118.38/MWh, and 210 GWh flowed from Albania to Kosovo against 141 GWh the other way.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Serbia <span class="trade-badge trade-badge-grey">Blocked</span></div>
+      <p class="trade-body">EMS, Serbia's TSO, has allocated no capacity on its lines with Kosovo since December 2020, and the Energy Community Secretariat issued a reasoned opinion against Serbia in March 2023. On 16 November 2026 Kosovo's government banned electricity trade with Serbian companies, except Elektrosever.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Imports <span class="trade-badge trade-badge-grey">Winter peaks</span></div>
+      <p class="trade-body">Imports reached 1,964 GWh in 2025, 42% more than in 2024, at an average €121.56/MWh, mostly through Albania, North Macedonia and Montenegro. Customs data show €248 million of electricity imports and €48 million of exports from January to November 2025.</p>
+    </div>
+  </div>
 </div>
 
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>KEK sells most of its output to KESCO, the universal service supplier, under a bulk supply agreement (3,925 GWh at €29.5/MWh in 2025) and the surplus on ALPEX or bilaterally; the Energy Community describes the agreement as an obstacle to competition. KOSTT is transmission and market operator, KEDS runs the distribution network, and KEDS and KESCO belong to the Limak and Çalık groups of Türkiye. Commercial customers began leaving regulated supply in 2025, and a second group followed on 1 April 2026. Older solar plants receive a feed-in tariff (€161.6/MWh in 2025), and auction winners get contracts for difference.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Economy</strong></td><td>Energy policy, strategy, renewable auctions</td><td>Government</td></tr>
+  <tr><td><strong>ERO</strong></td><td>Tariffs, licences, market monitoring</td><td>Independent regulator</td></tr>
+  <tr><td><strong>KEK</strong></td><td>Kosova A and B, lignite mines, bulk supply to KESCO</td><td>State-owned</td></tr>
+  <tr><td><strong>KOSTT</strong></td><td>Transmission, dispatch, balancing, market operator</td><td>State-owned</td></tr>
+  <tr><td><strong>KEDS</strong></td><td>Distribution</td><td>Limak and Çalık (Türkiye), since 2013</td></tr>
+  <tr><td><strong>KESCO</strong></td><td>Universal service supply at regulated tariffs</td><td>Limak and Çalık (Türkiye)</td></tr>
+  <tr><td><strong>Elektrosever</strong></td><td>Supply in the four northern municipalities</td><td>EPS (Serbia)</td></tr>
+  <tr><td><strong>ALPEX</strong></td><td>Day-ahead and intraday markets for Albania and Kosovo</td><td>Albanian exchange, Pristina branch since 2021</td></tr>
+  <tr><td><strong>Private IPPs</strong></td><td>Wind (Selac, Kitka, Zatriq), solar, small hydro</td><td>Private</td></tr>
+  <tr><td><strong>MCA Kosovo</strong></td><td>170 MW battery project under the MCC compact</td><td>Government entity</td></tr>
+  <tr><td><strong>Energy Community Secretariat</strong></td><td>Treaty obligations, dispute settlement</td><td>International organisation</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Kosovo electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, owners -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Ministry of Economy</text>
+<rect x="215" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="290" y="34" text-anchor="middle" dominant-baseline="central">ERO</text>
+<text class="ns" x="290" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="390" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="470" y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="470" y="54" text-anchor="middle" dominant-baseline="central">Treaty · Secretariat</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">Limak and Çalık</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">Private, Türkiye</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">owns KEK</text>
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">regulates</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">treaty rules</text>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="627" y="100">own KEDS, KESCO</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">KEK, private IPPs</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">1,593 MW (2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Wholesale market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">KEK–KESCO contract</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">ALPEX day-ahead</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">KOSTT</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · market operator</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">State-owned</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">KEDS</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Losses 15% (2025)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Demand 6,944 GWh</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">(2025)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M70 226 L190 226 M70 226 L70 238 M190 226 L190 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="258" text-anchor="middle" dominant-baseline="central">KEK</text>
+<text class="ns" x="70"  y="274" text-anchor="middle" dominant-baseline="central">Kosova A and B</text>
+<text class="ns" x="70"  y="290" text-anchor="middle" dominant-baseline="central">lignite mines</text>
+<rect x="130" y="240" width="120" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="190" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="190" y="274" text-anchor="middle" dominant-baseline="central">wind, solar, hydro</text>
+<text class="ns" x="190" y="290" text-anchor="middle" dominant-baseline="central">FiT or CfD</text>
+
+<!-- ROW 3: neighbours, batteries, suppliers -->
+<rect x="370" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="455" y="258" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="455" y="274" text-anchor="middle" dominant-baseline="central">OST (Albania): AL-KO</text>
+<text class="ns" x="455" y="290" text-anchor="middle" dominant-baseline="central">EMS (Serbia): no capacity</text>
+<line x1="400" y1="240" x2="400" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="407" y="229">imports, exports</text>
+<rect x="560" y="240" width="140" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="630" y="258" text-anchor="middle" dominant-baseline="central">MCA Kosovo</text>
+<text class="ns" x="630" y="274" text-anchor="middle" dominant-baseline="central">170 MW batteries</text>
+<text class="ns" x="630" y="290" text-anchor="middle" dominant-baseline="central">MCC compact</text>
+<path d="M580 240 L580 206 L500 206 L500 192" class="arrd"/>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">KESCO (universal)</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Elektrosever (north)</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+<text class="lbl" x="817" y="222">supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / other</text>
+<rect x="150" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="164" y="349">Regulator</text>
+<rect x="235" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="249" y="349">Grid / market</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="349" y="349">Generation</text>
+<rect x="425" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="439" y="349">Distribution / supply</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Kosovo electricity sector. Capacity, losses and demand from ERO, Annual Report 2025 (2026). The MCC battery project will serve KOSTT (45 MW) and a new state storage company (125 MW).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Lignite unit availability</h3>
+<div class="chart-title">Share of hours in operation by lignite unit, 2025 (%)</div>
+<div class="chart-wrap" style="height:190px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Operating hours of the Kosova A and Kosova B units as a share of the year, 2025. Source: ERO, Annual Report 2025 (2026).</p>
+<p>Supply cuts for lack of power totalled 6.8 GWh in 2025, mostly in January and December. KEK is spending €56.5 million of its own funds on Kosova B: work on B2 ran from April to October 2025, and B1, which is to get new filters, follows in 2026. The strategy keeps at least 540 MW of lignite baseload to 2031 and moves unit A3 to reserve after 2028, with no closure date for Kosova A. For 2023 the Energy Community found Kosovo within its emission ceiling for sulphur dioxide for the first time, but above those for nitrogen oxides and dust.</p>
+
+<h3>4.2 Auctions and storage</h3>
+<p>The first solar auction, for 100 MW, was won by a consortium led by Orllati at €48.88/MWh, 35% below ERO's ceiling, and the plant was expected to start in 2026. In November 2026 Akuo Energy won the first wind auction with the 98 MW Čičavica project at €75.94/MWh under a 15-year contract for difference. The Millennium Challenge Corporation's US$202 million compact, with US$34.7 million from the government, funds 170 MW and 340 MWh of batteries at Istog and Sojevo; two bids arrived in October 2026. A World Bank development policy loan of €90.3 million (March 2024) supported protection of vulnerable electricity consumers and the renewable energy framework.</p>
+
+<h3>4.3 Northern municipalities</h3>
+<p>Until December 2023 electricity used in the four Serb-majority northern municipalities was not billed and counted as a distribution loss. Under a 2022 energy roadmap agreed in the EU-facilitated dialogue, ERO licensed Elektrosever in June 2022, and billing started on 1 January 2024. In 2025 the north used 275 GWh, of which 169 GWh was billed. Distribution losses fell from 20.7% of distribution demand in 2023 to 15.05% in 2025, of which 10.2 points were technical.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Two lignite plants, Kosova A and Kosova B, produced 91% of Kosovo's electricity in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Peak load of 1,624 MW in December 2025 exceeded the 1,249 MW in operation, and imports covered 28% of demand that year.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Kosovo's day-ahead market has been coupled with Albania's since January 2024, while EMS has allocated no capacity on the lines with Serbia since December 2020.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Auctions awarded 100 MW of solar at €48.88/MWh and 98 MW of wind at €75.94/MWh, and a 170 MW battery project funded by the MCC is in procurement.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Billing in the four northern municipalities since January 2024 helped cut distribution losses from 20.7% in 2023 to 15.05% in 2025.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Energy Regulatory Office (ERO), Annual Report 2025 (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; Energy Community Secretariat, Annual Implementation Report 2024: Kosovo* (2024) &nbsp;·&nbsp; Energy Community Secretariat, Secretariat follows up on non-allocation of capacity on interconnectors between EMS and KOSTT (2023) &nbsp;·&nbsp; Ministry of Economy, Works begin on the modernisation of the Kosova B thermal power plant (2025) &nbsp;·&nbsp; Office of the Prime Minister, Successful Completion of the Modernization of Production Unit B2 at the "Kosova B" Power Plant (2025) &nbsp;·&nbsp; Ministry of Economy, Clarification concerning the auction process for the construction of the 100 MW solar park (2025) &nbsp;·&nbsp; World Bank, Kosovo First Fiscal Policy, Competitiveness and Green Growth Development Policy Loan, press release (2024) &nbsp;·&nbsp; Balkan Green Energy News, Kosovo outlines energy transition until 2031 in strategic document (2023) &nbsp;·&nbsp; Balkan Green Energy News, North Macedonia, Kosovo planning 400 kV power interconnection (2025) &nbsp;·&nbsp; Balkan Green Energy News, Fourth wind park in Kosovo comes online (2026) &nbsp;·&nbsp; Balkan Green Energy News, Two bids received for 340 MWh of battery storage in Kosovo (2026) &nbsp;·&nbsp; Balkan Green Energy News, Akuo wins Kosovo's first wind power auction with 98 MW project (2026) &nbsp;·&nbsp; Radio Slobodna Evropa, Kosovo zabranilo trgovinu električnom energijom sa srpskim kompanijama zbog blokade prekograničnih linija (2026) &nbsp;·&nbsp; Periskopi, What is behind the failure to reach the price of electricity? (2026) &nbsp;·&nbsp; Prishtina Insight, ERO licenses Serbian electricity supplier in north Kosovo (2022)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Kosovo A (lignite)', 'Kosovo B (lignite)', 'Small hydro', 'Solar'],
-    datasets: [{ data: [390, 680, 85, 14], backgroundColor: ['#808890','#606870','#1E9AF5','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }
-    }},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (Ember yearly data, Kosovo XKX; no supply file in this explorer)
+legend('leg1',['Coal','Wind','Hydro','Solar','Oil &amp; other fossil'],['#808890','#44DAEC','#1E9AF5','#FFD700','#7A7068']);
+const L1=['Coal','Wind','Hydro','Solar'];
+const C1=['#808890','#44DAEC','#1E9AF5','#FFD700'];
+const D1=[1290,140,120,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Coal','Wind','Hydro','Solar','Oil & other fossil'];
+const C2=['#808890','#44DAEC','#1E9AF5','#FFD700','#7A7068'];
+const D2=[6160,360,210,10,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const coal=[5960,5720,5730,5600,6020,6330,6440,6440,5530,6160];
+const hydro=[140,250,180,270,210,260,300,300,390,210];
+const wind=[0,0,0,30,90,90,130,130,400,360];
+const solar=[0,0,0,0,10,10,20,20,10,10];
+const oil=[10,10,10,10,20,10,20,20,10,10];
+const dem=[6240,5470,6280,6060,6370,6380,7600,7460,7350,7290];
+legend('leg3',['Coal','Hydro','Wind','Solar','Oil &amp; other fossil','Demand'],['#808890','#1E9AF5','#44DAEC','#FFD700','#7A7068','#1B3A5C'],[0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: ERO Annual Report 2025, operating hours of lignite units as % of the year
+const units=['B1','A3','A5','A4','B2'];
+const hrs=[84.6,64.1,61.8,59.5,55.6];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:units,datasets:[{label:'Hours in operation',data:hrs,backgroundColor:'#808890',barThickness:18}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x}% of the year`}}},scales:{x:{min:0,max:100,ticks:{color:tc,font:{size:10},callback:v=>v+'%'},grid:{color:gc},border:{display:false}},y:{ticks:{color:tc,font:{size:11}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

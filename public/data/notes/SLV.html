@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Salvador Electricity Sector — Briefing Note</title>
+<title>El Salvador Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,17 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -67,118 +64,295 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">El Salvador</div>
-    <div class="doc-sub">SIEPAC member · CEL hydro + LaGeo geothermal · Solar surge to 846 MW · 68% renewable generation · Lempa River cascade · MER active trader</div>
-  </div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Salvadoran electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
 
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">3,101 MW</div><div class="kpi-lbl">Installed capacity (end 2024)</div></div>
-    <div class="kpi"><div class="kpi-val">68.3%</div><div class="kpi-lbl">Renewable generation share</div></div>
-    <div class="kpi"><div class="kpi-val">846 MW</div><div class="kpi-lbl">Solar PV installed (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">~204 MW</div><div class="kpi-lbl">LaGeo geothermal capacity</div></div>
-  </div>
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.1 GW</div><div class="kpi-lbl">Installed capacity, SIGET (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">7.1 TWh</div><div class="kpi-lbl">Electricity demand, UT (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">65%</div><div class="kpi-lbl">Renewable share of generation, UT (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">98.7%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+</div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>El Salvador reached <strong>3,101 MW</strong> of total installed capacity by end-2024, with renewables comprising approximately <strong>62% of installed capacity</strong> and <strong>68.3% of actual generation</strong>. The sector's defining feature is the co-existence of three distinct state-owned renewable technologies — hydropower on the Lempa River (CEL), geothermal (LaGeo), and a private solar PV boom — alongside a fossil backup layer. Solar emerged as the capacity leader at <strong>846 MW</strong>, having grown rapidly from 835 MW in 2023; this solar wave is primarily private-sector driven and continues to expand.</p>
+<h2>1. Energy context</h2>
+<p>El Salvador is the smallest and most densely populated country in mainland Central America, with a dollarised economy and no oil, gas or coal. Its own power resources are the Lempa river, geothermal heat along the volcanic chain, sugarcane bagasse and sun. The 1996 General Electricity Law unbundled the sector and distribution was privatised in 1998, while the state kept the hydro plants of the Comisión Ejecutiva Hidroeléctrica del Río Lempa (CEL) and the geothermal company LaGeo. Until 2022 the country relied on imports, mostly from Guatemala, and on fuel-oil plants. The 378 MW LNG plant of Energía del Pacífico at Acajutla (2022) and 734 MW of solar by 2024 cut those imports. Since 2024 the state has fixed tariffs and brought regulation under the Dirección General de Energía, Hidrocarburos y Minas (DGEHM).</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (end 2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydroelectric (CEL)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Fossil fuels</span>
-          <span><span class="lsq" style="background:#5CB85C"></span>Biomass</span>
-          <span><span class="lsq" style="background:#E07020"></span>Geothermal (LaGeo)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">3,101 MW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Climatescope 2025; Low Carbon Power Data; SIGET</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Solar PV: 846 MW (22% of capacity)</strong>Largest installed category; private IPP + distributed rooftop; rapid growth 2020–2024; continues expanding in 2025</div>
-        <div class="stat-item"><strong>CEL hydro — Lempa cascade: ~651 MW</strong>Cerrón Grande (135 MW), 15 de Septiembre (156 MW), 5 de Noviembre (81 MW) + Guajoyo + smaller plants; entire cascade on the Lempa River; state-owned CEL</div>
-        <div class="stat-item"><strong>LaGeo geothermal: ~204 MW</strong>Berlín (109 MW) + Ahuachapán (95 MW); CEL subsidiary; baseload, firm; El Salvador is Central America's geothermal leader per capita</div>
-        <div class="stat-item"><strong>Biomass: ~301 MW (9.7%)</strong>Sugarcane bagasse cogeneration, similar to Guatemala; seasonal but significant</div>
-        <div class="stat-item"><strong>Fossil backup: ~982 MW (31.7%)</strong>Thermal plants for reliability margin; generation share lower than installed capacity share</div>
-      </div>
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (end 2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.1</div><div class="chart-center-lbl">GW total</div></div>
     </div>
-
-    <h2>Sector Structure — CEL, LaGeo &amp; SIGET</h2>
-    <p>El Salvador's electricity sector is partially liberalised — generation is competitive (private + state), while transmission is a state monopoly (ETESAL) and distribution has private concessions (AES El Salvador, DEUSEM, EEO, CLESA):</p>
-    <ul>
-      <li><strong>CEL (Comisión Ejecutiva Hidroeléctrica del Río Lempa):</strong> State company; owns and operates the entire Lempa River hydro cascade; also owns controlling stake in LaGeo.</li>
-      <li><strong>LaGeo:</strong> CEL subsidiary (with minor private share from Enel); operates the Berlin and Ahuachapán geothermal complexes; regionally distinctive as a stable, zero-fuel-cost baseload source.</li>
-      <li><strong>ETESAL:</strong> State transmission company; operates the national interconnected system and El Salvador's SIEPAC border points.</li>
-      <li><strong>SIGET (Superintendencia General de Electricidad y Telecomunicaciones):</strong> Regulator for electricity and telecoms; manages concessions and tariff oversight.</li>
-      <li><strong>UT (Unidad de Transacciones):</strong> Market operator, analogous to Guatemala's AMM but within a more constrained competitive framework.</li>
-    </ul>
-
-    <div class="callout">
-      El Salvador's geothermal sector is a national strategic asset often underappreciated in regional comparisons. LaGeo's Berlin and Ahuachapán plants provide ~200 MW of firm, 24/7, zero-fuel-cost, zero-carbon baseload — a combination that no other technology can currently match. As solar expands, geothermal becomes even more valuable as the anchor of the nocturnal generation stack.
-    </div>
-
-    <h2>SIEPAC &amp; Regional Trade</h2>
-    <p>El Salvador is an <strong>active MER trader</strong>, both importing and exporting depending on season and hydro conditions. Key dynamics:</p>
-    <ul>
-      <li>El Salvador imports predominantly from Guatemala (north), particularly during dry season when the Lempa cascade weakens.</li>
-      <li>El Salvador exports to Honduras and Nicaragua during wet season surplus periods.</li>
-      <li>Solar PV growth is expected to make El Salvador an increasingly frequent exporter during peak solar hours.</li>
-    </ul>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>El Salvador's solar surge is real and will accelerate — but integration challenges are approaching.</strong> 846 MW of solar on a system with ~3,100 MW total installed capacity means solar already provides peak midday power. As solar continues to grow, midday curtailment, duck-curve dynamics, and the need for storage or demand flexibility will become pressing system management challenges — paralleling experiences in Chile and California at an earlier stage.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>LaGeo's geothermal assets are El Salvador's most valuable electricity infrastructure by strategic merit.</strong> Firm, dispatchable, carbon-free, fuel-import-free geothermal power at 200+ MW is irreplaceable in a high-solar system. Expanding El Salvador's geothermal base — the country sits on the Central American volcanic arc with significant unexploited potential — would be the single highest-value investment in long-term energy security.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>El Salvador's Lempa cascade is a shared resource with significant cross-border water management implications.</strong> The Lempa River originates in Guatemala and Honduras before entering El Salvador; upstream land use and water extraction in neighbouring countries affects flow into CEL's reservoirs. Trilateral river basin management is both a technical and diplomatic priority that energy planning cannot ignore.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>El Salvador's small market size makes SIEPAC integration especially valuable.</strong> As Central America's second-smallest country (after Belize), El Salvador's domestic market alone cannot achieve the scale economies needed for major new generation projects. SIEPAC access allows El Salvador to export surplus solar and import hydro balance from Guatemala — a liquidity benefit disproportionately valuable to smaller systems.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The fossil backup fleet remains large relative to renewable share — retirement planning is overdue.</strong> At ~31% of installed capacity, thermal plants still define El Salvador's reliability margin even though they generate less than 32% of electricity. As solar + storage can increasingly provide this reliability service at lower cost, a systematic plan for thermal retirement (aligned with PPA expiries) would reduce long-run system costs and emissions simultaneously.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Climatescope 2025 — El Salvador ·
-      Low Carbon Power Data — El Salvador Generation Mix 2024·
-      SIGET — El Salvador electricity statistics ·
-      CEL — Lempa River cascade documentation ·
-      LaGeo — Geothermal plant profiles (Berlín, Ahuachapán) ·
-      Energypedia — El Salvador Energy Situation ·
-      IDB — SIEPAC and MER regional integration ·
-      IRENA — Renewables Readiness Assessment El Salvador (2020)
-    </div>
-
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity at end 2024 (oil includes 17 MW of distributed thermal units, bioenergy 8 MW of biogas). Source: SIGET (2024), reported by Diario El Mundo (2025). Generation is what national plants injected into the wholesale market in 2024; bioenergy is the remainder of UT's renewables total, and solar includes 5 GWh from distributed generators. Source: Unidad de Transacciones, statistical bulletin 2024, reported by Diario El Mundo (2025).</p>
+<p>Ember's series in this explorer has no gas-fired generation, so its totals (2,400 MW in 2023, 6.5 TWh in 2024) are below the national figures, and its 2024 solar output (1.25 TWh) is more than twice UT's, which counts only solar farms selling to the wholesale market.</p>
+<ul>
+  <li>Gas (12.5% of capacity, 29.0% of generation in 2024): the Energía del Pacífico plant, gas engines and a steam cycle fed from a floating storage and regasification unit (FSRU) at Acajutla.</li>
+  <li>Hydro (20.6%, 28.8%): five CEL plants, Guajoyo, Cerrón Grande, 5 de Noviembre and 15 de Septiembre in the Lempa basin and 3 de Febrero on the Torola.</li>
+  <li>Geothermal (6.8%, 19.8%): LaGeo's Ahuachapán and Berlín fields, run as baseload.</li>
+  <li>Solar (23.7%, 7.5%): 1,953 of the 2,009 generating plants in 2024, most of them small. Distributed generation reached 553 MW in 2026.</li>
+  <li>Oil (25.0%, 5.7%): fuel-oil and diesel plants, including INE's Talnique, used at peak and in dry periods.</li>
+  <li>Bioenergy and wind (11.5%, 9.2%): sugar-mill bagasse plants and one 54 MW wind farm at Metapán.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. The series has no gas-fired generation, so from 2022 its totals and demand leave out the Acajutla plant.</p>
+<p>UT recorded demand of 7,145 GWh in 2024, up 4.3%, and a peak of 1,194 MW. Heat waves pushed the peak to a record 1,301 MW on 20 August 2026, above the 1,287 MW base case in DGEHM's expansion plan for 2024–2038. Ember's demand series is lower from 2022 because it omits gas-fired output. Access was 98.7% in 2024 (96.6% rural), and an IDB-financed CEL programme (first loan US$93 million, 2023) aims at universal access by 2030.</p>
+<div class="callout"><strong>Tariffs:</strong> SIGET used to pass generation costs through every quarter. Since April 2024 DGEHM has fixed end-user tariffs under a transitory decree, now extended to December 2027; households using under 105 kWh a month are subsidised through FINET.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>ETESAL, now a subsidiary of the state transmission company ENTE (formed in 2023), operates 28 substations and 1,402 km of lines (2026). The 230 kV SIEPAC line links the country to Guatemala and Honduras.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Transfer limits (EOR, November 2025)</th></tr>
+  <tr><td><strong>Guatemala</strong></td><td>230 kV (SIEPAC), in service</td><td>Exports 300 MW. Imports 50–280 MW, limited by the Nejapa 230/115 kV transformer</td></tr>
+  <tr><td><strong>Honduras</strong></td><td>230 kV (SIEPAC), in service</td><td>Exports 300 MW. Imports 50–150 MW</td></tr>
+  <tr><td><strong>Second SIEPAC circuit</strong></td><td>Guatemala–El Salvador and El Salvador–Honduras, planned for about 2029–2030 (EOR plan 2026–2040)</td><td>Regional operating capacity of 450–650 MW</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Guatemala <span class="trade-badge">Main partner</span></div>
+      <p class="trade-body">Central bank (BCR) data value imports at US$97.1 million in 2022 and US$18.9 million in 2024, the lowest since 2008, and exports at US$74.6 million in 2023 and US$26.6 million in 2025. Guatemala took 82.6% of export value in January–October 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Regional Electricity Market (MER) <span class="trade-badge trade-badge-grey">Regional</span></div>
+      <p class="trade-body">Salvadoran agents trade through the MER, run by the Ente Operador Regional (EOR) and regulated by the Comisión Regional de Interconexión Eléctrica (CRIE). El Salvador supplied 41.6% of MER injections in October 2025. In the first half of 2026 it injected 464 GWh and withdrew 500 GWh, and about two thirds of its exports were resales of regional purchases.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation is open to private investors, transmission is state-owned and distribution is mostly private. The Unidad de Transacciones (UT) operates the system and the wholesale market, with dispatch based on production costs since August 2011. Distributors buy most of their supply under long-term contracts awarded by tender and the rest on the spot market (MRS). AES El Salvador serves about 80% of customers through four companies, and Delsur most of the rest. DGEHM sets policy and, since July 2026, regulates the sector.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>DGEHM</strong></td><td>Energy policy, generation planning, end-user tariffs; electricity regulator since July 2026</td><td>Government</td></tr>
+  <tr><td><strong>SIGET</strong></td><td>Electricity regulator until July 2026, now telecoms only</td><td>Government superintendency</td></tr>
+  <tr><td><strong>FINET</strong></td><td>Consumption subsidies, energy mitigation fund</td><td>Government (Ministry of Finance)</td></tr>
+  <tr><td><strong>CEL</strong></td><td>Five hydro plants; owns INE, LaGeo and DEC; universal access programme</td><td>State-owned</td></tr>
+  <tr><td><strong>LaGeo</strong></td><td>Geothermal, 209 MW at Ahuachapán and Berlín; Chinameca project</td><td>State (CEL group)</td></tr>
+  <tr><td><strong>INE</strong></td><td>Talnique thermal plant, Talnique Solar (13.2 MW)</td><td>State (CEL group)</td></tr>
+  <tr><td><strong>Energía del Pacífico</strong></td><td>378 MW LNG plant and FSRU at Acajutla</td><td>Private (Invenergy, Quantum)</td></tr>
+  <tr><td><strong>UT</strong></td><td>System and wholesale market operator</td><td>Owned by market participants</td></tr>
+  <tr><td><strong>ETESAL, ENTE</strong></td><td>Transmission grid, planning and expansion</td><td>State</td></tr>
+  <tr><td><strong>AES El Salvador</strong></td><td>Distribution through CAESS, CLESA, EEO and DEUSEM, about 80% of customers</td><td>Private (AES, United States)</td></tr>
+  <tr><td><strong>Delsur</strong></td><td>Distribution in the centre and south</td><td>Private (EPM, Colombia)</td></tr>
+  <tr><td><strong>DEC</strong></td><td>Distribution in Santa Tecla and Antiguo Cuscatlán area</td><td>State (CEL group)</td></tr>
+  <tr><td><strong>EOR, CRIE</strong></td><td>Regional market operator and regulator</td><td>Regional bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Salvadoran electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owner, policy, regulation, subsidies -->
+<rect x="20"  y="18" width="210" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="125" y="34" text-anchor="middle" dominant-baseline="central">CEL group (state)</text>
+<text class="ns" x="125" y="54" text-anchor="middle" dominant-baseline="central">Hydro, INE, LaGeo, DEC</text>
+<rect x="255" y="18" width="200" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="355" y="34" text-anchor="middle" dominant-baseline="central">DGEHM</text>
+<text class="ns" x="355" y="54" text-anchor="middle" dominant-baseline="central">Policy · tariffs · regulation</text>
+<rect x="480" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="560" y="34" text-anchor="middle" dominant-baseline="central">SIGET</text>
+<text class="ns" x="560" y="54" text-anchor="middle" dominant-baseline="central">Electricity role to DGEHM</text>
+<line x1="480" y1="44" x2="457" y2="44" class="arrd"/>
+<text class="lbl" x="468" y="12" text-anchor="middle">2026</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">FINET (Finance)</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">Subsidy under 105 kWh</text>
+
+<!-- ownership and mandate arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">owns plants</text>
+<line x1="300" y1="70" x2="300" y2="118" class="arrd"/>
+<text class="lbl" x="307" y="100">regulates</text>
+<path d="M430 70 L430 94 L790 94 L790 118" class="arrd"/>
+<text class="lbl" x="610" y="88" text-anchor="middle">sets tariffs</text>
+<line x1="860" y1="70" x2="860" y2="118" class="arrd"/>
+<text class="lbl" x="866" y="108">subsidy</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">CEL, LaGeo, EDP,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">private IPPs</text>
+<line x1="170" y1="155" x2="192" y2="155" class="arr"/>
+<rect x="193" y="120" width="145" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="266" y="145" text-anchor="middle" dominant-baseline="central">UT</text>
+<text class="ns" x="266" y="163" text-anchor="middle" dominant-baseline="central">System and market</text>
+<text class="ns" x="266" y="178" text-anchor="middle" dominant-baseline="central">operator · MRS spot</text>
+<line x1="338" y1="155" x2="373" y2="155" class="arr"/>
+<rect x="374" y="120" width="145" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="447" y="145" text-anchor="middle" dominant-baseline="central">ETESAL (ENTE)</text>
+<text class="ns" x="447" y="163" text-anchor="middle" dominant-baseline="central">Grid · 1,402 km</text>
+<line x1="519" y1="155" x2="555" y2="155" class="arr"/>
+<rect x="556" y="120" width="145" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="629" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="629" y="163" text-anchor="middle" dominant-baseline="central">AES (4 cos.), Delsur</text>
+<text class="ns" x="629" y="178" text-anchor="middle" dominant-baseline="central">DEC (CEL), others</text>
+<line x1="701" y1="155" x2="737" y2="155" class="arr"/>
+<rect x="738" y="120" width="162" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="819" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="819" y="163" text-anchor="middle" dominant-baseline="central">Regulated tariffs</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M65 226 L350 226 M65 226 L65 238 M160 226 L160 238 M255 226 L255 238 M350 226 L350 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="65"  y="258" text-anchor="middle" dominant-baseline="central">CEL hydro</text>
+<text class="ns" x="65"  y="274" text-anchor="middle" dominant-baseline="central">5 plants</text>
+<text class="ns" x="65"  y="290" text-anchor="middle" dominant-baseline="central">Lempa, Torola</text>
+<rect x="115" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="160" y="258" text-anchor="middle" dominant-baseline="central">LaGeo</text>
+<text class="ns" x="160" y="274" text-anchor="middle" dominant-baseline="central">Geothermal</text>
+<text class="ns" x="160" y="290" text-anchor="middle" dominant-baseline="central">209 MW</text>
+<rect x="210" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="255" y="258" text-anchor="middle" dominant-baseline="central">EDP</text>
+<text class="ns" x="255" y="274" text-anchor="middle" dominant-baseline="central">LNG, Acajutla</text>
+<text class="ns" x="255" y="290" text-anchor="middle" dominant-baseline="central">378 MW</text>
+<rect x="305" y="240" width="90" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="350" y="258" text-anchor="middle" dominant-baseline="central">Private</text>
+<text class="ns" x="350" y="274" text-anchor="middle" dominant-baseline="central">Solar, oil,</text>
+<text class="ns" x="350" y="290" text-anchor="middle" dominant-baseline="central">bagasse, wind</text>
+
+<!-- ROW 3: regional market -->
+<rect x="430" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="525" y="258" text-anchor="middle" dominant-baseline="central">MER: EOR, CRIE</text>
+<text class="ns" x="525" y="274" text-anchor="middle" dominant-baseline="central">SIEPAC 230 kV</text>
+<text class="ns" x="525" y="290" text-anchor="middle" dominant-baseline="central">Guatemala, Honduras</text>
+<line x1="470" y1="240" x2="470" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="478" y="220">imports / exports</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Salvadoran electricity sector, December 2026. SIGET's electricity powers pass to DGEHM within six months of the July 2026 law. LaGeo is held through INE. EDP: Energía del Pacífico.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Gas-fired generation and imports</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity imports and exports recorded in customs data, 2015–2023 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Imports and exports of electricity, 2015–2023 (reported partners: Guatemala, Panama, Costa Rica). Source: UN Comtrade+ HS 2716 (2023), as shown in this explorer.</p>
+<p>Invenergy and Quantum built the Energía del Pacífico plant and its terminal for about US$1 billion, with IDB Invest financing in 2019 and 2021. The FSRU took its first LNG cargo in April 2022 and the plant entered commercial operation that year. Imports into the wholesale market fell to 209 GWh in 2024, under 3% of injections. Prices now follow LNG costs and rainfall: the spot price hit a record US$151.99/MWh in May 2024, and in the first half of 2026, with hydro output down 22.7%, thermal plants set the marginal price in 94.9% of hours.</p>
+
+<h3>4.2 Fixed tariffs and regulatory changes</h3>
+<p>The decree of 15 April 2024 replaced the quarterly pass-through of costs with tariffs fixed by DGEHM. Distributors and generators carry the gap to the cost of supply and recover it gradually, and the Ministry of Finance can issue treasury credit notes to absorb it. In July 2025 the Assembly approved a US$580 million CEL bond, of which US$80 million went to an energy mitigation fund run by FINET. An April 2026 reform of the General Electricity Law created a retail market within distribution networks and set rules for distributed generation. Since 16 July 2026 DGEHM has been both policy body and regulator, and SIGET keeps only telecoms. Experts quoted in the press saw a possible conflict of interest.</p>
+
+<h3>4.3 State investment in hydro, solar and geothermal</h3>
+<p>CEL opened the 3 de Febrero hydro plant (El Chaparral, 67.42 MW) in October 2023 after almost 15 years of works, financed partly by the Central American Bank for Economic Integration. INE opened Talnique Solar (13.2 MW) in March 2024 and was building 15 de Septiembre Solar (19.2 MW), and 186 MWp of floating solar is planned for 2025–2033. In March 2025 the World Bank approved US$150 million for a 25 MW LaGeo geothermal plant at Chinameca, due by 2028. CEL also created the first state distributor, DEC, and an October 2024 law opened the way to nuclear power, with a pilot small modular reactor targeted for 2032.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas (29.0%), hydro (28.8%) and geothermal (19.8%) supplied most of the 7.3 TWh that national plants injected in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Imports fell below 3% of supply after the LNG plant opened in 2022, and El Salvador now exports and resells power in the MER, mostly to Guatemala.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar reached 734 MW in 2024, but much of it sits on distribution networks outside the wholesale statistics.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>DGEHM has fixed end-user tariffs since April 2024 and has also regulated the sector since July 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Demand peaked at a record 1,301 MW in August 2026, after a first half in which low hydro output left thermal plants setting the price in 94.9% of hours.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+SIGET, installed capacity statistics 2024, reported in Diario El Mundo, La capacidad instalada de energía solar superó por primera vez a la hidroeléctrica en 2024 (2025) &nbsp;·&nbsp; Unidad de Transacciones, statistical bulletin 2024, reported in Diario El Mundo, La demanda de energía creció 4.3% en 2024: hidro y gas natural fueron los mayores generadores (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; UN Comtrade+, HS 2716 Electrical energy (2025) &nbsp;·&nbsp; CEL, Memoria de Labores junio 2023–mayo 2024 (2024) &nbsp;·&nbsp; US International Trade Administration, El Salvador Country Commercial Guide: Energy (2026) &nbsp;·&nbsp; US International Trade Administration, El Salvador: Energy Transfer of Regulatory Authority (2026) &nbsp;·&nbsp; IDB Invest, Energía del Pacífico LNG Thermo Power Project (2019) &nbsp;·&nbsp; Oil &amp; Gas Journal, Invenergy confirms commercial operations at El Salvador LNG-to-power plant (2022) &nbsp;·&nbsp; World Bank, El Salvador Geothermal Energy for Sustainable and Inclusive Development Project, P506109 (2025) &nbsp;·&nbsp; IDB, Programa de Acceso Universal a la Energía en El Salvador, ES-L1158 (2023) &nbsp;·&nbsp; EOR, Máximas Capacidades de Transferencia de Potencia, noviembre 2025 (2025) &nbsp;·&nbsp; Revista E&amp;N, Centroamérica proyecta integrar 4,273 MW adicionales de energía para 2030 (2026) &nbsp;·&nbsp; Superintendencia de Competencia, Estudio sobre el mercado mayorista de electricidad (2017) &nbsp;·&nbsp; Diario El Mundo, Prorrogan hasta 2026 decreto para fijar tarifas de energía eléctrica y recuperar montos por ajustes (2025) &nbsp;·&nbsp; Diario El Mundo, Precio de la energía eléctrica se mantendrá sin cambios en los próximos tres meses (2025) &nbsp;·&nbsp; Diario El Mundo, Las importaciones de energía eléctrica de El Salvador en 2024 fueron las más bajas en los últimos 16 años (2025) &nbsp;·&nbsp; El Salvador in English, Central America power trade: El Salvador stays on top of regional electricity dispatches (2025) &nbsp;·&nbsp; Energía Estratégica, El 76,7% que engaña: El Salvador exporta más pero sigue importando energía (2026) &nbsp;·&nbsp; El Diario de Hoy, reforms to the General Electricity Law (2026) &nbsp;·&nbsp; El Diario de Hoy, transfer of SIGET's electricity powers to DGEHM (2026) &nbsp;·&nbsp; El Diario de Hoy, record electricity demand of August 2026 (2026) &nbsp;·&nbsp; El Diario de Hoy, extension of the transitory tariff provisions to 2027 (2026) &nbsp;·&nbsp; El Diario de Hoy, reforms to the transmission entity ENTE (2023)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Solar PV', 'Hydroelectric (CEL)', 'Fossil fuels', 'Biomass', 'Geothermal (LaGeo)', 'Wind'],
-    datasets: [{ data: [846, 651, 982, 301, 204, 56], backgroundColor: ['#FFD700','#1E9AF5','#C85020','#5CB85C','#E07020','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: SIGET installed capacity, end 2024, MW (oil includes 17.26 MW distributed thermal, bioenergy 8.35 MW biogas)
+// Fig. 2: UT injections by national plants, 2024, GWh (bioenergy = UT renewables total minus listed sources)
+legend('leg1',['Oil &amp; other fossil','Gas','Solar','Hydro','Bioenergy','Geothermal','Wind'],['#7A7068','#9A7040','#FFD700','#1E9AF5','#52C860','#D4A820','#44DAEC']);
+const L1=['Oil & other fossil','Gas','Solar','Hydro','Bioenergy','Geothermal','Wind'];
+const C1=['#7A7068','#9A7040','#FFD700','#1E9AF5','#52C860','#D4A820','#44DAEC'];
+const D1=[774.38,387.70,734.23,637.78,303.75,209.40,54.00];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Gas','Solar','Hydro','Bioenergy','Geothermal','Wind'];
+const C2=['#7A7068','#9A7040','#FFD700','#1E9AF5','#52C860','#D4A820','#44DAEC'];
+const D2=[417.1,2126.7,548.5,2111.9,528.0,1455.5,146.5];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh (public/data/supply/SLV.json)
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const oil=[2530,2500,1400,1200,1760,980,990,610,730,600,850];
+const hydro=[1420,1340,1710,1630,1530,2070,1820,2240,1490,2130,1960];
+const geo=[1540,1580,1570,1550,1470,1560,1560,1580,1590,1580,1340];
+const bio=[570,720,710,750,830,820,900,820,800,830,780];
+const solar=[10,20,160,310,580,990,1690,1240,1200,1250,1330];
+const wind=[null,null,null,null,null,10,130,140,170,140,200];
+const dem=[6970,7150,7140,7200,7460,7070,8370,7250,5590,6200,6250];
+legend('leg3',['Oil &amp; other fossil','Hydro','Geothermal','Bioenergy','Solar','Wind','Demand'],['#7A7068','#1E9AF5','#D4A820','#52C860','#FFD700','#44DAEC','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Geothermal',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 5: UN Comtrade+ HS 2716, all reported partners, GWh (public/data/trade/SLV.json)
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
+const imp=[1451.0,1259.6,2281.8,3008.6,3290.6,1176.0,1215.0,468.7,279.7];
+const exp=[80.3,53.5,19.1,14.8,217.5,214.6,27.1,195.3,692.7];
+legend('leg4',['Imports','Exports'],['#B0B8C4','#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Imports',data:imp,backgroundColor:'#B0B8C4'},
+  {label:'Exports',data:exp,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',false)}});
 </script>
 </body>
 </html>

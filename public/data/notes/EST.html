@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estonia Electricity Sector — Briefing Note</title>
+<title>Estonia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,321 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Estonia</div>
-    <div class="doc-sub">~3.5 GW installed · Oil shale phase-out underway · Wind ~1.2 GW + Solar growing · Elering TSO · Eesti Energia (state) · Estlink 1+2 (1,000 MW to Finland/Nordic) · Baltic synchronisation with ENTSO-E: 8 Feb 2025 · 100% RE target 2030 · ~1.4 million population · World's only oil shale electricity economy</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~3.5 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">8 Feb 2025</div><div class="kpi-lbl">Baltic synchronisation with ENTSO-E</div></div>
-    <div class="kpi"><div class="kpi-val">~1.2 GW</div><div class="kpi-lbl">Wind installed (2024, growing)</div></div>
-    <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">RE electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Estonian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.65 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.2 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">60%</div><div class="kpi-lbl">Renewables share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">30%</div><div class="kpi-lbl">Net imports, share of demand (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Estonia holds a unique distinction in world energy: it was the only country to generate a majority of its electricity from <strong>oil shale</strong> — a solid sedimentary rock heated to release combustible hydrocarbons, mined in the Ida-Viru region of northeastern Estonia. The Narva oil shale plants (Eesti Power Plant and Balti Power Plant, combined ~2,000 MW at peak) ran as the backbone of Estonian electricity for decades. EU ETS carbon pricing has made oil shale electricity uneconomical — units have been closing steadily since 2019, and the phase-out is effectively complete by 2026-28. In their place, <strong>wind</strong> (~1.2 GW onshore) and <strong>solar</strong> (~700 MW and growing rapidly) are the new generation backbone, with gas (via Finland) covering gaps. Estonia's most historic energy event in recent memory: on <strong>8 February 2025</strong>, the three Baltic states desynchronised from the Russian BRELL grid and synchronised with the Continental European Network — ending 80 years of electrical dependency on Moscow.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024, transitional)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#A0522D"></span>Oil shale (residual, closing)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas + imports</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + CHP</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~55%</div>
-            <div class="chart-center-lbl">RE + clean 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Elering (Estonian TSO) annual report 2025; Eesti Energia; IRENA 2025; Ember Estonia; IEA Baltic energy data</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Baltic synchronisation: 8 February 2025</strong>The most significant energy security event in Baltic history: Estonia, Latvia, and Lithuania simultaneously desynchronised from the BRELL power ring (Belarus–Russia–Estonia–Latvia–Lithuania) and synchronised with the Continental European Network (ENTSO-E) via the LitPol Link (Lithuania-Poland HVDC). After 80 years of Soviet-era grid integration (the BRELL ring was built in the 1950s), the Baltics now operate in the same synchronous zone as Germany, France, and Poland. The switch required years of preparation: grid stabilisation projects, phase-shifting transformers, synchronous condensers, battery storage, and a coordinated moment of physical disconnection from Russian and Belarusian power lines.</div>
-        <div class="stat-item"><strong>Estlink 1+2: Nordic market gateway</strong>Two HVDC submarine cables connect Estonia to Finland: Estlink 1 (350 MW, 2006) and Estlink 2 (650 MW, 2014); total 1,000 MW capacity; owned by Elering + Fingrid (Finnish TSO). These cables integrate Estonia into the Nord Pool Nordic-Baltic electricity market and provide import capacity from Finnish (nuclear + hydro) and Swedish (hydro + nuclear + wind) surplus. Post-BRELL, Estonia's physical electricity security depends entirely on these cables and on the LitPol Link through Lithuania.</div>
-        <div class="stat-item"><strong>Oil shale phase-out: world's first</strong>Estonia's Narva oil shale plants (Eesti Power Plant ~1,000 MW, Balti Power Plant ~765 MW at peak) consumed ~18 Mt of oil shale/year — the largest single source of CO₂ in Estonia, and among the EU's most carbon-intensive generators (~1.1 t CO₂/MWh). EU ETS costs (€60-100/tonne × high CO₂ intensity) made every oil shale MWh uneconomical vs. market prices. Unit retirements: 2019-2026. Some units retained on standby for grid security. Eesti Energia (state utility) is managing the transition — but Ida-Viru county (Estonian-Russian speaking, oil shale community) faces major socioeconomic disruption.</div>
-        <div class="stat-item"><strong>Baltic offshore wind: massive pipeline</strong>Estonian waters in the Gulf of Finland and Baltic Sea have excellent wind resources (8-9 m/s average). Estonia's offshore wind pipeline: 3-4 GW by 2030, 8+ GW by 2040. First auction results expected 2025-26. Projects: Neugrund (offshore, ~700 MW, Eesti Energia), OX2 Estonia portfolio. Estonian waters also host the planned EstLink 3 route (new HVDC to Finland, 1,000 MW, announced). Baltic offshore wind will make Estonia a significant electricity exporter post-2030.</div>
-        <div class="stat-item"><strong>100% RE 2030 target: on track</strong>Estonia's national target: 100% annual RE electricity balance by 2030. Wind and solar additions 2024-2030 are projected to achieve this. Key challenge: winter wind lulls when solar is minimal — Finland imports and biomass CHP provide firming. RE target is annual average (not hourly), allowing conventional backup to maintain hourly balance while hitting 100% on annual basis.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Estonia is an EU member of 1.4 million people with no oil, gas or coal of its own. For decades its electricity came from oil shale mined in Ida-Viru county and burned in the Narva plants of state-owned Eesti Energia, and after Lithuania closed the Ignalina nuclear plant in 2009 Estonia was the main power exporter in the Baltic region. Oil shale output halved in 2019 as EU carbon prices rose, and Estonia has been a net importer every year since. On 8 February 2025 the Baltic states left the Russian frequency area (the BRELL ring), and the next day they synchronised with Continental Europe. The Energy Sector Development Plan 2035 (ENMAK), approved in January 2026, plans gas and biogas plants and storage to replace the oldest oil shale units.</p>
 
-    <h2>The BRELL Exit: 80 Years of Soviet Grid Dependency Ended</h2>
-    <p>The 8 February 2025 Baltic synchronisation is the most consequential energy security event in Central and Eastern Europe since the post-2022 Russia-Ukraine war energy disruptions — and arguably more durable in its strategic significance:</p>
-    <ul>
-      <li><strong>What BRELL was:</strong> The BRELL power ring (Belarus–Russia–Estonia–Latvia–Lithuania) was built in the 1950s as part of the Soviet unified power system. All three Baltic states were electrically synchronised with Russia's IPS/UPS grid — meaning their frequency was controlled by Moscow. When Russia experienced a frequency deviation, the Baltics felt it; more critically, Russia could theoretically manipulate BRELL frequency to damage Baltic grid equipment. The strategic vulnerability was clear to Baltic planners from the 1990s, but the technical and financial complexity of desynchronisation was enormous.</li>
-      <li><strong>Years of preparation:</strong> The synchronisation project (BRELL to ENTSO-E) cost approximately €1.6B in grid investments across all three Baltic states — funded partly by EU CEF grants (€323M) and national investment. Required investments: synchronous condensers in each country (to provide inertia), phase-shifting transformers at the Russian border, battery energy storage, grid reinforcement, and the LitPol Link capacity upgrade. The 8 Feb 2025 switch was the culmination of a project that began serious planning in 2014 after Crimea's annexation.</li>
-      <li><strong>Russian reaction:</strong> Russia formally objected to the Baltic synchronisation but could not prevent it. After the switch, Russia and Belarus lost direct grid control leverage over the Baltics. The Estonian, Latvian, and Lithuanian power grids now operate in synchrony with Poland, Germany, France — and their frequency is defended by the full inertia of the Continental European Network (hundreds of GW of synchronous generation), making manipulation or destabilisation by Russia physically impossible.</li>
-      <li><strong>The islanding test:</strong> Before final synchronisation, each Baltic state conducted "islanding" tests — operating independently of both BRELL and ENTSO-E for short periods to verify that their grids could maintain frequency stability alone. Estonia's islanding test (October 2023) was successful. These tests confirmed that each Baltic grid was self-sufficient enough to handle the transition moment safely.</li>
-    </ul>
-
-    <div class="callout">
-      Estonia's transformation from the world's most oil-shale-dependent electricity economy to a 100% RE target country — accomplished in under 15 years, simultaneously with BRELL exit — is one of the most complete energy sector transformations in European history. The Ida-Viru region's economic disruption is real and deserves EU just transition support. But the strategic result is unambiguous: Estonia has eliminated both the CO₂ liability of oil shale and the geopolitical liability of Russian grid synchronisation in a single generation.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>The 8 February 2025 Baltic desynchronisation from BRELL is the most strategically significant energy infrastructure event in post-Soviet European history — more consequential than any single power plant or pipeline — because it permanently eliminates Russia's ability to use electricity grid frequency as a tool of geopolitical coercion against three EU and NATO members.</strong> The €1.6B cost of the synchronisation project is trivial relative to the strategic value delivered. For comparison, the EU spends more than this annually on energy subsidies for much smaller benefits. The Baltic synchronisation should be studied by every energy-dependent emerging market as a template for how to structurally exit energy dependency on a potentially hostile neighbor.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Estonia's oil shale phase-out is the world's first complete exit from a fossil fuel that was commercially essential to a national economy — and its primary driver was not government mandate but EU ETS carbon pricing, which made oil shale generation unprofitable before any regulatory phase-out date was set.</strong> The EU ETS did exactly what it was designed to do in Estonia: made high-carbon electricity too expensive to operate, triggering private investment in alternatives and natural retirement of carbon-intensive assets. No Estonian government ever needed to set a "ban oil shale" date — the carbon price did the work. This is the strongest available evidence that well-designed carbon pricing can drive structural energy transition without explicit technology bans.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Estonia's 100% RE target by 2030 — grounded in a real wind and solar deployment pipeline, Nordic import access via Estlink 1+2, and biomass CHP firming — is among the EU's most credible 100% RE claims, because it is backed by installed capacity trajectory and physical infrastructure rather than aspirational modeling.</strong> Estonia's wind and solar pipeline (onshore wind 1.2 GW today + 3 GW offshore + solar 700 MW today + 1.5 GW by 2030) provides annual generation that exceeds Estonian annual demand. Import/export balance via Estlink handles hourly mismatches. Biomass CHP provides winter baseload. The 100% annual balance target is achievable without new nuclear, new gas, or speculative technologies.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Ida-Viru oil shale county — home to Estonia's Russian-speaking minority and the Narva power plants — faces one of the EU's most concentrated just transition challenges: a single region losing its primary industry, with a distinctive cultural identity that differs from the Estonian majority, and limited alternative economic opportunities.</strong> Ida-Viru county has ~130,000 people; oil shale mining and power employed ~10,000 directly. Alternative industries (green energy manufacturing, data centres using cheap Baltic RE, tourism) are being developed — but the transition timelines don't match. EU Just Transition Fund allocation for Estonia (~€340M) is focused primarily on Ida-Viru. This is also a geopolitical issue: Russian-speaking communities in border regions are priority targets for Russian disinformation. Economic inclusion is a national security issue, not just a social policy one.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Estonia's Baltic offshore wind pipeline — 3-4 GW by 2030, 8+ GW by 2040 — will transform a 1.4 million population country into a significant net electricity exporter, and the EstLink 3 cable (additional 1,000 MW to Finland) will be the physical infrastructure that makes this export commercially viable.</strong> A 1.4 million person country needs ~8-9 TWh of electricity/year. If Estonian offshore wind reaches 8 GW at 40% capacity factor, it generates ~28 TWh/year — three times national demand. The excess is exportable to Finland, Latvia, and through NordBalt to Sweden. Estonia's energy future is not just decarbonisation — it is becoming a net clean energy exporter, using its Baltic Sea geography to generate export revenues that partially replace the oil shale industry's contribution to the national economy.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Elering — Estonian Transmission System Operator, annual report 2025 ·
-      Eesti Energia — annual report 2024 ·
-      IEA — Baltic Energy Security report ·
-      IRENA — Estonia renewable capacity 2025 ·
-      Ember — Estonia electricity mix 2025 ·
-      European Commission — Baltic synchronisation CEF grant documentation ·
-      Ministry of Climate Estonia — National Energy and Climate Plan 2030 ·
-      Nord Pool — Baltic electricity market data
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.65</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">6.2</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Ember's "oil and other fossil" is oil shale. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Elering reports net production of 5.3 TWh for 2025, less than Ember's 6.2 TWh, mainly for oil shale and biomass. The jump in Ember's bioenergy capacity in 2024 (210 MW to 980 MW), as oil shale capacity fell, probably reflects a change of classification rather than new plants.</p>
+<ul>
+  <li>Oil shale (20.5% of capacity, 38.4% of generation in 2025): Enefit Power's Eesti, Balti and Auvere plants near Narva, 85% of the country's dispatchable capacity.</li>
+  <li>Bioenergy (26.8%, 21.5%): wood-fired heat and power plants and wood burned in the Narva units.</li>
+  <li>Solar (26.8%, 19.7%) and wind (19.5%, 18.6%): Eesti Energia's 329 MW Sopi-Tootsi wind park, the largest in the country, opened in 2025.</li>
+  <li>Gas (210 MW) and hydro (10 MW) are small. Elering's 250 MW Kiisa emergency reserve plant runs outside the market.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Elering puts 2025 consumption at 8.3 TWh, up 1%, with domestic production covering 63%. Peak demand was 1,466 MW in February 2025, against a record 1,599 MW in January 2024, and Elering expects heat pumps to raise it. Households bought 2.05 TWh of the 7.53 TWh sold at retail in 2024, and access is universal (100% in 2024).</p>
+<div class="callout"><strong>Prices:</strong> the day-ahead price averaged €87.27/MWh in 2024 and €80.39/MWh in 2025. In 2026 bills add to distribution fees (4.43 c/kWh on average at end-2024) a renewable charge of 0.84 c/kWh, a balancing capacity fee of €3.73/MWh and a security of supply fee of €7.58/MWh, net of VAT.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Elering owns 5,343 km of 110–330 kV lines, and 33 distribution companies own 66,860 km of lower-voltage lines (2024). Before synchronisation Elering built synchronous condensers at the Püssi, Kiisa and Viru substations (2023–2024) and rebuilt the 330 kV lines towards Latvia.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Estlink 1 (Finland)</strong></td><td>HVDC subsea cable, 2006. Owned by Elering and Fingrid</td><td>358 MW. Upgrade of control systems due by September 2027</td></tr>
+  <tr><td><strong>Estlink 2 (Finland)</strong></td><td>HVDC subsea cable, 2014. Out of service January to September 2024 and December 2024 to June 2025</td><td>658 MW</td></tr>
+  <tr><td><strong>Three 330 kV lines (Latvia)</strong></td><td>AC, in service. Third line completed December 2020</td><td>Up to 1,447 MW to Latvia, 1,259 MW from Latvia (2024)</td></tr>
+  <tr><td><strong>330 kV lines (Russian Federation)</strong></td><td>AC, disconnected 8 February 2025</td><td>No commercial trade since 2022</td></tr>
+  <tr><td><strong>Estlink 3 (Finland)</strong></td><td>HVDC, planned. Investment decision expected 2028</td><td>700 MW, 2035–2038</td></tr>
+  <tr><td><strong>Fourth line to Latvia</strong></td><td>AC, planned. Investment decision 2027–2028</td><td>In service 2035–2038</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical flows by neighbour, 2015–2024 (GWh; imports above zero, exports below)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows of Estonia by neighbour, 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Finland <span class="trade-badge">Main source</span></div>
+      <p class="trade-body">Estonia and Finland are separate bidding zones in the EU day-ahead market coupling, and prices split when the Estlink cables are full: in 2025 the Finnish price averaged €40.49/MWh, half the Estonian one. Finland supplied about 46% of Estonian consumption in 2025. Estlink 2 was out from January to September 2024, and again from 25 December 2024 to June 2025 after damage that Finnish authorities attribute to the anchor of the tanker Eagle S.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Latvia and the Baltic market <span class="trade-badge trade-badge-grey">Coupled</span></div>
+      <p class="trade-body">Estonia sells mainly to Latvia, and the Baltic states reach Continental Europe through the 500 MW LitPol Link between Lithuania and Poland. Since synchronisation the Baltic TSOs buy frequency reserves in a joint balancing capacity market.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Russian Federation <span class="trade-badge trade-badge-grey">Disconnected</span></div>
+      <p class="trade-body">Commercial trade with the Russian Federation and Belarus ended in 2022, but power kept flowing on the 330 kV lines, part of the same synchronous system, until their disconnection on 8 February 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Elering, the electricity and gas TSO, was separated from Eesti Energia in 2010 and is wholly state-owned through the Ministry of Climate. Nord Pool has run the Estonian day-ahead market since 2010, all consumers could choose their supplier from 2013, and the regulated universal service of the 2022 price crisis ended in June 2024. Eesti Energia, owned by the state through the Ministry of Finance, held 62% of production and 48% of consumption by balance-responsible portfolio in 2024; the Competition Authority (Konkurentsiamet) calls the wholesale market concentrated. Its subsidiary Elektrilevi carries 88% of distributed volume among 33 distribution companies. Households choose among 21 active suppliers, and 8% switched in 2024.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Climate</strong></td><td>Energy policy, ENMAK 2035, renewable auctions</td><td>Government; holds Elering's shares</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Shareholder of Eesti Energia</td><td>Government</td></tr>
+  <tr><td><strong>Konkurentsiamet</strong></td><td>Regulator: network tariffs, market supervision</td><td>State agency</td></tr>
+  <tr><td><strong>TTJA</strong></td><td>Offshore wind sea-area licences; nuclear regulator from 2027</td><td>State agency</td></tr>
+  <tr><td><strong>Elering</strong></td><td>Electricity and gas TSO, balancing, Kiisa reserve plant, co-owner of Estlink 1 and 2</td><td>State-owned</td></tr>
+  <tr><td><strong>Enefit Power</strong></td><td>Narva oil shale plants; 1,036 MW under island-operation contract (2026)</td><td>Eesti Energia</td></tr>
+  <tr><td><strong>Enefit</strong></td><td>Wind and solar, retail supply; absorbed Enefit Green, delisted in 2025</td><td>Eesti Energia</td></tr>
+  <tr><td><strong>Elektrilevi</strong></td><td>Largest distribution company, 88% of volume (2024)</td><td>Eesti Energia</td></tr>
+  <tr><td><strong>Nord Pool</strong></td><td>Day-ahead and intraday market for the Estonian bidding zone</td><td>Private exchange</td></tr>
+  <tr><td><strong>Fermi Energia</strong></td><td>Developer of a 600 MW plant with two BWRX-300 reactors</td><td>Private</td></tr>
+  <tr><td><strong>Fingrid, AST</strong></td><td>Finnish and Latvian TSOs, interconnector partners</td><td>State-owned</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, regional coordination, regulators' cooperation</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Estonian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, policy, regulation, EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Shareholder</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Climate</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Energy policy · ENMAK</text>
+<rect x="380" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="455" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="455" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+<rect x="555" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="630" y="34" text-anchor="middle" dominant-baseline="central">Konkurentsiamet</text>
+<text class="ns" x="630" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="740" y1="44" x2="707" y2="44" class="arrd"/>
+
+<!-- ownership, membership and regulation (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="128" class="arrd"/>
+<text class="lbl" x="66" y="100">owns Eesti Energia</text>
+<path d="M300 70 L300 106 L400 106 L400 128" class="arrd"/>
+<text class="lbl" x="350" y="98" text-anchor="middle">owns Elering</text>
+<line x1="470" y1="70" x2="470" y2="128" class="arrd"/>
+<text class="lbl" x="464" y="100" text-anchor="end">member</text>
+<path d="M575 70 L575 100 L490 100 L490 128" class="arrd"/>
+<line x1="614" y1="70" x2="614" y2="128" class="arrd"/>
+<text class="lbl" x="620" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">Enefit Power, Enefit,</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">private wind, solar</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">Nord Pool</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">Estonia bidding zone</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">Elering</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSO · 110–330 kV</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">Reserves, Kiisa plant</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Elektrilevi 88%</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">and 32 smaller DSOs</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">657,760 households</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">(2024)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 200 L95 248 M95 232 L255 232 L255 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="95"  y="268" text-anchor="middle" dominant-baseline="central">Enefit Power</text>
+<text class="ns" x="95"  y="284" text-anchor="middle" dominant-baseline="central">Oil shale, Narva</text>
+<text class="ns" x="95"  y="300" text-anchor="middle" dominant-baseline="central">1,036 MW contracted</text>
+<rect x="180" y="250" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="255" y="268" text-anchor="middle" dominant-baseline="central">Wind and solar</text>
+<text class="ns" x="255" y="284" text-anchor="middle" dominant-baseline="central">Enefit, private IPPs</text>
+<text class="ns" x="255" y="300" text-anchor="middle" dominant-baseline="central">Sopi-Tootsi 329 MW</text>
+
+<!-- ROW 3: neighbours, planned nuclear, suppliers -->
+<rect x="366" y="250" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="461" y="268" text-anchor="middle" dominant-baseline="central">Fingrid, AST</text>
+<text class="ns" x="461" y="284" text-anchor="middle" dominant-baseline="central">Finnish, Latvian TSOs</text>
+<text class="ns" x="461" y="300" text-anchor="middle" dominant-baseline="central">Estlink 1–2, 330 kV</text>
+<line x1="441" y1="250" x2="441" y2="202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="447" y="232">cross-border flows</text>
+<rect x="580" y="250" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="655" y="268" text-anchor="middle" dominant-baseline="central">Fermi Energia</text>
+<text class="ns" x="655" y="284" text-anchor="middle" dominant-baseline="central">600 MW SMR plan</text>
+<text class="ns" x="655" y="300" text-anchor="middle" dominant-baseline="central">target 2035</text>
+<rect x="750" y="250" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="825" y="268" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="825" y="284" text-anchor="middle" dominant-baseline="central">21 active (households)</text>
+<text class="ns" x="825" y="300" text-anchor="middle" dominant-baseline="central">Top three: 92%</text>
+<line x1="825" y1="250" x2="825" y2="202" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Ministries / TSOs abroad</text>
+<rect x="160" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="359">Regulators</text>
+<rect x="250" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="264" y="359">Grid / TSOs</text>
+<rect x="340" y="350" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="354" y="359">Market / customers</text>
+<rect x="470" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="484" y="359">Generation</text>
+<rect x="560" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="574" y="359">Distribution</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Estonian electricity sector. Shares and customer numbers from Konkurentsiamet (2024 data); island-operation contract from Elering (2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Synchronisation and system costs</h3>
+<p>The Baltic grids ran alone for about a day before joining Continental Europe through the LitPol Link. The project cost the Baltic states and Poland about €1.6 billion, €298 million of it in Estonia, with up to 75% from the EU's Connecting Europe Facility. Estonia must now hold its own frequency reserves and be able to run as an island. Elering contracted 1,036 MW of Enefit Power's units for island operation in 2026, for up to €59.5 million a year paid through the security of supply fee.</p>
+
+<h3>4.2 Replacing the Narva oil shale units</h3>
+<p>The Balti and Eesti plants date from 1959 and 1973, and the Ministry of Climate does not expect the older units to run after 2035. Elering's December 2025 supply security report puts the need for dispatchable capacity at 1,300 MW in 2030 and about 2,100 MW in 2035, against 751 MW and 976 MW that the market alone would keep, and calls for 800–1,000 MW of new plants. ENMAK 2035 gives Elering this task, mainly through gas and biogas plants and storage. Eesti Energia wrote down fixed assets, mostly oil shale, by €197.6 million in 2025. Parliament passed the Nuclear Energy and Safety Act in June 2026: a regulator starts in 2027 and any plant needs parliament's approval. Fermi Energia plans two BWRX-300 reactors (600 MW) and targets the first for the second half of 2035.</p>
+
+<h3>4.3 Renewable target and auctions</h3>
+<p>A 2022 amendment to the Energy Sector Organisation Act set a target of renewable output equal to 100% of consumption by 2030. ENMAK 2035 keeps it as an ambition to be met without operating support, states that it cannot be reached by 2030, and expects wind and solar to cover 60–70% of final consumption. In 2025 the government dropped the planned offshore wind auction and its €2.6 billion support scheme. The last reverse auction, run by Elering in 2026 for about 990 GWh a year, drew nine bids from seven companies at €24.18–43.38/MWh. Winners receive at most €20/MWh for up to 12 years and must produce by the end of 2030; the government is due to confirm them at the end of 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Oil shale produced 38% of Estonia's electricity in 2025, down from 84% in 2015, and net imports met about 30% of demand.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The Baltic states left the Russian frequency area on 8 February 2025 and synchronised with Continental Europe the next day, at a cost of €1.6 billion.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Estlink 2 was out for about 13 of the 18 months to June 2025, and the Estonian day-ahead price was twice the Finnish one in 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Elering estimates that Estonia needs 800–1,000 MW of new dispatchable plants by 2035, when the older Narva units are expected to close.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>ENMAK 2035 made the 2030 goal of 100% renewable electricity a market-based ambition, and a June 2026 law opened the way for nuclear power.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Konkurentsiamet, Elektri- ja gaasituru aruanne 2024 (2025) &nbsp;·&nbsp; Elering, Synchronization with Continental Europe and Infrastructure Protection (2025) &nbsp;·&nbsp; Elering, About Elering (2025) &nbsp;·&nbsp; Ministry of Climate, Brief summary of Energy Sector Development Plan 2035 (2026) &nbsp;·&nbsp; Eesti Energia, Eesti Energia 2025: strong operating result, net loss due to the impairment of oil shale assets (2026) &nbsp;·&nbsp; Eesti Energia, Finalization of the takeover and delisting of Enefit Green AS (2025) &nbsp;·&nbsp; Fingrid, EstLink 2 electricity transmission link returns to commercial use (2025) &nbsp;·&nbsp; World Nuclear News, Estonia's Parliament passes new nuclear energy law (2026) &nbsp;·&nbsp; Alexela, Implementation of the electricity balancing capacity fee from 01.01.2026 (2025) &nbsp;·&nbsp; ERR News, Estonia abandons target to produce 100% of domestic energy renewably (2025) &nbsp;·&nbsp; ERR News, Estonia's TSO signs island operation capability contract with national power company (2025) &nbsp;·&nbsp; ERR News, Report: Estonia needs 1,000 megawatts worth of new power plants by 2035 (2025) &nbsp;·&nbsp; ERR News, Estonian government approves energy sector development plan to 2035 (2026) &nbsp;·&nbsp; ERR News, Keeping oil shale power running still cheaper than building gas-fired plants (2026) &nbsp;·&nbsp; ERR, Ligi pool mullu Eestis tarbitud elektrist tuli Soomest (2026) &nbsp;·&nbsp; ERR, Eestis tõusis mullu elektritarbimine protsendi võrra (2026) &nbsp;·&nbsp; ERR, Viimasele taastuvelektri vähempakkumisele laekus üheksa pakkumust (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore)', 'Solar PV', 'Oil shale (residual, closing)', 'Natural gas + imports', 'Biomass + CHP'],
-    datasets: [{ data: [30, 18, 20, 15, 17], backgroundColor: ['#6AB0DE','#FFD700','#A0522D','#C85020','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/EST.json); "Oil & Other Fossil" is oil shale
+legend('leg1',['Oil shale and other fossil','Bioenergy','Solar','Wind','Gas','Hydro','Other renewables'],['#7A7068','#52C860','#FFD700','#44DAEC','#9A7040','#1E9AF5','#D4A820']);
+const L1=['Oil shale and other fossil','Bioenergy','Solar','Wind','Gas','Hydro','Other renewables'];
+const C1=['#7A7068','#52C860','#FFD700','#44DAEC','#9A7040','#1E9AF5','#D4A820'];
+const D1=[750,980,980,710,210,10,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil shale and other fossil','Bioenergy','Solar','Wind','Gas','Hydro'];
+const C2=['#7A7068','#52C860','#FFD700','#44DAEC','#9A7040','#1E9AF5'];
+const D2=[2380,1330,1220,1150,80,30];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const oil=[8530,10510,11220,10320,5430,3080,4280,6020,2920,2690,2380];
+const coal=[0,0,20,0,0,0,0,0,0,0,0];
+const gas=[60,70,60,60,40,30,40,60,20,80,80];
+const bio=[820,950,1100,1310,1360,1850,1770,1570,1380,1340,1330];
+const wind=[710,590,720,640,690,840,730,670,680,1050,1150];
+const solar=[0,10,10,30,70,250,350,600,720,1070,1220];
+const hydro=[30,40,30,10,20,30,20,20,20,30,30];
+const dem=[9230,10130,10430,10470,9770,9720,9820,9950,9040,9180,8900];
+legend('leg3',['Oil shale and other fossil','Coal','Gas','Bioenergy','Wind','Solar','Hydro','Demand'],['#7A7068','#808890','#9A7040','#52C860','#44DAEC','#FFD700','#1E9AF5','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil shale and other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E cross-border physical flows by neighbour, 2015-2024, GWh (public/data/trade/EST.json); exports shown negative
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const impFI=[4974,3021,1648,2345,3795,6617,6697,6832,7023,3916];
+const impLV=[3,30,111,16,113,140,103,60,156,897];
+const impRU=[40,175,190,601,1502,273,370,59,107,427];
+const expFI=[28,657,843,773,272,21,54,33,45,278];
+const expLV=[3713,2927,2333,2687,2658,1979,2840,3828,2339,1369];
+const expRU=[2187,1646,1478,875,272,1376,1627,2138,1638,691];
+const neg=a=>a.map(v=>-v);
+legend('leg4',['Finland','Latvia','Russian Federation'],['#2E75B6','#0F7B72','#8A94A6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Imports from Finland',data:impFI,backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Imports from Latvia',data:impLV,backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Imports from the Russian Federation',data:impRU,backgroundColor:'#8A94A6',stack:'f'},
+  {label:'Exports to Finland',data:neg(expFI),backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Exports to Latvia',data:neg(expLV),backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Exports to the Russian Federation',data:neg(expRU),backgroundColor:'#8A94A6',stack:'f'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>Math.abs(v).toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

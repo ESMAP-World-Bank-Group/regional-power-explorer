@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luxembourg Electricity Sector — Briefing Note</title>
+<title>Luxembourg Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,103 +63,317 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Luxembourg</div>
-    <div class="doc-sub">63% import-dependent · Vianden 1,269 MW pumped-storage · 98% domestic RE production · Primarily imports France (nuclear) + Germany (wind/solar) + Belgium · Creos grid · 37% RE in final energy by 2030 · Green finance hub</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">63%</div><div class="kpi-lbl">Electricity covered by net imports (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">1,269 MW</div><div class="kpi-lbl">Vianden pumped-storage (largest W.Europe)</div></div>
-    <div class="kpi"><div class="kpi-val">98%</div><div class="kpi-lbl">Domestic production: renewable share</div></div>
-    <div class="kpi"><div class="kpi-val">37%</div><div class="kpi-lbl">RE in final energy target — 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Luxembourgish electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">1.13 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">1.54 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">76%</div><div class="kpi-lbl">Net imports, share of demand (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">1.3 GW</div><div class="kpi-lbl">Vianden pumped storage, on the German grid (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Luxembourg is the most import-dependent electricity market in Europe. With a population of ~680,000 and a total territory of 2,586 km², the Grand Duchy relies on <strong>net imports for 63% of its electricity consumption</strong>, sourced primarily from France (nuclear), Germany (wind and solar), and Belgium. Of the electricity Luxembourg produces domestically, <strong>98% comes from renewable sources</strong> — primarily the <strong>Vianden pumped-storage complex (1,269 MW)</strong>, the largest pumped-storage facility in continental Western Europe, supplemented by wind (~130 MW) and growing solar. Luxembourg's electricity system is fully integrated into the Central European synchronous area and the Nordpool-linked European market, with Creos as the national grid operator and LuxConnect operating major data centre infrastructure.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity supply origin (2025 est.)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Vianden pumped-storage (hydro)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (growing)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / biogas</span>
-          <span><span class="lsq" style="background:#D3D3D3"></span>Net imports (FR, DE, BE)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">63%</div>
-            <div class="chart-center-lbl">import dependent</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: IEA Luxembourg; Energieauer; LowCarbonPower.org; EEA Europe Environment 2025; Worldometer</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Vianden — continental Europe's pumped-storage leader</strong>1,269 MW installed; 11 Francis turbine units; operated by SEO (Société Electrique de l'Our); joint venture between Luxembourgish state and RWE; reservoir formed by Our river; can generate at full power for ~20 hours; used to arbitrage cheap off-peak imports vs. peak demand</div>
-        <div class="stat-item"><strong>Creos — national grid operator</strong>Wholly owned by Encevo Group (Luxembourg state-linked); operates 4,800 km of distribution network and HV transmission; interconnected to Belgium, France, and Germany at 11 points; manages both electricity and gas networks</div>
-        <div class="stat-item"><strong>Import portfolio: France + Germany + Belgium</strong>French nuclear baseload (EDF contracts) provides firm supply; German renewables flow when surplus; Belgian nuclear/wind supplements; Luxembourg essentially runs a diversified portfolio of its neighbours' electricity systems rather than a standalone national system</div>
-        <div class="stat-item"><strong>Data centres: rapidly growing clean electricity demand</strong>Luxembourg hosts major European data centres for Amazon Web Services, Google, Skype/Microsoft, European Parliament; LuxConnect operates sovereign data infrastructure; combined demand growing rapidly; all operators committed to 100% renewable supply via PPAs and GO certificates</div>
-        <div class="stat-item"><strong>51 measures plan: May 2025 acceleration</strong>Government unveiled 51 measures to accelerate RE deployment; focus on rooftop solar (target 1 GW by 2030), agrivoltaics, community wind, and hydrogen; 37% renewable in final energy by 2030 target requires significant acceleration from current ~12%</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Luxembourg had 690,959 inhabitants on 1 January 2026 and an economy led by financial services, and it produces no oil, gas or coal. The 385 MW Twinerg combined-cycle plant at Esch-sur-Alzette, opened in 2002, was its last large power station and closed in 2016. Solar, wind, biomass and small hydro plants now supply the domestic output, 28% of gross consumption in 2025, and the rest is imported. The 1.3 GW Vianden pumped-storage plant lies in Luxembourg but is connected to the German grid. Heat pumps, electric cars and data centres are expected to raise demand, and the grid operator Creos plans a first 380 kV line to Germany by 2029.</p>
 
-    <h2>The Small-State Energy Model</h2>
-    <p>Luxembourg represents a distinctive electricity economy — a wealthy micro-state that has deliberately chosen deep import dependence over domestic generation sufficiency:</p>
-    <ul>
-      <li><strong>Rational import dependence:</strong> Luxembourg's territory cannot host the generation capacity (nuclear, large wind, large hydro) needed for self-sufficiency. Importing from neighbours is cheaper and more reliable than attempting domestic sufficiency with expensive small-scale infrastructure. The Vianden plant is the exception — its scale is only possible because it uses the Our river valley as natural geography.</li>
-      <li><strong>Green electricity certificates (GOs):</strong> Luxembourg procures Guarantees of Origin to ensure its electricity supply is certified renewable, even when the physical electrons come from French nuclear plants. The distinction between physical and certificate-based renewable procurement is increasingly contested in European policy circles.</li>
-      <li><strong>Financial centre role:</strong> Luxembourg hosts the Luxembourg Stock Exchange (the world's largest listing venue for green bonds), the European Investment Bank, and major ESG investment vehicles. The Grand Duchy's financial infrastructure for green finance is disproportionate to its electricity system scale — Luxembourg matters more in green capital markets than in watts.</li>
-      <li><strong>Electric vehicle ambition:</strong> Luxembourg has one of Europe's highest car ownership rates per capita and significant cross-border commuter traffic (220,000 cross-border workers). Electrifying this transport creates substantial additional electricity demand that must be planned into import contracts and domestic solar development.</li>
-    </ul>
-
-    <div class="callout">
-      Luxembourg's energy story challenges the assumption that energy sovereignty requires domestic generation. The Grand Duchy has achieved energy security not through self-sufficiency but through diversified import contracts, strategic grid connections, and Vianden's flexibility services. For small island developing states (SIDS) or micro-states in the Bank's portfolio, Luxembourg's model — import strategically, deploy flexibility assets domestically, integrate into regional markets — offers a more realistic framework than the "domestic RE self-sufficiency" narrative that is often promoted but rarely viable at micro-state scale.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Luxembourg proves that electricity import dependence is not inherently a vulnerability — managed correctly, it is a rational energy strategy for small, wealthy, highly connected states.</strong> The country's 63% import share reflects geographic reality, not policy failure. With four interconnected neighbours, Luxembourg can access France's nuclear baseload, Germany's wind surplus, and Belgian interconnection — diversifying supply source risk in ways that no domestic generation portfolio at Luxembourg's scale could match. Energy security is achieved through market integration and contractual diversification, not megawatts of domestic generation.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Vianden pumped-storage plant is Luxembourg's most important electricity asset — not for generation volume but for flexibility value in an increasingly variable European grid.</strong> As European wind and solar generation grows, the need for rapid-response dispatchable assets grows with it. Vianden can ramp 1,269 MW in minutes, absorb surplus wind overnight, and release it during morning demand peaks. This flexibility has financial value far exceeding Vianden's modest energy output — and the plant has decades of operational life ahead as European grid balancing needs grow.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Luxembourg's role as Europe's green bond listing hub means its financial infrastructure matters more to the global clean energy transition than its electricity system ever will.</strong> The Luxembourg Stock Exchange lists more than 50% of the world's green bonds by volume. The EIB — headquartered in Luxembourg — is the world's largest multilateral development bank and a primary financier of clean energy globally. Luxembourg's soft power in the energy transition is exercised through capital allocation, not watts — a distinction that the Bank's financial sector practice should engage with.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Luxembourg's 37% renewable in final energy target by 2030 requires tripling the domestic RE share from ~12% today — primarily through solar, which faces real land scarcity in a small, forested, densely populated country.</strong> The May 2025 51-measure acceleration plan correctly identifies rooftop solar and agrivoltaics as the primary domestic RE pathways. But reaching 1 GW of solar in a country with 2,586 km² of territory — of which significant area is Ardennes forest, residential, or agricultural — requires essentially covering most viable rooftops and integrating solar with agriculture. Permitting speed, building regulations, and agricultural co-existence rules will be the binding constraints.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Luxembourg's data centre electricity demand — growing at 10–15% annually — risks overwhelming the domestic RE deployment targets unless matched by dedicated renewable capacity agreements.</strong> AWS, Google, Microsoft, and Skype operations in Luxembourg consume significant electricity; each hyperscale campus adds hundreds of MW of demand. The Grand Duchy's attractive data centre regulatory environment (EU data sovereignty rules, political stability, connectivity) continues to attract investment. Ensuring this demand is met by genuine incremental renewable supply — not just GO certificates from existing hydro elsewhere — is the critical test of Luxembourg's clean energy credentials.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Energieauer — Key energy figures for Luxembourg ·
-      IEA — Luxembourg country renewable energy data ·
-      LowCarbonPower.org — Luxembourg generation mix 2025 ·
-      EEA — Luxembourg renewable energy, Europe's Environment 2025 ·
-      B2B Supply Chain Media — Luxembourg import dependence analysis ·
-      Grokipedia — Electricity sector in Luxembourg ·
-      Worldometer — Luxembourg electricity statistics
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.13</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">1.54</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Vianden pumped storage is not included. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The regulator ILR reports 1,177 MW and 1,826 GWh for 2025, including 444 GWh used on site, and its solar output (627 GWh) is a third above Ember's. The IEA counts 2.2 GW for 2024 because it includes Vianden.</p>
+<ul>
+  <li>Solar (68% of capacity, 31% of generation in 2025): 746 MW in 33,304 installations at the end of 2025, against 10,639 at the end of 2022. In ILR's data solar overtook wind in 2025.</li>
+  <li>Wind (20%, 31%): 231 MW in 76 turbines, with output of 467 GWh in both 2024 and 2025.</li>
+  <li>Bioenergy (7%, 27%): wood biomass plants (75 MW), biogas units (10 MW) and a waste incinerator (21 MW).</li>
+  <li>Gas and oil (8% of generation): 90 small gas cogeneration units with 60 MW.</li>
+  <li>Hydro (3%, 3%): 34 small plants with 34 MW. Vianden (1,291 MW) belongs to SEO, in which the state and RWE each hold 40.3%, and RWE uses its output.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, net imports and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source and net imports (bars) and electricity demand (line), 2015–2025. Net imports are demand minus generation. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>ILR put gross consumption at 6,529 GWh in 2025, 3.0% above 2024, and the national peak at 1,091 MW; annual peaks have stayed between 1,057 and 1,113 MW since 2020. The 2024 security of supply report expects consumption to rise by more than 30% by 2030 and the public grid's peak to reach 1,550 MW in 2030 in its target scenario. World Bank data show full access to electricity in 2024.</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> ILR put the average household's integrated price at 26.65 c€/kWh in 2025, 6.4 c€/kWh more than in 2024, mainly because state aid was cut. In 2026 the state pays €150 million of network charges, in a measure meant to last at least three years, and the government put a 3,900 kWh household at about 25.8 c€/kWh instead of 33.9 c€/kWh with all aid.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Creos runs the public 220 kV grid (168 km) and most distribution lines. Sotel runs a separate 220 kV grid in the south for industrial customers, fed from Belgium and France, which cannot be coupled with the Creos grid in normal operation.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and capacity</th><th>Status and use</th></tr>
+  <tr><td><strong>Germany (Amprion): Trier and Bauler</strong></td><td>Two 220 kV double lines, about 2,000 MVA nominal, 980 MW secure (n-1)</td><td>Supply most of the Creos grid</td></tr>
+  <tr><td><strong>Belgium (Elia): Aubange–Schifflange</strong></td><td>220 kV with a phase-shifting transformer, limits of 300 MVA import and 180 MVA export</td><td>In service since 2017, no commercial capacity allocated</td></tr>
+  <tr><td><strong>Belgium (Elia) to Sotel</strong></td><td>Second 220 kV circuit on the same towers (760 MVA for both)</td><td>Feeds the industrial grid</td></tr>
+  <tr><td><strong>France (RTE) to Sotel</strong></td><td>450 MVA, since 2013</td><td>Feeds the industrial grid</td></tr>
+  <tr><td><strong>Vianden–Bauler (Germany)</strong></td><td>Amprion 220 kV lines</td><td>Pumped storage on the German grid, not on Creos</td></tr>
+  <tr><td><strong>Aach–Bofferdange–Bertrange (planned)</strong></td><td>380 kV double line replacing the Trier 220 kV line, secure capacity to 1,500 MW</td><td>Target end of 2029</td></tr>
+</table>
+<p class="fig-caption">Sources: Ministry of the Economy, Versorgungssicherheitsbericht Strom (2024); Creos, Network Development Plan 2024–2034 (2025); IEA, Luxembourg 2026 Energy Policy Review (2026).</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Electricity imports by country of origin, 2017–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Electricity imports by country, 2017–2025. Exports were 72.6 GWh in 2025. Source: ILR, Chiffres-clés 2025 (2026).</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">DE-LU bidding zone <span class="trade-badge">Core</span></div>
+      <p class="trade-body">Luxembourg is in the German–Luxembourg bidding zone, which took its present form when Austria was split off on 1 October 2018, so both countries have one wholesale price. The zone is coupled with its neighbours through Core flow-based market coupling.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Germany <span class="trade-badge">Main supply</span></div>
+      <p class="trade-body">Germany supplied 2,627 GWh, 55% of imports, in 2025. At peak times in 2022 the German lines covered 74–100% of the public grid's needs, at times with another 15% in transit to Belgium.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Belgium and France <span class="trade-badge trade-badge-grey">Variable</span></div>
+      <p class="trade-body">No capacity is sold on the Schifflange link because the Core impact assessment for it was not positive, but power still flows across it. Imports from France reach only the Sotel grid, and fell to 107 GWh in 2023 when French nuclear output was low.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The Ministry of the Economy (Energy Directorate, under minister Lex Delles) is the competent authority, and ILR sets network tariffs and monitors the market. All customers can choose their supplier under the amended law of 1 August 2007, but only 0.6% of households switched in 2025, and 10 of 16 licensed suppliers were active. Encevo group companies (Enovos and LEO) supplied 91.3% of household volumes and 60% of the volume for customers above 2 GWh a year, and ArcelorMittal Energy supplied 38.6% of that segment. Creos is both the TSO and the largest of four distribution operators.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of the Economy</strong></td><td>Energy policy, NECP, support schemes, renewable cooperation abroad</td><td>Government</td></tr>
+  <tr><td><strong>Ministry of the Environment, Climate and Biodiversity</strong></td><td>Climate policy, environmental permits</td><td>Government</td></tr>
+  <tr><td><strong>ILR</strong></td><td>Regulator: network tariffs, market monitoring, statistics</td><td>Independent public body</td></tr>
+  <tr><td><strong>Creos Luxembourg</strong></td><td>TSO (220 kV), main DSO, grid planning, 380 kV project</td><td>Encevo group (majority)</td></tr>
+  <tr><td><strong>Encevo (Enovos, LEO)</strong></td><td>Main supplier, renewable producer</td><td>State 28%, China Southern Power Grid 24.9%, City of Luxembourg 15.6%, SNCI 14.2%, BCEE 12%, POST 5.3%</td></tr>
+  <tr><td><strong>Sotel Réseau</strong></td><td>Industrial 220 kV grid in the south</td><td>Industrial network operator</td></tr>
+  <tr><td><strong>Sudstroum, Diekirch, Ettelbruck</strong></td><td>Local distribution system operators</td><td>Company in Esch-sur-Alzette; two municipalities</td></tr>
+  <tr><td><strong>ArcelorMittal Energy, other suppliers</strong></td><td>Industrial supply; Sudenergie, Nordenergie, Steinergy, Energy Revolt</td><td>Private</td></tr>
+  <tr><td><strong>SEO</strong></td><td>Vianden pumped storage (1,291 MW), used by RWE</td><td>State 40.3%, RWE 40.3%</td></tr>
+  <tr><td><strong>Amprion</strong></td><td>German TSO, partner on the 380 kV line</td><td>German private TSO</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, Core market coupling, oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Luxembourgish electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulator, EU layer, owner -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Min. of Economy</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Energy Directorate</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">ILR</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">EU codes, Core coupling</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">Encevo group</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">State 28%, CSG 24.9%</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">tenders, aid</text>
+<path d="M310 70 L310 96 L400 96 L400 118" class="arrd"/>
+<text class="lbl" x="355" y="90" text-anchor="middle">tariffs</text>
+<line x1="465" y1="70" x2="465" y2="118" class="arrd"/>
+<text class="lbl" x="472" y="100">rules</text>
+<path d="M560 70 L560 104 L505 104 L505 118" class="arrd"/>
+<text class="lbl" x="567" y="90">owns Creos</text>
+<path d="M680 70 L680 96 L800 96 L800 118" class="arrd"/>
+<text class="lbl" x="740" y="90" text-anchor="middle">Enovos, LEO</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">solar, wind, biomass</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">1,177 MW (ILR 2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">DE-LU market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">one zone with Germany</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">OTC and exchanges</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Creos</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 220 kV, 168 km</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">also main DSO</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Creos, Sudstroum,</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Diekirch, Ettelbruck</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">354,927 supply points</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">10 active suppliers</text>
+
+<!-- ROW 3: neighbouring grids, Vianden, industrial grid -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">SEO · Vianden</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">1.3 GW pumped storage</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">State, RWE 40.3% each</text>
+<line x1="170" y1="276" x2="193" y2="276" class="arr"/>
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">Amprion (DE)</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">two 220 kV lines</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">980 MW secure (n-1)</text>
+<path d="M300 240 L300 216 L415 216 L415 192" class="arr"/>
+<text class="lbl" x="357" y="210" text-anchor="middle">imports</text>
+<rect x="395" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="470" y="258" text-anchor="middle" dominant-baseline="central">Elia (BE)</text>
+<text class="ns" x="470" y="274" text-anchor="middle" dominant-baseline="central">Schifflange PST</text>
+<text class="ns" x="470" y="290" text-anchor="middle" dominant-baseline="central">300 MVA import</text>
+<line x1="470" y1="240" x2="470" y2="192" class="arr"/>
+<line x1="545" y1="276" x2="568" y2="276" class="arr"/>
+<rect x="570" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="645" y="258" text-anchor="middle" dominant-baseline="central">Sotel</text>
+<text class="ns" x="645" y="274" text-anchor="middle" dominant-baseline="central">industrial 220 kV grid</text>
+<text class="ns" x="645" y="290" text-anchor="middle" dominant-baseline="central">fed from Elia and RTE</text>
+<line x1="720" y1="276" x2="743" y2="276" class="arr"/>
+<rect x="745" y="240" width="155" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="822" y="258" text-anchor="middle" dominant-baseline="central">Industrial users</text>
+<text class="ns" x="822" y="274" text-anchor="middle" dominant-baseline="central">ArcelorMittal Energy</text>
+<text class="ns" x="822" y="290" text-anchor="middle" dominant-baseline="central">38.6% of large users</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / owner</text>
+<rect x="135" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="349">Regulator</text>
+<rect x="220" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="349">Grid / TSO / EU</text>
+<rect x="335" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="349" y="349">Market / consumers</text>
+<rect x="470" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="484" y="349">Generation</text>
+<rect x="560" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="574" y="349">Distribution</text>
+<line x1="20"  y1="368" x2="42"  y2="368" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="372">power / money</text>
+<line x1="160" y1="368" x2="182" y2="368" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="372">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Luxembourgish electricity sector. The Creos and Sotel grids are not coupled in normal operation, and Vianden feeds the German grid. Sources: ILR (2026), Ministry of the Economy (2024), RWE (2026), SNCI (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Import capacity and the 380 kV line</h3>
+<p>Creos says about 75% of the 980 MW secure import capacity from Germany is used at peak times, and expects peak imports of up to 1,600 MW in 2040. Its 2024–2034 plan replaces the 220 kV lines from Trier with a 380 kV double line from Aach in Germany to a new substation at Bofferdange and on to Bertrange by the end of 2029, at a provisional cost of €200 million. Secure capacity then rises to 1,500 MW, limited by the Bauler substation in Germany, and a later upgrade of the northern line would aim at 2,000 MW. Google's planned data centre at Bissen is put at 947 GWh a year, about 15% of final consumption, and its environmental impact assessment went to public enquiry in March 2026.</p>
+
+<h3>4.2 Solar growth and the 2030 target</h3>
+<div class="chart-legend" id="leg5"></div>
+<div class="chart-title">Installed capacity by technology at year end, 2022–2025 (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Installed capacity by technology, 2022–2025. Source: ILR, Chiffres-clés 2025 (2026).</p>
+<p>The 2024 update of the national energy and climate plan (NECP) raised the 2030 target for renewables in gross final energy consumption from 25% to 37%. Eurostat put the share at 14.7% in 2024 and, provisionally, 20.2% in 2025, which may include output counted from projects abroad. For electricity, the NECP aims at a domestic renewable share of 39.1% in 2030, from 21% in 2024. PV systems up to 30 kW receive Klimabonus grants and a 15-year feed-in tariff, and larger ones have been tendered since November 2022, including agrivoltaics. A consultation launched in November 2024 led to 51 measures on permits, land use and grid connection.</p>
+
+<h3>4.3 Renewable projects abroad</h3>
+<p>Luxembourg began using statistical transfers in 2016, including with Estonia before 2020. Under the EU Renewable Energy Financing Mechanism it paid €27.5 million in the first call for seven solar projects in Finland (283 MW), and about €52 million in the second, awarded in May 2025, for seven solar projects in Finland and two wind farms in Estonia (445.65 MW) due in 2027–2028. It receives 80% of the statistical benefit of their output. A memorandum of understanding with Estonia on further cooperation was finalised on 16 March 2026.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Luxembourg imported 4,776 GWh in 2025 against domestic production of 1,826 GWh, and the 2024 security of supply report expects import dependence above 60% in 2030.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Luxembourg shares a bidding zone and wholesale price with Germany, and its public grid is fed almost entirely by two 220 kV double lines from Amprion with 980 MW of secure capacity.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Creos plans a 380 kV line from Aach to Bofferdange and Bertrange by the end of 2029, raising secure import capacity to 1,500 MW.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Solar capacity rose from 317 MW at the end of 2022 to 746 MW at the end of 2025, and solar became the largest domestic source in 2025.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>With 14.7% renewables in 2024 against a 37% target for 2030, Luxembourg pays for solar and wind projects in Finland and Estonia and counts 80% of their output.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Institut Luxembourgeois de Régulation, Chiffres-clés 2025: données statistiques nationales, marché de l'électricité (2026) &nbsp;·&nbsp; Ministère de l'Économie, Versorgungssicherheitsbericht Strom 2024 (2024) &nbsp;·&nbsp; Creos Luxembourg, Network Development Plan 2024–2034: Electricity Transmission Grid (2025) &nbsp;·&nbsp; IEA, Luxembourg 2026 Energy Policy Review (2026) &nbsp;·&nbsp; RWE, Vianden pumped-storage power plant (2026) &nbsp;·&nbsp; SNCI, Encevo S.A. (2026) &nbsp;·&nbsp; Infrastructure Investor, Ardian offloads Luxembourg utility to Chinese SOE (2018) &nbsp;·&nbsp; Paperjam, La fermeture de Twinerg interpelle les politiques (2016) &nbsp;·&nbsp; Chronicle.lu, Luxembourg's population reaches 690,959 (STATEC data, 2026) &nbsp;·&nbsp; Chronicle.lu, Electricity bills to fall as government funds network charges (2025) &nbsp;·&nbsp; Paperjam, Renewable surge leaves Luxembourg trailing EU leaders (Eurostat data, 2026) &nbsp;·&nbsp; Paperjam, Google makes its strategy greener but déi gréng sees red (2026) &nbsp;·&nbsp; Chronicle.lu, Environmental movement: technical criticism on Google data centre confirmed (2026) &nbsp;·&nbsp; European Commission, Commission welcomes commitment of Finland and Luxembourg to the renewable energy financing mechanism (2023) &nbsp;·&nbsp; PV Tech, EU awards 445MW of renewable power capacity in cross-border auction (2025) &nbsp;·&nbsp; Chronicle.lu, Luxembourg, Estonia finalise renewable energy MoU in Brussels (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Vianden pumped-storage (hydro)', 'Wind (onshore)', 'Solar PV (growing)', 'Biomass / biogas', 'Net imports (FR, DE, BE)'],
-    datasets: [{ data: [20, 7, 5, 5, 63], backgroundColor: ['#1B6CA8','#6AB0DE','#FFD700','#4CAF50','#D3D3D3'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const fmt=v=>v.toLocaleString('en-GB');
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>fmt(v)},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/LUX.json)
+legend('leg1',['Solar','Wind','Bioenergy','Gas','Oil &amp; other fossil','Hydro','Other renewables'],['#FFD700','#44DAEC','#52C860','#9A7040','#7A7068','#1E9AF5','#D4A820']);
+const L1=['Solar','Wind','Bioenergy','Hydro','Oil & other fossil','Other renewables'];
+const C1=['#FFD700','#44DAEC','#52C860','#1E9AF5','#7A7068','#D4A820'];
+const D1=[770,230,80,30,10,10];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Solar','Wind','Bioenergy','Oil & other fossil','Gas','Hydro'];
+const C2=['#FFD700','#44DAEC','#52C860','#7A7068','#9A7040','#1E9AF5'];
+const D2=[470,470,420,70,60,50];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${fmt(c.parsed)} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, net imports and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Gas':[840,260,220,200,190,180,170,100,90,70,60],
+  'Oil & other fossil':[70,70,80,80,80,70,70,70,60,70,70],
+  'Hydro':[100,120,90,90,110,90,110,60,90,110,50],
+  'Bioenergy':[130,140,170,220,280,370,390,390,380,440,420],
+  'Wind':[100,100,230,250,280,350,310,310,500,460,470],
+  'Solar':[100,100,110,120,130,160,180,280,290,360,470]
+};
+const gcol={'Gas':'#9A7040','Oil & other fossil':'#7A7068','Hydro':'#1E9AF5','Bioenergy':'#52C860','Wind':'#44DAEC','Solar':'#FFD700'};
+const dem=[6940,7090,7080,7120,6950,6680,6950,6720,6610,6760,6470];
+const tot=yrs.map((_,i)=>Object.values(gen).reduce((a,s)=>a+s[i],0));
+const netimp=dem.map((d,i)=>d-tot[i]);
+legend('leg3',[...Object.keys(gen).map(k=>k.replace('&','&amp;')),'Net imports','Demand'],[...Object.values(gcol),'#B0B8C4','#1B3A5C'],[0,0,0,0,0,0,0,1]);
+const ds3=Object.keys(gen).map(k=>({label:k,data:gen[k],backgroundColor:gcol[k],stack:'gen'}));
+ds3.push({label:'Net imports',data:netimp,backgroundColor:'#B0B8C4',stack:'gen'});
+ds3.push({label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:ds3},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 4: ILR imports by country of origin, 2017-2025, GWh
+const yi=['2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const imp={'Germany':[4302,4137,4029,3584,3110,3188,2546,2814,2627],'Belgium':[532,386,240,390,1141,1927,2211,1209,939],'France':[888,1302,1338,1155,1146,134,107,892,1209]};
+const icol={'Germany':'#1B3A5C','Belgium':'#2E75B6','France':'#9DC3E6'};
+legend('leg4',Object.keys(imp),Object.values(icol));
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:yi,datasets:Object.keys(imp).map(k=>({label:k,data:imp[k],backgroundColor:icol[k]}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 6: ILR installed capacity by technology at 31 December, 2022-2025, MW
+const yc=['2022','2023','2024','2025'];
+const cap={'Solar':[317,394,550,746],'Wind':[166,208,214,231],'Biomass, biogas, waste':[68,105,106,106],'Gas cogeneration':[81,75,71,60],'Hydro':[34,34,34,34]};
+const ccol={'Solar':'#FFD700','Wind':'#44DAEC','Biomass, biogas, waste':'#52C860','Gas cogeneration':'#9A7040','Hydro':'#1E9AF5'};
+legend('leg5',Object.keys(cap),Object.values(ccol));
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:yc,datasets:Object.keys(cap).map(k=>({label:k,data:cap[k],backgroundColor:ccol[k]}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)} MW`}}},scales:axes('MW',true)}});
 </script>
 </body>
 </html>

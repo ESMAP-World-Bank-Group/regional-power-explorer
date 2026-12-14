@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cuba Electricity Sector — Briefing Note</title>
+<title>Cuba Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,23 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
-  .alert{background:#FFF3CD;border-left:4px solid #F0A500;padding:13px 17px;margin:14px 0;font-size:13px;color:#856404;line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -41,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -54,110 +63,293 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Caribbean</div>
-    <div class="doc-title">Cuba</div>
-    <div class="doc-sub">~7,000 MW nominal installed (much offline) · Soviet-era oil thermal plants + UNE utility · Nationwide blackouts 2023-2025 (8-18 hrs/day) · October 2024 near-total grid collapse · Venezuela oil subsidy decline · US embargo constrains all energy finance · Solar push ~100 MW operational · ~11 million people (exodus accelerating) · Worst electricity crisis in Western Hemisphere</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~7,000 MW</div><div class="kpi-lbl">Nominal installed (effective: ~2,500-3,000 MW)</div></div>
-    <div class="kpi"><div class="kpi-val">8-18 hrs</div><div class="kpi-lbl">Daily blackouts, 2024 peak crisis</div></div>
-    <div class="kpi"><div class="kpi-val">Oct 2024</div><div class="kpi-lbl">Near-total national grid collapse (4 days)</div></div>
-    <div class="kpi"><div class="kpi-val">~100 MW</div><div class="kpi-lbl">Solar PV operational by end 2024</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Cuban electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">6.8 GW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">82%</div><div class="kpi-lbl">Oil share of generation (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">1,058 MW</div><div class="kpi-lbl">Forecast available at evening peak, UNE (1 Dec 2026)</div></div>
+  <div class="kpi"><div class="kpi-val">1.4 GW</div><div class="kpi-lbl">Solar PV capacity (Sep 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
 
-    <div class="alert">
-      <strong>Data quality caution:</strong> Cuba's electricity sector data is heavily state-controlled. Official UNE (Union Eléctrica) statistics diverge significantly from independent estimates and journalist reporting. The generation mix, capacity figures, and RE percentages below reflect best-available external estimates (IEA, IRENA, Reuters, AP) cross-checked against publicly available Cuban government announcements. Treat all figures as approximate. The October 2024 grid collapse and ongoing crisis are well-documented from multiple independent sources; long-run capacity and generation statistics are less reliable.
-    </div>
+<h2>1. Energy context</h2>
+<p>Cuba is an island of about 10 million people with a centrally planned economy and no power links to other countries. Its heavy, high-sulphur crude and associated gas cover slightly more than half of the fuel its power plants burn, and the rest is imported. Most capacity is in thermal plants built from the late 1960s to the 1990s and in diesel and fuel-oil generator sets installed from 2005. Gross generation fell by a quarter between 2020 and 2024 as plants aged and fuel imports shrank. Venezuelan and Mexican oil shipments stopped in January 2026, while solar capacity reached 1.4 GW by September 2026.</p>
 
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Cuba is experiencing the most severe peacetime electricity crisis in the Western Hemisphere. The island's nominal ~7,000 MW of installed generation capacity — built primarily during the Soviet era (1960s-1980s) and designed for Soviet-supplied fuel oil — has deteriorated dramatically due to deferred maintenance, spare parts shortages exacerbated by the US trade embargo, and the collapse of Venezuelan oil subsidies from ~100,000 barrels/day (2012) to ~20,000 barrels/day (2024). By 2024, effective generation capacity available to <strong>UNE (Unión Eléctrica)</strong>, Cuba's state electricity monopoly, was approximately 2,500-3,000 MW against peak demand of ~3,000-3,500 MW — creating structural deficits of 500-1,000 MW that translate to daily blackouts of 8-18 hours in most provinces. On 18 October 2024, the entire national grid collapsed — triggered by the failure of the Antonio Guiteras thermoelectric plant (Matanzas), Cuba's largest — leaving 11 million people without electricity for 3-4 days in the longest total outage since the 1959 Revolution. Cuba announced plans to add 1,200 MW of distributed solar by 2025-26; by end 2024, approximately 100 MW was operational — too small to affect the crisis materially.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Nominal generation capacity by type (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Fuel oil (Soviet-era thermoelectric, much offline)</span>
-          <span><span class="lsq" style="background:#555"></span>Diesel (distributed generators)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass (sugarcane bagasse)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (new, operational 2023-24)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (small, ~100 MW)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~5%</div>
-            <div class="chart-center-lbl">effective RE share</div>
-          </div>
-        </div>
-        <p class="fig-caption">Note: Nominal installed capacity; effective available capacity ~35-45% of nominal due to equipment failure and fuel shortages. Source: IEA; IRENA; Reuters; AP Cuba energy reporting 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Soviet-era grid: designed for a world that no longer exists</strong>Cuba's electricity infrastructure was built overwhelmingly with Soviet technical assistance and Soviet fuel oil supplies (at subsidised prices). The grid was designed for continuous Soviet-standard fuel oil supply at ~100,000 bbl/day to run 7+ thermoelectric plants (Mariel, Nuevitas, Renté, Santa Cruz del Norte, Cienfuegos, Felton, Antonio Guiteras). When the Soviet Union collapsed (1991), Cuba entered the "Special Period" (Período Especial) — a severe economic crisis that included 12-16 hour blackouts from 1992-1993. The system partially recovered on Venezuelan PdVSA oil (from 2004, Petrocaribe arrangement). Venezuela's economic collapse (2017-ongoing) has reprised and exceeded the 1990s crisis: PdVSA deliveries fell from ~100,000 to ~20,000 bbl/day, fuel oil stock depleted, plants unable to operate.</div>
-        <div class="stat-item"><strong>US embargo: the energy dimension</strong>The US embargo (in force since 1962, strengthened by Helms-Burton 1996) directly constrains Cuba's electricity sector in multiple ways: (1) US equipment manufacturers cannot sell spare parts or generation equipment to Cuba — UNE must source from Russia, China, or third countries at higher cost and longer lead times; (2) US financing institutions (including MDBs where US holds veto power, notably IDB) cannot provide concessional finance to Cuba for RE projects; (3) US dollar transactions for Cuban energy imports are restricted, complicating oil purchase financing. The OFAC licences required for any US-adjacent energy technology transfer to Cuba create commercial barriers that effectively exclude most Western RE developers. Chinese and Russian solar panel suppliers are not affected — Cuba's small solar fleet (~100 MW) uses almost entirely Chinese-sourced equipment.</div>
-        <div class="stat-item"><strong>The 1,200 MW solar announcement: ambition vs. capacity</strong>Cuba's government announced in 2022 that it would install 1,200 MW of distributed solar panels by end 2025, primarily on rooftops and in community installations, to reduce reliance on fuel oil for daytime generation. The programme is funded partly by Russian credit lines and partly by Chinese equipment suppliers. Progress as of end 2024: approximately 100-120 MW operational — ~10% of target. Bottlenecks: import finance (US dollar restrictions on Chinese panel purchases), installation labour (Cuban emigration has depleted skilled workforce), grid interconnection capacity (the grid itself is unreliable, limiting the value of additional generation if distribution infrastructure fails). 100 MW of solar provides ~150 GWh/year — covering ~2-3% of Cuba's ~5,000 GWh annual consumption in a crisis year.</div>
-        <div class="stat-item"><strong>Population exodus: the energy-migration nexus</strong>Cuba has experienced one of the Western Hemisphere's largest emigration waves since 2020: an estimated 500,000-700,000 people have emigrated (primarily to the US, Nicaragua, and Spain) representing ~5-6% of the population. The electricity crisis is a primary driver — surveys of Cuban emigrants consistently cite blackouts as a top push factor. The emigration itself worsens the crisis: the skilled workforce needed to repair thermoelectric plants and install solar panels is emigrating. A brutal positive feedback loop: blackouts → emigration → fewer workers to fix blackouts → worse blackouts → more emigration. The demographic impact on Cuba's potential economic recovery — including energy sector recovery — will persist for a generation.</div>
-        <div class="stat-item"><strong>Private generators: Cuba's informal energy economy</strong>Cuba's blackout crisis has created a large informal market in diesel and gasoline generators, inverters, and batteries purchased through the US dollar black market. Estimates suggest 500,000-1M Cuban households have some form of private backup power (generators, inverter-battery systems charged when grid is on). This informal generation represents perhaps 200-400 MW of distributed capacity — roughly equivalent to Cuba's entire solar programme — but is entirely untracked by UNE statistics, runs on imported fuel with high emissions, and imposes significant out-of-pocket costs on households that can barely afford food. The informal energy economy is a coping mechanism, not a solution.</div>
-      </div>
-    </div>
-
-    <h2>The October 2024 Collapse: A Turning Point</h2>
-    <p>The total grid collapse of 18-22 October 2024 — triggered by the sequential failure of all major thermoelectric plants as Antonio Guiteras tripped and the system could not stabilise — marked a qualitative shift in Cuba's energy crisis:</p>
-    <ul>
-      <li><strong>Timeline:</strong> Antonio Guiteras (Matanzas, 316 MW, Cuba's newest thermoelectric plant) tripped on 18 October due to mechanical failure; cascading failures left the entire 7,000+ km² grid without power; restoration took 3-4 days; full restoration of province-level service took 2+ weeks.</li>
-      <li><strong>Humanitarian impact:</strong> Hospitals on emergency generators; water systems failed (pumping stations without power); food spoilage; social unrest in Havana, Santiago, and other cities. International Red Cross delivered emergency support.</li>
-      <li><strong>Government response:</strong> Cuba requested emergency fuel assistance from Russia and Mexico; Russia reportedly provided generator fuel on credit; Mexico provided some diesel; China pledged accelerated solar panel deliveries. Cuba announced a "national energy emergency" and emergency rationing protocols.</li>
-      <li><strong>Structural significance:</strong> The October 2024 collapse demonstrated that Cuba's grid has passed a threshold of fragility where restoration requires months, not days, and where any additional plant failure can cascade to total blackout. The system cannot self-stabilise — each plant failure reduces generation margin, increasing the probability of the next failure.</li>
-    </ul>
-
-    <div class="callout">
-      Cuba's electricity crisis is not primarily a technical problem — the island has, on paper, 7,000 MW of installed capacity for 11 million people, which would be a comfortable reserve margin in normal operation. It is a political economy problem: the US embargo restricts equipment access, Venezuelan oil subsidies have collapsed, the centralised socialist economy cannot mobilise private capital for repairs, and skilled workers are emigrating faster than replacements are trained. Solar panels cannot fix corroded turbine blades or cracked steam pipes. Only a fundamental change in Cuba's political-economic context — including some easing of US restrictions and restoration of international financing access — can reverse the electricity crisis.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Cuba's electricity crisis is the most severe demonstration in the modern era of what happens when a large centralised grid is designed around a single fuel source (Soviet oil), that source disappears (Soviet collapse → Venezuelan subsidy exhaustion), and the political economy prevents accessing alternative fuel supply or maintenance finance — offering a cautionary case study applicable to every Caribbean and SIDS economy with high import energy dependence.</strong> The lesson is not that centralised grids are bad or that Soviet-era technology is uniquely fragile — it is that single-fuel dependency at national scale, without political and commercial flexibility to adapt supply chains, creates existential energy risk that no amount of grid engineering can mitigate. Diversity of fuel sources and supplier relationships is an energy security principle that Cuba uniquely violated at maximum scale.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The US embargo's energy dimension is often underappreciated in policy discussions focused on trade: the inability to access US-adjacent finance (IDB, OPIC/DFC, commercial banks subject to OFAC), US equipment manufacturers, and US-standard grid technology is directly responsible for an estimated 2-4 million tonnes/year of additional CO₂ from Cuba's fuel oil generation that could be displaced by commercially available solar — making the embargo an environmental issue as well as a geopolitical one.</strong> The IDB cannot finance Cuban RE projects; the US Export-Import Bank cannot support US equipment sales to Cuba; OFAC restrictions make any dollar-denominated Cuban energy transaction legally complex for non-US companies. This effectively limits Cuba's RE suppliers to China and Russia — not because those countries' panels are inferior, but because the full ecosystem of project finance, insurance, O&amp;M support, and technology access that makes large RE projects bankable is US-anchored and Cuba-excluded.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Cuba's 1,200 MW distributed solar target is structurally correct — distributed rooftop solar on Cuban households would provide daytime generation that directly offsets fuel oil at each distribution point, reducing transmission losses and increasing resilience to grid failures — but the implementation capacity to achieve this at speed simply does not exist inside Cuba given emigration of skilled workers, import finance constraints, and the state monopoly on installation.</strong> Distributed solar's resilience advantage (a household with solar + inverter has some power even when the grid is down) is especially valuable in Cuba's context of chronic grid instability. But 1,200 MW of distributed solar requires approximately 4 million panel installations on 11 million people — a programme larger than anything Cuba has achieved institutionally. Even at Chinese panel prices (~US$150/kW), the hardware cost alone is ~US$180M, requiring financing that Cuba cannot currently access at scale.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The emigration-blackout feedback loop — where electricity crisis accelerates emigration of the skilled workers needed to repair the grid, worsening the electricity crisis — is Cuba's most dangerous medium-term dynamic, and any stabilisation scenario for the Cuban electricity sector requires addressing both sides of this loop: stopping the bleeding of skilled workers (economic incentive reform, improved living conditions) and accelerating external technical assistance (which requires political changes on both the Cuban and US sides).</strong> Power plant operators, electrical engineers, and grid technicians are among the most economically mobile professional groups in Cuba — they have internationally transferable skills and the US immigration system has specific pathways for them. The Cuban government's salary reform (2021-23 dollarisation of some state wages) has partially improved retention but has not stopped emigration. Without skilled operators, even repaired equipment will fail again.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Cuba's electricity crisis, if it continues at 2024-2025 intensity for another 2-3 years, risks becoming a humanitarian crisis comparable to the 1990s Special Period — with cascading effects on food production (irrigation pumps offline), water supply (pumping stations), healthcare (hospital backup generators failing), and social order that could reshape the island's political future in ways that will affect Caribbean regional dynamics for decades.</strong> The October 2024 collapse was a warning, not a nadir. Cuba's thermoelectric plants continue to deteriorate; fuel supply remains constrained; the solar programme is far behind target; skilled workers continue to emigrate. An analytical baseline that treats Cuba's electricity system as "troubled but stable" is no longer defensible. The system is on a trajectory of continued degradation absent a major external intervention (emergency MDB financing, US sanctions relief, large-scale Chinese infrastructure investment at grant or near-grant terms).</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      UNE (Unión Eléctrica de Cuba) — official reports (limited public disclosure) ·
-      IEA — Cuba energy profile 2024 ·
-      IRENA — Caribbean energy statistics 2025 ·
-      Reuters — Cuba electricity crisis reporting 2023-2024 ·
-      Associated Press — October 2024 grid collapse coverage ·
-      EcuRed (Cuba) — thermoelectric plant specifications ·
-      WB — Cuba energy profile (pre-2020 data only) ·
-      OFAC — Cuba energy sanctions guidance ·
-      Brookings Institution — Cuba energy policy analysis 2024
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">6.8</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">19.4</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>ONEI, the national statistics office, reports gross generation of 14,345 GWh in 2024 and counts the 3,647 GWh from rented floating plants as imports, which explains most of the gap with Ember. The energy analyst Jorge Piñón puts nominal capacity at 5,345 MW.</p>
+<ul>
+  <li>Oil (78% of capacity, 82% of generation in 2024): eight thermal plants, the largest Felton (2 × 250 MW) and Antonio Guiteras (330 MW), generator sets and floating plants rented from Karpowership of Türkiye.</li>
+  <li>Gas (9% and 14%): Energas plants at Varadero, Boca de Jaruco and Puerto Escondido, fed with associated gas from nearby oil fields.</li>
+  <li>Bioenergy (6% and 2%): bagasse boilers at sugar mills, whose output fell from 547 GWh in 2020 to 85 GWh in 2024.</li>
+  <li>Solar, hydro and wind (7% and 2%): 390 MW of solar, 70 MW of hydro and 20 MW of wind in 2024.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source, 2015–2024. Demand equals generation, as there are no power imports. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>Consumption is capped by what UNE can supply: on 1 December 2026 it forecast 1,058 MW available for an evening peak of 2,780 MW. The energy minister said in 2024 that about 200,000 air conditioners had entered the country since 2021. Transmission and distribution losses exceeded 16% of generation in 2024. World Bank data put access at 100% in 2024.</p>
+<div class="callout"><strong>Tariffs (2024):</strong> Residential tariffs, reset in January 2021 under the currency reform, rise in blocks to 25 CUP/kWh above 5,000 kWh a month. Since March 2024, consumption above 500 kWh a month (about 2.7% of households) costs 25% more.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>UNE runs the National Electric System (SEN), a 220 kV and 110 kV grid covering the main island. The Isla de la Juventud has a separate system.</p>
+<table>
+  <tr><th>Grid or plant group</th><th>Capacity</th><th>Main plants</th></tr>
+  <tr><td><strong>SEN: thermal plants</strong></td><td>1,993 MW available (2024)</td><td>Felton (Holguín), Antonio Guiteras (Matanzas), Cienfuegos, Santa Cruz del Norte, Mariel, Nuevitas, Renté (Santiago de Cuba), Otto Parellada (Havana)</td></tr>
+  <tr><td><strong>SEN: generator sets</strong></td><td>1,920 MW (2024)</td><td>Diesel and fuel-oil engines in all provinces</td></tr>
+  <tr><td><strong>SEN: Energas</strong></td><td>506 MW (2025)</td><td>Varadero, Boca de Jaruco, Puerto Escondido (associated gas)</td></tr>
+  <tr><td><strong>SEN: floating plants</strong></td><td>124 MW (April 2026)</td><td>Karpowership: Belgin Sultan and Erol Bey (63 MW), reported to have left on 2 November 2026</td></tr>
+  <tr><td><strong>SEN: solar and storage</strong></td><td>1,418 MW solar, 50 MW batteries (September 2026)</td><td>144 plants, most of the capacity in 21.8 MW parks built since 2025</td></tr>
+  <tr><td><strong>Isla de la Juventud</strong></td><td>15 MW of renewables planned and a 10 MW battery installed under Japanese grants (2019–2025)</td><td>Diesel and fuel-oil engines, small solar parks</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<p>Cuba has no power interconnection and imported nearly 60% of its energy supply in 2024, mostly oil.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Venezuela <span class="trade-badge trade-badge-grey">Stopped 2026</span></div>
+      <p class="trade-body">PDVSA was the main supplier for more than two decades, paid largely in Cuban medical services. Shipments fell from 51,500 b/d in the first half of 2023 to 27,000 b/d a year later, and stopped after US forces captured Nicolás Maduro on 3 January 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Mexico and Russian Federation <span class="trade-badge">Occasional</span></div>
+      <p class="trade-body">Pemex shipped nearly 20,000 b/d in January–September 2025, 44% of Cuba's oil imports, and paused after a US order of 29 January 2026 set up a process for tariffs on countries supplying oil to Cuba. The Russian tanker Anatoly Kolodkin, with about 730,000 barrels, docked at Matanzas on 31 March 2026 after the United States let it pass.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United States <span class="trade-badge trade-badge-grey">Private sector</span></div>
+      <p class="trade-body">In late February 2026 the United States eased limits on fuel exports to Cuba's private sector, and the US Energy Information Administration recorded 343,000 barrels exported in September 2026. This fuel goes to private businesses, not to UNE's plants.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The sector is a state monopoly. Unión Eléctrica (UNE), a state enterprise group under the Ministry of Energy and Mines (MINEM), owns the thermal plants and generator sets, runs the grid and dispatch, buys from other producers and sells to all consumers through provincial companies. There is no separate regulator: MINEM sets policy and rules, and the Ministry of Finance and Prices (MFP) sets tariffs, including 90 CUP/kWh since May 2026 for renewable power fed in by households and businesses. Decree 110 of November 2024 requires large state and private consumers to cover 50% of daytime demand with their own renewables within three years.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MINEM</strong></td><td>Energy policy, renewables programme, rules on energy use</td><td>Government</td></tr>
+  <tr><td><strong>MFP</strong></td><td>Electricity tariffs and feed-in prices</td><td>Government</td></tr>
+  <tr><td><strong>UNE</strong></td><td>Thermal plants, generator sets, grid, dispatch, single buyer</td><td>State enterprise group under MINEM</td></tr>
+  <tr><td><strong>Provincial electricity companies</strong></td><td>Distribution, billing</td><td>UNE companies</td></tr>
+  <tr><td><strong>CUPET</strong></td><td>Crude, fuel oil and gas supply, Cienfuegos refinery</td><td>State enterprise group under MINEM</td></tr>
+  <tr><td><strong>Energas S.A.</strong></td><td>506 MW of gas-fired plants</td><td>Sherritt (Canada), CUPET and UNE, one-third each</td></tr>
+  <tr><td><strong>Karpowership</strong></td><td>Floating plants rented to UNE</td><td>Private (Türkiye)</td></tr>
+  <tr><td><strong>Biopower S.A.</strong></td><td>Ciro Redondo bagasse plant (60 MW design)</td><td>Zerus (AZCUBA) 51%, Havana Energy (UK) 49%</td></tr>
+  <tr><td><strong>Mariel solar park</strong></td><td>62 MW, 25-year PPA with UNE at US$0.09/kWh (2021)</td><td>Hive Energy (UK), Shanghai Electric</td></tr>
+  <tr><td><strong>China</strong></td><td>Solar park equipment, generator set parts, credit for La Herradura wind</td><td>Government donations and credit</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Cuban electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: fuel supply, policy and tariffs -->
+<rect x="20"  y="18" width="150" height="64" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Oil suppliers</text>
+<text class="ns" x="95"  y="52" text-anchor="middle" dominant-baseline="central">PDVSA (to Jan 2026)</text>
+<text class="ns" x="95"  y="67" text-anchor="middle" dominant-baseline="central">Pemex, Russian Fed.</text>
+<rect x="200" y="18" width="140" height="64" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">CUPET</text>
+<text class="ns" x="270" y="52" text-anchor="middle" dominant-baseline="central">Crude, fuel oil, gas</text>
+<text class="ns" x="270" y="67" text-anchor="middle" dominant-baseline="central">Cienfuegos refinery</text>
+<rect x="390" y="18" width="150" height="64" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="34" text-anchor="middle" dominant-baseline="central">MINEM</text>
+<text class="ns" x="465" y="52" text-anchor="middle" dominant-baseline="central">Energy policy, rules</text>
+<text class="ns" x="465" y="67" text-anchor="middle" dominant-baseline="central">Directs UNE, CUPET</text>
+<rect x="590" y="18" width="170" height="64" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="675" y="34" text-anchor="middle" dominant-baseline="central">MFP</text>
+<text class="ns" x="675" y="52" text-anchor="middle" dominant-baseline="central">Tariffs, feed-in prices</text>
+<text class="ns" x="675" y="67" text-anchor="middle" dominant-baseline="central">No separate regulator</text>
+<line x1="170" y1="50" x2="198" y2="50" class="arr"/>
+<line x1="390" y1="50" x2="342" y2="50" class="arrd"/>
+<text class="lbl" x="366" y="43" text-anchor="middle">directs</text>
+
+<!-- fuel, mandate and tariff arrows (down) -->
+<path d="M270 82 L270 108 L95 108 L95 128" class="arr"/>
+<text class="lbl" x="182" y="102" text-anchor="middle">fuel, gas</text>
+<line x1="445" y1="82" x2="445" y2="128" class="arrd"/>
+<text class="lbl" x="452" y="110">directs UNE</text>
+<line x1="640" y1="82" x2="640" y2="128" class="arrd"/>
+<text class="lbl" x="647" y="110">sets tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="152" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="170" text-anchor="middle" dominant-baseline="central">UNE, Energas,</text>
+<text class="ns" x="95"  y="185" text-anchor="middle" dominant-baseline="central">powerships, solar</text>
+<line x1="170" y1="165" x2="193" y2="165" class="arr"/>
+<rect x="195" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="152" text-anchor="middle" dominant-baseline="central">UNE dispatch</text>
+<text class="ns" x="270" y="170" text-anchor="middle" dominant-baseline="central">Single buyer</text>
+<text class="ns" x="270" y="185" text-anchor="middle" dominant-baseline="central">National dispatch</text>
+<line x1="345" y1="165" x2="368" y2="165" class="arr"/>
+<rect x="370" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="152" text-anchor="middle" dominant-baseline="central">UNE grid (SEN)</text>
+<text class="ns" x="445" y="170" text-anchor="middle" dominant-baseline="central">220 kV and 110 kV</text>
+<line x1="520" y1="165" x2="543" y2="165" class="arr"/>
+<rect x="545" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="152" text-anchor="middle" dominant-baseline="central">UNE distribution</text>
+<text class="ns" x="620" y="170" text-anchor="middle" dominant-baseline="central">Provincial companies</text>
+<line x1="695" y1="165" x2="718" y2="165" class="arr"/>
+<rect x="720" y="130" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="152" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="170" text-anchor="middle" dominant-baseline="central">Households, state</text>
+<text class="ns" x="810" y="185" text-anchor="middle" dominant-baseline="central">and private firms</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 200 L95 234 M70 234 L498 234 M70 234 L70 248 M177 234 L177 248 M284 234 L284 248 M391 234 L391 248 M498 234 L498 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="268" text-anchor="middle" dominant-baseline="central">UNE thermal</text>
+<text class="ns" x="70"  y="284" text-anchor="middle" dominant-baseline="central">8 plants</text>
+<text class="ns" x="70"  y="300" text-anchor="middle" dominant-baseline="central">1,993 MW (2024)</text>
+<rect x="127" y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="177" y="268" text-anchor="middle" dominant-baseline="central">Gensets</text>
+<text class="ns" x="177" y="284" text-anchor="middle" dominant-baseline="central">UNE engines</text>
+<text class="ns" x="177" y="300" text-anchor="middle" dominant-baseline="central">1,920 MW (2024)</text>
+<rect x="234" y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="284" y="268" text-anchor="middle" dominant-baseline="central">Energas</text>
+<text class="ns" x="284" y="284" text-anchor="middle" dominant-baseline="central">Gas, 506 MW</text>
+<text class="ns" x="284" y="300" text-anchor="middle" dominant-baseline="central">Sherritt JV</text>
+<rect x="341" y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="391" y="268" text-anchor="middle" dominant-baseline="central">Powerships</text>
+<text class="ns" x="391" y="284" text-anchor="middle" dominant-baseline="central">Karpowership</text>
+<text class="ns" x="391" y="300" text-anchor="middle" dominant-baseline="central">124 MW (2026)</text>
+<rect x="448" y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="498" y="268" text-anchor="middle" dominant-baseline="central">Solar parks</text>
+<text class="ns" x="498" y="284" text-anchor="middle" dominant-baseline="central">1,418 MW</text>
+<text class="ns" x="498" y="300" text-anchor="middle" dominant-baseline="central">Sep 2026</text>
+
+<!-- ROW 3: consumers' own generation -->
+<rect x="720" y="250" width="180" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="810" y="268" text-anchor="middle" dominant-baseline="central">Own generation</text>
+<text class="ns" x="810" y="284" text-anchor="middle" dominant-baseline="central">Rooftop solar, gensets</text>
+<text class="ns" x="810" y="300" text-anchor="middle" dominant-baseline="central">Decree 110 (2024)</text>
+<line x1="810" y1="250" x2="810" y2="202" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="345" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="354">Ministry / state firm</text>
+<rect x="160" y="345" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="174" y="354">Tariff setter</text>
+<rect x="265" y="345" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="279" y="354">Grid / dispatch</text>
+<rect x="380" y="345" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="394" y="354">Generation</text>
+<rect x="475" y="345" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="489" y="354">Distribution</text>
+<line x1="20"  y1="371" x2="42"  y2="371" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="375">power / money / fuel</text>
+<line x1="180" y1="371" x2="202" y2="371" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="375">mandate / tariffs</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Cuban electricity sector. Capacities from ONEI (2024), Sherritt (2025), the energy ministry (April 2026) and the president (September 2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Thermal decline and grid collapses</h3>
+<div class="chart-title">Gross electricity generation, ONEI (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Gross electricity generation, 2020–2024, excluding rented floating plants. Source: ONEI, Electricidad en Cuba: indicadores seleccionados 2024 (2025), as reported by Diario de Cuba.</p>
+<p>Available capacity in the large thermal plants fell from 2,548 MW in 2022 to 1,993 MW in 2024, and in generator sets from 2,265 MW to 1,920 MW. Most units are over 30 years old and burn heavy domestic crude, which raises maintenance needs. A trip at the Antonio Guiteras plant on 18 October 2024 caused a nationwide blackout, and Al Jazeera counted at least 12 nationwide blackouts between then and September 2026, at least six of them in 2026. On 30 November 2026 UNE cut supply in all 24 hours, with a deficit of up to 1,821 MW.</p>
+
+<h3>4.2 Solar and storage programme</h3>
+<p>In 2025 the government began building 21.8 MW solar parks with Chinese equipment, part of it donated. Capacity was close to 1,043 MW by December 2025, and solar's share of monthly generation rose from about 2% in January to about 9% in September 2025. In September 2026 President Miguel Díaz-Canel reported 50 MW of batteries, with 100 MW more due in October, and a target of over 1,500 MW of solar by the end of 2026. The October 2025 government programme also aims to recover 850 MW of generator sets and raise thermal availability on domestic fuel to about 1,400 MW. The national target is 24% renewable generation by 2030.</p>
+
+<h3>4.3 Payments and investment</h3>
+<p>UNE's arrears to Energas led Sherritt and its Cuban partners to agree in 2022 a "cobalt swap" that recovers about US$368 million over five years from cobalt produced by their Moa nickel venture. The owners of the Mariel solar park offered it for sale in February 2023, about a year after it began operating. A Russian credit offered in 2015 for new thermal units went unused because Cuba could not provide 10% co-financing. Cuba is not a member of the World Bank, the IMF or the Inter-American Development Bank. The Cuba Study Group puts generation investment needs at US$6.6 billion or more in 2024 dollars.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Oil-fired plants produced 82% of Cuba's electricity in 2024, and national statistics show gross generation down by a quarter from 2020 to 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The grid collapsed nationwide at least 12 times from October 2024 to September 2026, and on 1 December 2026 UNE expected 1,058 MW for a 2,780 MW evening peak.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Venezuelan and Mexican oil stopped in January 2026 after US measures, leaving occasional cargoes such as a Russian tanker of about 730,000 barrels in March.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Solar capacity rose from 390 MW in 2024 to 1,418 MW in September 2026 but produces nothing at the evening peak, when the deficit is largest.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>UNE is a state monopoly without a separate regulator, and arrears, unused credits and no access to multilateral lenders hold back generation investment of US$6.6 billion or more.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; ONEI, Anuario Estadístico de Cuba 2024: Minería y Energía (2025) &nbsp;·&nbsp; Diario de Cuba, La ONEI desmiente a Díaz-Canel: Cuba perdió desde 2020 un cuarto de su generación eléctrica (2025) &nbsp;·&nbsp; Cuba Study Group, Without Power There Is No Country (2026) &nbsp;·&nbsp; Sherritt International, 2025 Annual Report (2026) &nbsp;·&nbsp; pv magazine, Cuba's PV capacity tops 1.4 GW (2026) &nbsp;·&nbsp; POWER Magazine, Current Generation Capacity, Future Investment Plans, and Photovoltaic Projects of the Cuban Energy Industry (2022) &nbsp;·&nbsp; Al Jazeera, Venezuela and Mexico: How Trump is trying to choke Cuba's oil supplies (2026) &nbsp;·&nbsp; Al Jazeera, Cuba works to restore power after another major nationwide blackout (2026) &nbsp;·&nbsp; S&amp;P Global Commodity Insights, Cuba faces fuel crunch as US policies squeeze oil imports (2026) &nbsp;·&nbsp; Associated Press, Sanctioned Russian tanker docks in Cuba after U.S. allows passage (2026) &nbsp;·&nbsp; The Rio Times, Cuba Outages Persist as Plant Unit Due Back (2026) &nbsp;·&nbsp; OnCuba News, Precios de combustibles, electricidad y gas licuado crecen disparejos, pero crecen (2024) &nbsp;·&nbsp; EFE, El gobierno cubano baja tarifa eléctrica tras críticas a propuesta inicial (2020) &nbsp;·&nbsp; Prensa Latina, Cuba y Japón impulsan proyectos de colaboración en sector energético (2025) &nbsp;·&nbsp; Diario de Cuba, Japón dona más de 20 millones de dólares a Cuba para el montaje de un parque fotovoltaico en la Isla de la Juventud (2024)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Fuel oil (Soviet-era thermoelectric)', 'Diesel (distributed generators)', 'Biomass (sugarcane bagasse)', 'Solar PV (new 2023-24)', 'Hydro (small)'],
-    datasets: [{ data: [72, 14, 8, 3, 3], backgroundColor: ['#8B4513','#555','#4CAF50','#FFD700','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/CUB.json)
+const L=['Oil & other fossil','Gas','Bioenergy','Solar','Hydro','Wind'];
+const C=['#7A7068','#9A7040','#52C860','#FFD700','#1E9AF5','#44DAEC'];
+legend('leg1',['Oil &amp; other fossil','Gas','Bioenergy','Solar','Hydro','Wind'],C);
+const D1=[5320,580,440,390,70,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L,datasets:[{data:D1,backgroundColor:C,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[16000,2650,350,240,120,70];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L,datasets:[{data:D2,backgroundColor:C,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const gen={
+  'Oil & other fossil':[16540,16720,16970,17440,17360,16120,15460,13030,16520,16000],
+  'Gas':[2950,2920,2800,2640,2450,2010,1580,1950,2500,2650],
+  'Bioenergy':[700,690,620,440,520,550,430,280,330,350],
+  'Solar':[130,140,80,120,210,220,220,210,210,240],
+  'Hydro':[50,60,80,140,140,110,120,120,120,120],
+  'Wind':[20,20,20,20,20,20,20,60,60,70]
+};
+legend('leg3',['Oil &amp; other fossil','Gas','Bioenergy','Solar','Hydro','Wind'],C);
+const axes=(unit,stacked)=>({x:{stacked:stacked,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:stacked,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:L.map((l,i)=>({label:l,data:gen[l],backgroundColor:C[i],stack:'gen'}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',true)}});
+
+// Fig. 5: ONEI gross generation, 2020-2024, GWh (excludes floating plants, counted as imports)
+const oyrs=['2020','2021','2022','2023','2024'];
+const onei=[19071,17966,15732,15331,14345];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:oyrs,datasets:[{label:'Gross generation',data:onei,backgroundColor:'#2E75B6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh',false)}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Norway Electricity Sector — Briefing Note</title>
+<title>Norway Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,328 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU / Nordic Region</div>
-    <div class="doc-title">Norway</div>
-    <div class="doc-sub">40,334 MW installed · 88% hydro · 161.8 TWh (2025) · Record 22.8 TWh net exports · 87 TWh reservoir storage · 5 GW wind · NSL UK cable · Statkraft · Green hydrogen ambitions</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">40,334 MW</div><div class="kpi-lbl">Total installed capacity (2024)</div></div>
-    <div class="kpi"><div class="kpi-val">88%</div><div class="kpi-lbl">Hydropower share of generation</div></div>
-    <div class="kpi"><div class="kpi-val">87 TWh</div><div class="kpi-lbl">Water reservoir storage capacity</div></div>
-    <div class="kpi"><div class="kpi-val">22.8 TWh</div><div class="kpi-lbl">Record net electricity exports (2025)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Norwegian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">41.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">90%</div><div class="kpi-lbl">Hydro share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">87 TWh</div><div class="kpi-lbl">Reservoir capacity, NVE (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">22.9 TWh</div><div class="kpi-lbl">Net exports, Statnett (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Norway is Europe's largest electricity producer on a per-capita basis and the continent's premier hydropower state. Total production reached <strong>161.8 TWh in 2025</strong> — almost entirely from ~1,100 hydropower reservoirs with a combined storage capacity of <strong>87 TWh</strong>, equivalent to roughly 3–4 months of national consumption. This reservoir system functions as Europe's largest natural battery: Norway exports in surplus periods and imports in drought years. In 2025, Norway set a record with <strong>22.8 TWh net electricity exports</strong>, driven by high reservoir levels following a warm year. Wind power (5 GW, 65 wind farms) contributes ~11% and is growing, while the country has no nuclear, no coal, and minimal gas in its power mix.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydropower (large reservoirs)</span>
-          <span><span class="lsq" style="background:#6BAED6"></span>Small hydro (&lt;10 MW)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (nascent)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">161.8 TWh</div>
-            <div class="chart-center-lbl">2025 generation</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: SSB Norway; Energifaktanorge; NVE; LowCarbonPower.org 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Statkraft — Europe's largest RE generator</strong>State-owned (100% government); largest renewable energy company in Europe; operates most of Norway's large-scale hydro; international portfolio in wind, solar, and hydro across 20+ countries; increasingly active in European electricity trading</div>
-        <div class="stat-item"><strong>North Sea Link (NSL): 1,400 MW to UK</strong>Operational since 2021; 720 km HVDC cable connecting Kvilldal (Norway) to Blyth (UK); allows Norwegian hydro to firm UK offshore wind and vice versa; controversial in Norway due to price impact on domestic electricity</div>
-        <div class="stat-item"><strong>Interconnectors: SE, DK, NL, DE, UK</strong>NordLink (1,400 MW, Norway–Germany); NorNed (700 MW, Norway–Netherlands); multiple cables to Sweden; planned: NO-UK2 and Baltic cables; Norway as European hydro battery strategy depends on these links</div>
-        <div class="stat-item"><strong>Reservoir: 87 TWh strategic buffer</strong>~1,100 reservoirs with 87 TWh total capacity; this is Norway's unique asset — it provides seasonal and multi-year storage equivalent to ~20× the UK's entire grid battery capacity; managed by NVE-regulated operators</div>
-        <div class="stat-item"><strong>Domestic electricity price controversy</strong>NSL and interconnectors linked Norwegian prices to European prices post-2021; Norwegian electricity bills rose 300–400% during 2021-22 energy crisis; domestic political backlash; government introduced export restrictions and targeted subsidies for low-income households</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Norway sold about 120 billion cubic metres of gas in 2025, about 30% of EU gas consumption, while its own power system runs almost entirely on hydropower. Public bodies own 88% of hydro output. The Energy Act of 1990 opened generation and supply to competition, and in 1996 Norway and Sweden set up a common power exchange, now Nord Pool. Cables to Germany (2020) and the United Kingdom (2021) and the 2022 European price crisis raised prices in southern Norway and made electricity a political issue. Statnett, the grid operator, expects demand growth from data centres and transport, with few new plants planned.</p>
 
-    <h2>The Oil Paradox and the Green Transition</h2>
-    <p>Norway presents Europe's most striking energy paradox: the world's cleanest domestic electricity system (99%+ renewable), fully funded by the world's largest sovereign wealth fund built on oil and gas exports. Key tensions:</p>
-    <ul>
-      <li><strong>Equinor (formerly Statoil):</strong> Norway's national oil company continues to produce ~2 million barrels of oil per day from the North Sea — Norway is Europe's largest oil producer and second-largest gas exporter. The revenues fund the Government Pension Fund Global (>$1.8 trillion), which owns ~1.5% of all listed global equities.</li>
-      <li><strong>Green hydrogen ambitions:</strong> Norway aims to produce 2 GW of electrolysis capacity by 2030 and export hydrogen to Germany and the Netherlands via converted gas pipelines. Equinor and Statkraft are both active in hydrogen projects. The key question: is Norwegian hydrogen produced from hydro (green) or gas with CCS (blue)?</li>
-      <li><strong>Electrification of the oil platforms:</strong> The Norwegian government is requiring North Sea platforms to shift from gas turbines to grid electricity — "power from shore." This could add 10–15 TWh/year of domestic electricity demand, requiring new hydro or offshore wind specifically for the oil sector.</li>
-      <li><strong>Offshore wind targets:</strong> Sørlige Nordsjø II (3 GW, 2030) is Norway's first large offshore wind zone; Equinor and consortium to develop; revenue from offshore wind would be additive to the existing hydro system.</li>
-    </ul>
-
-    <div class="callout">
-      Norway's 87 TWh reservoir system is Europe's most underappreciated climate asset. As European offshore wind scales up (100+ GW by 2030), the combination of wind variability and Norwegian hydro flexibility creates a natural partnership: Norwegian reservoirs absorb European wind surplus by reducing generation (saving water), then release it during wind droughts. This "Norwegian battery" concept is real and valuable — but its value depends on having sufficient HVDC interconnector capacity to exchange energy at scale. Currently, capacity is a bottleneck; planned cables could change this fundamentally.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Norway's 87 TWh reservoir system is the largest dispatchable clean electricity asset in Europe — its value for European grid balancing is worth tens of billions of euros in avoided storage and backup gas costs.</strong> As European offshore wind scales to 300+ GW by 2035, the need for seasonal storage and rapid-response dispatchable clean power grows dramatically. Norwegian hydro — which can ramp 1,000 MW in minutes and store months of energy — is structurally irreplaceable in the European system. The political challenge is ensuring this value is distributed equitably between Norwegian consumers, the Norwegian state, and European buyers.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The domestic price shock of 2021-23 fundamentally altered Norwegian politics around electricity exports — with lasting consequences for European energy integration.</strong> When Norwegian electricity prices rose 5-10× due to interconnector coupling with European markets during the energy crisis, Norwegians experienced for the first time the cost of being part of the European electricity market. The government's export restriction debates, subsidy programmes, and political backlash have chilled enthusiasm for further interconnector expansion. This is a cautionary tale for other countries considering deep electricity market integration.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Norway is the world's most credible candidate for large-scale green hydrogen export to Europe — but only if the production model is genuinely water-based, not gas-based with CCS.</strong> Norway has cheap, abundant hydro electricity; established gas pipeline infrastructure to Germany; industrial companies (Equinor, Statkraft) with capital and execution capability; and a government willing to invest. The risk is the same as in other countries: hydrogen from electrolysis is still 3–5× more expensive than hydrogen from natural gas, even with CCS. Norwegian blue hydrogen (gas + CCS) is commercially easier but locks in fossil gas dependency.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Requiring North Sea oil platforms to run on grid electricity (power from shore) is Norway's largest single domestic decarbonisation initiative — and a policy unique in the world.</strong> No other oil-producing country is requiring its offshore production infrastructure to shift from on-site gas turbines to grid-connected electricity. This reduces offshore emissions (roughly 25% of Norway's domestic CO₂) but adds significant electricity demand to the Norwegian grid. It also creates a bizarre situation where Norway produces more oil by using clean electricity — reducing Norwegian emissions while potentially increasing global oil supply.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Norway's sovereign wealth fund (GPFG) is both the world's largest institutional investor and the world's largest embodiment of the oil-to-clean-energy transition paradox.</strong> The fund divested from pure coal companies in 2015 but continues to hold stakes in major oil companies. It has invested significantly in renewable energy infrastructure globally. The fund's ethical guidelines are the world's most scrutinised single investor governance document. As Norway debates when (not whether) to wind down oil production, the fund's transition strategy will shape global capital markets in ways that no other single government decision can match.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      SSB Norway — Electricity statistics 2024-2025 ·
-      Energifaktanorge (Norwegian Energy Facts) — Power production ·
-      NVE (Norwegian Water Resources and Energy Directorate) ·
-      Chambers and Partners — Norway Power Generation 2025 ·
-      LowCarbonPower.org — Norway generation mix 2025 ·
-      Mojanorwegia.pl — Norway record electricity production and exports 2025 ·
-      IEA — Norway country page
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">41.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">160.8</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Statnett reports a record 161.9 TWh of production in 2025, close to Ember's figure.</p>
+<ul>
+  <li>Hydro (83.9% of capacity, 90.0% of generation in 2025): 1,791 plants with 33.9 GW at the start of 2025, and about 1,100 reservoirs holding over 87 TWh. The largest plants are Kvilldal (1,240 MW), Sima (1,120 MW in two stations) and Tonstad (960 MW, the largest by output).</li>
+  <li>Wind (12.5% of capacity, 8.4% of generation): 65 onshore farms with 5,082 MW at the start of 2025, 52% of output foreign-owned. Capacity has hardly grown since 2021, when the Supreme Court ruled the licences of two Fosen wind farms invalid for breaching Sámi reindeer herders' rights. The farms kept running, and agreements with the herders followed in 2023 and 2024.</li>
+  <li>Solar (2.2% of capacity): 767 MW at the start of 2025. NVE estimates total solar output at 0.62 TWh in 2025, of which 0.33 TWh was fed into the grid.</li>
+  <li>Thermal: 30 plants with about 538 MW produced 2.0 TWh in 2025.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Statnett puts 2025 consumption, including grid losses, at 139.2 TWh, the second highest on record after 2021. Most homes are heated with electricity, so demand peaks in winter: January 2025 used 17.4 TWh, and peak load is a little over 25,000 MW.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> households paid on average 141.7 øre/kWh, of which 66.2 øre for power, 36.3 øre for the grid and 39.2 øre in taxes, or 125.1 øre/kWh after state support. Since 1 October 2025 they can choose Norgespris, a fixed 40 øre/kWh excluding VAT, which runs until the end of 2029.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Statnett owns and operates most of the transmission grid, about 12,000 km at 300–420 kV. A new 420 kV line from Aurland to Sogndal, in service since 2 October 2025, completed a continuous 420 kV grid from Alta to Kristiansand. Norway has five bidding zones, NO1 to NO5.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity</th></tr>
+  <tr><td><strong>Sweden</strong></td><td>AC lines from NO1, NO3 and NO4, same synchronous area</td><td>About 4,000 MW</td></tr>
+  <tr><td><strong>Skagerrak 1–4 (Denmark)</strong></td><td>HVDC subsea cables, 1976–77 to 2014. Skagerrak 1–2 (500 MW) at the end of their technical life</td><td>About 1,600 MW</td></tr>
+  <tr><td><strong>NordLink (Germany)</strong></td><td>HVDC, December 2020</td><td>1,400 MW</td></tr>
+  <tr><td><strong>North Sea Link (United Kingdom)</strong></td><td>HVDC, October 2021</td><td>1,400 MW</td></tr>
+  <tr><td><strong>NorNed (Netherlands)</strong></td><td>HVDC, 2008</td><td>700 MW</td></tr>
+  <tr><td><strong>Finland</strong></td><td>220 kV AC line in Finnmark</td><td>Small: 0.3 TWh exported in 2024</td></tr>
+</table>
+<p class="fig-caption">Source: Energifakta Norge, The electricity grid (2025); IEA, Norway Electricity Security Policy (2022) for Skagerrak 1–2; ENTSO-E (2024) for Finland.</p>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Cross-border physical flows by neighbour, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Exports (above zero) and imports (below zero) by neighbour, 2015–2024, from the flows this explorer records for each neighbour; flows with the Russian Federation are not covered. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer. These flows give net exports of 21.4 TWh in 2024, against 18.4 TWh in SSB statistics.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Market coupling <span class="trade-badge">EEA</span></div>
+      <p class="trade-body">The five Norwegian zones take part in EU day-ahead and intraday coupling under the EEA Agreement. Flow-based capacity calculation started at the end of October 2024. Statnett earned NOK 13.3 billion of congestion income in 2025, which counts towards its allowed revenue and so lowers grid tariffs.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United Kingdom, Denmark and Germany <span class="trade-badge trade-badge-grey">Net exports</span></div>
+      <p class="trade-body">Norway exported a record 34.3 TWh and imported 11.3 TWh in 2025. The largest buyers were the United Kingdom (9.8 TWh), Denmark (8.3 TWh) and Germany (8.0 TWh).</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Sweden <span class="trade-badge trade-badge-grey">Net imports</span></div>
+      <p class="trade-body">Sweden was the only country Norway imported from on balance in 2025, supplying 74% of imports. Statnett links this to the surplus in northern Sweden, which enters Norway in NO1 and is passed on through the subsea cables.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation and supply are competitive, while transmission and distribution are regulated monopolies. The Ministry of Energy sets policy and owns Statnett, the transmission system operator. NVE grants licences, and its regulatory unit RME, independent of the ministry, sets grid companies' allowed revenue and tariff rules. The state owns 41% of hydro output, mostly through Statkraft, municipalities 42% and counties 4% (end of 2024). Norway applies EU energy market rules through the EEA Agreement, and ACER decisions reach RME through the EFTA Surveillance Authority (ESA).</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Energy policy, large licences, owner of Statnett</td><td>Government</td></tr>
+  <tr><td><strong>NVE</strong></td><td>Licensing, reservoir and energy statistics</td><td>Directorate under the Ministry of Energy</td></tr>
+  <tr><td><strong>RME</strong></td><td>Regulator: grid revenue, tariff rules, market supervision</td><td>Independent unit within NVE</td></tr>
+  <tr><td><strong>Statnett</strong></td><td>TSO, system operation, interconnectors, Elhub data hub</td><td>State-owned enterprise</td></tr>
+  <tr><td><strong>Statkraft</strong></td><td>Largest generator: 45.3 TWh of mean annual hydro output (33%)</td><td>State, through the Ministry of Trade, Industry and Fisheries</td></tr>
+  <tr><td><strong>Hafslund, Å Energi, Eviny, Lyse</strong></td><td>Hydro generation: 16.5, 10.3, 7.5 and 6.7 TWh a year</td><td>Municipalities and counties</td></tr>
+  <tr><td><strong>Norsk Hydro</strong></td><td>Aluminium producer with 9.1 TWh of hydro a year</td><td>Listed, state 34%</td></tr>
+  <tr><td><strong>Grid companies</strong></td><td>Distribution: 86 DSOs in 2022, Elvia the largest</td><td>Mostly municipalities and counties</td></tr>
+  <tr><td><strong>Nord Pool</strong></td><td>Power exchange, day-ahead and intraday</td><td>Euronext 66%, Nordic and Baltic TSOs 34%</td></tr>
+  <tr><td><strong>Ventyr, Equinor, Deep Wind Offshore and EDF</strong></td><td>Offshore wind developers</td><td>Private and listed</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Norwegian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, policy and regulation -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Trade ministry</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Owns Statkraft</text>
+<rect x="200" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="285" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="285" y="54" text-anchor="middle" dominant-baseline="central">Policy · owns Statnett</text>
+<rect x="390" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="34" text-anchor="middle" dominant-baseline="central">NVE</text>
+<text class="ns" x="465" y="54" text-anchor="middle" dominant-baseline="central">Licences · statistics</text>
+<rect x="560" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="635" y="34" text-anchor="middle" dominant-baseline="central">RME</text>
+<text class="ns" x="635" y="54" text-anchor="middle" dominant-baseline="central">Grid revenue · tariffs</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">EU rules via EEA</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">ENTSO-E · ACER · ESA</text>
+<line x1="370" y1="44" x2="388" y2="44" class="arrd"/>
+<line x1="740" y1="44" x2="712" y2="44" class="arrd"/>
+
+<!-- ownership and regulation arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">owns</text>
+<path d="M285 70 L285 96 L420 96 L420 118" class="arrd"/>
+<text class="lbl" x="352" y="90" text-anchor="middle">owns</text>
+<line x1="635" y1="70" x2="635" y2="118" class="arrd"/>
+<path d="M635 84 L470 84 L470 118" class="arrd"/>
+<text class="lbl" x="642" y="104">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Statkraft, municipal</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">utilities, wind IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Nord Pool</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">EU market coupling</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Statnett</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 12,000 km</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">5 bidding zones</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Grid companies</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">86 DSOs (2022)</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">Elvia the largest</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">139 TWh (2025)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Peak above 25 GW</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 190 L95 226 M72 226 L298 226 M72 226 L72 238 M185 226 L185 238 M298 226 L298 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Statkraft</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">45.3 TWh a year</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">33% of hydro</text>
+<rect x="133" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="185" y="258" text-anchor="middle" dominant-baseline="central">Utilities</text>
+<text class="ns" x="185" y="274" text-anchor="middle" dominant-baseline="central">Hafslund, Eviny</text>
+<text class="ns" x="185" y="290" text-anchor="middle" dominant-baseline="central">Å Energi, Lyse</text>
+<rect x="246" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="298" y="258" text-anchor="middle" dominant-baseline="central">Wind owners</text>
+<text class="ns" x="298" y="274" text-anchor="middle" dominant-baseline="central">5.2 GW</text>
+<text class="ns" x="298" y="290" text-anchor="middle" dominant-baseline="central">52% foreign</text>
+
+<!-- ROW 3: interconnectors, offshore wind, data centres -->
+<rect x="375" y="240" width="170" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="460" y="258" text-anchor="middle" dominant-baseline="central">Interconnectors</text>
+<text class="ns" x="460" y="274" text-anchor="middle" dominant-baseline="central">About 9,000 MW (2024)</text>
+<text class="ns" x="460" y="290" text-anchor="middle" dominant-baseline="central">Exports 34.3 TWh (2025)</text>
+<path d="M445 240 L445 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="224">trade</text>
+<rect x="565" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="640" y="258" text-anchor="middle" dominant-baseline="central">Offshore wind</text>
+<text class="ns" x="640" y="274" text-anchor="middle" dominant-baseline="central">Ventyr: SN II 1.5 GW</text>
+<text class="ns" x="640" y="290" text-anchor="middle" dominant-baseline="central">Utsira Nord ~2035</text>
+<path d="M600 240 L600 216 L500 216 L500 192" class="arrd"/>
+<text class="lbl" x="550" y="210" text-anchor="middle">planned</text>
+<line x1="820" y1="192" x2="820" y2="238" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="740" y="240" width="160" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="820" y="258" text-anchor="middle" dominant-baseline="central">Data centres</text>
+<text class="ns" x="820" y="274" text-anchor="middle" dominant-baseline="central">800 MW connected</text>
+<text class="ns" x="820" y="290" text-anchor="middle" dominant-baseline="central">9,100 MW in queue</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="330" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="344" y="349">Generation</text>
+<rect x="420" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="434" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Norwegian electricity sector. Hydro and wind ownership from NVE (end-2024 data); data centre figures from Statnett, November 2026.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Prices and household support</h3>
+<p>The 2022 crisis hit the southern zones, which hold the cables to continental Europe and the United Kingdom. In the third quarter of 2022 the NO2 price averaged 352 øre/kWh against a national 195 øre/kWh. Since December 2021 the state has paid 90% of the household spot price above a threshold (75 øre/kWh excluding VAT in 2025). The Centre Party left the coalition on 30 January 2025 over three directives of the EU's fourth energy package. The next day the Labour government said it would not adopt the package's market regulation and would ask Statnett not to plan new subsea interconnectors before 2029. In 2025 the NO2 price was 12% above NO1 and more than seven times the NO4 price.</p>
+
+<h3>4.2 Demand growth and grid capacity</h3>
+<p>Statnett expects the surplus, a record 22.7 TWh in 2025, to shrink. Its long-term analysis of October 2026 has consumption rising by 20–80 TWh across scenarios, with grid capacity already reserved for about 50 TWh of new load, and finds that a lasting deficit above 20–30 TWh would cause problems in dry years. On 9 November 2026 Statnett paused new grid reservations for data centres until 1 August 2027 at the latest, with 800 MW connected, 4,200 MW reserved and 9,100 MW in the queue. Earlier in 2026 it stopped new reservations for large industrial loads north of Svartisen, citing a risk of voltage collapse. Its investment rose by 40% to NOK 10.6 billion in 2025.</p>
+
+<h3>4.3 Offshore wind</h3>
+<p>Offshore wind is limited to Hywind Tampen (88 MW, 2023), which supplies oil and gas platforms. Ventyr won the first auction, for up to 1,500 MW at Sørlige Nordsjø II, in March 2024 with a contract for difference at NOK 1.15/kWh. In August 2026 the Ministry of Energy moved its licence application deadline to 15 October 2027 to study a new landfall at Lista. Two floating wind areas at Utsira Nord were awarded in February 2026, to Equinor and Vårgrønn and to Deep Wind Offshore and EDF Renouvelables, which will compete for investment support capped at NOK 35 billion. Equinor expects a first project around 2035.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower gave 90% of Norway's 160.8 TWh in 2025, from plants that are 88% publicly owned and backed by over 87 TWh of reservoirs.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Net exports reached a record 22.9 TWh in 2025, mostly to the United Kingdom, Denmark and Germany, while Norway imported from Sweden on balance.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Prices in the southern zones follow continental markets, and the state has paid part of household bills since December 2021, also through the optional Norgespris since October 2025.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Statnett expects consumption to grow by 20–80 TWh and paused new data centre reservations in November 2026, while onshore wind has stayed at about 5 GW since 2021.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The Sørlige Nordsjø II licence application is due by October 2027, and the first Utsira Nord floating project is expected around 2035.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Cross-Border Physical Flows (2025) &nbsp;·&nbsp; Statnett, Kraftmarkedsåret 2025 (2026) &nbsp;·&nbsp; Statnett, Statnett har økt investeringene i kraftsystemet med 40 prosent: annual report 2025 (2026) &nbsp;·&nbsp; Statnett, Langsiktig markedsanalyse 2026–2060 (2026) &nbsp;·&nbsp; Statnett, Midlertidige tiltak for fortsatt forsvarlig systemdrift (2026) &nbsp;·&nbsp; Statistics Norway (SSB), Høyeste strømproduksjon noensinne (2026) &nbsp;·&nbsp; SSB, Lowest electricity price since 2020 (2026) &nbsp;·&nbsp; SSB, Rekordhøy strømpris i 2022, dempet av strømstøtte (2023) &nbsp;·&nbsp; NVE, Ownership of power plants (2026) &nbsp;·&nbsp; NVE, Kvartalsrapport for kraftmarkedet, 3. kvartal 2022 (2022) &nbsp;·&nbsp; Ministry of Energy, Energifakta Norge: Electricity production (2025) &nbsp;·&nbsp; Ministry of Energy, Energifakta Norge: The electricity grid (2025) &nbsp;·&nbsp; Government of Norway, Nye grep for lavere strømregninger og kontroll over kraftressursene (2025) &nbsp;·&nbsp; Government of Norway, Norgespris skal sikre forutsigbare og stabile strømpriser for folk (2025) &nbsp;·&nbsp; Ministry of Energy, Utsatt frist for konsesjonssøknad til Sørlige Nordsjø II (2026) &nbsp;·&nbsp; Government of Norway, Regjeringens arbeid med oppfølging av Fosen-saken (2024) &nbsp;·&nbsp; Equinor, Utsira Nord (2026) &nbsp;·&nbsp; Norwegian Offshore Directorate, The Shelf in 2025 (2026) &nbsp;·&nbsp; IEA, Norway Electricity Security Policy (2022) &nbsp;·&nbsp; Teknisk Ukeblad, Statnett-stopp til nye store industriprosjekter i nesten hele Nord-Norge (2026) &nbsp;·&nbsp; Altinget, Senterpartiet forlater regjeringen (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydropower (large reservoirs)', 'Small hydro (<10 MW)', 'Wind (onshore)', 'Solar PV (nascent)'],
-    datasets: [{ data: [128, 17, 16, 1], backgroundColor: ['#1B6CA8','#6BAED6','#6AB0DE','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} TWh` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+const FC={'Hydro':'#1E9AF5','Wind':'#44DAEC','Solar':'#FFD700','Gas':'#9A7040','Oil & other fossil':'#7A7068','Bioenergy':'#52C860','Coal':'#808890','Other renewables':'#D4A820'};
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/NOR.json)
+legend('leg1',['Hydro','Wind','Solar','Gas','Oil &amp; other fossil','Bioenergy','Other renewables'],['#1E9AF5','#44DAEC','#FFD700','#9A7040','#7A7068','#52C860','#D4A820']);
+const L1=['Hydro','Wind','Solar','Gas','Oil & other fossil','Bioenergy','Other renewables'];
+const D1=[34650,5160,900,340,140,50,50];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:L1.map(l=>FC[l]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Wind','Gas','Oil & other fossil','Solar','Bioenergy','Other renewables'];
+const D2=[144780,13580,900,710,530,240,100];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:L2.map(l=>FC[l]),borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gen={
+  'Hydro':[137300,142810,142370,138980,125290,141800,143970,128240,136710,139550,144780],
+  'Wind':[2520,2110,2850,3870,5520,9910,11760,14800,13960,14600,13580],
+  'Gas':[2200,2210,2060,2180,2060,1610,310,1150,1530,1470,900],
+  'Oil & other fossil':[690,630,690,670,660,640,720,780,790,720,710],
+  'Solar':[0,0,0,0,10,80,110,170,360,530,530],
+  'Bioenergy':[250,230,260,200,250,240,220,240,250,240,240],
+  'Coal':[40,40,40,40,40,40,40,40,30,0,0],
+  'Other renewables':[0,0,0,0,0,0,0,0,0,0,100]
+};
+const dem=[128350,131620,133110,135790,133870,133850,139550,132900,135890,138670,137760];
+const F3=Object.keys(gen);
+legend('leg3',[...F3.map(f=>f.replace('&','&amp;')),'Demand'],[...F3.map(f=>FC[f]),'#1B3A5C'],[...F3.map(()=>0),1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  ...F3.map(f=>({label:f,data:gen[f],backgroundColor:FC[f],stack:'gen'})),
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by neighbour, 2015-2024, GWh, from the neighbours' files
+// (public/data/trade/SWE, DNK, DEU, GBR, NLD, FIN.json); imports shown below zero
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const NC={'Sweden':'#2E75B6','Denmark':'#0F7B72','Germany':'#1B3A5C','United Kingdom':'#5B3FA0','Netherlands':'#B7770D','Finland':'#B0B8C4'};
+const exp={
+  'Sweden':[7162,6863,5033,5701,3054,7146,3240,1560,2387,1505],
+  'Denmark':[6444,6602,5280,4886,3289,8147,7945,5023,5636,8119],
+  'Germany':[0,0,0,0,0,194,4288,5424,6169,6998],
+  'United Kingdom':[0,0,0,0,0,0,1463,4557,8966,10189],
+  'Netherlands':[5783,4207,4993,3885,2358,4633,3510,1808,2932,3497],
+  'Finland':[147,199,286,190,243,304,276,429,379,257]
+};
+const imp={
+  'Sweden':[1499,1039,2065,2244,4621,1397,2321,5255,4471,5389],
+  'Denmark':[1602,1734,2366,2592,3285,794,1650,2881,2795,1653],
+  'Germany':[0,0,0,0,0,50,1116,1643,1637,1219],
+  'United Kingdom':[0,0,0,0,0,0,40,1697,401,273],
+  'Netherlands':[12,280,113,333,1467,110,365,420,673,596],
+  'Finland':[64,51,40,74,55,38,18,8,15,30]
+};
+legend('leg4',Object.keys(NC),Object.values(NC));
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  ...Object.keys(exp).map(k=>({label:k,flow:'exports',data:exp[k],backgroundColor:NC[k],stack:'f'})),
+  ...Object.keys(imp).map(k=>({label:k,flow:'imports',data:imp[k].map(v=>-v),backgroundColor:NC[k],stack:'f'}))
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label} ${c.dataset.flow}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:axes('GWh (exports +, imports −)')}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latvia Electricity Sector — Briefing Note</title>
+<title>Latvia Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,321 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Latvia</div>
-    <div class="doc-sub">~3 GW installed · Daugava hydro cascade ~1,500 MW (dominant) · Wind ~100 MW (accelerating) · Solar minimal but growing · Gas ~30% backup · AST TSO · Latvenergo (state utility) · Inčukalns underground gas storage (2.3 BCM, northern Europe's largest) · BRELL exit 8 Feb 2025 · 80% RE target 2030 · ~1.8 million population</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~3 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~1,500 MW</div><div class="kpi-lbl">Daugava hydro cascade (Pļaviņas + Rīga + Ķegums)</div></div>
-    <div class="kpi"><div class="kpi-val">8 Feb 2025</div><div class="kpi-lbl">Baltic synchronisation with ENTSO-E</div></div>
-    <div class="kpi"><div class="kpi-val">80%</div><div class="kpi-lbl">RE electricity target 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Latvian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.82 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">6.3 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">47%</div><div class="kpi-lbl">Hydro share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">18%</div><div class="kpi-lbl">Net imports, share of demand (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Latvia's electricity system is defined by the <strong>Daugava River hydro cascade</strong> — three large run-of-river plants on the Daugava River (Latvia's main river, flowing from Belarus through Latvia to Riga and the Gulf of Riga): <strong>Pļaviņas</strong> (900 MW, 1965), <strong>Rīga HES</strong> (402 MW, 1974), and <strong>Ķegums</strong> (266 MW, 1939). Together ~1,568 MW, they generate 40-60% of Latvian electricity depending on annual rainfall. Gas (via the Baltic Gas Interconnector and Inčukalns underground storage) provides backup and peak capacity. Wind is historically minimal (~100 MW installed by 2024) due to slow permitting — but a major pipeline (1+ GW) is now in planning and permitting. Solar is growing from near zero. Latvia imports electricity from both Estonia/Lithuania and the Nord Pool Nordic market during low-hydro periods. The dominant utility is state-owned <strong>Latvenergo</strong>; the TSO is <strong>AST (Augstsprieguma tīkls)</strong>. Latvia participated in the landmark <strong>8 February 2025</strong> BRELL exit alongside Estonia and Lithuania.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Daugava cascade)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + CHP)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + biogas CHP</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore, growing)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV + other</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~55%</div>
-            <div class="chart-center-lbl">hydro + biomass 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: AST (Latvian TSO) annual report 2024; SPRK (energy regulator); Latvenergo; IEA; Ember Latvia 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Daugava cascade: Latvia's energy backbone</strong>Pļaviņas (900 MW) — largest hydroelectric plant in the Baltics; reservoir storage enables some operational flexibility; Rīgas HES (402 MW) — Riga suburbs; run-of-river; daily dispatch; Ķegums (266 MW) — Latvia's oldest large hydro plant (1939); Latvenergo operates all three. Annual hydro generation: 2.5-3.5 TWh depending on precipitation. Daugava output is highly variable year-to-year: 2018 drought reduced output 40%. No practical expansion possible (river fully developed); future hydro growth must come from small hydro on other rivers.</div>
-        <div class="stat-item"><strong>Inčukalns: northern Europe's largest UGS</strong>Inčukalns underground gas storage (UGS) in Gauja aquifer near Valmiera; total working volume ~2.3 BCM — the largest underground gas storage facility in Northern Europe. Operated by Conexus Baltic Grid (Latvenergo subsidiary, partly owned by Marguerite Fund). Stores gas from summer imports for winter dispatch to Latvia, Estonia, Lithuania, and Finland. Critical regional gas security infrastructure; used as the common Baltic gas buffer. Post-2022: Russian gas replaced by Norwegian LNG (via Klaipeda FSRU, Lithuania) and Finnish interconnection.</div>
-        <div class="stat-item"><strong>Wind: from near-zero to major pipeline</strong>Latvia had only ~80-100 MW of wind by 2023 — extremely low for a Baltic country with good Latvian coast and inland wind resource. Causes: restrictive permitting (Nature Protection Board objections, bird migration corridors, distance regulations); Latvenergo's hydro sufficiency reducing urgency. Post-2022 energy crisis unlocked a policy shift: Latvia's Wind Energy Strategy 2023 targets 2 GW onshore wind by 2030. Pipeline of 20+ onshore projects in EIA stage. Latvian Baltic offshore wind: >5 GW pipeline, first auctions 2025-26.</div>
-        <div class="stat-item"><strong>AST and Nordic-Baltic market integration</strong>AST (Augstsprieguma tīkls) operates 1,200 km of HV transmission; interconnects with Estonia (NordBalt-Latvia section), Lithuania (Latvian-Lithuanian AC tie), and indirectly with Finland via Estonia. Post-BRELL, Latvia is part of Continental European frequency zone, pricing zone coupling with Nord Pool continuing. NordBalt (Lithuania-Sweden HVDC) combined with Baltic AC grid gives Latvia access to Scandinavian hydro and wind. Harmonic integration of Nordic-Baltic-Continental zones is the most complex grid management challenge facing AST in 2025-2030.</div>
-        <div class="stat-item"><strong>Latvenergo: state utility transformation</strong>100% state-owned; generates ~2.5 GW (hydro + gas CHP + some wind/biomass); distribution (Sadales tīkls subsidiary) serves 1.1M customers; listed on Nasdaq Riga (Latvia) and Nasdaq Tallinn. Latvenergo's post-BRELL strategy: aggressive RE investment to reach 80% domestic RE + Nordic/Baltic balancing via interconnection. CHP district heating portfolio (Riga, Daugavpils) being converted from gas to biomass and heat pumps.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Latvia is an EU member of about 1.9 million people with no oil, gas or coal of its own. Its electricity comes mainly from three hydropower plants on the Daugava river, built between 1939 and 1974, and two gas-fired heat and power plants in Riga, all owned by the state company Latvenergo. Daugava output depends on the spring flood, so Latvia imports part of its electricity in most years: 1,074 GWh in 2024, according to the regulator. On 8 February 2025 the Baltic states left the Russian and Belarusian frequency area (the BRELL ring), and the next day they synchronised with Continental Europe. Solar power has grown fastest since 2022, and the updated National Energy and Climate Plan (2024) targets a renewable share of 62% of gross final energy consumption by 2030, against 43.2% in 2023.</p>
 
-    <h2>The Daugava Variable and Latvian Energy Security</h2>
-    <p>Latvia's heavy dependence on a single hydro resource — the Daugava cascade — creates a distinctive energy security vulnerability: a river whose flow is determined by precipitation patterns in Russia and Belarus upstream:</p>
-    <ul>
-      <li><strong>Geopolitical hydrology:</strong> The Daugava (Западная Двина in Russian) rises in the Valdai Hills of Russia, flows through Belarus, and enters Latvia near Daugavpils. The river's flow is partially controlled by upstream reservoir management in Russia and Belarus — a factor that, while never weaponised, represents a theoretically exploitable dependency. Latvia's energy security planning now explicitly considers upstream flow manipulation as a risk scenario, particularly given that Belarusian and Russian authorities control flow at multiple reservoirs upstream.</li>
-      <li><strong>Precipitation variability:</strong> Annual hydro output swings between 2 TWh (dry year) and 3.5 TWh (wet year) — a 75% variation that drives Latvia's import/export position more than any market factor. In dry years, Latvia imports 30-40% of its electricity. In wet years, it exports surplus to Estonia and Lithuania. This variability makes Latvia's electricity system less predictable than its neighbors and creates bilateral balancing challenges within the Baltic price zone.</li>
-      <li><strong>Gas backup concentration:</strong> Gas CHP in Riga (Rīgas Siltums district heating with combined heat and power) provides Riga's winter heating simultaneously with electricity. This CHP dependence means that in cold, dry winters — the worst-case scenario — Latvia simultaneously faces low hydro output and high gas demand for heating, requiring maximum gas imports at peak winter prices.</li>
-      <li><strong>Wind as the structural solution:</strong> Onshore wind production is anti-correlated with both drought events and cold calm winter periods (wind tends to blow in Baltic winter storms, exactly when hydro is low and heating demand is high). Growing Latvia's wind fleet from 100 MW to 2 GW by 2030 dramatically reduces dry-year import dependence and cold-winter gas demand — providing the structural complement to Daugava hydro that Latvia's system currently lacks.</li>
-    </ul>
-
-    <div class="callout">
-      Latvia's energy story is the quietest of the three Baltics — no dramatic oil shale phase-out, no nuclear closure, no giant offshore wind programme yet announced — but it contains one of Europe's most underappreciated energy security assets: the Inčukalns gas storage. The single largest underground gas storage facility in Northern Europe, sitting in a Latvian aquifer, is the reason Finland, Estonia, and Lithuania can weather winter gas supply disruptions. Inčukalns is Latvia's strategic contribution to Baltic and Nordic energy security — a role that becomes more valuable as Russian gas is permanently replaced with more diverse, intermittent supply chains.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Latvia's Daugava hydro cascade — three plants built 1939-1974, still the dominant source of national electricity — demonstrates both the extraordinary longevity of well-built hydraulic infrastructure and the strategic risk of dependence on a single resource whose upstream flow is influenced by potentially hostile states.</strong> Pļaviņas was built to Soviet standards in 1965 and is still Latvia's largest generator 60 years later. The technical case for life extension is strong; the geopolitical case for upstream flow diversification (through Baltic wind + interconnection) is equally strong. Latvia's hydro is an asset to preserve, not replace — but it cannot remain the dominant energy security pillar without complementary variable resources that are independent of Daugava flow.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Inčukalns Underground Gas Storage is the Baltic region's most strategically important energy security infrastructure after the BRELL synchronisation — and Latvia's custodianship of this asset gives it a regional energy diplomacy role disproportionate to its population of 1.8 million.</strong> Without Inčukalns, the Baltic gas system would require much larger pipeline capacities and LNG import volumes to meet winter peak demand. The storage facility allows the entire Baltic-Finnish region to inject gas in summer (from LNG, Norwegian pipeline, Baltic connector) and withdraw in winter as needed. Latvia's ownership and management of this facility is a structural contribution to regional energy security that Nordic and Baltic partners recognise and value.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Latvia's wind capacity of ~100 MW in 2024 — in a country with Baltic coast access and good wind resources — represents one of the EU's largest gaps between resource endowment and deployment, driven by permitting restrictions that are now being dismantled at speed following the post-2022 energy security imperative.</strong> Latvia's wind permitting bottleneck (Nature Protection Board objections, bird migration zones covering ~40% of Latvian territory, municipal distance rules) has been the primary constraint, not resource or cost. Post-2022 regulatory reforms (simplified EIA procedures, pre-designated wind development zones) are beginning to unlock the pipeline. If Latvia reaches 2 GW onshore wind by 2030, it will add more wind capacity in 7 years than it built in the previous 30 — a pace that requires consistent regulatory follow-through.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The 8 February 2025 BRELL exit was Latvia's most complex operational challenge of the three Baltic states — because Latvia sits in the geographic centre of the Baltic grid, with the most complex web of AC interconnections to Estonia and Lithuania, making synchronisation phase management more difficult than for the endpoint countries.</strong> Lithuania desynchronised at the LitPol Link (HVDC, naturally isolated from BRELL); Estonia desynchronised at the Estonian-Russian border (simple cut). Latvia in the middle had to manage both borders simultaneously while maintaining frequency stability across its own grid. AST's preparation — synchronous condensers, battery storage, operator training — was validated by the successful switch. The smoothness of Latvia's February 2025 transition reflected years of meticulous technical planning.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Latvia's 80% RE target by 2030 is achievable but requires that its wind permitting acceleration delivers at least 1.5-2 GW of new wind capacity in 5 years — a pace that Latvia has never attempted and that will require sustained political commitment to override local objections that have blocked wind development for two decades.</strong> The regulatory reforms are in place; the grid (AST) is ready to connect new generation; the economics are compelling (Baltic electricity prices post-BRELL are set by Continental European markets, making wind PPA prices bankable). The binding constraint is permitting pace: EIA processing, grid connection studies, and municipal coordination for 20+ projects simultaneously. Latvia's energy ministry's permitting office is the single most consequential bottleneck in the national energy transition.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      AST (Augstsprieguma tīkls) — Latvian TSO, annual report 2024 ·
-      SPRK (Public Utilities Commission Latvia) — energy regulatory report ·
-      Latvenergo — annual report 2024 ·
-      Conexus Baltic Grid — Inčukalns UGS operational data ·
-      IEA — Baltic energy security report ·
-      Ember — Latvia electricity mix 2025 ·
-      Ministry of Economics Latvia — National Energy and Climate Plan 2030 ·
-      European Commission — Baltic synchronisation project documentation
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.82</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">6.3</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The regulator reports 5,905 GWh of generation for 2024, below Ember's 6,330 GWh, probably because Ember counts gross output.</p>
+<ul>
+  <li>Hydro (41.6% of capacity, 46.9% of generation in 2025): Pļaviņas (908 MW), Riga (402 MW) and Ķegums (248 MW), which produced 2,875 GWh in 2025, 8% less than in 2024.</li>
+  <li>Gas (28.0%, 26.1%): Riga CHP-2 (832–881 MW) and Riga CHP-1 (158 MW), which also supply district heat.</li>
+  <li>Solar (24.1%, 13.0%): 837 MW in plants above 1 MW in September 2025, including SP Venta's three parks (192 MW).</li>
+  <li>Bioenergy (2.9%, 10.4%) and wind (3.4%, 3.6%): biomass and biogas plants and small wind parks.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The regulator puts 2024 consumption, including losses, at 6,979 GWh, a quarter of it by households, with a peak load of 1,218 MW. AST transmitted 6,118 GWh to users in 2025, 1.7% more than in 2024, and expects growth from electric vehicles, heat pumps and possible hydrogen plants. Access is universal (100% in 2024).</p>
+<div class="callout"><strong>Prices:</strong> the day-ahead price averaged €87.43/MWh in 2024 (regulator) and about €86/MWh in 2025 (Enefit). Households paid €24.4 per 100 kWh including taxes in the first half of 2025, against an EU average of €28.7 (Eurostat).</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>AST owns and operates the 330 kV and 110 kV network, whose transformer capacity of 8,825 MVA is about seven times the 2024 peak load. Latvia is the only Baltic state without a direct link to the Nordic countries or to Continental Europe, and it trades through Estonia and Lithuania.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Three 330 kV lines (Estonia)</strong></td><td>AC, in service. Valmiera–Tartu and Valmiera–Tsirguliina rebuilt in 2023–2024; third line to Riga CHP-2 since 2020</td><td>Main import route</td></tr>
+  <tr><td><strong>330 kV lines (Lithuania)</strong></td><td>AC, in service. Grobiņa–Darbėnai to be rebuilt</td><td>Main export route; access to NordBalt and LitPol Link</td></tr>
+  <tr><td><strong>Ventspils–Brocēni–Varduva (Lithuania)</strong></td><td>330 kV AC, planned. Environmental assessment 2025–2026</td><td>In service by 2032</td></tr>
+  <tr><td><strong>330 kV lines (Russian Federation, Belarus)</strong></td><td>AC, disconnected 8 February 2025. Rēzekne–Velikoretskaya wires removed at the border</td><td>No commercial trade since 2022</td></tr>
+  <tr><td><strong>Fourth link to Estonia</strong></td><td>Offshore HVAC, EU Project of Common Interest. Studies 2025–2026</td><td>By 2035, with the ELWIND offshore wind project</td></tr>
+  <tr><td><strong>LaSGo (Sweden)</strong></td><td>HVDC subsea cable, study stage</td><td>Up to 700 MW, about 2040</td></tr>
+  <tr><td><strong>Baltic WindConnector or BalticHub (Germany)</strong></td><td>Subsea cable, studies with 50Hertz</td><td>About 2040</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical flows by neighbour, 2015–2024 (GWh; imports above zero, exports below)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows of Latvia by neighbour, 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Baltic market coupling <span class="trade-badge">Coupled</span></div>
+      <p class="trade-body">Latvia is one bidding zone in the EU day-ahead and intraday market coupling, run in the Baltics by Nord Pool, and the day-ahead market moved to 15-minute periods on 1 October 2025. Prices split from those of neighbouring zones when lines are congested.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Estonia and Lithuania <span class="trade-badge trade-badge-grey">Transit</span></div>
+      <p class="trade-body">Power from Finland usually crosses Latvia from north to south. The pattern changed in 2024, when Estlink 2 between Finland and Estonia was out of service from January to September, and Latvia imported more from Lithuania and exported to Estonia.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Russian Federation <span class="trade-badge trade-badge-grey">Disconnected</span></div>
+      <p class="trade-body">Commercial trade with the Russian Federation and Belarus ended in 2022, but power kept flowing on the 330 kV lines, part of the same synchronous system, until their disconnection on 8 February 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Latvenergo, wholly owned by the state through the Ministry of Economics, held about 90% of installed capacity and produced about 82% of Latvia's electricity in 2024. AST, the transmission system operator since 2012, is owned by the state through the Ministry of Climate and Energy. Latvenergo's subsidiary Sadales tīkls covers about 99% of the territory, and another subsidiary buys the output of supported plants under the mandatory procurement scheme. Supply prices are not regulated: 25 of 56 registered traders were active in 2024, and 2.4% of households changed supplier. The Public Utilities Commission (SPRK), whose board is appointed by parliament, sets network tariffs and issues licences.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Climate and Energy</strong></td><td>Energy policy, National Energy and Climate Plan</td><td>Government; holds AST's shares</td></tr>
+  <tr><td><strong>Ministry of Economics</strong></td><td>Shareholder of Latvenergo</td><td>Government</td></tr>
+  <tr><td><strong>SPRK (Public Utilities Commission)</strong></td><td>Regulator: network tariffs, licences, TSO certification</td><td>Independent; board appointed by parliament</td></tr>
+  <tr><td><strong>AST</strong></td><td>TSO, balancing, 80 MW/160 MWh of batteries, 68.46% of Conexus</td><td>State-owned</td></tr>
+  <tr><td><strong>Latvenergo</strong></td><td>Daugava plants, Riga CHP-1 and CHP-2; Elektrum retail brand, 914,000 customers in the Baltics (2025)</td><td>State-owned</td></tr>
+  <tr><td><strong>Sadales tīkls</strong></td><td>Main distribution company, about 99% of the territory</td><td>Latvenergo</td></tr>
+  <tr><td><strong>Enerģijas publiskais tirgotājs</strong></td><td>Public trader for mandatory procurement</td><td>Latvenergo</td></tr>
+  <tr><td><strong>Latvijas vēja parki</strong></td><td>Wind parks of at least 800 MW on state forest land</td><td>Latvenergo 80%, LVM 20%</td></tr>
+  <tr><td><strong>Private developers</strong></td><td>Solar parks (SP Venta, 192 MW), wind parks</td><td>Private</td></tr>
+  <tr><td><strong>Conexus Baltic Grid</strong></td><td>Gas transmission, Inčukalns storage</td><td>AST 68.46%</td></tr>
+  <tr><td><strong>Nord Pool</strong></td><td>Day-ahead and intraday market for the Latvian bidding zone</td><td>Private exchange</td></tr>
+  <tr><td><strong>Elering, Litgrid</strong></td><td>Estonian and Lithuanian TSOs, interconnector partners</td><td>State-owned</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, regional coordination, regulators' cooperation</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 400" role="img">
+<title>Latvian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, policy, regulation, EU layer -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Economics</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Shareholder</text>
+<rect x="200" y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">Climate and Energy</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Ministry · policy, NECP</text>
+<rect x="385" y="18" width="150" height="52" rx="8" fill="#2E75B6"/>
+<text class="nt" x="460" y="34" text-anchor="middle" dominant-baseline="central">ENTSO-E</text>
+<text class="ns" x="460" y="54" text-anchor="middle" dominant-baseline="central">EU network of TSOs</text>
+<rect x="560" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="640" y="34" text-anchor="middle" dominant-baseline="central">SPRK</text>
+<text class="ns" x="640" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="740" y="18" width="160" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="820" y="34" text-anchor="middle" dominant-baseline="central">ACER</text>
+<text class="ns" x="820" y="54" text-anchor="middle" dominant-baseline="central">EU regulators' agency</text>
+<line x1="740" y1="44" x2="722" y2="44" class="arrd"/>
+
+<!-- ownership, membership and regulation (dashed down) -->
+<line x1="60" y1="70" x2="60" y2="128" class="arrd"/>
+<text class="lbl" x="66" y="100">owns Latvenergo</text>
+<path d="M300 70 L300 106 L400 106 L400 128" class="arrd"/>
+<text class="lbl" x="350" y="98" text-anchor="middle">owns AST</text>
+<line x1="470" y1="70" x2="470" y2="128" class="arrd"/>
+<text class="lbl" x="464" y="100" text-anchor="end">member</text>
+<path d="M580 70 L580 100 L490 100 L490 128" class="arrd"/>
+<line x1="620" y1="70" x2="620" y2="128" class="arrd"/>
+<text class="lbl" x="626" y="100">regulates</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="153" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="171" text-anchor="middle" dominant-baseline="central">Latvenergo 82% (2024)</text>
+<text class="ns" x="95"  y="186" text-anchor="middle" dominant-baseline="central">private solar, wind</text>
+<line x1="170" y1="165" x2="191" y2="165" class="arr"/>
+<rect x="193" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="268" y="153" text-anchor="middle" dominant-baseline="central">Nord Pool</text>
+<text class="ns" x="268" y="171" text-anchor="middle" dominant-baseline="central">Day-ahead, intraday</text>
+<text class="ns" x="268" y="186" text-anchor="middle" dominant-baseline="central">Latvia bidding zone</text>
+<line x1="343" y1="165" x2="364" y2="165" class="arr"/>
+<rect x="366" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="441" y="153" text-anchor="middle" dominant-baseline="central">AST</text>
+<text class="ns" x="441" y="171" text-anchor="middle" dominant-baseline="central">TSO · 330/110 kV</text>
+<text class="ns" x="441" y="186" text-anchor="middle" dominant-baseline="central">Reserves, 80 MW BESS</text>
+<line x1="516" y1="165" x2="537" y2="165" class="arr"/>
+<rect x="539" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="614" y="153" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="614" y="171" text-anchor="middle" dominant-baseline="central">Sadales tīkls ~99%</text>
+<text class="ns" x="614" y="186" text-anchor="middle" dominant-baseline="central">and 6 smaller DSOs</text>
+<line x1="689" y1="165" x2="710" y2="165" class="arr"/>
+<rect x="712" y="130" width="188" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="806" y="153" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="806" y="171" text-anchor="middle" dominant-baseline="central">Households 25% of use</text>
+<text class="ns" x="806" y="186" text-anchor="middle" dominant-baseline="central">(2024)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 200 L95 248 M95 232 L255 232 L255 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="95"  y="268" text-anchor="middle" dominant-baseline="central">Latvenergo</text>
+<text class="ns" x="95"  y="284" text-anchor="middle" dominant-baseline="central">Daugava HPPs 1,558 MW</text>
+<text class="ns" x="95"  y="300" text-anchor="middle" dominant-baseline="central">Riga CHP-1, CHP-2</text>
+<rect x="180" y="250" width="150" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="255" y="268" text-anchor="middle" dominant-baseline="central">Solar and wind</text>
+<text class="ns" x="255" y="284" text-anchor="middle" dominant-baseline="central">IPPs, Latvenergo JV</text>
+<text class="ns" x="255" y="300" text-anchor="middle" dominant-baseline="central">837 + 130 MW (2025)</text>
+
+<!-- ROW 3: neighbours, gas, suppliers -->
+<rect x="366" y="250" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="461" y="268" text-anchor="middle" dominant-baseline="central">Elering, Litgrid</text>
+<text class="ns" x="461" y="284" text-anchor="middle" dominant-baseline="central">Estonian, Lithuanian TSOs</text>
+<text class="ns" x="461" y="300" text-anchor="middle" dominant-baseline="central">330 kV AC lines</text>
+<line x1="441" y1="250" x2="441" y2="202" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="447" y="232">cross-border flows</text>
+<rect x="580" y="250" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="655" y="268" text-anchor="middle" dominant-baseline="central">Conexus</text>
+<text class="ns" x="655" y="284" text-anchor="middle" dominant-baseline="central">Gas TSO, Inčukalns</text>
+<text class="ns" x="655" y="300" text-anchor="middle" dominant-baseline="central">AST owns 68.46%</text>
+<rect x="750" y="250" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="825" y="268" text-anchor="middle" dominant-baseline="central">Suppliers</text>
+<text class="ns" x="825" y="284" text-anchor="middle" dominant-baseline="central">25 active (2024)</text>
+<text class="ns" x="825" y="300" text-anchor="middle" dominant-baseline="central">Elektrum the largest</text>
+<line x1="825" y1="250" x2="825" y2="202" class="arr"/>
+
+<!-- Legend -->
+<rect x="20"  y="350" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="359">Ministries / other</text>
+<rect x="140" y="350" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="359">Regulators</text>
+<rect x="230" y="350" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="244" y="359">Grid / TSOs</text>
+<rect x="320" y="350" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="334" y="359">Market / customers</text>
+<rect x="450" y="350" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="464" y="359">Generation</text>
+<rect x="540" y="350" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="554" y="359">Distribution</text>
+<line x1="20"  y1="376" x2="42"  y2="376" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="380">power / money</text>
+<line x1="160" y1="376" x2="182" y2="376" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="380">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Latvian electricity sector. Shares and trader numbers from the Public Utilities Commission (2024 data); plant capacities from AST (September 2025).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Synchronisation and reserves</h3>
+<p>The Baltic grids joined Continental Europe through the LitPol Link on 9 February 2025, a day after leaving the Russian system. Latvia must now hold its own frequency reserves, which AST puts at up to 288 MW. AST built synchronous condensers at Ventspils, Grobiņa and Līksna and two batteries at Rēzekne (60 MW/120 MWh) and Tume (20 MW/40 MWh), which began providing reserves on 30 October 2025 at a cost of €77.07 million. Most of these works had 75% co-financing from the EU's Connecting Europe Facility, and AST spent €90.84 million on synchronisation in 2025. A joint Baltic balancing capacity market opened in February 2025, when the Latvian price averaged about €152/MWh.</p>
+
+<h3>4.2 Solar growth and grid connections</h3>
+<p>Solar capacity rose from 10 MW in 2020 to 920 MW in 2025 (Ember), and AST put it above 1.8 GW in mid-2026. AST connected 505.8 MW of plants in 2025 and 737 MW of plants and batteries in the first seven months of 2026. In the first half of 2026 domestic generation exceeded consumption by 7%, and in July solar produced 55% of output. Reserved connection capacity on the transmission grid reached 4,283 MW, more than three times peak load. Wind has grown more slowly: parks of 90 MW in Jelgava municipality and 60 MW in Liepāja were connected in 2026, and Latvenergo is building Pienava Wind (147 MW). Latvijas vēja parki, set up in 2022 by Latvenergo and the state forest company LVM, plans at least 800 MW.</p>
+
+<h3>4.3 Riga gas plants and supply adequacy</h3>
+<p>The Daugava plants have little storage: a January inflow of 150–230 m³/s gives only 270–400 MW at the winter peak, so winter supply depends on the Riga gas plants and on imports. AST knows of no plans for new fossil plants before 2035. In its baseline scenario domestic supply covers 75–97% of annual demand until 2034; in its fastest renewable scenario, where both Riga plants close in 2030, Latvia lacks 300–700 MW at peak. Latvenergo has contracted a cooling system that lets CHP-1 run without a heat load. The main planned addition is the ELWIND offshore wind project, agreed with Estonia in 2020, with about 1,000 MW in Latvian waters by 2033–2035.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Three Daugava hydropower plants produced 47% of Latvia's electricity in 2025 and the two Riga gas plants about a quarter, all owned by state-owned Latvenergo.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Net imports met 18% of demand in 2025, and Latvia trades only through Estonia and Lithuania, with no direct link to the Nordic countries or Continental Europe.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The Baltic states left the Russian frequency area on 8 February 2025, and AST added three synchronous condensers and 80 MW of batteries to hold its own reserves.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Solar capacity grew from 10 MW in 2020 to more than 1.8 GW in mid-2026, while wind stayed near 130 MW until two parks were connected in 2026.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>AST expects the Riga gas plants to remain needed for winter peaks until offshore wind from the ELWIND project arrives in 2033–2035.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Augstsprieguma tīkls, Transmission System Operator's Annual Report (2025) &nbsp;·&nbsp; Augstsprieguma tīkls, AST 2025 Annual Report: A Year of Energy Independence and Technological Breakthrough for Latvia (2026) &nbsp;·&nbsp; Augstsprieguma tīkls, New Renewable Energy Capacity of 1,650 MW to Be Connected to AST's Transmission Network by the End of 2026 (2026) &nbsp;·&nbsp; Augstsprieguma tīkls, The Ministry of Climate and Energy becomes the holder of state capital shares of JSC Augstsprieguma tīkls (2023) &nbsp;·&nbsp; Public Utilities Commission of Latvia, 2024 Annual Report on the National Energy Sector, Prepared for the European Commission (2025) &nbsp;·&nbsp; Latvenergo, Latvenergo Group Audited Results for 2025 (2026) &nbsp;·&nbsp; Latvenergo, Consolidated Unaudited Condensed Interim Financial Statements for the First 3 Months of 2026 (2026) &nbsp;·&nbsp; Latvenergo, Pienava Wind: Latvia's Clean Energy Granary (2025) &nbsp;·&nbsp; Ministry of Economics, National joint venture SIA Latvijas vēja parki (2022) &nbsp;·&nbsp; Conexus Baltic Grid, The technical capacity of Inčukalns UGS for 2026/2027 storage cycle (2026) &nbsp;·&nbsp; Central Statistical Bureau of Latvia, Consumption of renewable energy (2025) &nbsp;·&nbsp; International Monetary Fund, Republic of Latvia: Selected Issues (2025) &nbsp;·&nbsp; Enefit, Electricity prices in December: a quarter lower than last year, mainly thanks to wind energy (2026) &nbsp;·&nbsp; ESS News, Latvia adds big batteries to complete grid sync with Europe (2025) &nbsp;·&nbsp; pv magazine, Solar remains Latvia's largest electricity source in July (2026) &nbsp;·&nbsp; LETA via bb.lv, Electricity prices will rise from January 1, 2026: how much households will pay (2025)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Hydro (Daugava cascade)', 'Natural gas (CCGT + CHP)', 'Biomass + biogas CHP', 'Wind (onshore, growing)', 'Solar PV + other'],
-    datasets: [{ data: [47, 28, 14, 7, 4], backgroundColor: ['#1B6CA8','#C85020','#4CAF50','#6AB0DE','#FFD700'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/LVA.json)
+legend('leg1',['Hydro','Gas','Solar','Bioenergy','Wind'],['#1E9AF5','#9A7040','#FFD700','#52C860','#44DAEC']);
+const L1=['Hydro','Gas','Solar','Wind','Bioenergy'];
+const C1=['#1E9AF5','#9A7040','#FFD700','#44DAEC','#52C860'];
+const D1=[1590,1070,920,130,110];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Gas','Solar','Bioenergy','Wind'];
+const C2=['#1E9AF5','#9A7040','#FFD700','#52C860','#44DAEC'];
+const D2=[2970,1650,820,660,230];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[1860,2530,4380,2430,2110,2600,2710,2750,3790,3210,2970];
+const gas=[2760,2940,2070,3220,3250,2080,2130,1210,1420,1680,1650];
+const oil=[0,0,0,10,0,0,0,0,0,0,0];
+const bio=[770,820,930,940,930,860,860,800,660,620,660];
+const wind=[150,130,150,120,150,180,140,190,270,280,230];
+const solar=[0,0,0,0,0,0,10,80,240,540,820];
+const dem=[7360,7450,7470,7630,7560,7350,7620,7340,7180,7400,7730];
+legend('leg3',['Hydro','Gas','Oil &amp; other fossil','Bioenergy','Wind','Solar','Demand'],['#1E9AF5','#9A7040','#7A7068','#52C860','#44DAEC','#FFD700','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E cross-border physical flows by neighbour, 2015-2024, GWh (public/data/trade/LVA.json); exports shown negative
+const tyrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const impEE=[3713,2927,2333,2687,2658,1979,2840,3828,2339,1369];
+const impLT=[30,120,72,84,159,475,412,339,428,1185];
+const impRU=[1305,1088,941,1188,1084,769,717,895,600,348];
+const expEE=[3,30,111,16,113,140,103,60,156,897];
+const expLT=[3265,2906,3252,3562,2667,1450,2058,2643,2353,740];
+const expRU=[1,17,37,3,28,23,54,63,76,199];
+const neg=a=>a.map(v=>-v);
+legend('leg4',['Estonia','Lithuania','Russian Federation'],['#2E75B6','#0F7B72','#8A94A6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:tyrs,datasets:[
+  {label:'Imports from Estonia',data:impEE,backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Imports from Lithuania',data:impLT,backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Imports from the Russian Federation',data:impRU,backgroundColor:'#8A94A6',stack:'f'},
+  {label:'Exports to Estonia',data:neg(expEE),backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Exports to Lithuania',data:neg(expLT),backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Exports to the Russian Federation',data:neg(expRU),backgroundColor:'#8A94A6',stack:'f'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>Math.abs(v).toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

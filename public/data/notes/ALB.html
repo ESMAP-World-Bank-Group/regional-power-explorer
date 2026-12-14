@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Albania Electricity Sector — Briefing Note</title>
+<title>Albania Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root {
-    --navy:#1B3A5C; --blue:#2E75B6; --lblue:#D6E8F5;
-    --teal:#0F7B72; --amber:#B7770D; --coral:#C0392B;
-    --green:#1A7A4A; --purple:#5B3FA0;
-    --grey:#F4F5F7; --border:#E2E6EA;
-    --text:#1A2332; --muted:#5A6474; --light:#8A94A6; --white:#FFFFFF;
-  }
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -23,8 +17,7 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
@@ -33,13 +26,13 @@
   h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -47,19 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:var(--grey)}
-  tr:last-child td{border-bottom:none}
-  td strong{color:var(--navy)}
-  .actor-map-wrap{margin:11px 0;overflow-x:auto}
-  .actor-map-wrap svg{min-width:700px}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -69,228 +64,296 @@
 <body>
 <div class="page">
 
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Albania</div>
-    <div class="doc-sub">Energy Community member · ~96% renewable electricity · Drin River cascade backbone · Severe drought vulnerability</div>
-  </div>
-
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~2.8 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~96%</div><div class="kpi-lbl">Renewable generation share</div></div>
-    <div class="kpi"><div class="kpi-val">1 350 MW</div><div class="kpi-lbl">Drin cascade (KESH)</div></div>
-    <div class="kpi"><div class="kpi-val">EU candidate</div><div class="kpi-lbl">Energy Community member</div></div>
-  </div>
-
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div class="body">
-
-    <h2>Generation Mix</h2>
-    <p>Albania's electricity system is almost entirely renewable. Large hydropower dominates — approximately 95% of generation in normal rainfall years — with the Drin River cascade forming the backbone of the system. Solar is the fastest-growing new source following the commissioning of the 140 MW Karavasta plant in October 2023, the largest solar facility in the Western Balkans at the time. Installed capacity is now approximately 2.8 GW, with private producers accounting for over 50% of capacity for the first time in 2024.</p>
-
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#1E9AF5"></span>Large hydro (KESH)</span>
-          <span><span class="lsq" style="background:#6EC8F0"></span>Private hydro</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~2.8 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: KESH, Balkan Green Energy News, Energy Community IR 2024</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>KESH Drin cascade: 1 350 MW</strong>Fierza (584 MW), Komani (600 MW), Vau i Dejës (250 MW) — Albania's largest generation assets and primary balancing resource</div>
-        <div class="stat-item"><strong>Private hydro: ~310 MW</strong>Hundreds of small run-of-river plants; now represent majority of new hydro investment; quality and reliability variable</div>
-        <div class="stat-item"><strong>Karavasta solar: 140 MW</strong>Largest solar plant in Western Balkans at commissioning (Oct 2023); key proof-of-concept for utility-scale solar in Albania</div>
-        <div class="stat-item"><strong>Masdar–KESH JV (Nov 2024)</strong>Joint venture term sheet signed to explore gigawatt-scale RE development; could fundamentally reshape Albania's generation landscape</div>
-        <div class="stat-item"><strong>Only 35% of hydro potential developed</strong>Total theoretical hydro reserve estimated at 4,500 MW / 18 TWh/yr; large upside but environmental and social licence constraints are real</div>
-      </div>
-    </div>
-
-    <h3>Key generation assets</h3>
-    <table>
-      <thead>
-        <tr><th>Asset</th><th>Type</th><th>Capacity (MW)</th><th>Owner</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Fierza HPP</strong></td><td>Hydro (storage)</td><td>584</td><td>KESH (state)</td></tr>
-        <tr><td><strong>Komani HPP</strong></td><td>Hydro (storage)</td><td>600</td><td>KESH (state)</td></tr>
-        <tr><td><strong>Vau i Dejës HPP</strong></td><td>Hydro (run-of-river)</td><td>250</td><td>KESH (state)</td></tr>
-        <tr><td><strong>Karavasta Solar</strong></td><td>Solar PV</td><td>140</td><td>BEI / private (Voltalia + state JV)</td></tr>
-        <tr><td><strong>Private SHPs</strong></td><td>Small hydro (run-of-river)</td><td>~310</td><td>Various private operators</td></tr>
-        <tr><td><strong>Vlora TPP</strong></td><td>Thermal (oil, retired)</td><td>–</td><td>KESH (decommissioned)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Market Structure &amp; Regulation</h2>
-    <p>Albania's power sector is organised around three main state entities with a partially liberalised retail market. Reforms under the Energy Community and EU accession process are ongoing.</p>
-
-    <ul>
-      <li><strong>Regulator:</strong> ERE (Energy Regulatory Authority) — sets tariffs, licences operators, oversees Energy Community compliance.</li>
-      <li><strong>KESH:</strong> Albanian Power Corporation — state-owned generator; operates the Drin cascade and holds the dominant position in wholesale supply.</li>
-      <li><strong>OST:</strong> Transmission System Operator — manages 220/400 kV grid and interconnections; nominally unbundled from KESH.</li>
-      <li><strong>OSHEE:</strong> Distribution and supply operator (state-owned) — serves retail customers; high distribution losses historically (>25%) though improving under reform pressure.</li>
-      <li><strong>Market liberalisation:</strong> Eligible consumers (above a threshold) can access competitive supply; Energy Community obligations require further retail liberalisation and wholesale market development.</li>
-    </ul>
-
-    <div class="callout">
-      Albania's near-100% hydro grid is an environmental advantage but an operational liability. In low-rainfall years, the Drin cascade output can fall by 30–50%, triggering large import requirements and price spikes. The 2017 drought caused emergency imports at significant fiscal cost. Climate change makes this vulnerability structural, not episodic — solar and wind diversification is not optional.
-    </div>
-
-    <!-- ACTOR MAP -->
-    <h2>Sector Actor Map</h2>
-    <div class="actor-map-wrap">
-      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" font-size="11">
-        <rect x="0" y="0" width="760" height="280" fill="#F4F5F7" rx="8"/>
-        <text x="12" y="22" font-size="9.5" fill="#8A94A6" font-weight="600">REGULATION</text>
-        <text x="12" y="82" font-size="9.5" fill="#8A94A6" font-weight="600">TRANSMISSION</text>
-        <text x="12" y="152" font-size="9.5" fill="#8A94A6" font-weight="600">GENERATION</text>
-        <text x="12" y="232" font-size="9.5" fill="#8A94A6" font-weight="600">DISTRIBUTION / RETAIL</text>
-        <line x1="0" y1="35" x2="760" y2="35" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="95" x2="760" y2="95" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="175" x2="760" y2="175" stroke="#E2E6EA" stroke-width="1"/>
-        <line x1="0" y1="250" x2="760" y2="250" stroke="#E2E6EA" stroke-width="1"/>
-
-        <rect x="300" y="42" width="160" height="38" rx="5" fill="#1B3A5C"/>
-        <text x="380" y="57" text-anchor="middle" fill="white" font-weight="600" font-size="12">ERE</text>
-        <text x="380" y="72" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">Energy Regulatory Authority</text>
-
-        <rect x="300" y="103" width="160" height="38" rx="5" fill="#2E75B6"/>
-        <text x="380" y="118" text-anchor="middle" fill="white" font-weight="600" font-size="12">OST</text>
-        <text x="380" y="133" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">TSO (transmission operator)</text>
-
-        <rect x="80" y="183" width="200" height="60" rx="5" fill="#1E9AF5" opacity="0.85"/>
-        <text x="180" y="200" text-anchor="middle" fill="white" font-weight="600" font-size="11">KESH</text>
-        <text x="180" y="215" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9.5">Drin Cascade (Fierza, Komani, Vau i Dejës)</text>
-        <text x="180" y="229" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9">1 350 MW (state-owned)</text>
-
-        <rect x="295" y="183" width="200" height="60" rx="5" fill="#6EC8F0" opacity="0.85"/>
-        <text x="395" y="200" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">Private SHPs + Solar</text>
-        <text x="395" y="215" text-anchor="middle" fill="#1B3A5C" font-size="9.5">~310 MW hydro + 200+ MW solar PV</text>
-        <text x="395" y="229" text-anchor="middle" fill="#1B3A5C" font-size="9">(Karavasta 140 MW, IPPs)</text>
-
-        <rect x="510" y="183" width="200" height="60" rx="5" fill="#44DAEC" opacity="0.75"/>
-        <text x="610" y="200" text-anchor="middle" fill="#1B3A5C" font-weight="600" font-size="11">Masdar–KESH JV (pipeline)</text>
-        <text x="610" y="215" text-anchor="middle" fill="#1B3A5C" font-size="9.5">GW-scale RE development (2024+)</text>
-        <text x="610" y="229" text-anchor="middle" fill="#1B3A5C" font-size="9">Solar + Wind (announced 2024)</text>
-
-        <rect x="200" y="258" width="360" height="16" rx="3" fill="#1B3A5C" opacity="0.8"/>
-        <text x="380" y="270" text-anchor="middle" fill="white" font-size="10" font-weight="600">OSHEE — Distribution + Supply (~1.4M customers; high losses historically)</text>
-
-        <defs>
-          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1B3A5C"/></marker>
-          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#808890"/></marker>
-        </defs>
-        <line x1="380" y1="80" x2="380" y2="102" stroke="#1B3A5C" stroke-width="1.5" marker-end="url(#arr)"/>
-        <line x1="180" y1="183" x2="340" y2="141" stroke="#1E9AF5" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-        <line x1="395" y1="183" x2="380" y2="141" stroke="#6EC8F0" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
-      </svg>
-    </div>
-    <p class="fig-caption">KESH dominates large hydro; private sector holds majority of new capacity additions.</p>
-
-    <!-- DROUGHT RISK -->
-    <h2>Drought Vulnerability — The Systemic Risk</h2>
-    <p>Albania's near-total dependence on hydropower makes it uniquely exposed to rainfall variability and climate change. The Drin River basin, which feeds all three KESH cascade reservoirs, is sourced from high Albanian and Macedonian watersheds. Drought years can cut hydro output by 30–50%, forcing large, expensive electricity imports from Greece and Montenegro — and straining the state budget when regulated retail tariffs prevent cost pass-through.</p>
-
-    <ul>
-      <li><strong>2017 drought:</strong> OSHEE faced an €80+ million shortfall from emergency imports at spot prices while selling to consumers at regulated rates. The episode triggered substantial fiscal pressure and accelerated distribution loss reduction efforts.</li>
-      <li><strong>Climate trajectory:</strong> Albania's NECP (October 2024) acknowledges declining average rainfall in key hydropower catchments. The Drin cascade's multi-year storage provides buffer capacity, but declining inflows over decadal timescales represent a structural challenge.</li>
-      <li><strong>Diversification imperative:</strong> The Karavasta solar plant and Masdar JV pipeline are explicitly motivated by the need to reduce hydro dependency, not just add capacity. Even 500–700 MW of firm solar + wind would materially reduce drought-year import exposure.</li>
-    </ul>
-
-    <div class="callout">
-      Albania's green credentials are real — nearly 100% renewable electricity is a genuine distinction — but the lack of generation diversity makes the system brittle. A portfolio of solar and wind would not just add clean capacity; it would be the most important grid resilience investment Albania can make in the 2020s.
-    </div>
-
-    <!-- INTERCONNECTIONS -->
-    <h2>Cross-Border Interconnections</h2>
-    <p>Albania exports electricity to Greece in good hydro years and imports heavily in drought years. The grid connects to four neighbours, all within the ENTSO-E Continental Europe synchronous area.</p>
-
-    <table>
-      <thead>
-        <tr><th>Neighbour</th><th>Direction / Volume</th><th>Notes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Greece</strong></td><td>Primary export route (~$263M exports in 2022)</td><td>Most important bilateral trade; Albania's largest electricity revenue source</td></tr>
-        <tr><td><strong>Montenegro</strong></td><td>Bidirectional (~$15M exports 2022)</td><td>Northern interconnection; transit flows; CGES–OST link</td></tr>
-        <tr><td><strong>Kosovo</strong></td><td>Bilateral; new line operational by 2024</td><td>Historically constrained; new interconnector improves regional security</td></tr>
-        <tr><td><strong>North Macedonia</strong></td><td>Smaller bilateral flows</td><td>Eastern connection; mostly transit</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt">
-        <div class="pt-n">1</div>
-        <div><strong>Albania is among the greenest electricity systems in Europe — but that is also its greatest vulnerability.</strong> Near-100% renewables is an asset in normal years; in drought years it creates severe supply deficits and import costs that can destabilise state finances. Diversification into solar and wind is not optional — it is the most urgent grid resilience priority.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">2</div>
-        <div><strong>The Drin cascade is the irreplaceable backbone of Albania's power system.</strong> Fierza, Komani, and Vau i Dejës together account for ~48% of installed capacity and a much larger share of actual generation. The multi-year storage capacity in Fierza reservoir provides seasonal flexibility that no other asset can replicate — protecting it and expanding it is a strategic priority.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">3</div>
-        <div><strong>The Masdar–KESH joint venture (2024) is potentially transformative.</strong> If the announced gigawatt-scale renewable development materialises, it could shift Albania from a structurally import-vulnerable system to a net green exporter — significantly improving energy security and generating export revenue. Execution risk is real; monitoring project progression is critical.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">4</div>
-        <div><strong>Distribution losses and OSHEE reform remain unfinished business.</strong> Historically above 25% (among Europe's highest), losses are improving but remain a significant economic drag. OSHEE's financial health and reform trajectory will determine whether investment in the distribution grid can keep pace with demand growth and EV uptake.</div>
-      </div>
-      <div class="pt">
-        <div class="pt-n">5</div>
-        <div><strong>Albania's untapped hydro potential (~65% undeveloped) must be weighed against environmental and social costs.</strong> New large hydro faces serious constraints — EIA requirements, community opposition, river ecology concerns — that did not apply when the Drin cascade was built. Small hydro proliferation has caused real ecosystem damage. Future hydro development, if any, needs rigorous standards that the current permitting regime has not consistently applied.</div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      KESH (Albanian Power Corporation) — Annual Report and capacity data ·
-      ERE (Energy Regulatory Authority of Albania) — annual regulatory reports ·
-      Energy Community Secretariat — Albania Annual Implementation Report 2024 ·
-      Albania National Energy and Climate Plan (NECP), October 2024 ·
-      Bankwatch — Energy sector in Albania ·
-      Balkan Green Energy News — Albania coverage ·
-      Climatescope 2024 — Albania ·
-      U.S. Commercial Service — Albania Energy Sector Guide ·
-      EUKI — Mapping Renewable Energy Sources in Albania, September 2024 ·
-      OEC — Albania electricity trade data (2022)
-    </div>
-
-  </div>
-
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Albanian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">3.5 GW</div><div class="kpi-lbl">Installed capacity, ERE (end-2025)</div></div>
+  <div class="kpi"><div class="kpi-val">7.5 TWh</div><div class="kpi-lbl">Net generation, INSTAT (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">86.8%</div><div class="kpi-lbl">Hydro share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">19.1%</div><div class="kpi-lbl">Network losses, share of supply (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="body">
+
+<h2>1. Energy context</h2>
+<p>Albania has 2.4 million residents (2023 census) and produces some crude oil, but almost all its electricity comes from hydropower. The three dams of the Drin cascade, built by the state before 1990 and now owned by KESH, remain the core of supply. Distribution was run by ČEZ of Czechia from 2009 until the regulator ERE revoked its licence in January 2013, when network losses had reached about 45%. Private investors have since added hydro plants and, from 2024, large solar parks, and a new electricity law took effect in July 2026. Output depends on rainfall, so Albania exports in wet years and imports in dry ones.</p>
+
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (end-2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">3.5</div><div class="chart-center-lbl">GW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Net generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity at end-2025 and net generation in 2025. Sources: ERE, energy market data 2025 (2026), hydro taken as the total less solar and oil-fired plants; INSTAT, Balance of electric power 2025 (2026), where solar includes other non-hydro output.</p>
+<p>The ENTSO-E data on this explorer's country page give 2,495 MW for 2024, against 3,213 MW in ERE's report for that year, with less hydro and solar.</p>
+<ul>
+  <li>Hydro (76% of capacity, 87% of generation in 2025): KESH's Fierza (500 MW), Koman (600 MW) and Vau i Dejës (250 MW) on the Drin; Statkraft's Moglicë (183 MW) and Banja (73 MW) on the Devoll; Ashta (48 MW) and many small run-of-river plants.</li>
+  <li>Solar (18% of capacity; 13% of generation with other non-hydro sources): 631 MW at end-2025, up from 449 MW. The largest parks are Karavasta (140 MW, Voltalia, 2024), whose output KESH buys, and Sunny Side (100 MW, Kastrati Group, 2025).</li>
+  <li>Oil (6% of capacity, no output in 2024–2025): KESH's Vlora plant (98 MW), idle since 2012, and two floating units (110 MW).</li>
+  <li>Wind: none yet. Verbund began building the 72.6 MW Spille farm in November 2026.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Net generation by source and consumption, 2016–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Net generation by source (bars) and electricity consumption including network losses (line), 2016–2025. Source: INSTAT, Balance of electric power, annual releases (2018–2026).</p>
+<p>Final consumption rose 3.0% to 6,752 GWh in 2025, and households took 3,641 GWh of it, up 6.8%. Network losses were 1,593 GWh, or 19.1% of supply, against 28% in 2016; distribution losses alone were 17.9% in 2024, under the government's 18.5% target. ERE counted 1.35 million customers in 2024, and access was 100% (WDI).</p>
+<div class="callout"><strong>Tariffs (2025–2026):</strong> Households pay 8.5 ALL/kWh up to 700 kWh a month and 9.5 ALL/kWh on all consumption above that. KESH sells to the universal supplier FSHU at a regulated 2.34 ALL/kWh (2025), under €25/MWh.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>OST owns 446 km of 400 kV, 1,297 km of 220 kV and 1,701 km of 110 kV lines (2024), and is a member of ENTSO-E. On 21 June 2024 a fault on the Zemblak–Kardia line to Greece, minutes after a line tripped in Montenegro, left Albania without power from 12:21; supply was restored in steps by about 16:00.</p>
+<table>
+  <tr><th>Border</th><th>Lines</th><th>NTC range, 2024 (MW)</th><th>Status</th></tr>
+  <tr><td><strong>Greece</strong></td><td>400 kV Zemblak–Kardia; 150 kV Bistricë–Myrtos</td><td>250–400</td><td>In service</td></tr>
+  <tr><td><strong>Montenegro</strong></td><td>400 kV Tirana 2–Podgorica 2; 220 kV Koplik–Podgorica 1</td><td>250–300</td><td>In service</td></tr>
+  <tr><td><strong>Kosovo</strong></td><td>400 kV Koman–Pristina; 220 kV Fierzë–Prizren</td><td>250–400</td><td>In service; markets coupled since February 2024</td></tr>
+  <tr><td><strong>North Macedonia</strong></td><td>400 kV Elbasan–Bitola (56 km in Albania, 95 km in North Macedonia)</td><td>–</td><td>Under construction in 2026; Albanian section financed by Germany</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical exports and imports by border, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Exports (above zero) and imports (below zero) by border, 2015–2024. Source: ENTSO-E Transparency Platform, cross-border physical flows (2025), as shown in this explorer. Flows on the lines to Kosovo appear under Serbia until 2020 and are not covered from 2021.</p>
+<p>INSTAT's totals, which include the Kosovo border and energy swaps, show net imports of 877 GWh in 2025.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Greece and Montenegro <span class="trade-badge">Main routes</span></div>
+      <p class="trade-body">Most recorded flows cross these borders, where capacity is auctioned by the regional office SEE CAO in Podgorica. KESH sells surplus in wet months and buys in dry ones: it bought 1,813 GWh on the open market in 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Kosovo <span class="trade-badge trade-badge-grey">Coupled market</span></div>
+      <p class="trade-body">ALPEX, owned by OST and Kosovo's TSO KOSTT, opened Albania's day-ahead market in April 2023 and coupled it with Kosovo on 1 February 2024. In 2024 it traded 1,173 GWh in the two zones at an average of €112/MWh.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">EU market coupling <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">ALPEX became an observer in the EU's single day-ahead coupling (SDAC) in May 2024. In April 2026 the Energy Community Secretariat said coupling with EU markets could follow once a new law transposed the Electricity Integration Package. Law 59/2026 took effect on 15 July 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>The state owns the generator KESH, the TSO OST and OSHEE Group, whose subsidiaries are the distribution operator OSSH, the universal supplier FSHU and the free-market supplier FTL. Under a public service obligation, KESH first covers FSHU's needs and distribution losses at a regulated price and sells only the surplus. Small hydro and solar plants with priority status sell to FTL at a price set by ERE (10 ALL/kWh for 2025); newer plants sell on the open market or under auctioned 15-year contracts for difference. Law 59/2026 keeps regulated prices for households and micro-enterprises until the end of 2027 and licenses storage and aggregation.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Infrastructure and Energy (MIE)</strong></td><td>Energy policy, auctions, concessions; owner of KESH</td><td>Government</td></tr>
+  <tr><td><strong>ERE</strong></td><td>Tariffs, licences, market monitoring</td><td>Independent authority; board appointed by Parliament</td></tr>
+  <tr><td><strong>KESH</strong></td><td>Drin cascade (1,350 MW), Vlora plant and floating units (208 MW), Qyrsaq solar (5 MW); supplies FSHU</td><td>State-owned</td></tr>
+  <tr><td><strong>Private hydro producers</strong></td><td>Devoll cascade (256 MW), Ashta (48 MW), small run-of-river plants</td><td>Statkraft (Devoll); other private owners</td></tr>
+  <tr><td><strong>Solar and wind developers</strong></td><td>Karavasta (Voltalia), Sunny Side (Kastrati Group), Spille wind (Verbund, from 2028)</td><td>Private</td></tr>
+  <tr><td><strong>OST</strong></td><td>TSO: grid, dispatch, balancing, interconnections</td><td>State-owned</td></tr>
+  <tr><td><strong>ALPEX</strong></td><td>Day-ahead and intraday markets for Albania and Kosovo</td><td>OST and KOSTT</td></tr>
+  <tr><td><strong>OSHEE Group</strong></td><td>OSSH (distribution), FSHU (universal supply), FTL (free-market supply, priority-producer purchases)</td><td>State-owned</td></tr>
+  <tr><td><strong>Energy Community Secretariat</strong></td><td>Monitors adoption of EU energy law</td><td>International organisation; Albania a member since 2006</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Albanian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: rules, regulation, policy -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Energy Community</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">EU law · monitoring</text>
+<line x1="170" y1="44" x2="193" y2="44" class="arrd"/>
+<rect x="195" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="280" y="34" text-anchor="middle" dominant-baseline="central">ERE</text>
+<text class="ns" x="280" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · licences</text>
+<rect x="390" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="34" text-anchor="middle" dominant-baseline="central">MIE</text>
+<text class="ns" x="475" y="54" text-anchor="middle" dominant-baseline="central">Infrastructure and Energy</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="270" y1="70" x2="270" y2="118" class="arrd"/>
+<text class="lbl" x="277" y="100">regulates</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="452" y="100">owns</text>
+<path d="M540 70 L540 92 L620 92 L620 118" class="arrd"/>
+<text class="lbl" x="627" y="110">owns OSHEE</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">KESH, private hydro,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">solar IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Wholesale market</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">KESH PSO supply,</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">ALPEX, bilateral</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">OST</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">400/220/110 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">OSSH</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">losses 17.9% (2024)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">1.35 million (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">access 100% (WDI)</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M69 226 L294 226 M69 226 L69 238 M181 226 L181 238 M294 226 L294 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="98" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="69"  y="258" text-anchor="middle" dominant-baseline="central">KESH</text>
+<text class="ns" x="69"  y="274" text-anchor="middle" dominant-baseline="central">Drin cascade</text>
+<text class="ns" x="69"  y="290" text-anchor="middle" dominant-baseline="central">1,563 MW, state</text>
+<rect x="126" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="181" y="258" text-anchor="middle" dominant-baseline="central">Private hydro</text>
+<text class="ns" x="181" y="274" text-anchor="middle" dominant-baseline="central">Devoll, Ashta,</text>
+<text class="ns" x="181" y="290" text-anchor="middle" dominant-baseline="central">small HPPs</text>
+<rect x="244" y="240" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="294" y="258" text-anchor="middle" dominant-baseline="central">Solar IPPs</text>
+<text class="ns" x="294" y="274" text-anchor="middle" dominant-baseline="central">631 MW (2025)</text>
+<text class="ns" x="294" y="290" text-anchor="middle" dominant-baseline="central">Karavasta</text>
+
+<!-- ROW 3: neighbours and suppliers -->
+<rect x="370" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">Neighbouring TSOs</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">Greece, Montenegro,</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">Kosovo (KOSTT)</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="452" y="220">trade</text>
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#C0392B"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">FSHU · FTL</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">Universal supply,</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">free-market supply</text>
+<line x1="810" y1="240" x2="810" y2="192" class="arr"/>
+<text class="lbl" x="817" y="220">retail supply</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market</text>
+<rect x="325" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="339" y="349">Generation</text>
+<rect x="415" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="429" y="349">Distribution / supply</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Albanian electricity sector. Capacities from ERE, end-2025; customers and losses from ERE, 2024. FSHU, FTL and OSSH belong to OSHEE Group.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Dry years and KESH's supply obligation</h3>
+<p>Inflows to the Fierza reservoir averaged 140 m³/s in 2024, 22% below the long-term mean, and 145 m³/s in 2025. The Drin cascade produced 4.1 TWh in 2024 and about 3.4 TWh in 2025, against a long-term average of about 4.3 TWh. In both years KESH still had to supply FSHU at 2.6 and then 2.34 ALL/kWh, while the ALPEX day-ahead price averaged €112/MWh in 2024. The Fierza reservoir ended 2024 7.4 m below its 30-year average level and refilled during 2025.</p>
+
+<h3>4.2 Solar and wind auctions</h3>
+<p>Non-hydro plants, mostly solar, produced 702 GWh in the first half of 2026, 51% more than a year earlier. After Voltalia won the first tenders (Karavasta and Spitallë), a July 2024 auction awarded 283.9 MW to eight consortia at €39.7–56.28/MWh under 15-year contracts for difference. The July 2023 wind auction awarded 222.5 MW to Total Eren, Güriş and Verbund at €44.88–74.95/MWh. The ministry said in October 2026 that the next solar auction, due by early 2027, would include battery storage. In March 2025 the EBRD approved a €30 million loan for KESH's 50 MWp solar plant at Belsh. The World Bank's USD 120 million Second Resilience and Green Development Policy Loan (February 2025) includes energy market reforms.</p>
+
+<h3>4.3 Gas at Vlora and the Skavica dam</h3>
+<p>Albania has no gas-fired generation, although the Trans Adriatic Pipeline (TAP) crosses the country. Under a USD 6 billion, 20-year package signed with the United States and Greece on 28 April 2026, Aktor LNG USA is to supply Albgaz with 1 bcm of LNG a year from 2030, and a memorandum provides for studies of a gas-fired complex of up to 380 MW at the idle Vlora plant. On the Drin, KESH contracted Bechtel in 2021 for the first phase of the 210 MW Skavica dam, still at the feasibility stage in 2026 and the subject of a complaint under the Council of Europe's Bern Convention.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Hydropower supplied 86.8% of net generation in 2025, and annual output has ranged from 4.5 TWh (2017) to 9.0 TWh (2021) with rainfall.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>In the dry year 2025 KESH bought 1.8 TWh on the open market while selling to the universal supplier at a regulated 2.34 ALL/kWh.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Solar reached 631 MW at end-2025, and the first wind farm, Spille (72.6 MW), is due in early 2028.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>ALPEX has run a day-ahead market coupled with Kosovo since February 2024, and Law 59/2026 brings in key elements of the EU Clean Energy Package.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Network losses fell from 28% of supply in 2016 to 19.1% in 2025, and the state still owns KESH, OST and OSHEE.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+INSTAT, Balance of Electric Power, Year 2025 (2026) &nbsp;·&nbsp; INSTAT, Balance of Electric Power, annual releases for 2017, 2019, 2021, 2022 and 2024 (2018–2025) &nbsp;·&nbsp; INSTAT, Population and Housing Census 2023 (2024) &nbsp;·&nbsp; Energy Regulatory Authority (ERE), Annual Report: The Situation of Power Sector and ERE Activity during 2024 (2025) &nbsp;·&nbsp; ERE, Të dhënat e tregut të energjisë, 12-mujor 2025 [energy market data, 2025] (2026) &nbsp;·&nbsp; ERE, Board Decision No. 322 on retail electricity prices for universal service customers for 2026 (2025) &nbsp;·&nbsp; ENTSO-E Transparency Platform, Installed Generation Capacity Aggregated and Cross-Border Physical Flows (2025), as shown in this explorer &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; World Bank, World Bank approves $120 million loan to boost Albania's resilience and green development (2025) &nbsp;·&nbsp; Energy Community Secretariat, Albania's future energy security can be achieved through market integration (2026) &nbsp;·&nbsp; Karanovic &amp; Partners, Albania adopts new electricity sector law: key changes and new licensing requirements (2026) &nbsp;·&nbsp; pv magazine, Albania's solar market shifts toward storage, market integration (2026) &nbsp;·&nbsp; Balkan Green Energy News, Albania declares eight winners at 300 MW solar power auction (2024) &nbsp;·&nbsp; Balkan Green Energy News, Two large photovoltaic parks commissioned in Albania in 2025 (2025) &nbsp;·&nbsp; EBRD, Albania announces results of first onshore wind auction (2023) &nbsp;·&nbsp; Renewable Energy Magazine, VERBUND announces start of construction for the first wind project in Albania (2026) &nbsp;·&nbsp; EBRD, KESH Belshi Solar PV Project, project summary (2025) &nbsp;·&nbsp; Balkan Green Energy News, Aktor LNG USA signs 20-year supply deal with Albania's Albgaz (2026) &nbsp;·&nbsp; Albanian Daily News, Dry year: power production by KESH fell 22% (2026) &nbsp;·&nbsp; ČEZ, ČEZ is going to claim damages after its business license was withdrawn (2013) &nbsp;·&nbsp; Council of Europe, Bern Convention file 2023/01, Albania: Skavica HPP on the Drin River, government report (2026)
+</div>
+</div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
 </div>
 
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-Chart.defaults.plugins.legend.display = false;
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
 
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Large hydro (KESH)', 'Private hydro', 'Solar PV', 'Wind'],
-    datasets: [{ data: [1350, 310, 280, 200], backgroundColor: ['#1E9AF5','#6EC8F0','#FFD700','#44DAEC'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} MW` }
-    }},
-    layout: { padding: 4 }
-  }
-});
+// Fig. 1-2: ERE capacity at end-2025 (MW; hydro = 3,475 total less 631 solar and 208 oil-fired) and INSTAT net generation 2025 (GWh)
+legend('leg1',['Hydro','Solar','Oil &amp; other fossil'],['#1E9AF5','#FFD700','#7A7068']);
+const L1=['Hydro','Solar','Oil & other fossil'];
+const C1=['#1E9AF5','#FFD700','#7A7068'];
+const D1=[2636,631,208];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Hydro','Solar and other non-hydro'];
+const C2=['#1E9AF5','#FFD700'];
+const D2=[6484,984];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: INSTAT net generation by source and available electricity (consumption incl. losses), 2016-2025, GWh
+const yrs=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const hydro=[7136,4525,8552,5186,5281,8922,6951,8706,7330,6484];
+const solar=[0,0,0,22,32,41,51,90,507,984];
+const dem=[7094,7440,7639,7614,7589,8415,7924,7876,8171,8345];
+legend('leg3',['Hydro','Solar and other non-hydro','Consumption incl. losses'],['#1E9AF5','#FFD700','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar and other non-hydro',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Consumption incl. losses',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by border, 2015-2024, GWh (public/data/trade/ALB.json); imports shown below zero
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const exGR=[322,823,73,1026,460,617,689,296,1029,665];
+const exME=[236,350,149,738,16,24,1199,1181,827,774];
+const exRS=[324,682,253,876,273,290,0,0,0,0];
+const imGR=[-784,-479,-1680,-876,-770,-398,-1039,-1491,-601,-1052];
+const imME=[-1372,-1227,-1388,-695,-2181,-2627,-435,-446,-656,-952];
+const imRS=[-151,-105,-301,-82,-195,-150,0,0,0,0];
+legend('leg4',['Greece','Montenegro','Serbia (lines to Kosovo, to 2020)'],['#2E75B6','#0F7B72','#B0B8C4']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:[
+  {label:'Exports to Greece',data:exGR,backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Exports to Montenegro',data:exME,backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Exports, Serbia border',data:exRS,backgroundColor:'#B0B8C4',stack:'f'},
+  {label:'Imports from Greece',data:imGR,backgroundColor:'#2E75B6',stack:'f'},
+  {label:'Imports from Montenegro',data:imME,backgroundColor:'#0F7B72',stack:'f'},
+  {label:'Imports, Serbia border',data:imRS,backgroundColor:'#B0B8C4',stack:'f'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tonga Electricity Sector — Briefing Note</title>
+<title>Tonga Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,102 +63,298 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Pacific (Polynesia)</div>
-    <div class="doc-title">Tonga</div>
-    <div class="doc-sub">~35 MW installed across 5 island groups · Tongatapu grid: diesel ~40% + solar ~38% + wind ~22% · TPL (Tonga Power Limited, state) · Maama Mai Solar Farm (6 MW, 2012 — one of Pacific's first utility solar) · Hunga Tonga-Hunga Ha'apai eruption + tsunami January 2022 (ash on solar panels, internet cable severed) · Cyclone Harold 2020 · ~100,000 people · 70% RE 2030 target · Vava'u, Ha'apai, 'Eua separate grids</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~35 MW</div><div class="kpi-lbl">Total installed (Tongatapu + outer island groups)</div></div>
-    <div class="kpi"><div class="kpi-val">~60%</div><div class="kpi-lbl">Tongatapu RE share 2024 (solar + wind)</div></div>
-    <div class="kpi"><div class="kpi-value">Jan 2022</div><div class="kpi-lbl">Hunga Tonga eruption + tsunami — largest 2022 globally</div></div>
-    <div class="kpi"><div class="kpi-val">70% RE</div><div class="kpi-lbl">Target by 2030 (all island groups)</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Tongan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">36 MW</div><div class="kpi-lbl">Installed capacity, TPL (2026)</div></div>
+  <div class="kpi"><div class="kpi-val">20%</div><div class="kpi-lbl">Renewable share of generation (FY2024/25)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">TOP 1.15</div><div class="kpi-lbl">Regulated tariff per kWh (Oct 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Tonga's electricity system serves approximately 100,000 people across five island groups — Tongatapu (main island, Nuku'alofa capital, ~70% of population), Vava'u, Ha'apai, 'Eua, and the Niuas — each with a separate grid operated by <strong>Tonga Power Limited (TPL)</strong>, the state utility. Tonga has been one of the Pacific's RE pioneers: the <strong>Maama Mai Solar Farm</strong> (6 MW, Tongatapu, ADB-financed, commissioned 2012) was among the earliest utility-scale solar projects in the Pacific — predating Fiji's solar boom by nearly a decade. Since 2012, Tongatapu has added 8 MW of additional solar (Atele Solar Farm), wind turbines at 'Eua and Tongatapu (combined ~5-6 MW), and a 3 MW BESS (2018) for solar firming — making Tongatapu's grid approximately 60% RE in 2024, the highest of any Tongan island group. The outer island groups (Vava'u: ADB solar hybrid; Ha'apai: partial solar; 'Eua: wind + diesel) are less RE-advanced. The defining event of recent Tongan energy history: the <strong>Hunga Tonga-Hunga Ha'apai underwater volcanic eruption</strong> (15 January 2022) — the largest volcanic eruption recorded globally in 2022, generating a Pacific-wide tsunami, ash fall blanketing Tonga's islands, and severing the TONGA cable (international internet connection) for weeks. Volcanic ash coated solar panels across all Tongan islands, reducing PV output to near-zero for several days.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Tongatapu grid generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (Popua Power Station, Nuku'alofa)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (Maama Mai 6 MW + Atele 8 MW)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind ('Eua + Tongatapu turbines)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~60%</div>
-            <div class="chart-center-lbl">Tongatapu RE 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Note: Tongatapu only (~70% of national electricity). Outer island groups are largely diesel with partial solar. Source: TPL 2024; ADB Pacific Energy 2025; IRENA Pacific 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Maama Mai 2012: Pacific RE pioneer</strong>The Maama Mai Solar Farm ("Maama Mai" = "a new light" in Tongan) was commissioned in March 2012 — one of the first utility-scale solar projects in the entire Pacific island region, predating Fiji's Ba Solar Farm (2021) by 9 years and establishing Tonga as a Pacific RE leader. ADB financing: US$10M loan + US$1M grant. Design capacity: 6.25 MWp (1,320 polycrystalline panels, 20 × 0.3 MW inverters). Performance: ~9,000 MWh/year (~1,450 kWh/kWp — excellent for a Pacific site). The project demonstrated that utility solar was commercially viable in the Pacific at a scale comparable to comparable Caribbean projects; it became the reference design for ADB's subsequent Pacific solar programme (Fiji, Samoa, Vanuatu, Solomon Islands, Marshall Islands, Kiribati). Maama Mai's commissioning in 2012 — when utility-scale solar was still expensive globally — required ADB concessionality to bridge the LCOE gap; the same project today would be commercially viable without grant support.</div>
-        <div class="stat-item"><strong>Hunga Tonga eruption 2022: when a geological event meets an RE grid</strong>The Hunga Tonga-Hunga Ha'apai underwater caldera eruption (15 January 2022) was the largest recorded volcanic event since Pinatubo 1991 in terms of stratospheric aerosol injection and pressure wave propagation (the pressure wave circled the Earth multiple times, detectable on global weather stations). For Tonga specifically: tsunami up to 15 m on northern Tongatapu; volcanic ash fall covering Tongatapu, Ha'apai, and Vava'u 1-5 cm depth; international internet cable (TONGA cable, 827 km to Fiji) severed, leaving Tonga without internet connectivity for ~5 weeks; 3 deaths in Tonga from tsunami. Energy sector impact: volcanic ash coating solar panels across all Tongan islands reduced PV output to near-zero for 3-5 days; panel cleaning required significant labour mobilisation; Maama Mai and Atele solar farms required full panel cleaning and safety assessment before resuming operation. Unlike La Soufrière (St. Vincent), where the eruption was on the island itself and evacuation was required, Tonga's ash came from an offshore submarine eruption 65 km from Tongatapu — the ash hazard was severe but the structural damage to solar infrastructure was minimal (no lava, no pyroclastic flows).</div>
-        <div class="stat-item"><strong>TPL: a small but improving state utility</strong>Tonga Power Limited (state-owned) has made consistent progress in both RE integration and operational efficiency: billing collection improved from ~80% to ~93% (2015-2024); technical losses reduced from ~19% to ~14%; diesel plant maintenance improved (Popua Power Station, Nuku'alofa — refurbished 2019). TPL's BESS deployment (3 MW / 1.5 MWh, Tongatapu, 2018) was among the Pacific's first utility-scale battery storage systems — providing solar firming and frequency regulation. TPL's procurement process is constrained by Tonga's small economy (TPL's annual revenue ~US$35-40M, limiting commercial borrowing capacity) — ADB and WB concessional lending is the primary capital source. TPL's financial model: break-even at ~60% RE share on Tongatapu; at 70%+, fuel savings create operational surplus enabling reinvestment.</div>
-        <div class="stat-item"><strong>Outer island groups: variable RE progress</strong>Tonga's outer island groups have very different RE trajectories: Vava'u (population ~15,000, tourism-oriented, main town Neiafu): ADB solar hybrid (4 MW solar + 1.5 MW BESS, 2020) — approximately 50% RE share; good tourism-sector demand driving commercial solar adoption on resorts. Ha'apai (population ~12,000, flat coral islands, most cyclone-exposed): partial solar at Pangai; Cyclone Harold 2020 damaged infrastructure; rebuilding to Category 4 standards. 'Eua (population ~5,000, elevated volcanic island): wind turbines (600 kW, ADB, 2010 — one of Pacific's early island wind projects) + diesel; ~25% RE share. The Niuas (Niuatoputapu + Niuafo'ou, population ~2,000 total, extremely isolated): diesel mini-grids; SHS for most households; no formal grid RE to date.</div>
-        <div class="stat-item"><strong>70% RE target and the wind-solar complement</strong>Tonga's 70% RE by 2030 target for Tongatapu (currently ~60%) requires approximately 5-8 MW additional RE. Options: additional utility solar (Tongatapu has some suitable flat land) or wind additions (Trade Wind corridors are consistent, 7-8 m/s annual average at suitable sites). Wind and solar are complementary in Tonga: trade winds are strongest May-October (when solar irradiance is lowest), creating a natural seasonal complement that reduces BESS requirements compared to solar-only RE deployment. TPL's modelling indicates a 60% solar / 40% wind RE mix requires approximately 30-40% less BESS than 100% solar for the same RE share. The planned additional 5 MW wind expansion (Tongatapu, ADB financing under discussion 2025-2026) would bring Tongatapu to ~70% RE with the existing BESS fleet — achievable by 2028.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Tonga is a Pacific kingdom of about 100,000 people (2023), most of whom live on the main island of Tongatapu. Remittances were 45.2% of GDP in FY2025. The country has no fossil fuel resources and imports the diesel that produces most of its electricity. In 2008 the government bought the power concession from the private Shoreline Power and placed it in Tonga Power Limited (TPL), and the Tonga Energy Road Map of 2010 started a series of grant-financed solar, wind and battery projects. The 2021 TERM+ plan set a target of 70% renewable electricity by 2025, a date since moved to 2030.</p>
 
-    <h2>The 2022 Eruption: Tonga's Energy Resilience Test</h2>
-    <p>The Hunga Tonga eruption uniquely combined volcanic, tsunami, and telecommunications disaster in a single event — testing TPL's resilience across multiple dimensions simultaneously:</p>
-    <ul>
-      <li><strong>Electricity infrastructure survived:</strong> Unlike the Caribbean's La Soufrière (which is on a populated volcanic island), Hunga Tonga-Hunga Ha'apai is 65 km offshore — ash fell but no lava or pyroclastic flows reached inhabited islands. Solar panels at Maama Mai and Atele required cleaning but were not structurally damaged. TPL's Popua diesel plant (which does not depend on solar) maintained supply for critical services during the ash-cleaning period.</li>
-      <li><strong>Internet outage amplified energy sector impact:</strong> The 5-week internet cable outage disconnected TPL from its remote monitoring and cloud-based SCADA systems. TPL's grid management fell back on manual operations for the most critical period — demonstrating that energy sector digitalisation without local backup systems creates resilience risk in cable-dependent SIDS.</li>
-      <li><strong>Recovery pace:</strong> Solar panel cleaning was completed island-wide within approximately 5-7 days using TPL teams and community volunteers. Full solar output restored within 10 days of the eruption. The resilience of Tonga's solar infrastructure to this unprecedented event strengthened confidence in RE investment across the Pacific.</li>
-    </ul>
-
-    <div class="callout">
-      Tonga's Maama Mai Solar Farm — commissioned in 2012 when Pacific utility solar was a demonstration project — is now simply part of the background infrastructure of a grid that has evolved to 60% RE in 12 years. The 2022 Hunga Tonga eruption, which temporarily disabled every solar panel on the island, validated rather than undermined this investment: panels cleaned, grid restored, and diesel backup bridged the gap without prolonged outage. The Pacific's RE transition has a resilience track record, not just a financial one.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Tonga's Maama Mai Solar Farm (2012) established the Pacific's first utility-scale solar proof-of-concept — demonstrating at a commercially meaningful scale, in a real Pacific grid, with real grid management challenges, that solar could reach 30-40% penetration without grid instability — and its 12-year operating track record is the most credible evidence base for Pacific utilities still hesitant about high solar penetration in isolated island systems.</strong> ADB and WB staff consistently cite Maama Mai's operational data (availability, generation profile, grid frequency records, maintenance cost) when briefing Pacific utility executives who are uncertain about solar at scale. The farm has operated without a major failure for 12 years in a salt-air tropical environment — dispelling the concern that Pacific climates are uniquely hostile to solar equipment. The 12-year operational record is more persuasive than any number of feasibility studies.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The complementarity of solar and wind in Tonga — where trade winds are strongest in the dry season (May-October) when solar irradiance is lower, and solar is highest in the wet season (November-April) when winds are lighter — is a design principle that reduces battery storage requirements by 30-40% compared to solar-only RE portfolios, and Tonga's wind-solar hybrid Tongatapu grid is the Pacific's best operational demonstration of this complementarity benefit.</strong> Pacific energy planners frequently default to solar-only utility RE procurement because solar has lower capital risk and well-established Pacific operational precedents. But the wind-solar complementarity in the trade wind belt (Tonga, Samoa, Kiribati, Marshall Islands) means that including wind reduces the system's BESS requirement — and BESS is currently the most expensive component of Pacific island 100% RE systems. The cost saving from wind-solar complementarity can be significant enough to make a mixed portfolio cheaper than solar-only at 70%+ RE penetration.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The Hunga Tonga eruption's 5-week internet outage — which forced TPL to manage a 60% RE grid manually without cloud-based SCADA, real-time monitoring, or remote support from ADB technical assistance teams — revealed that Pacific island grid digitisation without local backup (offline SCADA, satellite-linked secondary monitoring, locally trained grid control operators) creates a resilience gap that is invisible during normal operations but acute during telecommunications disruptions.</strong> Every Pacific SIDS relying on undersea cable for internet connectivity faces this risk — cable breaks from seismic events, anchors, or fishing vessels happen periodically across the Pacific. TPL's response — manual grid operations by trained local staff — worked because TPL had experienced operators who could manage the grid without real-time digital support. Pacific utilities that have digitalised without maintaining manual operations capability are more vulnerable. Satellite internet (Starlink in particular, now available across the Pacific) is reducing this risk but has not yet been universally adopted by Pacific utilities for backup grid management.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Tonga's outer island group energy inequality — particularly the contrast between Tongatapu (60% RE, reliable supply) and Ha'apai (partial solar, Cyclone Harold-damaged, less reliable) — reflects a systematic pattern in Pacific archipelago states where the capital island's RE progress masks continuing energy poverty in outer island groups, and TPL's capital allocation should explicitly require Ha'apai's energy infrastructure rebuild to meet the same RE standards as post-2022 Tongatapu infrastructure.</strong> Ha'apai's flat coral atoll topography makes it ideal for solar — no terrain constraints, excellent irradiance, manageable peak demand (~10 MW). The barrier is not technical but financial: post-Harold reconstruction has been slow (aid funds competed across multiple Pacific countries also affected) and Ha'apai's population decline (outmigration to Tongatapu and New Zealand) reduces the apparent priority of the investment. A 5 MW solar + 2 MW BESS addition on Ha'apai would bring it to near-100% RE — the logical next capital investment for TPL after Tongatapu's 70% target is reached.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Tonga's experience with back-to-back extraordinary events — Cyclone Harold (2020) and Hunga Tonga eruption/tsunami (2022) — within 18 months demonstrates that for Pacific SIDS, resilience planning must account for the compound risk of multiple simultaneous or sequential disasters rather than designing for individual events, and that this compound risk justifies higher infrastructure standards (and higher capital cost) than single-event analysis would imply.</strong> Standard infrastructure risk analysis designs for a 1-in-50-year or 1-in-100-year event. Tonga experienced two extraordinary events within 18 months — not because Tonga is uniquely unlucky but because Pacific SIDS face multiple independent risk types (cyclone, earthquake, volcanic, tsunami, drought) that compound over any 20-year planning horizon. Tonga's electricity infrastructure must be designed for the compound scenario: Category 5 cyclone followed by volcanic ash fall 18 months later. This compound resilience standard has higher capital cost but is appropriate given the demonstrated frequency of compounding events.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      TPL (Tonga Power Limited) — Annual Report 2024 ·
-      ADB — Pacific Energy Update 2025; Maama Mai Solar Farm project ·
-      ADB — Vava'u solar hybrid project ·
-      IRENA — Pacific energy statistics 2025 ·
-      NOAA — Cyclone Harold 2020 report ·
-      USGS / GNS Science — Hunga Tonga eruption 2022 ·
-      World Bank — Pacific RE and energy access ·
-      UNFCCC — Tonga NDC 2022 ·
-      SOPAC/SPC — Tonga energy data
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">40</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">70</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>TPL reported 36 MW installed in May 2026, 21 MW of diesel and 13 MW of renewables, and 91 GWh generated in FY2024/25, 86% of it on Tongatapu. Ember's figures are rounded to the nearest 10 MW and 10 GWh, record no wind and put 2024 generation at 70 GWh, below TPL's total.</p>
+<ul>
+  <li>Diesel (about 80% of generation on Tongatapu in FY2024/25): the Popua station in Nuku'alofa supplies Tongatapu, and each other island group has its own station.</li>
+  <li>Solar: the largest plants on Tongatapu are three 2 MW plants of the IPP Sunergise (December 2022) and the 2 MW Matatoa plant of Singyes (2017). TPL's oldest plant, Ma'ama Mai (1.3 MW, 2012), delivers 750 kW after inverter failures.</li>
+  <li>Wind: the 2.25 MW Lapaha farm, built with a Chinese grant, was commissioned in January 2025. The 1.3 MW Niutoua farm (2019, Japanese grant) was out of service in 2025 awaiting repairs.</li>
+  <li>Batteries: on Tongatapu, 7.2 MW / 5 MWh for grid stability and 6 MW / 18 MWh for load shifting, built under the Tonga Renewable Energy Project (TREP) in October 2022.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>TPL has about 26,000 customers, 81% of them residential, and puts demand growth at about 5% a year. Network losses fell from 18% in 2010 to below 9% by 2021 after grid upgrades.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> the Energy Commission sets one regulated tariff per kWh each quarter from a non-fuel component and the cost of diesel (Fig. 4). Households using 150 kWh or less a month pay 70 seniti/kWh in 2025/26, 65 in 2026/27 and 60 in 2027/28, with a government contribution.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>TPL runs four separate grids, and smaller outer islands use solar minigrids with batteries or diesel, the latest on Niuafo'ou (October 2024). The ADB-financed GREST project is to build Tongatapu's first 33 kV line, from the Fualu solar plant to the Popua substation; its tender is expected by February 2027.</p>
+<table>
+  <tr><th>Island grid</th><th>Diesel (2021)</th><th>Solar, wind and batteries (2026)</th><th>Peak load (2021)</th></tr>
+  <tr><td><strong>Tongatapu</strong></td><td>14.9 MW, Popua</td><td>Solar about 10 MW (Sunergise 6 MW, Matatoa 2 MW, Ma'ama Mai, Mata 'o e La'a 1 MW); wind 3.55 MW (Lapaha, Niutoua); batteries 13.2 MW / 23 MWh</td><td>9.3 MW</td></tr>
+  <tr><td><strong>Vava'u</strong></td><td>1.9 MW</td><td>Solar 300 kW with 900 kW / 450 kWh battery (2023); La'a Lahi 512 kW out of service, replacement financed by TREP</td><td>1.1 MW</td></tr>
+  <tr><td><strong>Ha'apai</strong></td><td>670 kW</td><td>Ha'a Masani solar 550 kW (2017)</td><td>330 kW</td></tr>
+  <tr><td><strong>'Eua</strong></td><td>670 kW</td><td>Solar 550 kW (2016, 2023); battery 400 kW / 900 kWh (2023)</td><td>300 kW</td></tr>
+  <tr><td><strong>Niuas and small islands</strong></td><td>n/a</td><td>Hybrid minigrids under OIREP and TREP; Niuafo'ou commissioned October 2024</td><td>n/a</td></tr>
+  <tr><td><strong>Interconnection</strong></td><td>None</td><td>No link between island groups or to other countries</td><td>n/a</td></tr>
+</table>
+
+<h3>2.4 Fuel imports</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel supply <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Pacific Energy and TotalEnergies import all fuel. By March 2026 the government had supply agreements with both, replacing informal arrangements, and had arranged backup shipping from Auckland with Matson. Tonga has no strategic reserve, and in November 2025 a tanker breakdown left Tongatapu short of fuel for several weeks.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Fuel cost in the tariff <span class="trade-badge">Pass-through</span></div>
+      <p class="trade-body">Local fuel prices follow Singapore benchmarks with a lag, as fuel arrives in cargoes. Diesel for power generation rose 59% on 1 April 2026 and 16% on 1 May, and the Energy Commission treated this as an extraordinary change, raising the tariff outside the quarterly cycle.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Interconnection <span class="trade-badge trade-badge-grey">None</span></div>
+      <p class="trade-body">Tonga has no electricity link with another country, and each island group produces its own power.</p>
+    </div>
+  </div>
+</div>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Regulated tariff and lifeline rate, October 2024 to October 2026 (seniti/kWh)</div>
+<div class="chart-wrap" style="height:210px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Regulated tariff by effective date, and the concessional rate for households using up to 150 kWh a month. A rate of 125.02 seniti applied for a period before 1 July 2026. Sources: Energy Commission notices reported by Matangi Tonga (2025, 2026); Islands Business (2026); Tonga Independent News (2025).</p>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>TPL is a vertically integrated utility owned by the government and overseen by the Minister for Public Enterprises. It holds a five-year concession, last awarded in 2021, from the Energy Commission, set up by the Electricity Act 2007 as the Electricity Commission. TPL runs the diesel and most renewable plants, the grids and retail sales, and buys the output of independent power producers (IPPs) under 25-year power purchase agreements (PPAs). The Department of Energy in the Ministry of Meteorology, Energy, Information, Disaster Management, Environment, Climate Change and Communications (MEIDECC) sets policy and prepared TERM+. Apart from the IPP plants, most investment since 2010 has been financed by grants from ADB, the Green Climate Fund (GCF), Australia, New Zealand, China, Japan and the European Union.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MEIDECC, Department of Energy</strong></td><td>Energy policy, TERM+, fuel supply oversight</td><td>Government</td></tr>
+  <tr><td><strong>Energy Commission</strong></td><td>Quarterly tariff, TPL concession, performance monitoring</td><td>Statutory regulator (Electricity Act 2007)</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Recipient of ADB grants, lifeline contribution</td><td>Government</td></tr>
+  <tr><td><strong>Tonga Power Limited (TPL)</strong></td><td>Diesel, solar, wind and battery plants; four grids; retail; buyer of IPP output</td><td>Public enterprise, 100% government</td></tr>
+  <tr><td><strong>Sunergise</strong></td><td>Three 2 MW solar plants on Tongatapu (2022), PPA signed 2019</td><td>Private (New Zealand)</td></tr>
+  <tr><td><strong>Singyes</strong></td><td>2 MW Matatoa solar plant (2017), PPA signed 2016</td><td>Private (China)</td></tr>
+  <tr><td><strong>RAPID IPP</strong></td><td>20 MW solar and 55 MWh battery on Tongatapu, target 2028</td><td>Private, under PPA</td></tr>
+  <tr><td><strong>Pacific Energy, TotalEnergies</strong></td><td>Fuel import, storage and supply</td><td>Private</td></tr>
+  <tr><td><strong>ADB, GCF, Australia, New Zealand, EU</strong></td><td>Grants for TREP, GREST and the Nuku'alofa network</td><td>Development partners</td></tr>
+  <tr><td><strong>China, Japan</strong></td><td>Grants for the Lapaha and Niutoua wind farms</td><td>Governments</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Tongan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, regulation, owner, finance, partners -->
+<rect x="20"  y="18" width="156" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="98"  y="38" text-anchor="middle" dominant-baseline="central">MEIDECC</text>
+<text class="ns" x="98"  y="58" text-anchor="middle" dominant-baseline="central">Dept of Energy · TERM+</text>
+<rect x="194" y="18" width="156" height="60" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="272" y="38" text-anchor="middle" dominant-baseline="central">Energy Commission</text>
+<text class="ns" x="272" y="58" text-anchor="middle" dominant-baseline="central">Tariff · concession</text>
+<rect x="368" y="18" width="156" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="446" y="38" text-anchor="middle" dominant-baseline="central">Government</text>
+<text class="ns" x="446" y="58" text-anchor="middle" dominant-baseline="central">Public Enterprises</text>
+<rect x="542" y="18" width="150" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="617" y="38" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="617" y="58" text-anchor="middle" dominant-baseline="central">Grant recipient</text>
+<rect x="722" y="18" width="178" height="60" rx="8" fill="#4A5568"/>
+<text class="nt" x="811" y="34" text-anchor="middle" dominant-baseline="central">Development partners</text>
+<text class="ns" x="811" y="51" text-anchor="middle" dominant-baseline="central">ADB, GCF, Australia, NZ</text>
+<text class="ns" x="811" y="65" text-anchor="middle" dominant-baseline="central">EU, China, Japan</text>
+<line x1="722" y1="48" x2="694" y2="48" class="arr"/>
+<text class="lbl" x="707" y="12" text-anchor="middle">grants</text>
+
+<!-- mandate, ownership and money arrows (down) -->
+<line x1="98" y1="78" x2="98" y2="128" class="arrd"/>
+<text class="lbl" x="104" y="108">TERM+ targets</text>
+<line x1="272" y1="78" x2="272" y2="128" class="arrd"/>
+<text class="lbl" x="278" y="108">tariff, concession</text>
+<line x1="446" y1="78" x2="446" y2="128" class="arrd"/>
+<text class="lbl" x="452" y="108">owns TPL</text>
+<line x1="617" y1="78" x2="617" y2="128" class="arr"/>
+<text class="lbl" x="623" y="108">grants, lifeline</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="130" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="152" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="170" text-anchor="middle" dominant-baseline="central">TPL diesel, solar, wind</text>
+<text class="ns" x="95"  y="185" text-anchor="middle" dominant-baseline="central">IPP solar 8 MW</text>
+<line x1="170" y1="165" x2="193" y2="165" class="arr"/>
+<rect x="195" y="130" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="155" text-anchor="middle" dominant-baseline="central">TPL single buyer</text>
+<text class="ns" x="270" y="173" text-anchor="middle" dominant-baseline="central">PPAs with IPPs</text>
+<line x1="345" y1="165" x2="368" y2="165" class="arr"/>
+<rect x="370" y="130" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="152" text-anchor="middle" dominant-baseline="central">TPL grids</text>
+<text class="ns" x="445" y="170" text-anchor="middle" dominant-baseline="central">4 island networks</text>
+<text class="ns" x="445" y="185" text-anchor="middle" dominant-baseline="central">11 kV, 33 kV planned</text>
+<line x1="520" y1="165" x2="543" y2="165" class="arr"/>
+<rect x="545" y="130" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="155" text-anchor="middle" dominant-baseline="central">TPL distribution</text>
+<text class="ns" x="620" y="173" text-anchor="middle" dominant-baseline="central">Retail · billing</text>
+<line x1="695" y1="165" x2="718" y2="165" class="arr"/>
+<rect x="720" y="130" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="152" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="170" text-anchor="middle" dominant-baseline="central">About 26,000 (2026)</text>
+<text class="ns" x="810" y="185" text-anchor="middle" dominant-baseline="central">81% residential</text>
+
+<!-- ROW 3: generator owners -->
+<path d="M95 200 L95 236 M70 236 L178 236 M70 236 L70 248 M178 236 L178 248" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="70"  y="268" text-anchor="middle" dominant-baseline="central">TPL plants</text>
+<text class="ns" x="70"  y="284" text-anchor="middle" dominant-baseline="central">Popua diesel</text>
+<text class="ns" x="70"  y="300" text-anchor="middle" dominant-baseline="central">Lapaha wind</text>
+<rect x="128" y="250" width="100" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="178" y="268" text-anchor="middle" dominant-baseline="central">Solar IPPs</text>
+<text class="ns" x="178" y="284" text-anchor="middle" dominant-baseline="central">Sunergise 6 MW</text>
+<text class="ns" x="178" y="300" text-anchor="middle" dominant-baseline="central">Singyes 2 MW</text>
+
+<!-- ROW 3: fuel supply -->
+<rect x="255" y="250" width="140" height="72" rx="8" fill="#7A7068"/>
+<text class="nt" x="325" y="268" text-anchor="middle" dominant-baseline="central">Fuel importers</text>
+<text class="ns" x="325" y="284" text-anchor="middle" dominant-baseline="central">Pacific Energy</text>
+<text class="ns" x="325" y="300" text-anchor="middle" dominant-baseline="central">TotalEnergies</text>
+<path d="M300 250 L300 218 L150 218 L150 202" class="arr"/>
+<text class="lbl" x="225" y="213" text-anchor="middle">diesel</text>
+
+<!-- ROW 3: planned IPP -->
+<rect x="430" y="250" width="150" height="72" rx="8" fill="#0F7B72" fill-opacity="0.75"/>
+<text class="nt" x="505" y="268" text-anchor="middle" dominant-baseline="central">RAPID IPP</text>
+<text class="ns" x="505" y="284" text-anchor="middle" dominant-baseline="central">20 MW solar, 55 MWh</text>
+<text class="ns" x="505" y="300" text-anchor="middle" dominant-baseline="central">Target 2028</text>
+<line x1="490" y1="250" x2="490" y2="202" class="arrd"/>
+<text class="lbl" x="496" y="230">GREST 33 kV</text>
+
+<!-- Legend -->
+<rect x="20"  y="345" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="354">Ministry / agency</text>
+<rect x="140" y="345" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="354">Regulator</text>
+<rect x="220" y="345" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="354">Grid / single buyer</text>
+<rect x="350" y="345" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="364" y="354">Generation</text>
+<rect x="440" y="345" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="454" y="354">Distribution</text>
+<rect x="535" y="345" width="10" height="10" rx="2" fill="#7A7068"/><text class="lbl" x="549" y="354">Fuel supply</text>
+<line x1="20"  y1="371" x2="42"  y2="371" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="375">power / money / fuel</text>
+<line x1="180" y1="371" x2="202" y2="371" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="375">ownership / mandate / planned</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Tongan electricity sector. Capacity of IPPs and customer numbers from TPL, May 2026. The paler box is a planned plant.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The 70% target and the RAPID project</h3>
+<p>TPL's annual report puts the renewable share at 20.35% in FY2024/25, up from 18.9%, mainly because of the Lapaha wind farm. Its plan for a higher share rests on RAPID, an IPP for 20 MW of solar with 55 MWh of batteries on Tongatapu. Five bids were evaluated after a call in 2021 and a PPA was negotiated in 2023, but land access took until May 2025. Geotechnical work began in March 2026, the price is to be revised, and commissioning is targeted for 2028. The plant is to connect through the GREST 33 kV line, financed by US$4.6 million of grants from the Asian Development Fund, the Clean Energy Fund and the European Union, signed in November 2024, and US$5.6 million of Australian budget support.</p>
+
+<h3>4.2 Diesel fleet and non-fuel costs</h3>
+<p>TPL said in May 2026 that diesel units are still needed for spinning reserve until a dispatchable renewable source or more battery capacity is available. The Popua building cannot take three new generating sets because of its foundations, ventilation and cyclone rating, so TPL is designing a new one. TPL also reported that under-investment had hurt generator reliability and that the non-fuel tariff had risen more slowly than inflation. TREP, which cost US$53.2 million including a US$29.9 million GCF grant and a US$12.2 million ADB grant, paid for the Tongatapu batteries, a control centre and outer-island solar.</p>
+
+<h3>4.3 Cyclones, the 2022 eruption and network rebuilding</h3>
+<p>Cyclone Gita in February 2018 caused about US$46 million of damage to the energy sector. New Zealand funded the rebuilding of the first of five areas of the Nuku'alofa network and ADB added a US$6.8 million grant; Area 5 was 65.7% complete in February 2026. Ash from the Hunga Tonga-Hunga Ha'apai eruption of 15 January 2022 corroded high-voltage aerial cables in Nuku'alofa, and in October 2023 TPL reported short circuits and outages and said all damaged cables would be replaced.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Imported diesel produced about 80% of Tongatapu's electricity in FY2024/25, out of 91 GWh generated by TPL across the country.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>TPL, a government-owned and vertically integrated utility, runs four separate island grids and buys the output of two solar IPPs, Sunergise (6 MW) and Singyes (2 MW).</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The Energy Commission passes diesel costs into a single quarterly tariff, which rose from 89.58 to 121.63 seniti/kWh in May 2026 and was 115.49 seniti/kWh from October 2026.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The 70% renewable target, moved from 2025 to 2030, depends on the 20 MW RAPID solar and battery IPP, targeted for 2028, and on the ADB-financed GREST 33 kV line.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Cyclone Gita (2018) and the 2022 eruption damaged the Nuku'alofa network, which is being rebuilt area by area with New Zealand and ADB grants.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Tonga Power Limited, Tonga's Energy Transition: Achieving 70% RE (presentation to UNESCAP, 2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; MEIDECC Department of Energy and GGGI, Tonga Energy Road Map Plus (TERM+) 2021–2035 (2021) &nbsp;·&nbsp; IMF, Tonga: 2025 Article IV Consultation, Staff Report (2025) &nbsp;·&nbsp; ADB, Advance Procurement Notice: Grid Enhancement for Sustainable Energy Transition Project 49450-043 (2025) &nbsp;·&nbsp; ADB, ADB, Solomon Islands, Tonga sign agreements for sustainable energy transition projects at COP29 (2024) &nbsp;·&nbsp; ADB, ADB and partners open renewable-based minigrid to deliver clean electricity to Niuafo'ou (2024) &nbsp;·&nbsp; ADB, ADB, New Zealand celebrate milestones for safe, resilient power in Tonga (2021) &nbsp;·&nbsp; Green Climate Fund, FP090 Tonga Renewable Energy Project under the Pacific Islands Renewable Energy Investment Program (2018) &nbsp;·&nbsp; Matangi Tonga, Energy Commission tariff notices (2025, 2026) &nbsp;·&nbsp; Islands Business, Tonga electricity tariff up 35.8 per cent amid diesel cost surges (2026) &nbsp;·&nbsp; Tonga Independent News, New turbines, old problems: Tonga's renewable energy target is slipping beyond reach (2025) &nbsp;·&nbsp; Tonga Independent News, Relief for struggling families: TPL cuts power costs for low-usage homes (2025) &nbsp;·&nbsp; Tonga Independent News, Government confirms fuel prices will rise as focus turns to supply stability (2026) &nbsp;·&nbsp; PMN News, Tonga's fuel crisis worsens as daily life is disrupted (2025) &nbsp;·&nbsp; RNZ, Tonga's parliament approves money for Shoreline power company (2008) &nbsp;·&nbsp; RNZ, Hunga Tonga-Hunga Ha'apai volcano ash causing power outages in Tonga (2023)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (Popua Power Station, Nuku\'alofa)', 'Solar PV (Maama Mai 6 MW + Atele 8 MW)', 'Wind (\'Eua + Tongatapu turbines)'],
-    datasets: [{ data: [40, 38, 22], backgroundColor: ['#8B4513','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/TON.json)
+legend('leg1',['Oil &amp; other fossil','Solar'],['#7A7068','#FFD700']);
+const L1=['Oil & other fossil','Solar'];
+const C1=['#7A7068','#FFD700'];
+const D1=[20,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Solar'];
+const C2=['#7A7068','#FFD700'];
+const D2=[60,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[50,60,60,60,60,60,60,70,60,60];
+const solar=[0,0,10,10,10,10,10,10,10,10];
+const dem=[50,60,70,70,70,70,70,80,70,70];
+legend('leg3',['Oil &amp; other fossil','Solar','Demand'],['#7A7068','#FFD700','#1B3A5C'],[0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: regulated tariff by effective date and lifeline rate (households up to 150 kWh a month), seniti/kWh
+const q=['Oct 2024','Jan 2025','Apr 2025','Jul 2025','Oct 2025','Jan 2026','May 2026','Jul 2026','Oct 2026'];
+const tar=[91.69,89.47,97.78,84.94,92.16,89.58,121.63,111.57,115.49];
+const life=[null,null,null,70,70,70,70,65,65];
+legend('leg4',['Regulated tariff','Lifeline rate (up to 150 kWh a month)'],['#1B3A5C','#2E75B6'],[1,1]);
+new Chart(document.getElementById('c4'),{type:'line',data:{labels:q,datasets:[
+  {label:'Regulated tariff',data:tar,borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,stepped:'after',fill:false},
+  {label:'Lifeline rate',data:life,borderColor:'#2E75B6',backgroundColor:'#2E75B6',borderWidth:2,borderDash:[5,3],pointRadius:2,stepped:'after',fill:false,spanGaps:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)} seniti/kWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{min:50,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'seniti/kWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

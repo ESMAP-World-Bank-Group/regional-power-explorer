@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samoa Electricity Sector — Briefing Note</title>
+<title>Samoa Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,276 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · SIDS — Pacific (Polynesia)</div>
-    <div class="doc-title">Samoa</div>
-    <div class="doc-sub">~65 MW installed · Diesel ~52% + hydro ~22% + solar ~16% + wind ~7% + biomass ~3% · EPC (Electric Power Corporation, state) · Afulilo Dam 12 MW (Upolu) · 100% RE 2030 target (2025 target missed) · Upolu + Savai'i separate grids · Cyclone Evan 2012 + Gita 2018 · Remittances ~25% GDP · ~220,000 people · ADB leading RE programme</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~65 MW</div><div class="kpi-lbl">Total installed capacity (Upolu + Savai'i)</div></div>
-    <div class="kpi"><div class="kpi-val">Afulilo</div><div class="kpi-lbl">12 MW highland hydro — Upolu baseload</div></div>
-    <div class="kpi"><div class="kpi-val">~48%</div><div class="kpi-lbl">RE share 2024 (hydro + solar + wind + biomass)</div></div>
-    <div class="kpi"><div class="kpi-val">100% RE</div><div class="kpi-lbl">Target by 2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Samoan electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">90 MW</div><div class="kpi-lbl">Installed capacity (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">66%</div><div class="kpi-lbl">Diesel share of gross generation (2023)</div></div>
+  <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Electricity access (2024)</div></div>
+  <div class="kpi"><div class="kpi-val">US$0.23</div><div class="kpi-lbl">Domestic tariff per kWh, EPC (2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Samoa's electricity system serves approximately 220,000 people across two main volcanic islands — Upolu (capital Apia, ~75% of population) and Savai'i (~25%, separate grid) — through the <strong>Electric Power Corporation (EPC)</strong>, a state utility that has undergone significant transformation since 2010. The Upolu grid is anchored by the <strong>Afulilo Hydroelectric Scheme</strong> (12 MW, Lake Lanoto'o watershed in the central highlands, ADB-financed, completed 2007) which provides reliable baseload year-round. Solar additions — Aleisa Solar Farm (3 MW, 2012), Vaisigano Solar (2 MW), Tagalii Solar (3 MW, 2022), and growing commercial/residential rooftop (~5 MW) — have taken solar to approximately 16% of annual generation. Wind turbines at Vailoa (Upolu, several turbines) and Savai'i contribute ~7%. EPC's Upolu diesel plant (Tanugamanono, ~40 MW HFO) remains the marginal and backup source. Savai'i Island is served by a separate EPC diesel mini-grid supplemented by the Savai'i Solar Farm (3 MW, ADB, 2018). Samoa's original 100% RE target was set for 2025 — ambitious at the time of setting (2011) and ultimately unmet, with actual RE share reaching approximately 48% by 2024. The revised target of 100% RE by 2030 is more credibly resourced, with ADB and NZ MFAT financing confirmed for additional solar and battery storage.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#8B4513"></span>Diesel / HFO (Tanugamanono plant, Upolu)</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Afulilo 12 MW + smaller stations)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (Aleisa, Tagalii, Savai'i + rooftop)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Vailoa + Savai'i turbines)</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass / waste (Tafaigata landfill biogas)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~48%</div>
-            <div class="chart-center-lbl">RE share 2024</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: EPC Annual Report 2024; Samoa Ministry of Finance; ADB Pacific Energy 2025; IRENA Pacific 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>The missed 2025 target: lessons for Pacific RE planning</strong>Samoa's 100% RE by 2025 commitment — made in 2011 and embedded in its NDC — became one of the Pacific's most prominent missed targets. RE share in 2025 was approximately 45-48%, not 100%. The gap reflects: (1) over-optimistic pace of solar and storage deployment; (2) ADB and EPC procurement timelines consistently longer than planned (typically 2-3 years per project from approval to commissioning); (3) El Niño-driven dry years (2015-16, 2023-24) reducing Afulilo hydro output and requiring more diesel backup. The missed 2025 target has been widely discussed in Pacific energy policy circles as a reminder that ambitious RE targets set 14 years out routinely slip because of implementation bottlenecks that are predictable but not planned for. The revised 2030 target incorporates more realistic procurement timelines and includes specific BESS deployment commitments (10 MW BESS Upolu, commissioned 2025) that are essential for high RE penetration.</div>
-        <div class="stat-item"><strong>EPC: a competent Pacific utility with improving governance</strong>Electric Power Corporation has undergone significant management and financial improvement since 2010: billing efficiency improved from ~75% to ~92%; technical losses reduced from ~25% to ~18%; Afulilo hydro fully operational; renewable energy dispatching protocols established. EPC's tariff structure (~WST 0.90/kWh, approximately US$0.33/kWh for residential) does not fully recover costs but is partially subsidised through NZ and ADB energy access grants. EPC's challenge as RE penetration approaches 50%: frequency management on an isolated island grid with no interconnection. The 10 MW BESS (ADB + NZ MFAT financed, commissioning 2025) addresses this — providing frequency regulation and solar firming without diesel backup for variability management.</div>
-        <div class="stat-item"><strong>Remittances and energy: the cost-of-living nexus</strong>Samoa receives remittances equivalent to approximately 25-30% of GDP — primarily from the Samoan diaspora in New Zealand (200,000+), Australia, and the US. High electricity costs directly reduce household disposable income for the ~30% of households dependent on wage income rather than subsistence plus remittances. EPC's Residential Lifeline Tariff (first 200 kWh/month at reduced rate) protects lower-income households. Solar panels and inverters purchased by diaspora for family homes in Samoa are a significant informal RE deployment pathway — the "remittance economy" drives rooftop solar adoption outside EPC's formal procurement programme. ADB estimates 3-5 MW of informal rooftop solar installed through this channel in the 2018-2024 period.</div>
-        <div class="stat-item"><strong>Cyclone Evan 2012 and Gita 2018: repeated infrastructure shock</strong>Cyclone Evan (Category 4, December 2012): direct hit on Upolu; 14 deaths; damage US$200M (~25% of GDP); EPC distribution infrastructure significantly damaged on the eastern coast. Cyclone Gita (Category 4, February 2018): affected both Upolu and Savai'i; winds to 230 km/h; EPC substations and distribution damaged. After Gita, EPC accelerated underground cabling in vulnerable Apia corridors. Both cyclones validated the resilience argument for solar + battery (solar farms require cleaning and minor repair post-cyclone but are generally operational within days, vs. overhead line restoration which takes weeks). EPC's post-Gita grid rebuild specification: all new Apia-area distribution as underground cable where economically feasible. Cost premium: ~40% vs. overhead, but justified by repeated restoration costs.</div>
-        <div class="stat-item"><strong>Savai'i: the separate island energy challenge</strong>Savai'i (~50,000 people, Samoa's largest island but less populated) has a separate EPC diesel mini-grid (Salelologa town plant, ~15 MW HFO) supplemented by Savai'i Solar Farm (3 MW, ADB, 2018) and scattered smaller solar. Savai'i's electricity reliability is lower than Upolu — plant maintenance challenges, fuel delivery logistics (barge from Upolu, weather-dependent). The ferry crossing between Upolu and Savai'i is 15-20 minutes — too short for a submarine power cable to be economic relative to islanding the Savai'i grid separately. Savai'i solar hybridisation target: additional 5 MW solar + 3 MW BESS by 2027, bringing Savai'i to ~50% RE — comparable to Upolu's current level. Full Savai'i transition likely requires additional hydro (small run-of-river sites identified on Savai'i interior rivers) as well as solar.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Samoa has about 200,000 people on two main islands, Upolu, with the capital Apia, and Savai'i. Its economy rests on tourism, remittances, farming and fishing. Imported petroleum supplied about 77% of its 5,788 TJ of primary energy in 2023, mostly for land transport and power generation. ADB-led projects built the 23 MW Fiaga diesel plant (2013) and rebuilt hydro stations damaged by Cyclone Evan in December 2012, and diesel's share of generation fell from 68% in 2013 to 53% in 2020, before rising to 66% in 2023. The 2015 NDC set a conditional goal of 100% renewable electricity through 2025, and the third NDC sets 75% by 2035. Upolu had weeks of rationing in 2025, and fuel prices rose in 2026.</p>
 
-    <h2>The 2030 Path: Technically Achievable, Institutionally Demanding</h2>
-    <p>Samoa's confirmed pipeline for 100% RE by 2030 includes:</p>
-    <ul>
-      <li><strong>Upolu grid:</strong> 10 MW BESS (operational 2025) + 8 MW additional solar (tender awarded 2024, commissioning 2026) + Afulilo reliability upgrade (penstock rehabilitation, ADB co-financed) → ~75-80% RE on Upolu by 2027. Gap to 100%: additional 15-20 MW solar + 5 MW BESS planned for 2027-2029 procurement.</li>
-      <li><strong>Savai'i grid:</strong> 5 MW solar + 3 MW BESS → ~50% RE by 2027; further solar + small hydro by 2030 for 100% aspiration.</li>
-      <li><strong>Biomass/waste:</strong> Tafaigata landfill biogas expansion (~1-2 MW additional) — minor contribution but demonstrates waste-to-energy pathway for Apia's growing urban waste stream.</li>
-      <li><strong>Grid management:</strong> EPC's RE dispatch protocol (solar priority, hydro flexible dispatch, diesel spinning reserve reduction) needs continued development as solar exceeds 40% instantaneous penetration. ADB technical assistance for EPC's grid operations is confirmed through 2027.</li>
-    </ul>
-
-    <div class="callout">
-      Samoa's 100% RE 2025 miss is more instructive than embarrassing — it reveals that the gap between SIDS RE aspirations and SIDS institutional delivery capacity is a structural problem in Pacific energy policy that no amount of target-setting resolves. The lesson being applied in Samoa's 2030 programme: specific BESS commitments co-financed and in procurement before target dates are announced, not after. The 10 MW BESS commissioned in 2025 before any further solar additions is the clearest evidence that EPC has absorbed this lesson operationally.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Samoa's missed 100% RE 2025 target should be studied as a case study in Pacific SIDS target credibility: the original commitment was politically valuable (raised Samoa's climate profile, attracted ADB financing) but the implementation pathway — relying on a procurement pace that Pacific utilities have never historically achieved — was unrealistic, and the gap between target and outcome has modestly but measurably reduced Samoa's credibility in international climate negotiations.</strong> The target-setting lesson: ambitious RE deadlines in SIDS should be set at the horizon where confirmed project pipeline (not hoped-for projects) already accounts for 60-70% of the required RE addition, with the remaining gap representing realistic stretch. Samoa's 2030 target meets this test; the 2025 target did not. The distinction is not just about honesty — it is about whether the target creates a viable investment signal for private developers and MDB financing windows.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>The Afulilo hydro scheme's 12 MW baseload — providing the Upolu grid's frequency stability anchor and enabling much higher solar penetration than would otherwise be possible — demonstrates that even modest hydro capacity (~10-15 MW) in a small SIDS grid (~35 MW peak demand) provides the system inertia and flexibility that allows solar to reach 40-50% without BESS, making hydro assets disproportionately valuable in Pacific SIDS contexts relative to their nameplate capacity.</strong> Without Afulilo, EPC's current 16% solar penetration would already be approaching frequency instability limits requiring curtailment. With Afulilo providing flexible dispatchable hydro output, solar can reach 30-35% penetration without BESS because the hydro compensates for solar variability. The BESS now being commissioned enables solar to reach 50-60%+ — at which point the solar + hydro + BESS triad is the Pacific's most cost-effective 24/7 clean electricity solution at island scale.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Samoa's informal remittance-financed rooftop solar — an estimated 3-5 MW installed outside EPC's formal procurement programme by diaspora families purchasing panels for relatives in Samoa — represents both a recognition of market demand that EPC's net metering programme has not fully captured and an integration challenge, as informally installed systems without EPC coordination can cause grid stability issues at higher penetration levels.</strong> EPC's net metering regulations (adopted 2014, updated 2022) allow formal rooftop solar interconnection but have a backlog of applications and high administrative barriers for village-scale installations (requiring EPC site inspection, formal application, metering equipment). Streamlining the net metering process to handle the informal solar market — online applications, standardised inverter specifications that auto-qualify, mobile payment metering — would transform an integration risk into a grid asset and capture the diaspora's genuine investment in Samoa's energy future.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>The Savai'i–Upolu energy inequality — where Savai'i residents face lower reliability and higher effective electricity cost despite being on the same EPC tariff — replicates the pattern seen between Viti Levu and Vanua Levu in Fiji and between St. Kitts and Nevis: inter-island energy equity within a SIDS is as important as national energy targets, and EPC's capital allocation should explicitly prioritise closing the Savai'i reliability gap before pursuing marginal additional RE on Upolu.</strong> Savai'i residents cross-subsidise Upolu's lower diesel costs through the unified national tariff while receiving lower service quality. Addressing Savai'i's energy deficit (through the planned 5 MW solar + BESS) is both an equity obligation and a smart capital allocation — the avoided diesel cost on Savai'i (where fuel delivery is more expensive) is higher per kWh than equivalent investment on Upolu, making Savai'i RE the higher-return investment at the margin.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Samoa's Tafaigata landfill biogas project — the Pacific's first operational landfill-to-power scheme — demonstrates that waste-to-energy is technically viable in Pacific SIDS contexts and should be evaluated for expansion in Apia and for replication in Suva (Fiji), Port Vila (Vanuatu), and Nuku'alofa (Tonga), where growing urban populations are generating waste streams large enough to support 1-3 MW biogas plants that would simultaneously address waste management and electricity generation objectives.</strong> Landfill biogas in Pacific SIDS is particularly attractive because: (1) it generates electricity 24/7 (unlike solar), complementing variable RE; (2) the waste stream is growing with urbanisation, providing long-term fuel supply growth; (3) it displaces diesel at the margin, providing immediate financial savings; (4) it addresses odour and methane emission concerns at urban landfills that are creating community nuisance and GHG emissions regardless of whether the gas is captured for power. The 2 MW scale appropriate for Pacific SIDS landfills is small but additive on 20-40 MW island grids.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      EPC (Electric Power Corporation, Samoa) — Annual Report 2024 ·
-      Samoa Ministry of Finance — energy sector data ·
-      ADB — Pacific Energy Update 2025; Samoa RE projects ·
-      NZ MFAT — Samoa energy development programme ·
-      IRENA — Pacific energy statistics 2025 ·
-      UNFCCC — Samoa NDC 2022 ·
-      NOAA — Cyclone Evan 2012 and Gita 2018 reports ·
-      World Bank — Pacific RE and energy access
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">90</div><div class="chart-center-lbl">MW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2024)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">160</div><div class="chart-center-lbl">GWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer. Ember rounds Samoa's figures to 10 MW and 10 GWh.</p>
+<p>National figures are higher than Ember's: the Samoa Energy Review gives 191.4 GWh of gross generation in 2023, and EPC cited about 221 GWh a year, 31% of it renewable, in 2026.</p>
+<ul>
+  <li>Diesel (56% of capacity and of generation in 2024): Fiaga (23 MW) and Tanugamanono on Upolu, and Salelologa (8.9 MW) on Savai'i.</li>
+  <li>Hydro (22% of capacity, 19% of generation): 15.4 MW on Upolu in 2023. The Taelefaga station, fed by the Afulilo reservoir, received an extra 2 MW unit under an ADB-led rehabilitation project completed in 2021.</li>
+  <li>Solar (22% of capacity, 19% of generation): 13.2 MW on Upolu at the end of 2023, 10.2 MW of it owned by IPPs, and 18 MW in 2026. IPPs include Sun Pacific Energy's Satapula farm, expanded to 4.5 MW in 2018.</li>
+  <li>Wind and bioenergy: a 550 kW wind farm built in 2014, now derated to 275 kW, produced 0.19 GWh in 2023. Ember shows about 10 GWh a year of bioenergy since 2021, which the national review does not record.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2024. Source: Ember Yearly Electricity Data (2024), as shown in this explorer.</p>
+<p>EPC puts demand growth at 4–6% a year. In 2023 households used 59.4 GWh and commercial customers 58.5 GWh, the two largest groups. EPC's 2024 annual report gives maximum generation of 24.49 MW and 44,602 customers; in 2026 EPC cited a 35 MW peak and about 55,000 customers. The 2021 census found 99% of the population with electricity.</p>
+<div class="callout"><strong>Tariffs (2026):</strong> US$0.23/kWh for domestic and US$0.38/kWh for non-domestic customers, with fixed rates for the 100 largest users. Cabinet cut tariffs by 20% in November 2021 and fixed them from November 2023; households still have the cut.</div>
+
+<h3>2.3 Island grids</h3>
+<p>EPC runs two separate grids, on Upolu and Savai'i, with no cable between them or to another country. ADB's 2026 programme funds a second line along a 20 km stretch of the Upolu grid.</p>
+<table>
+  <tr><th>Island or grid</th><th>Capacity</th><th>Main plants</th></tr>
+  <tr><td><strong>Upolu</strong></td><td>Diesel 30.3 MW (24.8 MW available), hydro 15.4 MW, solar 13.2 MW, wind 0.55 MW (2023)</td><td>Fiaga and Tanugamanono (diesel). Taelefaga, Lalomauga, Samasoni, Fale o le Fee, Alaoa (hydro). Satapula (solar IPP)</td></tr>
+  <tr><td><strong>Savai'i</strong></td><td>Diesel 8.9 MW (6.7 MW available), hydro 0.2 MW, solar 0.25 MW (2023)</td><td>Salelologa diesel station</td></tr>
+  <tr><td><strong>Apolima</strong></td><td>Mini-grid for 11 households</td><td>Upgrade funded by Australia's AIFFP (2026)</td></tr>
+  <tr><td><strong>Off-grid homes</strong></td><td>1 kW solar systems for low-income rural homes (EPC, 2023)</td><td>Solar and batteries for 108 households and five community fale (AIFFP, 2026)</td></tr>
+</table>
+<p class="fig-caption">Sources: MWTI, Samoa Energy Review Report 2023; EPC (2026); pv magazine (2026).</p>
+
+<h3>2.4 Fuel imports</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel supply <span class="trade-badge">Structural</span></div>
+      <p class="trade-body">Petroleum Products Supplies (PPS), a local company, runs the fuel terminal and distribution under a five-year contract awarded in May 2024. Fuel comes by tanker from Singapore, and storage holds about two months of supply. Power generation used 7.9 to 9.4 million litres of diesel a quarter in 2023, and EPC put its average diesel generation cost at US$0.29/kWh in 2026.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">2026 oil price rise <span class="trade-badge">2026</span></div>
+      <p class="trade-body">Cabinet set up a Petroleum Task Force in March 2026, when the conflict in the Middle East raised prices. Retail diesel cost WST 4.75 a litre in December 2026, against WST 3.10 to 3.96 in 2023, and inflation reached 5.8% in June 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>EPC, a state-owned corporation under the Electric Power Corporation Act 1980, generates, transmits, distributes and sells grid electricity on both islands, and buys the output of five solar IPPs under power purchase agreements. The Electricity Act 2010 opened generation to IPPs and gave the Office of the Regulator (OOTR) powers, from 2011, to license producers, set tariffs and approve EPC's monthly fuel surcharge. The Ministry for Public Enterprises oversees EPC, and the Ministry of Finance and the Ministry of Works, Transport and Infrastructure (MWTI) coordinate energy policy through the National Energy Coordination Committee, under the Samoa Energy Sector Plan 2023/24–2027/28.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Energy policy (energy unit), fuel contract with PPS</td><td>Government</td></tr>
+  <tr><td><strong>MWTI</strong></td><td>Energy statistics (Samoa Energy Review)</td><td>Government</td></tr>
+  <tr><td><strong>Ministry for Public Enterprises</strong></td><td>Oversight of EPC and other state enterprises</td><td>Government</td></tr>
+  <tr><td><strong>OOTR</strong></td><td>Licences, tariffs, fuel surcharge (Electricity Act 2010)</td><td>Statutory regulator</td></tr>
+  <tr><td><strong>EPC</strong></td><td>Generation, grids, distribution, retail, single buyer</td><td>State-owned (EPC Act 1980)</td></tr>
+  <tr><td><strong>Sun Pacific Energy</strong></td><td>Satapula solar (4.5 MW) and 2 MW/4 MWh battery</td><td>Private (Harrison family)</td></tr>
+  <tr><td><strong>Other solar IPPs</strong></td><td>With Sun Pacific, 10.2 MW of solar on Upolu (2023)</td><td>Private</td></tr>
+  <tr><td><strong>PPS</strong></td><td>Fuel terminal and distribution</td><td>Local company, government contract</td></tr>
+  <tr><td><strong>ADB</strong></td><td>GridSECURE (US$75 million, 2026), transaction adviser for solar and batteries</td><td>Multilateral bank</td></tr>
+  <tr><td><strong>Australia, New Zealand, JICA</strong></td><td>Fuel cost support, off-grid solar grants, Fiaga overhaul training</td><td>Bilateral partners</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Samoan electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy, oversight, regulation -->
+<rect x="20"  y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="105" y="34" text-anchor="middle" dominant-baseline="central">MoF and MWTI</text>
+<text class="ns" x="105" y="54" text-anchor="middle" dominant-baseline="central">Energy policy · NECC</text>
+<rect x="215" y="18" width="170" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="300" y="34" text-anchor="middle" dominant-baseline="central">Public Enterprises</text>
+<text class="ns" x="300" y="54" text-anchor="middle" dominant-baseline="central">Ministry · SOE oversight</text>
+<rect x="410" y="18" width="190" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="505" y="34" text-anchor="middle" dominant-baseline="central">Office of the Regulator</text>
+<text class="ns" x="505" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · IPP licences</text>
+<rect x="625" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="700" y="34" text-anchor="middle" dominant-baseline="central">Cabinet</text>
+<text class="ns" x="700" y="54" text-anchor="middle" dominant-baseline="central">Tariff directives</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">sector plan</text>
+<line x1="290" y1="70" x2="290" y2="118" class="arrd"/>
+<text class="lbl" x="297" y="100">oversees EPC</text>
+<line x1="450" y1="70" x2="450" y2="118" class="arrd"/>
+<text class="lbl" x="457" y="100">regulates</text>
+<line x1="660" y1="70" x2="660" y2="118" class="arrd"/>
+<text class="lbl" x="667" y="100">tariff orders</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="155" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="97"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="97"  y="163" text-anchor="middle" dominant-baseline="central">EPC diesel, hydro, solar</text>
+<text class="ns" x="97"  y="178" text-anchor="middle" dominant-baseline="central">Sun Pacific + 4 IPPs</text>
+<line x1="175" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">EPC single buyer</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">PPAs with IPPs</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">EPC grids</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Two island grids</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">Dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">EPC distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Prepaid, post-paid</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">About 55,000</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">EPC, 2026</text>
+
+<!-- ROW 3: fuel, planned IPP, financiers -->
+<rect x="20"  y="240" width="155" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="97"  y="258" text-anchor="middle" dominant-baseline="central">PPS</text>
+<text class="ns" x="97"  y="274" text-anchor="middle" dominant-baseline="central">Fuel distributor</text>
+<text class="ns" x="97"  y="290" text-anchor="middle" dominant-baseline="central">Imports via Singapore</text>
+<line x1="95" y1="240" x2="95" y2="192" class="arr"/>
+<text class="lbl" x="102" y="222">diesel</text>
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">Fiaga solar IPP</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">25 MW + 50 MWh</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">Planned</text>
+<line x1="270" y1="240" x2="270" y2="192" class="arrd"/>
+<text class="lbl" x="277" y="222">planned PPA</text>
+<rect x="370" y="240" width="190" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="465" y="258" text-anchor="middle" dominant-baseline="central">ADB, Australia, NZ, JICA</text>
+<text class="ns" x="465" y="274" text-anchor="middle" dominant-baseline="central">US$75m ADB (Dec 2026)</text>
+<text class="ns" x="465" y="290" text-anchor="middle" dominant-baseline="central">+ bilateral grants</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arrd"/>
+<text class="lbl" x="452" y="222">loans, grants</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / single buyer</text>
+<rect x="355" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="369" y="349">Generation</text>
+<rect x="445" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="459" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money / fuel</text>
+<line x1="180" y1="366" x2="202" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="208" y="370">ownership / mandate / planned</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Samoan electricity sector. Sources: MWTI, Samoa Energy Review Report 2023; EPC (2026); ADB (2026).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 The 2025 supply crisis</h3>
+<p>On 23 February 2025 a fault on the underground cable from Fiaga to Fuluasou blacked out Upolu. On 15 March three units failed, Fiaga No. 1 (5 MW), Tanugamanono No. 7 (3 MW) and the Taelefaga No. 1 hydro unit (2 MW), leaving a 10 MW shortfall. EPC rationed supply from 16 March, with cuts of up to 16 hours a day, and Cabinet declared a 30-day state of emergency on 31 March. Five leased generators from New Zealand, 5 MW in total, ran at Fuluasou from April, and EPC ended rationing by 22 April. The Prime Minister put the cost at 16% of GDP, about 487 million tala. The Fiaga units are under overhaul from February 2026 to February 2027, with JICA training support.</p>
+
+<h3>4.2 Fiaga solar and storage tender</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">EPC installed capacity by source and the Fiaga solar project, 2026 (MW)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Installed capacity by source in 2026 and the planned Fiaga solar plant. Batteries in MW of output. Source: EPC, Samoa's Energy Transition (2026). Available capacity is lower than installed.</p>
+<p>In December 2024 EPC signed ADB as transaction adviser for up to 40 MW of solar and 40 MWh of batteries on Upolu and Savai'i. The planned project at Fiaga is 25 MW of solar with 50 MWh of storage, about 41 GWh a year and US$40 million of private investment; EPC planned the request for proposals for the second quarter of 2026. EPC's grid plan of about US$45 million adds 10 MW of batteries, a 14 MVar STATCOM and SCADA. At Satapula, Sun Pacific Energy was testing a 2 MW/4 MWh battery in August and September 2026 to store output now curtailed by its 5.5 MW export limit.</p>
+
+<h3>4.3 Tariffs, fuel costs and EPC finances</h3>
+<p>High fuel prices in 2022–2024 weakened EPC's finances while tariffs were held, and its diesel generation cost is above the domestic tariff. The IMF's 2026 Article IV notes one-off government support to EPC and calls for a gradual return to cost-recovery tariffs. The FY2026/27 budget sets aside 100 million tala (about US$35 million) for higher fuel costs, with Australia and New Zealand also contributing. ADB's US$75 million GridSECURE programme, approved on 9 December 2026, funds two 5.7 MW generators at Fiaga, the second line and a payment facility for the Fiaga solar PPA, and releases part of its money after tariff reforms. It aims to halve outage times for 90% of Upolu customers by 2031.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Diesel produced 66% of gross generation in 2023, with hydro and solar supplying most of the rest.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Upolu and Savai'i run separate grids, and all fuel comes by tanker from Singapore through one distributor.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Cable and generator failures in early 2025 led to rationing of up to 16 hours a day on Upolu.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>A planned 25 MW solar plant with 50 MWh of batteries at Fiaga, to be built by a private developer, is the largest step toward 75% renewable electricity by 2035.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The domestic tariff fixed by Cabinet is below EPC's diesel generation cost, and part of ADB's December 2026 programme depends on cost-reflective rates.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Ministry of Works, Transport and Infrastructure, Samoa Energy Review Report 2023 (2026) &nbsp;·&nbsp; Electric Power Corporation (C. Fruean), Samoa's Energy Transition: Opportunities in Island Power Systems, Storage and E-Mobility (2026) &nbsp;·&nbsp; Asian Development Bank, ADB Approves $75 Million for Samoa Power Grid amid Middle East Price Shocks (2026) &nbsp;·&nbsp; Asian Development Bank, ADB, Samoa Sign Landmark Agreement for Solar Power Projects (2024) &nbsp;·&nbsp; Sun Pacific Energy for ADB, Samoa: Sun Pacific Battery Energy Storage System Project, Environmental and Social Action Plan (2026) &nbsp;·&nbsp; Asian Development Bank, Expanding Hydropower in Samoa, Partnership Report (2025) &nbsp;·&nbsp; Asian Development Bank, Samoa: Fiaga Diesel Power Plant, Pacific Project Brief (2016) &nbsp;·&nbsp; Development Asia (ADB), Powering Up the Energy System in Samoa (2026) &nbsp;·&nbsp; IMF, 2026 Article IV Consultation for Samoa: Staff Concluding Statement (2026) &nbsp;·&nbsp; Office of the Regulator, Regulation of the Electricity Sector: Tariffs and Pricing (2026) &nbsp;·&nbsp; Government of Samoa, Intended Nationally Determined Contribution (2015) &nbsp;·&nbsp; Ministry of Finance, Fuel Prices, December 2026 (2026) &nbsp;·&nbsp; RNZ, Samoa's PM responds to country's power crisis (2025) &nbsp;·&nbsp; RNZ, More power to you: Samoa rationing cancelled (2025) &nbsp;·&nbsp; Samoa Observer, EPC has been a challenge (2025) &nbsp;·&nbsp; Samoa Observer, Fuel contract cost $5M (2024) &nbsp;·&nbsp; Talamua Online, Samoa has confirmed petroleum supplies up to June (2026) &nbsp;·&nbsp; pv magazine Australia, Battery energy storage systems support Samoa's month-long power crisis (2025) &nbsp;·&nbsp; pv magazine, Australia-backed rooftop solar to power remote Samoan communities (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Diesel / HFO (Tanugamanono, Upolu)', 'Hydro (Afulilo 12 MW + smaller)', 'Solar PV (Aleisa, Tagalii, Savai\'i + rooftop)', 'Wind (Vailoa + Savai\'i)', 'Biomass / waste (Tafaigata biogas)'],
-    datasets: [{ data: [52, 22, 16, 7, 3], backgroundColor: ['#8B4513','#1B6CA8','#FFD700','#6AB0DE','#4CAF50'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2024, MW and GWh (public/data/supply/WSM.json)
+legend('leg1',['Oil &amp; other fossil','Hydro','Solar','Bioenergy'],['#7A7068','#1E9AF5','#FFD700','#52C860']);
+const L1=['Oil & other fossil','Hydro','Solar'];
+const C1=['#7A7068','#1E9AF5','#FFD700'];
+const D1=[50,20,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Oil & other fossil','Hydro','Solar','Bioenergy'];
+const C2=['#7A7068','#1E9AF5','#FFD700','#52C860'];
+const D2=[90,30,30,10];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2024, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const oil=[90,100,110,90,100,110,90,90,90,90];
+const hydro=[30,30,30,40,50,50,50,40,30,30];
+const solar=[10,20,20,20,20,20,20,20,20,30];
+const bio=[0,0,0,0,0,0,10,10,10,10];
+const dem=[130,150,160,150,170,180,170,160,150,160];
+legend('leg3',['Oil &amp; other fossil','Hydro','Solar','Bioenergy','Demand'],['#7A7068','#1E9AF5','#FFD700','#52C860','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: EPC installed capacity by source, 2026, and the planned Fiaga solar plant, MW
+const L4=['Diesel','Solar','Hydro','Batteries','Wind','Fiaga solar (planned)'];
+const C4=['#7A7068','#FFD700','#1E9AF5','#1B3A5C','#44DAEC','rgba(255,215,0,.45)'];
+const D4=[48,18,15,10,0.5,25];
+legend('leg4',['Diesel','Solar','Hydro','Batteries','Wind','Fiaga solar (planned)'],C4);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:L4,datasets:[{data:D4,backgroundColor:C4,borderColor:C4.map((c,i)=>i===5?'#B7970D':c),borderWidth:C4.map((c,i)=>i===5?1.5:0)}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.x} MW`}}},scales:{x:{beginAtZero:true,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:'MW',color:tc,font:{size:10}}},y:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}}}}});
 </script>
 </body>
 </html>

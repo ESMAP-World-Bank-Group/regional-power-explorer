@@ -3,49 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chile Electricity Sector &mdash; Briefing Note</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>Chile Electricity Sector: Briefing Note</title>
+<link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
+  body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
   .doc-header{background:var(--navy);padding:48px 56px 40px;position:relative;overflow:hidden}
   .doc-header::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(46,117,182,.2)}
-  .label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
-  .doc-title{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
+  .label{font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px}
+  .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
-  .kpi-val{font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
+  .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
-  h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
+  h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-  .chart-center-val{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
   .chart-center-lbl{font-size:10px;color:var(--muted)}
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
-  .pt-n{font-family:'DM Serif Display',serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
+  .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
   .doc-footer{background:var(--grey);padding:14px 56px;font-size:11px;color:var(--light);display:flex;justify-content:space-between;border-top:1px solid var(--border)}
@@ -53,103 +63,296 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing &middot; September 2026</div>
-    <div class="doc-title">Chile</div>
-    <div class="doc-sub">~37 GW installed &middot; coal phase-out under way &middot; Atacama solar &middot; Coordinador El&eacute;ctrico Nacional &middot; Kimal&ndash;Lo Aguirre HVDC &middot; storage build-out</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~37 GW</div><div class="kpi-lbl">Installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~65%</div><div class="kpi-lbl">Renewable generation</div></div>
-    <div class="kpi"><div class="kpi-val">~89 TWh</div><div class="kpi-lbl">Generation (2023)</div></div>
-    <div class="kpi"><div class="kpi-val">2017</div><div class="kpi-lbl">SIC&ndash;SING unification</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'DM Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Chilean electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">36.5 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">88.5 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">66.4%</div><div class="kpi-lbl">Renewables share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">3.1 GW</div><div class="kpi-lbl">Battery storage in operation (Sep 2026)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Chile operates the most liberalised power market in Latin America and has moved faster than any of its neighbours from coal to solar. The <strong>Sistema El&eacute;ctrico Nacional (SEN)</strong> was created in 2017 by joining the northern mining grid (SING) to the central system (SIC), producing a single market stretching more than 3,000 km along the country.</p>
-    <p>The <strong>Atacama desert</strong> has the highest solar irradiance on earth, and developers built into it aggressively once auction prices collapsed after 2015. Solar and wind now supply a large and rising share of generation, and Chile has committed to retiring its coal fleet, with most units already closed or converted to reserve status well ahead of the original 2040 schedule.</p>
-    <p>The consequence is a textbook transmission problem. Generation is in the north, demand is in Santiago and the south, and the corridor between them saturates in the middle of the day. Chile now routinely records <strong>zero or negative marginal prices</strong> in the north while paying far more in the centre, with large volumes of solar curtailed. The <strong>Kimal&ndash;Lo Aguirre HVDC</strong> line, a 1,500 km, 3,000 MW link, is the designated fix.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (approximate, 2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV and CSP</span>
-          <span><span class="lsq" style="background:#1E9AF5"></span>Hydropower</span>
-          <span><span class="lsq" style="background:#9A7040"></span>Natural gas</span>
-          <span><span class="lsq" style="background:#44DAEC"></span>Wind</span>
-          <span><span class="lsq" style="background:#808890"></span>Coal</span>
-          <span><span class="lsq" style="background:#7A7068"></span>Oil and diesel</span>
-          <span><span class="lsq" style="background:#52C860"></span>Biomass</span>
-          <span><span class="lsq" style="background:#D4A820"></span>Geothermal</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~37 GW</div>
-            <div class="chart-center-lbl">installed</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Coordinador El&eacute;ctrico Nacional; Comisi&oacute;n Nacional de Energ&iacute;a; GEM Global Integrated Power Tracker</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Kimal&ndash;Lo Aguirre HVDC</strong>About 1,500 km and 3,000 MW of bipolar HVDC from Antofagasta to the Santiago basin; the single most consequential infrastructure project in the Chilean system, since it converts stranded northern solar into deliverable energy</div>
-        <div class="stat-item"><strong>Coal retirement</strong>Chile committed to closing its coal fleet and has already retired or mothballed most units, with the remainder concentrated at Mejillones and Coronel; the pace has raised firm-capacity adequacy questions that storage is being asked to answer</div>
-        <div class="stat-item"><strong>Battery storage</strong>Chile has the largest utility-scale battery pipeline in South America, driven by the arbitrage between near-zero midday prices in the north and evening scarcity; several hundred MW are operating and several GW are contracted</div>
-        <div class="stat-item"><strong>PMGD segment</strong>Small distributed generators under 9 MW connect at distribution level with a stabilised price option; the segment grew rapidly and its remuneration has been repeatedly revised as its cost to consumers became visible</div>
-        <div class="stat-item"><strong>Tariff debt</strong>Residential tariffs were frozen from 2019, accumulating a large deferred balance owed to generators; unwinding it from 2024 produced steep bill increases and made electricity prices a first-order political issue</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Chile is a high-income country whose largest export is copper, and copper mining used 26.9 TWh of electricity in 2024, about 30% of national demand. It imports almost all the fuel for its thermal plants, while the Atacama desert, the coast and the Andes give it solar, wind and hydro resources. The 1982 General Electricity Services Law separated generation, transmission and distribution, and the northern (SING) and central (SIC) grids were joined in November 2017 to form the National Electric System (SEN), from Arica to Chiloé. Solar and wind capacity grew from 1.5 GW in 2015 to 18.0 GW in 2025, while 11 coal units (1,679 MW) closed between 2019 and October 2025. The issues in 2026 are curtailment in the north, the cost of the 2019 tariff freeze and a planned move to bid-based dispatch.</p>
 
-    <h2>Market Structure &amp; Institutions</h2>
-    <ul>
-      <li><strong>Ministerio de Energ&iacute;a:</strong> Sets policy and the long-term energy strategy, including the coal retirement schedule and the carbon neutrality pathway.</li>
-      <li><strong>CNE:</strong> The Comisi&oacute;n Nacional de Energ&iacute;a sets regulated tariffs, calculates node prices and runs the supply auctions for regulated customers.</li>
-      <li><strong>Coordinador El&eacute;ctrico Nacional:</strong> An independent system and market operator, created in 2016, dispatching on audited variable cost rather than on bids. Chile is therefore cost-based like Brazil, not bid-based, but with far more private contracting.</li>
-      <li><strong>SEC:</strong> The Superintendencia de Electricidad y Combustibles enforces service quality and safety, and became politically prominent after prolonged storm outages in the Santiago distribution network.</li>
-      <li><strong>Regulated and free customers:</strong> Consumers above 500 kW may choose their supplier; below that they are served by distributors through long-term auctions. Those auctions, held from 2015 onward, are what drove contract prices down and pulled in international renewable developers.</li>
-      <li><strong>Interconnections:</strong> Chile is effectively an electrical island. Small links to Argentina in the north exist but are little used, and the long-discussed SINEA corridor toward Peru and the Andean system has not been built.</li>
-    </ul>
-
-    <div class="callout">
-      Chile shows what happens when a market liberalises early and a resource turns out to be world-class. Auction competition delivered some of the cheapest solar contracts ever signed, and the grid could not keep up. The resulting price separation between a saturated north and a tight centre is not a market failure so much as a planning lag, but it has cost developers real revenue and shifted the investment case from generation to transmission and storage.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Transmission, not generation, now determines the pace of the transition.</strong> Chile has more solar than it can move. Until Kimal&ndash;Lo Aguirre energises, additional northern capacity mostly adds to curtailment rather than to supply, and the economics of new projects depend on where they sit relative to the constraint.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Storage has moved from pilot to core infrastructure faster than anywhere in the region.</strong> The daily price spread created by solar saturation gives batteries a clear revenue case without a capacity payment, which is why Chile's pipeline dwarfs its neighbours'. This is the most replicable lesson Chile offers the rest of the Southern Cone.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The tariff debt turned a technical deferral into a political crisis.</strong> Freezing residential prices for five years suppressed a real cost that had to reappear. When it did, in a single sharp adjustment, it damaged public support for the energy transition even though the underlying generation cost had fallen. It is a cautionary case for every country tempted to freeze tariffs.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Coal exit has outpaced the firm capacity to replace it.</strong> Retiring coal ahead of schedule is a genuine achievement, but it removed dispatchable capacity that solar does not replace at 8pm. Adequacy now rests on gas, hydro, storage and, increasingly, on reserve contracts with units that were supposed to close.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Chile's isolation limits what its surplus is worth.</strong> A country generating negative-priced solar next to a Peruvian system that burns gas, and an Argentine system that is short in the evening, exports almost nothing. Interconnection would monetise curtailed energy, and its absence is the largest unexploited opportunity in the Andean&ndash;Southern Cone corridor.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Coordinador El&eacute;ctrico Nacional &mdash; Anuario Estad&iacute;stico &middot; Comisi&oacute;n Nacional de Energ&iacute;a &mdash; Reporte Mensual &middot; Ministerio de Energ&iacute;a &mdash; Energ&iacute;a 2050 &middot; Our World in Data / Ember &mdash; Yearly Electricity Data &middot; Global Energy Monitor &mdash; Global Integrated Power Tracker &middot; World Bank WDI &mdash; Access to electricity
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">36.5</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;&middot;&nbsp; Not for citation</span>
-  <span>September 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">88.5</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>The CNE counted 18,996 MW of non-conventional renewables in December 2025, 51% of installed capacity. Ember's figures leave out battery storage.</p>
+<ul>
+  <li>Solar (33.2% of capacity, 25.1% of generation in 2025): 11,634 MW of photovoltaics and 108 MW of concentrated solar power in December 2025, mostly in the north, and 4,153 MW under construction (CNE).</li>
+  <li>Hydro (20.9%, 22.2%): reservoir and run-of-river plants in the Andes. Enel's 3,666 MW include Ralco, Pangue, El Toro and Pehuenche.</li>
+  <li>Wind (16.1%, 13.1%): 5,862 MW in December 2025, and 841 MW under construction (CNE).</li>
+  <li>Coal (8.5%, 17.8%) and gas (13.7%, 15.3%): 3.1 GW and 5.0 GW, including Enel's San Isidro and Quintero gas plants.</li>
+  <li>Oil (5.4%, 0.6%), bioenergy (2.1%, 5.7%) and geothermal: diesel reserve units, biomass plants and Enel's 83 MW Cerro Pabellón.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Cochilco projects copper mining's use to rise from 26.9 TWh in 2024 to 32.5 TWh in 2034. Regulated customers (homes and small firms) used about 29 TWh in 2023, a third of demand; free customers buy the rest under contracts with generators. Access was 99.0% in 2024, 100% urban and 90.7% rural (World Bank WDI).</p>
+<div class="callout"><strong>Tariffs:</strong> regulated prices were frozen from late 2019 to mid-2024 (see 4.3). The CNE's final report of November 2026 sets an average cut of 4.4% from January 2027 as supply contracts signed in 2008 and 2010 expire.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Transmission is privately owned; the CNE plans new national lines and the Coordinador tenders them. On 25 February 2025 ISA InterChile staff worked on the protection system of the 500 kV Nueva Maitencillo–Nueva Pan de Azúcar line without the Coordinador's permission, and the trip that followed cut supply from Arica to Los Lagos.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Mejillones–Cardones (domestic)</strong></td><td>500 kV AC, 600 km, in service November 2017. TEN (Engie, Red Eléctrica)</td><td>1,500 MW per circuit. Joined the SING and the SIC</td></tr>
+  <tr><td><strong>Cardones–Polpaico (domestic)</strong></td><td>500 kV AC, 753 km, in service June 2019. ISA InterChile</td><td>Carries northern output towards Santiago</td></tr>
+  <tr><td><strong>Kimal–Lo Aguirre (domestic)</strong></td><td>HVDC, 1,346 km, under construction since February 2026, due May 2029</td><td>3,000 MW from Antofagasta to Santiago</td></tr>
+  <tr><td><strong>Andes–Cobos (Argentina)</strong></td><td>345 kV AC, 409 km, in service since 2000. AES Andes</td><td>About 80 MW to Argentina by day, about 200 MW to Chile at night (2022 terms)</td></tr>
+  <tr><td><strong>Los Cóndores–Río Diamante (Argentina)</strong></td><td>500 kV, about 314 km, under discussion (July 2026)</td><td>Maule region to southern Mendoza</td></tr>
+  <tr><td><strong>Parinacota–Los Héroes (Peru)</strong></td><td>22 km in Chile, back-to-back converter. Environmental statement filed October 2026</td><td>250 MVA, about USD 30 million</td></tr>
+  <tr><td><strong>Kimal–Montalvo (Peru)</strong></td><td>500 kV, studied for the IDB (2025), no investment decision</td><td>1,000 MW, about USD 550 million</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Argentina <span class="trade-badge">In service</span></div>
+      <p class="trade-body">The Andes–Cobos line was built in 2000 to bring power from Salta to Chile's northern grid. In 2022 the two governments and AES Andes agreed to run it both ways, with Chilean solar power going to Argentina by day. Ember records net trade close to zero in every year from 2015 to 2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Peru <span class="trade-badge trade-badge-grey">Planned</span></div>
+      <p class="trade-body">Chile runs at 50 Hz and Peru at 60 Hz, so any link needs a converter. EnorChile Transmission's Parinacota–Los Héroes line near Arica entered environmental review in October 2026. A 2025 study for the IDB put exchanges on a 1,000 MW Kimal–Montalvo line at 3,600–5,700 GWh a year, and Peru's energy minister proposed reviving it in October 2026.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Generation, transmission and distribution are separate, privately owned businesses. The Coordinador Eléctrico Nacional, an independent body created by a 2016 law, dispatches plants on audited variable costs rather than bids and settles the spot market among generators. Customers above 5,000 kW buy on free contracts, those from 300 kW (500 kW until December 2024) may choose, and distributors buy for regulated customers through long-term auctions run by the CNE. The SEC fined Enel Distribución CLP 19 billion in January 2025 for outages after an August 2024 storm; in April 2026 the Ministry of Energy decided not to revoke its Santiago concession.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Policy, long-term planning, Decarbonisation Plan, tariff decrees</td><td>Government</td></tr>
+  <tr><td><strong>CNE</strong></td><td>Node prices, regulated tariffs, supply auctions, transmission expansion plan</td><td>Government agency</td></tr>
+  <tr><td><strong>SEC</strong></td><td>Service quality and safety, fines</td><td>Government agency</td></tr>
+  <tr><td><strong>Coordinador Eléctrico Nacional</strong></td><td>Dispatch, spot market, transmission tenders</td><td>Independent public body (2016 law)</td></tr>
+  <tr><td><strong>Enel Chile</strong></td><td>8,884 MW of generation (June 2026). Enel Distribución serves Santiago</td><td>Enel SpA (Italy), majority</td></tr>
+  <tr><td><strong>Colbún, AES Andes, Engie Energía Chile</strong></td><td>Large generators: hydro, gas, coal and renewables</td><td>Matte group (Chile), AES Corp. (US), Engie (France)</td></tr>
+  <tr><td><strong>Transelec</strong></td><td>Largest transmission owner, partner in Kimal–Lo Aguirre</td><td>CPP Investments, bcIMC, PSP, China Southern Power Grid (27.7%)</td></tr>
+  <tr><td><strong>ISA InterChile</strong></td><td>Cardones–Polpaico and other 500 kV lines</td><td>ISA (Colombia)</td></tr>
+  <tr><td><strong>Conexión Kimal–Lo Aguirre</strong></td><td>Builds the HVDC line (awarded 2021)</td><td>Transelec, ISA, China Southern Power Grid</td></tr>
+  <tr><td><strong>CGE, Chilquinta</strong></td><td>Distribution. CGE has the largest network, Chilquinta serves Valparaíso</td><td>State Grid Corporation of China (2020–2021)</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Chilean electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: policy and regulation -->
+<rect x="20"  y="18" width="160" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="100" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="100" y="54" text-anchor="middle" dominant-baseline="central">Policy · planning</text>
+<rect x="240" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="325" y="34" text-anchor="middle" dominant-baseline="central">CNE</text>
+<text class="ns" x="325" y="54" text-anchor="middle" dominant-baseline="central">Tariffs · supply auctions</text>
+<rect x="560" y="18" width="170" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="645" y="34" text-anchor="middle" dominant-baseline="central">SEC</text>
+<text class="ns" x="645" y="54" text-anchor="middle" dominant-baseline="central">Supervision · fines</text>
+
+<!-- mandate arrows (dashed) -->
+<line x1="180" y1="44" x2="238" y2="44" class="arrd"/>
+<text class="lbl" x="210" y="37" text-anchor="middle">mandate</text>
+<path d="M370 70 L370 96 L590 96 L590 118" class="arrd"/>
+<text class="lbl" x="480" y="90" text-anchor="middle">tariffs · auctions</text>
+<line x1="645" y1="70" x2="645" y2="118" class="arrd"/>
+<text class="lbl" x="652" y="100">supervises</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Enel, Colbún, AES Andes,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">Engie, IPPs</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Coordinador (CEN)</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Dispatch · spot market</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Transmission</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">Transelec · InterChile</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Enel · CGE · Chilquinta</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Regulated customers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">Homes, small firms</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Tariffs by decree</text>
+
+<!-- ROW 3: specific players -->
+<rect x="20"  y="240" width="150" height="72" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="95"  y="258" text-anchor="middle" dominant-baseline="central">Free customers</text>
+<text class="ns" x="95"  y="274" text-anchor="middle" dominant-baseline="central">Copper mining:</text>
+<text class="ns" x="95"  y="290" text-anchor="middle" dominant-baseline="central">26.9 TWh (2024)</text>
+<line x1="95" y1="190" x2="95" y2="238" class="arr"/>
+<text class="lbl" x="102" y="222">contracts</text>
+
+<rect x="195" y="240" width="150" height="72" rx="8" fill="#0F7B72"/>
+<text class="nt" x="270" y="258" text-anchor="middle" dominant-baseline="central">Battery storage</text>
+<text class="ns" x="270" y="274" text-anchor="middle" dominant-baseline="central">3.1 GW operating</text>
+<text class="ns" x="270" y="290" text-anchor="middle" dominant-baseline="central">Sep 2026</text>
+<line x1="270" y1="240" x2="270" y2="192" class="arr"/>
+
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Kimal–Lo Aguirre</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">HVDC · 3,000 MW</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">due May 2029</text>
+<line x1="445" y1="240" x2="445" y2="192" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+<rect x="545" y="240" width="150" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="620" y="258" text-anchor="middle" dominant-baseline="central">Argentina, Peru</text>
+<text class="ns" x="620" y="274" text-anchor="middle" dominant-baseline="central">Andes–Cobos 345 kV</text>
+<text class="ns" x="620" y="290" text-anchor="middle" dominant-baseline="central">Peru links planned</text>
+<path d="M580 240 L580 215 L480 215 L480 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="530" y="209" text-anchor="middle">exchanges</text>
+
+<rect x="720" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="258" text-anchor="middle" dominant-baseline="central">State Grid (China)</text>
+<text class="ns" x="810" y="274" text-anchor="middle" dominant-baseline="central">owns CGE and</text>
+<text class="ns" x="810" y="290" text-anchor="middle" dominant-baseline="central">Chilquinta</text>
+<path d="M790 240 L790 215 L670 215 L670 192" class="arrd"/>
+<text class="lbl" x="730" y="209" text-anchor="middle">owns</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / other</text>
+<rect x="140" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="154" y="349">Regulator</text>
+<rect x="225" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="239" y="349">Grid / market operator</text>
+<rect x="385" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="399" y="349">Generation</text>
+<rect x="475" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="489" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Chilean electricity sector. Battery capacity from ACERA (September 2026), mining consumption from Cochilco (2024).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Curtailment and the north–centre corridor</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Curtailed solar and wind energy, 2022–2025 (GWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Solar and wind energy curtailed in the SEN, 2022–2025. Sources: Ember, Reducir los vertimientos en Chile (2025) for 2022–2024; ACERA 2025 overview, reported by pv magazine (2026), for 2025.</p>
+<p>Most solar plants are in the north and most consumers are around Santiago, so the lines between them fill at midday and the Coordinador orders plants to cut output. In 2024 curtailment equalled 19% of solar and wind output; from January to September 2026 it was 3,546 GWh, 4.6% less than a year earlier. The Kimal–Lo Aguirre line, awarded in 2021 to Transelec, ISA and China Southern Power Grid, started construction in February 2026. In November 2026 it was 22% built, with about 880 permits pending and a cost above USD 2 billion. ACERA counted 3,125 MW (13,555 MWh) of batteries in operation in September 2026, against 1,405 MW a year earlier, 76% of it at solar plants, and 5,130 MW under construction.</p>
+
+<h3>4.2 Coal closures and market reform</h3>
+<p>In 2019 the government and the plant owners agreed to close all 28 coal units, about 5.5 GW, by 2040. By October 2025, 11 units (1,679 MW) had closed, and the Ministry expected nine more (2.2 GW) to be available for closure or conversion by 2026. Its Decarbonisation Plan of October 2025 has 28 measures, including bid-based dispatch with a binding day-ahead market, contracts that pay storage and firm capacity, merchant investment in transmission, and a higher green tax on emissions that would enter the marginal cost.</p>
+
+<h3>4.3 Tariff freeze and refunds</h3>
+<p>After the October 2019 protests a law froze regulated tariffs, cancelling a 9.2% rise; the debt owed to generators was capped at USD 1.35 billion, and the cap was raised by USD 1.8 billion in 2022. Law 21.667 of April 2024 ended the freeze, and with the debt above USD 6 billion, about 2% of GDP, regulated tariffs could rise by up to 60% between June 2024 and January 2025. In October 2025 the CNE found it had counted inflation twice in node price calculations since 2017, and Energy Minister Diego Pardow left office. Generators agreed to return USD 115 million, and Transelec USD 135 million for a separate asset overvaluation, through bill discounts in the first half of 2026. Law 21.833 of July 2026 extends the electricity subsidy to 2027 and adds a charge of CLP 5/kWh from 2028 to repay debts owed to distributors by 2035.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Renewables produced 66% of Chile's 88.5 TWh in 2025, with solar the largest source at 25%.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Lines from the north to Santiago are full at midday, so 19% of solar and wind output was curtailed in 2024, and the 3,000 MW Kimal–Lo Aguirre line is due in May 2029.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>Battery capacity in operation more than doubled in a year, to 3.1 GW in September 2026, most of it at solar plants.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>Eleven coal units (1,679 MW) closed between 2019 and October 2025, and the 2025 Decarbonisation Plan would replace cost-based dispatch with bids.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Repaying the 2019 tariff freeze raised regulated bills from mid-2024, and a CNE indexation error found in October 2025 led to USD 250 million of refunds in 2026.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; Ember, Reducir los vertimientos en Chile: una clave para aprovechar al máximo las energías renovables (2025) &nbsp;·&nbsp; Comisión Nacional de Energía, Reporte Mensual ERNC, enero 2026 (2026) &nbsp;·&nbsp; Comisión Nacional de Energía, Se concreta la interconexión de los sistemas eléctricos SIC y SING (2017) &nbsp;·&nbsp; Comisión Nacional de Energía, CNE participa en inicio de la etapa de construcción de la línea HVDC Kimal–Lo Aguirre (2026) &nbsp;·&nbsp; Ministerio de Energía, Gobierno anuncia la salida de ocho centrales a carbón en 5 años y la meta de retiro total al 2040 (2019) &nbsp;·&nbsp; Ministerio de Energía, Resolución Exenta N° 58, rebaja límite de capacidad para optar a ser cliente libre (2024) &nbsp;·&nbsp; Energía Estratégica, Chile lanzó su Plan de Descarbonización (2025) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; Cochilco, Proyección del consumo de energía eléctrica en la minería del cobre 2024–2034 (2025) &nbsp;·&nbsp; Red Eléctrica, Red Eléctrica Internacional and Engie commission 600 km Mejillones–Cardones line in Chile (2017) &nbsp;·&nbsp; Enel Chile, Our power plants (2026) &nbsp;·&nbsp; pv magazine, Solar curtailment rises in Chile as grid constraints persist (2026) &nbsp;·&nbsp; ESS News, Chile's operational battery storage capacity surges 124% in one year (2026) &nbsp;·&nbsp; Energía Estratégica, Kimal–Lo Aguirre alcanza 55% de avance global, 22% de ejecución física y enfrenta 880 permisos pendientes (2026) &nbsp;·&nbsp; Dialogue Earth, Chile's longest power line to speed up renewables (2024) &nbsp;·&nbsp; Bloomberg Línea, El proyecto de energía a alta tensión más grande del continente lo construirá ISA (2021) &nbsp;·&nbsp; pv magazine, Strategically timed transnational exchange of solar energy (2022) &nbsp;·&nbsp; pv magazine, Peru proposes reviving power interconnection with Chile to tap its solar generation (2026) &nbsp;·&nbsp; Los Andes, Mendoza y Chile impulsan una línea eléctrica binacional que podría unir el Pacífico con Buenos Aires (2026) &nbsp;·&nbsp; La Tercera, Apagón: Coordinador revela maniobra no autorizada de ISA InterChile en línea de transmisión (2025) &nbsp;·&nbsp; Americas Quarterly, Chile's electricity rate debacle has lessons for Latin America (2024) &nbsp;·&nbsp; La Tercera, Cuentas de la luz: generadoras ceden, Transelec acepta y rebaja tarifaria en enero será del orden de los US$250 millones (2025) &nbsp;·&nbsp; Barros &amp; Errázuriz (The Legal 500), Electricity Tariff Protection Law (2026) &nbsp;·&nbsp; Portal Minero, Ministerio de Energía confirma disminución de tarifas eléctricas en 13 regiones del país (2026) &nbsp;·&nbsp; Radio Universidad de Chile, SEC multa a Enel con $19 mil millones por cortes de luz de agosto (2025) &nbsp;·&nbsp; CNN Chile, Gobierno descarta caducar concesión de Enel por cortes de luz de 2024 (2026) &nbsp;·&nbsp; Enerdata, China's State Grid closes acquisition of Sempra's power companies in Chile (2020) &nbsp;·&nbsp; Enerdata, China's State Grid completes acquisition of Chilean power distributor CGE (2021)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'DM Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Solar PV and CSP', 'Hydropower', 'Natural gas', 'Wind', 'Coal', 'Oil and diesel', 'Biomass', 'Geothermal'],
-    datasets: [{ data: [10500, 7000, 5500, 4800, 3000, 3000, 600, 80], backgroundColor: ['#FFD700', '#1E9AF5', '#9A7040', '#44DAEC', '#808890', '#7A7068', '#52C860', '#D4A820'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/CHL.json)
+legend('leg1',['Solar','Hydro','Wind','Gas','Coal','Oil &amp; other fossil','Bioenergy','Geothermal &amp; other'],['#FFD700','#1E9AF5','#44DAEC','#9A7040','#808890','#7A7068','#52C860','#D4A820']);
+const L1=['Solar','Hydro','Wind','Gas','Coal','Oil & other fossil','Bioenergy'];
+const C1=['#FFD700','#1E9AF5','#44DAEC','#9A7040','#808890','#7A7068','#52C860'];
+const D1=[12140,7640,5880,5000,3120,1990,770];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Solar','Hydro','Coal','Gas','Wind','Bioenergy','Oil & other fossil','Geothermal & other'];
+const C2=['#FFD700','#1E9AF5','#808890','#9A7040','#44DAEC','#52C860','#7A7068','#D4A820'];
+const D2=[22180,19680,15720,13540,11580,5030,500,270];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const coal=[28030,30260,29300,29890,28130,26070,26070,21520,14500,13560,15720];
+const gas=[11360,11850,13350,13080,15870,15290,15900,16090,16760,12670,13540];
+const oil=[3160,2910,1910,1290,1170,1730,3060,3060,1630,320,500];
+const hydro=[23400,22810,20890,22900,22030,21930,18960,20680,23300,26000,19680];
+const wind=[2110,2450,3520,3580,4890,5550,7620,8880,9460,10430,11580];
+const solar=[1240,2590,3840,5120,6300,7530,10560,15710,17940,20190,22180];
+const bio=[5610,5960,6060,5690,5390,5240,5610,4640,5200,5000,5030];
+const geo=[0,0,60,210,200,240,320,460,440,450,270];
+const dem=[74910,78830,78890,81760,83980,83580,88100,91040,89230,88620,88500];
+legend('leg3',['Coal','Gas','Oil &amp; other fossil','Hydro','Wind','Solar','Bioenergy','Geothermal &amp; other','Demand'],['#808890','#9A7040','#7A7068','#1E9AF5','#44DAEC','#FFD700','#52C860','#D4A820','#1B3A5C'],[0,0,0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Coal',data:coal,backgroundColor:'#808890',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Geothermal & other',data:geo,backgroundColor:'#D4A820',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: solar and wind curtailment, GWh (Ember 2022-2024, ACERA 2025)
+const cy=['2022','2023','2024','2025'];
+const curt=[1417,2667,5642,6084];
+legend('leg4',['Curtailed solar and wind'],['#2E75B6']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:cy,datasets:[
+  {label:'Curtailed',data:curt,backgroundColor:'#2E75B6'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:{x:{ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

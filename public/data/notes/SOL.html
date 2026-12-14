@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Somaliland Electricity Sector — Briefing Note</title>
+<title>Somaliland Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
+<script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
   :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -26,13 +27,32 @@
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
   li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
-  .callout-crit{background:#FEE2E2;border-left:4px solid #C0392B;padding:13px 17px;margin:14px 0;font-size:13px;color:#7F1D1D;line-height:1.65;border-radius:0 4px 4px 0}
-  .callout-warn{background:#FEF3C7;border-left:4px solid #B7770D;padding:13px 17px;margin:14px 0;font-size:13px;color:#78350F;line-height:1.65;border-radius:0 4px 4px 0}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
+  .chart-legend span{display:flex;align-items:center;gap:5px}
+  .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
+  .chart-wrap{position:relative}
+  .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+  .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
+  .chart-center-lbl{font-size:10px;color:var(--muted)}
+  .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
+  .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
+  .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
   th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
   td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
   tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
   .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
@@ -46,85 +66,289 @@
 
 <div class="doc-header">
   <div class="label">Sector Briefing Note</div>
-  <div class="doc-title">Electricity in Somaliland<br><span style="font-size:.5em;opacity:.75">(northwestern Somalia)</span></div>
-  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; June 2026</div>
+  <div class="doc-title">The Somaliland electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
 </div>
 
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-val">~58 MW</div><div class="kpi-lbl">SomPower capacity (diesel + solar, Hargeisa)</div></div>
-  <div class="kpi"><div class="kpi-val">~30–40%</div><div class="kpi-lbl">Estimated electrification rate</div></div>
-  <div class="kpi"><div class="kpi-val">None</div><div class="kpi-lbl">National grid (no inter-city connections)</div></div>
-  <div class="kpi"><div class="kpi-val">$0.57–0.59</div><div class="kpi-lbl">Residential tariff (per kWh)</div></div>
+  <div class="kpi"><div class="kpi-val">~150 MW</div><div class="kpi-lbl">Installed capacity, MoEM estimate (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">44.6%</div><div class="kpi-lbl">Households with electricity, SLHDS (2020)</div></div>
+  <div class="kpi"><div class="kpi-val">US$0.69</div><div class="kpi-lbl">Uniform tariff per kWh (Dec 2026)</div></div>
+  <div class="kpi"><div class="kpi-val">US$50m</div><div class="kpi-lbl">SESRP funds for Somaliland (2021)</div></div>
 </div>
 
 <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
-<div style="background:#EEF3F8;border-bottom:1px solid #C9D6E4;padding:12px 56px;font-family:'Open Sans',sans-serif;font-size:12px;line-height:1.6;color:#33465C"><strong style="color:#1B3A5C">Status note.</strong> Somaliland is not recognised as a sovereign state by the United Nations or its member states, and is treated in international statistics as part of Somalia. It is described separately here only because it operates a distinct de facto electricity system with its own utilities and no interconnection to the rest of Somalia. Nothing in this note implies a position on its status. Figures are not comparable with, and may be double-counted against, those reported for Somalia.</div>
 <div class="body">
 
-<div class="callout-crit"><strong>Data quality and jurisdictional status warning.</strong> Somaliland is a self-declared republic that unilaterally declared independence from Somalia in 1991. It is not internationally recognised as a sovereign state by any UN member, though it maintains de facto governance over its territory and has functioning institutions. No international statistical agency (World Bank, IEA, IRENA) publishes standalone electricity statistics for Somaliland; figures are generally embedded within Somalia aggregates or absent entirely. Data presented here is estimated from a limited set of academic and NGO sources, Somaliland government publications, and press reporting. All figures should be treated as rough indicative estimates only.</div>
-
 <h2>1. Energy context</h2>
-<p>Somaliland — the self-declared Republic of Somaliland, capital Hargeisa, population approximately 4 million — has operated as a de facto independent state since its 1991 declaration of independence from Somalia. Unlike South Somalia, Somaliland has maintained relative stability, held multiparty elections, and built functioning government institutions, including a basic electricity infrastructure centred on Hargeisa.</p>
-<p>The dominant electricity entity is <strong>SomPower</strong> (formerly Hargeisa Electricity Agency/HEA), the state-owned utility serving the capital. SomPower operates approximately <strong>38 MW of diesel generation and 20 MW of solar PV</strong> — the solar installed in phases from 2019 onwards and representing a significant share of a small system. Other cities (Berbera, Borama, Burao, Las Anod) are served by separate isolated diesel grids, some under SomPower jurisdiction and some under local municipalities or private operators.</p>
-<p>Electricity tariffs in Somaliland (~USD 0.57–0.59/kWh) are among the highest in Africa and significantly above both the Somali average and most EAPP members, reflecting the near-total reliance on expensive diesel fuel. The solar programme has begun to reduce costs modestly; further solar deployment is the stated government priority. The big geopolitical question for Somaliland's energy future involves its <strong>relationship with Ethiopia</strong> — the January 2024 MoU included proposals for Ethiopian energy investment in Somaliland in exchange for Red Sea port access, but this deal was significantly complicated by the <strong>Ankara Agreement of December 2024</strong>.</p>
+<p>Somaliland, in north-western Somalia, declared independence in 1991 and has had its own administration in Hargeisa since then. Somalia's federal government regards it as part of Somalia, and in December 2025 Israel became the first UN member state to recognise it, a move Somalia's government called unlawful. It produces no oil or gas and imports all the fuel used for power. After 1991, private companies that grew out of fuel traders, hotels and telecoms built diesel networks in the towns, and mergers in Hargeisa produced one main company, SomPower, in 2016–2017. The government of President Abdirahman Mohamed Abdillahi (Irro), elected in November 2024, cut the uniform tariff in December 2025 and raised it again in December 2026.</p>
 
 <h2>2. The electricity system</h2>
-<h3>2.1 Generation</h3>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025 estimate)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">~150</div><div class="chart-center-lbl">MW total</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="chart-title">Electricity supply by source (MoEM estimate)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">~80%</div><div class="chart-center-lbl">diesel</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and supply by source. Sources: total capacity from the Ministry of Energy and Minerals (MoEM, 2025), split with the 16.2% renewable share of installed capacity reported in the NDP III review (Ministry of Planning and National Development, 2026); supply shares from MoEM (undated, accessed 2026). No generation statistics in GWh are published.</p>
+<p>Ember and IRENA count Somaliland within Somalia, for which Ember shows 110 MW in 2024, less than the ministry's estimate for Somaliland alone.</p>
 <ul>
-  <li><strong>SomPower — Hargeisa:</strong> ~38 MW diesel HFO + ~20 MW solar PV (phased installations 2019–2023). Solar was partly financed by the African Development Bank and private developers. The hybrid system reduces diesel consumption by ~15–20% when solar is generating, improving economics and reducing import costs. Hargeisa grid is a 33/11 kV distribution system. Supply hours: reported 12–18 hours per day, variable by season and maintenance status.</li>
-  <li><strong>Berbera:</strong> SomPower sub-operation; ~5–8 MW diesel. Berbera is Somaliland's main port, being developed by DP World (UAE). Port expansion and potential free zone development will increase electricity demand substantially; additional generation investment is planned.</li>
-  <li><strong>Other cities:</strong> Borama, Burao, Erigavo, Las Anod — isolated municipal or private diesel generators, typically 1–5 MW. Supply is intermittent. Las Anod is politically contested (2023 clashes between Somaliland forces and SSC-Khatumo/Puntland-aligned groups); electricity supply there is severely disrupted.</li>
-  <li><strong>Off-grid solar:</strong> As in Somalia proper, PAYGo solar home systems are rapidly growing in peri-urban and rural Somaliland due to high diesel grid tariffs. Off-grid solar is price-competitive against SomPower's tariff at USD 0.57–0.59/kWh.</li>
+  <li>Diesel (about 80% of supply): high-speed diesel sets owned by the electricity service providers (ESPs), of which the World Bank counted 113 in Somaliland's main towns in 2021.</li>
+  <li>Solar (about 20% of supply): SomPower's plant at Bacaado in Hargeisa (2019), which the presidency described as 20 MW, and 20.38 MW at Berbera Electricity Company (BEC) in February 2026, including a 5 MWp plant built by Global South Utilities (GSU) of Abu Dhabi.</li>
 </ul>
-<div class="callout-warn"><strong>Las Anod conflict (2023–present):</strong> Clashes between Somaliland forces and SSC-Khatumo independence movement (backed by Puntland) in Las Anod (Somaliland's eastern capital) in early 2023 resulted in significant displacement and infrastructure damage. Las Anod's electricity supply has been severely disrupted. This reduces effective Somaliland-controlled territory and complicates eastern expansion of grid infrastructure.</div>
 
-<h3>2.2 The Ethiopia MoU and its aftermath</h3>
-<p>In January 2024, Somaliland President Muse Bihi Abdi and Ethiopian Prime Minister Abiy Ahmed signed a Memorandum of Understanding granting Ethiopia commercial and military access to Berbera port on the Red Sea — potentially including a naval base — in exchange for Ethiopia recognising Somaliland's independence and providing economic support, including possible energy investment. Ethiopia (landlocked since Eritrea's independence in 1993) has sought Red Sea access as a strategic priority.</p>
-<p>The deal provoked immediate and forceful opposition from the Federal Government of Somalia (which considers Somaliland its sovereign territory) and Egypt (which feared Ethiopian strategic access to the Red Sea could change the balance of power in the Nile basin dispute). Türkiye subsequently mediated the <strong>Ankara Agreement (December 2024)</strong> between Ethiopia and Somalia, which included Ethiopia committing to respect Somalia's sovereignty — effectively superseding the MoU with Somaliland. President Abiy Ahmed did not formally withdraw from the January 2024 MoU, creating legal and diplomatic ambiguity.</p>
-<p>For Somaliland's electricity sector, the MoU had represented a potential pathway to Ethiopian grid interconnection — which would dramatically reduce dependence on diesel — but Ankara has pushed this prospect into the uncertain future.</p>
+<h3>2.2 Demand</h3>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity, MoEM estimates (MW)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c3"></canvas></div>
+  </div>
+  <div>
+    <div class="chart-title">Households with electricity by residence, 2020 (%)</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c4"></canvas></div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 3–4. Installed capacity in 2016 and 2025 (source: MoEM, 2025) and share of households with electricity (source: Central Statistics Department, Somaliland Health and Demographic Survey 2020).</p>
+<p>Most capacity is in Hargeisa, which had about 60 MW in 2020 according to the World Bank. In Berbera, DP World, which has run the port since 2017, generates its own power for the container terminal. The 2020 survey found that 8.3% of households used solar for lighting.</p>
+<div class="callout"><strong>Tariffs (December 2026):</strong> MoEM sets one national rate, US$0.69/kWh since December 2026, for all towns except Berbera, where the rate was cut from US$0.39 to US$0.20/kWh in July 2025.</div>
 
-<h2>3. Key actors</h2>
+<h3>2.3 Grid and interconnections</h3>
+<p>No transmission line links the towns: each ESP runs its own generators and network. Under the World Bank-financed Somali Electricity Sector Recovery Project (SESRP), a feasibility study recommended a 30 km, 132 kV line in Hargeisa, and designs for 67.2 km of distribution lines there were completed by 2024.</p>
 <table>
-  <tr><th>Actor</th><th>Role</th><th>Notes</th></tr>
-  <tr><td><strong>Somaliland Government — Ministry of Energy</strong></td><td>Policy — SomPower oversight, solar programme, Ethiopia/Berbera energy negotiations</td><td>Somaliland de facto government (not internationally recognised)</td></tr>
-  <tr><td><strong>SomPower (formerly HEA)</strong></td><td>State utility — Hargeisa and Berbera diesel+solar generation and distribution</td><td>Somaliland state-owned</td></tr>
-  <tr><td><strong>African Development Bank</strong></td><td>Co-financed Hargeisa solar PV installations; limited engagement given Somaliland's unrecognised status</td><td>Via Somalia umbrella mechanisms</td></tr>
-  <tr><td><strong>DP World</strong></td><td>Berbera port developer (25-year concession, Emirati). Port expansion drives electricity demand growth; DP World self-generates for port operations.</td><td>UAE private</td></tr>
-  <tr><td><strong>World Bank</strong></td><td>Engages Somaliland via the Somalia umbrella (SERP). Limited direct engagement given status constraints.</td><td>IFI</td></tr>
-  <tr><td><strong>Ethiopia (GoE)</strong></td><td>Proposed energy investment partner (January 2024 MoU, status uncertain post-Ankara Agreement December 2024)</td><td>Bilateral / geopolitically sensitive</td></tr>
-  <tr><td><strong>Private solar developers</strong></td><td>Small-scale commercial solar and PAYGo SHS — growing presence in Hargeisa and secondary cities</td><td>Various international and diaspora-led</td></tr>
+  <tr><th>Grid or link</th><th>Operator</th><th>Capacity and projects</th></tr>
+  <tr><td><strong>Hargeisa</strong></td><td>SomPower (about 95% of capacity in 2020) and three smaller ESPs</td><td>About 60 MW (2020), diesel and solar. SESRP network works wait for an ESP merger</td></tr>
+  <tr><td><strong>Berbera</strong></td><td>BEC (GSU 45%)</td><td>20.38 MW of solar, 2 MWh of batteries and diesel (Feb 2026). SESRP: 12 MWp and 36 MWh. GSU: 12 MWp and 70 MWh, work began May 2026</td></tr>
+  <tr><td><strong>Borama</strong></td><td>Awdal Electric Company (AEC)</td><td>SESRP: 8 MWdc and 20 MWh, tendered 2025</td></tr>
+  <tr><td><strong>Burao, Erigavo, other towns</strong></td><td>Local ESPs</td><td>Diesel mini-grids</td></tr>
+  <tr><td><strong>Wajaale</strong></td><td>Supply from Ethiopia</td><td>Border town on Ethiopia's grid (reported 2022)</td></tr>
+  <tr><td><strong>Jijiga–Tog Wajaale–Hargeisa–Berbera</strong></td><td>TETCO (planned buyer)</td><td>400 kV, about 350 km. World Bank pipeline, not approved by Dec 2026</td></tr>
 </table>
 
-<h2>4. Key issues and dynamics</h2>
-<h3>4.1 Recognition constraints — the binding limit on investment</h3>
-<ul>
-  <li>Somaliland's non-recognition status is the primary structural constraint on electricity development. Multilateral development banks (World Bank, AfDB, IFC) cannot lend directly to unrecognised entities. Investment treaties, sovereign guarantees, and normal diplomatic channels for project finance are unavailable. What investment has occurred has been routed through Somalia umbrella mechanisms (politically complicated), bilateral donors working informally, or diaspora capital.</li>
-  <li>The Berbera port (DP World concession, UAE investment) demonstrates that significant private investment is possible via commercial deal-making that does not require UN recognition. But electricity infrastructure — requiring long-term financing, regulatory stability, and government guarantees — is harder to finance commercially than port logistics.</li>
-</ul>
-<h3>4.2 Solar transition potential</h3>
-<ul>
-  <li>At USD 0.57–0.59/kWh diesel tariff, Somaliland has among the strongest economics for solar in Africa. Solar irradiance (~2,100 kWh/m²/year in Hargeisa) is high; the population is urban-concentrated enough that mini-grid solar is viable; and diaspora investment capital (Somaliland has a very large diaspora in the UK and Nordic countries) provides an unusual off-budget financing channel.</li>
-  <li>SomPower's 20 MW solar installation is a proof of concept. Scaling to 50–100 MW of solar in Hargeisa would substantially displace diesel and cut tariffs. AfDB engagement via Somalia umbrella is the most viable multilateral route; bilateral engagement from UAE-aligned investors (given Berbera port) is another channel.</li>
-</ul>
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Ethiopia <span class="trade-badge">Planned</span></div>
+      <p class="trade-body">No high-voltage line crosses the border, though the border town of Wajaale was reported in 2022 to take power from Ethiopia. In 2022 Somaliland's ESPs and government formed Tayo Energy Transmission Company (TETCO) to buy power from Ethiopian Electric Power (EEP), which had asked for a single counterpart. The World Bank's RETRADE-EAPP Phase 2 project (P179036, US$230 million) would build the 400 kV line to Hargeisa and Berbera.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Diesel imports <span class="trade-badge trade-badge-grey">Fuel</span></div>
+      <p class="trade-body">All fuel for generation is imported, and the uniform tariff follows its price. A cabinet resolution in November 2025 gave power companies, water agencies and industry access to subsidised fuel. The December 2026 decision says the tariff will return to US$0.59/kWh when oil prices fall to US$125–130 a barrel.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Eastern Africa Power Pool <span class="trade-badge trade-badge-grey">Via Somalia</span></div>
+      <p class="trade-body">EAPP lists Somalia among its 13 members; Somaliland is not a separate member. EAPP coordinates a CESI feasibility study, started in May 2023 for EEP and Somalia's Ministry of Energy and Water Resources, of a northern corridor to Somaliland and a southern one to Mogadishu.</p>
+    </div>
+  </div>
+</div>
 
-<h2>5. Five things to take away</h2>
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Private ESPs own the generators, networks and billing in their towns, and there is no single utility or single buyer. MoEM sets policy and one uniform tariff, and the Somaliland Electricity Regulatory Commission (SERC), set up in 2020 under Energy Law No. 81/2018, licenses the ESPs and monitors tariffs and performance; in 2021 the licences were interim, three-year licences for generation and distribution together. Berbera's network, once state-owned, is run by BEC, in which GSU holds 45%. World Bank funds reach Somaliland through the Federal Government of Somalia under a subsidiary agreement.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MoEM</strong></td><td>Policy, uniform tariff, SESRP activities in Somaliland</td><td>Somaliland administration</td></tr>
+  <tr><td><strong>SERC</strong></td><td>Licences, monitoring of tariffs and losses</td><td>Regulatory commission (2020)</td></tr>
+  <tr><td><strong>Ministry of Finance and Economic Development</strong></td><td>Reviews ESP cost plans with MoEM (2026)</td><td>Somaliland administration</td></tr>
+  <tr><td><strong>SomPower</strong></td><td>Main ESP in Hargeisa</td><td>Private</td></tr>
+  <tr><td><strong>BEC</strong></td><td>Sole utility in Berbera</td><td>Private, GSU 45%</td></tr>
+  <tr><td><strong>AEC</strong></td><td>ESP in Borama</td><td>Private</td></tr>
+  <tr><td><strong>GSU</strong></td><td>Solar and batteries in Berbera</td><td>Abu Dhabi company (Resources Investment)</td></tr>
+  <tr><td><strong>TETCO</strong></td><td>Planned buyer of Ethiopian power</td><td>Somaliland ESPs and government</td></tr>
+  <tr><td><strong>World Bank (IDA)</strong></td><td>SESRP grants, interconnector in pipeline</td><td>Multilateral, through the Federal Government of Somalia</td></tr>
+  <tr><td><strong>EEP, EAPP</strong></td><td>Prospective seller; coordination of the link study</td><td>Ethiopian state utility; regional body</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Somaliland electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: financier, regulator, ministry, regional bodies -->
+<rect x="20"  y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="102" y="34" text-anchor="middle" dominant-baseline="central">World Bank (IDA)</text>
+<text class="ns" x="102" y="54" text-anchor="middle" dominant-baseline="central">SESRP grants via FGS</text>
+<rect x="205" y="18" width="165" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="287" y="34" text-anchor="middle" dominant-baseline="central">SERC</text>
+<text class="ns" x="287" y="54" text-anchor="middle" dominant-baseline="central">Regulator · licences</text>
+<rect x="390" y="18" width="165" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="472" y="34" text-anchor="middle" dominant-baseline="central">MoEM</text>
+<text class="ns" x="472" y="54" text-anchor="middle" dominant-baseline="central">Policy · uniform rate</text>
+<rect x="575" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="650" y="34" text-anchor="middle" dominant-baseline="central">EAPP</text>
+<text class="ns" x="650" y="54" text-anchor="middle" dominant-baseline="central">Coordinates study</text>
+<rect x="745" y="18" width="155" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="822" y="34" text-anchor="middle" dominant-baseline="central">EEP (Ethiopia)</text>
+<text class="ns" x="822" y="54" text-anchor="middle" dominant-baseline="central">Prospective seller</text>
+
+<!-- mandate arrows (dashed down) -->
+<line x1="102" y1="70" x2="102" y2="118" class="arrd"/>
+<text class="lbl" x="109" y="100">grants</text>
+<line x1="287" y1="70" x2="287" y2="118" class="arrd"/>
+<text class="lbl" x="294" y="100">licences</text>
+<path d="M472 70 L472 100 L600 100 L600 118" class="arrd"/>
+<text class="lbl" x="536" y="94" text-anchor="middle">sets national rate</text>
+<path d="M650 70 L650 84 L790 84 L790 118" class="arrd"/>
+<text class="lbl" x="720" y="97" text-anchor="middle">study</text>
+<line x1="860" y1="70" x2="860" y2="118" class="arrd"/>
+<text class="lbl" x="853" y="104" text-anchor="end">would sell</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="165" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="102" y="145" text-anchor="middle" dominant-baseline="central">Generation</text>
+<text class="ns" x="102" y="163" text-anchor="middle" dominant-baseline="central">Imported diesel,</text>
+<text class="ns" x="102" y="178" text-anchor="middle" dominant-baseline="central">solar, batteries</text>
+<line x1="185" y1="155" x2="203" y2="155" class="arr"/>
+<rect x="205" y="120" width="165" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="287" y="145" text-anchor="middle" dominant-baseline="central">Town grids</text>
+<text class="ns" x="287" y="163" text-anchor="middle" dominant-baseline="central">No transmission,</text>
+<text class="ns" x="287" y="178" text-anchor="middle" dominant-baseline="central">one ESP per town</text>
+<line x1="370" y1="155" x2="388" y2="155" class="arr"/>
+<rect x="390" y="120" width="165" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="472" y="145" text-anchor="middle" dominant-baseline="central">ESP distribution</text>
+<text class="ns" x="472" y="163" text-anchor="middle" dominant-baseline="central">Metering, billing</text>
+<line x1="555" y1="155" x2="573" y2="155" class="arr"/>
+<rect x="575" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="650" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="650" y="163" text-anchor="middle" dominant-baseline="central">44.6% of households</text>
+<text class="ns" x="650" y="178" text-anchor="middle" dominant-baseline="central">SLHDS 2020</text>
+<rect x="745" y="120" width="155" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="822" y="145" text-anchor="middle" dominant-baseline="central">Ethiopia link</text>
+<text class="ns" x="822" y="163" text-anchor="middle" dominant-baseline="central">400 kV, planned</text>
+<text class="ns" x="822" y="178" text-anchor="middle" dominant-baseline="central">not approved</text>
+
+<!-- ROW 3: ESPs and owners -->
+<path d="M102 190 L102 226 M472 190 L472 226 M75 226 L472 226 M75 226 L75 238 M195 226 L195 238 M315 226 L315 238 M435 226 L435 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="75"  y="258" text-anchor="middle" dominant-baseline="central">SomPower</text>
+<text class="ns" x="75"  y="274" text-anchor="middle" dominant-baseline="central">Hargeisa,</text>
+<text class="ns" x="75"  y="290" text-anchor="middle" dominant-baseline="central">~95% of capacity</text>
+<rect x="140" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="195" y="258" text-anchor="middle" dominant-baseline="central">AEC</text>
+<text class="ns" x="195" y="274" text-anchor="middle" dominant-baseline="central">Borama,</text>
+<text class="ns" x="195" y="290" text-anchor="middle" dominant-baseline="central">8 MW PV tender</text>
+<rect x="260" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="315" y="258" text-anchor="middle" dominant-baseline="central">Other ESPs</text>
+<text class="ns" x="315" y="274" text-anchor="middle" dominant-baseline="central">Burao, Erigavo,</text>
+<text class="ns" x="315" y="290" text-anchor="middle" dominant-baseline="central">other towns</text>
+<rect x="380" y="240" width="110" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="435" y="258" text-anchor="middle" dominant-baseline="central">BEC</text>
+<text class="ns" x="435" y="274" text-anchor="middle" dominant-baseline="central">Berbera,</text>
+<text class="ns" x="435" y="290" text-anchor="middle" dominant-baseline="central">20 MW solar</text>
+<rect x="520" y="240" width="120" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="580" y="258" text-anchor="middle" dominant-baseline="central">GSU (UAE)</text>
+<text class="ns" x="580" y="274" text-anchor="middle" dominant-baseline="central">45% of BEC,</text>
+<text class="ns" x="580" y="290" text-anchor="middle" dominant-baseline="central">solar, batteries</text>
+<line x1="520" y1="276" x2="492" y2="276" class="arrd"/>
+<rect x="760" y="240" width="140" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="830" y="258" text-anchor="middle" dominant-baseline="central">TETCO</text>
+<text class="ns" x="830" y="274" text-anchor="middle" dominant-baseline="central">Import company,</text>
+<text class="ns" x="830" y="290" text-anchor="middle" dominant-baseline="central">formed 2022</text>
+<line x1="830" y1="240" x2="830" y2="192" class="arrd"/>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / agency / financier</text>
+<rect x="210" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="224" y="349">Regulator</text>
+<rect x="295" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="309" y="349">Grid / link</text>
+<rect x="380" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="394" y="349">Generation</text>
+<rect x="470" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="484" y="349">Distribution</text>
+<rect x="565" y="340" width="10" height="10" rx="2" fill="#1B3A5C"/><text class="lbl" x="579" y="349">Consumers</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Somaliland electricity sector. Each ESP generates, distributes and bills in its own town. Share of Hargeisa capacity from the World Bank (2021).</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Tariff changes and losses</h3>
+<div class="chart-title">National electricity tariff (US cents/kWh)</div>
+<div class="chart-wrap" style="height:200px"><canvas id="c5"></canvas></div>
+<p class="fig-caption">Fig. 6. Uniform tariff set by MoEM, all towns except Berbera. The rate before June 2022 is the June 2022 rate less the US$0.10 increase. Sources: Geeska (2025); Dawan Africa (2026).</p>
+<p>MoEM raised the national rate by US$0.10/kWh in June 2022, citing world fuel prices, and cut it from 1 December 2025 after a directive from the president. A decision signed in December 2026 by three ministers, including the energy minister, Ahmed Jama Barre, requires every company to cut technical and commercial losses to no more than 35% within one year and to invest in solar and battery storage within three years. MoEM and the finance ministry review the companies' plans, and SERC monitors compliance. In 2021 the World Bank put losses in the Somali territories at 25–40%.</p>
+
+<h3>4.2 Solar, storage and the Hargeisa merger</h3>
+<p>About US$50 million of SESRP, a US$150 million IDA grant approved in December 2021, is available to Somaliland. It finances a 12 MWp solar plant with 36 MWh of batteries for BEC, awarded to Sino Soar Hybrid for US$9.5 million, and in 2025 MoEM tendered an 8 MWdc plant with 20 MWh of batteries for AEC in Borama. The Hargeisa works require the city's ESPs to merge into one company first, and in early 2025 a World Bank mission found the merger talks still under way and the works at risk of running past the project's closing at the end of December 2026. GSU broke ground in May 2026 on a US$24 million project in Berbera with 12 MWp of solar and 70 MWh of batteries, and expects BEC's renewable capacity to double by 2027.</p>
+
+<h3>4.3 Ethiopia link and political status</h3>
+<p>The World Bank lists the Federal Government of Somalia as the borrower for the line from Ethiopia. In January 2024 Ethiopia and Somaliland signed a memorandum of understanding on Ethiopian access to the sea, which Somalia rejected, and in December 2024 Ethiopia and Somalia signed the Ankara Declaration, mediated by Türkiye. In the east, SSC-Khaatumo forces have held Las Anod since Somaliland troops withdrew in August 2023, and the area became the North Eastern State, a federal member state of Somalia, in 2025.</p>
+
+<h2>5. Key points</h2>
 <div class="five-pts">
-  <div class="pt"><div class="pt-n">1</div><div>Somaliland has functioning de facto governance and a basic electricity utility (SomPower) serving Hargeisa and Berbera — a meaningful contrast with South Somalia. However, the lack of international recognition prevents normal development finance, creating a structural financing gap that diaspora capital, UAE investment, and informal AfDB/WB umbrella mechanisms only partially fill.</div></div>
-  <div class="pt"><div class="pt-n">2</div><div>Electricity tariffs of USD 0.57–0.59/kWh are among Africa's highest, reflecting near-total diesel dependence. SomPower's 20 MW solar hybrid installation (Hargeisa) demonstrates the transition economics: high solar irradiance and high diesel cost make solar commercially compelling. Scaling solar to 80–100 MW in Hargeisa would cut tariffs and improve reliability, but requires financing that the recognition constraint makes difficult.</div></div>
-  <div class="pt"><div class="pt-n">3</div><div>The January 2024 Ethiopia-Somaliland MoU — which proposed Ethiopian recognition and energy investment in exchange for Red Sea port access — was the most significant geopolitical development for Somaliland's energy future in years. The December 2024 Ankara Agreement (Türkiye-mediated Ethiopia-Somalia normalisation) has cast this deal into uncertainty. Whether Ethiopia ultimately pursues the Berbera arrangement or formally abandons it will have major implications for Somaliland's infrastructure investment prospects.</div></div>
-  <div class="pt"><div class="pt-n">4</div><div>The Las Anod conflict (2023–present) between Somaliland forces and the SSC-Khatumo movement has reduced Somaliland's effective territorial control and disrupted eastern infrastructure. It is a reminder that Somaliland's relative stability — often cited as distinguishing it from South Somalia — is not guaranteed and depends on managing sub-national political tensions that could escalate.</div></div>
-  <div class="pt"><div class="pt-n">5</div><div>For development partners, engaging Somaliland's electricity sector requires navigating the recognition constraint creatively: Somalia umbrella instruments, commercial investment facilitated through third-country entities, and diaspora capital mobilisation are the available channels. Direct sovereign lending is not possible. The institutional capacity of SomPower and the Somaliland Ministry of Energy is modest but functional — more so than most comparable fragile state entities.</div></div>
+  <div class="pt"><div class="pt-n">1</div><div>Private companies supply electricity on separate town grids, with diesel meeting about 80% of supply and no transmission line between towns.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The uniform tariff fell to US$0.59/kWh in December 2025 and rose to US$0.69/kWh in December 2026, while Berbera's separate rate was cut to US$0.20/kWh in July 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>The December 2026 decision requires the companies to cut losses to 35% within a year and to invest in solar and batteries within three years.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>World Bank funds for Somaliland flow through the federal government, and the Hargeisa network works depend on a merger of the city's companies.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>A 400 kV line from Ethiopia to Hargeisa and Berbera, studied since 2023, had not been approved by December 2026.</div></div>
 </div>
 
 <div class="sources"><strong>Sources</strong><br>
-Somaliland Ministry of Energy publications (limited) &nbsp;·&nbsp; African Development Bank — Somaliland solar project documentation &nbsp;·&nbsp; World Bank SERP — Somalia/Somaliland components &nbsp;·&nbsp; Chatham House — Somaliland recognition and development finance (2022) &nbsp;·&nbsp; Economist — Ethiopia-Somaliland MoU analysis (January 2024) &nbsp;·&nbsp; BBC — Ankara Agreement and Ethiopia-Somalia normalisation (December 2024) &nbsp;·&nbsp; DP World — Berbera port investment announcements &nbsp;·&nbsp; Heritage Institute for Policy Studies — Somaliland energy sector &nbsp;·&nbsp; IRENA (Somalia aggregate data, Somaliland not separately reported) &nbsp;·&nbsp; Energypedia — Somaliland electricity &nbsp;·&nbsp; Crisis Group — Las Anod conflict reporting (2023)
+Ministry of Energy and Minerals (Somaliland), energy sector document on installed capacity and supply (2025) &nbsp;·&nbsp; Ministry of Energy and Minerals (Somaliland), Unlocking Somaliland's Energy Potential: Opportunities in Renewable Energy Investment (undated, accessed 2026) &nbsp;·&nbsp; Ministry of Planning and National Development (Somaliland), NDP III review: energy sector (2026) &nbsp;·&nbsp; Central Statistics Department (Somaliland), The Somaliland Health and Demographic Survey 2020 (2020) &nbsp;·&nbsp; World Bank, Somali Electricity Sector Recovery Project: Project Appraisal Document (2021) &nbsp;·&nbsp; World Bank, Somali Electricity Sector Recovery Project: Implementation Status and Results Report No. 6 (2024) &nbsp;·&nbsp; World Bank, Somali Electricity Sector Recovery Project: aide-memoire (2025) &nbsp;·&nbsp; World Bank, RETRADE-EAPP MPA Phase 2: Ethiopia-Somalia Interconnector (P179036), project page (2026) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2025) &nbsp;·&nbsp; Eastern Africa Power Pool, Member Countries (2023) &nbsp;·&nbsp; CESI, CESI drives Ethiopia-Somalia transmission feasibility study (2025) &nbsp;·&nbsp; Capital (Ethiopia), Somaliland forms one power unit to receive Ethiopia's energy (2022) &nbsp;·&nbsp; Good Governance Africa, Rewiring the city (2017) &nbsp;·&nbsp; Durham University, Somaliland: Berbera city's growth is being held back by a power supply monopoly (2023) &nbsp;·&nbsp; Somaliland Chronicle, Power Boost: Somaliland President inaugurates a 20 million dollar solar power plant by SomPower (2019) &nbsp;·&nbsp; SolarQuarter, GSU launches 5 MWp solar plant and Green Berbera Vision (2026) &nbsp;·&nbsp; Horn Diplomat (via AllAfrica), Somaliland Unveils UAE-Backed $24m Berbera Energy Project (2026) &nbsp;·&nbsp; pv magazine, Somalia kicks off solar-plus-storage tender (2025) &nbsp;·&nbsp; pv magazine, Somalia launches solar-plus-storage tender (2025) &nbsp;·&nbsp; Geeska, Somaliland cuts electricity tariffs to ease energy costs (2025) &nbsp;·&nbsp; Somaliland Standard, Somaliland President Delivers on Promise: Berbera Sees Major Electricity Price Cut (2025) &nbsp;·&nbsp; Dawan Africa, Somaliland Raises Electricity Tariff to 69 Cents, Orders Power Firms to Cut Losses (2026) &nbsp;·&nbsp; Al Jazeera, Israel becomes first country to recognise Somaliland (2025) &nbsp;·&nbsp; European Union Agency for Asylum, Somalia: Security Situation (2025)
 </div>
 </div>
 
 <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
 </div>
 </div>
+
+<script>
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1: MoEM total (~150 MW, 2025) split with the 16.2% renewable share of capacity (MoPND, 2026)
+legend('leg1',['Diesel','Solar'],['#7A7068','#FFD700']);
+const L1=['Diesel','Solar'];
+const C1=['#7A7068','#FFD700'];
+const D1=[126,24];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: about ${c.parsed} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+
+// Fig. 2: shares of supply, MoEM estimate (no GWh published)
+const L2=['Diesel','Solar'];
+const C2=['#7A7068','#FFD700'];
+const D2=[80,20];
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: about ${c.parsed}% of supply`}}}}});
+
+// Fig. 3: installed capacity, MoEM estimates (MW)
+const yax=(unit,max)=>({beginAtZero:true,max:max,ticks:{color:tc,font:{size:10}},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}});
+const xax={ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}};
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['2016','2025'],datasets:[{label:'Installed capacity',data:[80,150],backgroundColor:'#1B3A5C',maxBarThickness:60}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` About ${c.parsed.y} MW`}}},scales:{x:xax,y:yax('MW')}}});
+
+// Fig. 4: households with electricity by residence, SLHDS 2020 (%)
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:['Urban','Rural','Nomadic','All'],datasets:[{label:'Households with electricity',data:[80.7,20.3,0.1,44.6],backgroundColor:['#2E75B6','#2E75B6','#2E75B6','#1B3A5C'],maxBarThickness:46}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}% of households`}}},scales:{x:xax,y:yax('%',100)}}});
+
+// Fig. 6: uniform tariff, US cents/kWh (Geeska 2025, Dawan Africa 2026)
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['Before June 2022','June 2022','December 2025','December 2026'],datasets:[{label:'Uniform tariff',data:[63,73,59,69],backgroundColor:'#2E75B6',maxBarThickness:60}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y} US cents/kWh`}}},scales:{x:xax,y:yax('US cents/kWh')}}});
+</script>
 </body>
 </html>

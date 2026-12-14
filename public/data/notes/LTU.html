@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lithuania Electricity Sector — Briefing Note</title>
+<title>Lithuania Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,104 +63,315 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026 · EU Region</div>
-    <div class="doc-title">Lithuania</div>
-    <div class="doc-sub">~4 GW installed · Wind ~1.5 GW + Solar ~1 GW (2024, both accelerating) · Gas ~35% backup · Ignalina NPP closed 2009 (EU accession condition) · Klaipeda LNG FSRU (2014, EU's first Russian gas alternative) · NordBalt 700 MW (Lithuania-Sweden) · LitPol Link 500 MW (Lithuania-Poland) · BRELL exit 8 Feb 2025 · ~2.8 million population</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">~4 GW</div><div class="kpi-lbl">Total installed capacity</div></div>
-    <div class="kpi"><div class="kpi-val">~1.5 GW</div><div class="kpi-lbl">Wind installed (2024, growing to 5+ GW)</div></div>
-    <div class="kpi"><div class="kpi-val">2009</div><div class="kpi-lbl">Ignalina NPP closure (EU condition)</div></div>
-    <div class="kpi"><div class="kpi-val">8 Feb 2025</div><div class="kpi-lbl">Baltic synchronisation — Lithuania the HVDC anchor</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Lithuanian electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">7.8 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">64%</div><div class="kpi-lbl">Wind and solar share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">71%</div><div class="kpi-lbl">Demand met by domestic generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">€87/MWh</div><div class="kpi-lbl">Day-ahead price, Lithuania zone (2024)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Sector Overview</h2>
-    <p>Lithuania's electricity system carries two defining historical wounds: the forced closure of <strong>Ignalina Nuclear Power Plant</strong> (RBMK-1000 reactors, same design type as Chernobyl, closed as an EU accession condition — Unit 1 in 2004, Unit 2 in 2009) and 80 years of Soviet BRELL grid synchronisation with Russia. Ignalina's closure transformed Lithuania from a major electricity exporter (~80% of generation was nuclear) to a significant importer overnight, driving up costs and gas consumption. Wind (~1.5 GW) and solar (~1 GW) are now the fastest-growing sources, and Lithuania has become a Baltic RE leader. Gas (~35%) provides system backup. The landmark grid event: Lithuania provided the HVDC anchor for the 8 February 2025 BRELL exit via the <strong>LitPol Link</strong> (Lithuania-Poland, 500 MW HVDC) — making it the physical synchronisation gateway for all three Baltic states. Interconnectors: <strong>NordBalt</strong> (Lithuania-Sweden, 700 MW HVDC) + LitPol Link. The Klaipeda LNG FSRU (2014) was the first European LNG import terminal to provide an alternative to Russian gas. Main utilities: <strong>Ignitis</strong> (formerly LEO LT) and private generators; TSO is <strong>Litgrid</strong>.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Electricity generation mix (2024)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (onshore)</span>
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + OCGT)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV</span>
-          <span><span class="lsq" style="background:#4CAF50"></span>Biomass + biogas CHP</span>
-          <span><span class="lsq" style="background:#1B6CA8"></span>Hydro (Kaunas, Kruonis pumped)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~50%</div>
-            <div class="chart-center-lbl">RE 2024 (incl. imports)</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Litgrid (Lithuanian TSO) statistics 2024; VERT (energy regulator); Ignitis; IEA; Ember Lithuania 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Ignalina NPP: forced closure, 2004 + 2009</strong>Ignalina NPP (2 × RBMK-1000, 1,500 MW each; commissioned 1984-87) was one of the most powerful nuclear plants ever built. Lithuania generated ~80% of its electricity from Ignalina in the 1990s-2000s, exported heavily, and had Europe's lowest electricity prices. EU accession (2004) required closure: Unit 1 in 2004, Unit 2 in December 2009. Reason: RBMK-1000 reactors (like Chernobyl) were not "upgradeable" to EU/IAEA safety standards and lacked a containment structure. Decommissioning (funded ~€2.5B EU aid) is ongoing — the most complex nuclear decommissioning project in EU history. Final decommissioning completion: ~2038.</div>
-        <div class="stat-item"><strong>Klaipeda LNG FSRU: Europe's first Russian gas escape</strong>Lithuania commissioned the Klaipeda LNG Floating Storage and Regasification Unit (FSRU) "Independence" in December 2014 — the EU's first LNG import terminal specifically designed to reduce Russian gas dependency. The decision, mocked by some at the time as economically irrational (LNG was expensive; Russian pipeline gas was cheap), proved geopolitically visionary a decade later. The FSRU imports LNG from Norway, USA, and Qatar; its 4 BCM/year capacity supplies Lithuania and provides swing supply for Latvia via Inčukalns. Lithuania eliminated 100% Russian gas dependence by 2022.</div>
-        <div class="stat-item"><strong>LitPol Link + NordBalt: dual HVDC strategy</strong>Lithuania operates two strategic HVDC interconnectors: LitPol Link (500 MW Lithuania-Poland, operational 2015-16; upgrade to 1,000 MW underway) connects Lithuania to Continental European markets; NordBalt (700 MW Lithuania-Sweden, operational 2016) connects to Nordic markets. Together they provide 1,200 MW of import capacity — roughly 30% of Lithuanian peak demand. Post-BRELL, LitPol Link is the physical synchronisation anchor: the Lithuanian grid frequency is now locked to Polish/Continental frequency, not Russian. A second LitPol Link (LitPol Link 2, 700-1,000 MW) is in planning for post-2030.</div>
-        <div class="stat-item"><strong>Kruonis pumped storage: Baltic grid stabiliser</strong>Kruonis Pumped Storage Plant (900 MW, on the Nemunas River reservoir system) is the largest power plant in the Baltics; operated by Ignitis; designed as a frequency regulator for the Baltic system. Post-BRELL, Kruonis plays a critical role in frequency stabilisation during the transition period: its fast-response turbines (ramp to 900 MW in ~90 seconds) provide the synthetic inertia and primary frequency response that the Continental European Network requires during Baltic grid events. Kruonis is irreplaceable for Baltic-Continental grid integration quality.</div>
-        <div class="stat-item"><strong>Ignalina New NPP: SMR studies underway</strong>Lithuanian parliament approved a feasibility study for a new nuclear plant at Ignalina site in 2022 — motivated by post-2009 electricity import dependency and climate targets. Focus: small modular reactors (SMR). Vendors evaluated: NuScale, GE-Hitachi BWRX-300, Rolls-Royce SMR. Key challenge: SMR technology not yet commercially deployed at scale anywhere; cost and timeline uncertain. Baltic states (Latvia, Estonia) would need to co-invest to justify unit size economics. Decision expected post-2028 after global SMR first-of-a-kind projects demonstrate feasibility.</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Lithuania joined the EU in 2004 and has almost no fossil fuels of its own. Until 2009 the Ignalina nuclear plant, two Soviet-built RBMK units of 1,185 MW each, supplied about 70% of its electricity; EU accession required both units to close, in 2004 and 2009, and Lithuania became a net importer. It then built an LNG terminal at Klaipėda (2014) and power links to Poland (2015) and Sweden (2016), and stopped commercial imports from Belarus in 2020 and from the Russian Federation in 2022. Wind and solar have grown fast since 2022, and domestic plants met 71% of demand in 2025, against 58% in 2024. The National Energy Independence Strategy, updated in 2024, aims to make Lithuania a net electricity exporter by 2030.</p>
 
-    <h2>The Ignalina Story: 15 Years After</h2>
-    <p>The closure of Ignalina NPP is the most consequential single energy decision in Baltic history — not because it was wrong or right, but because its consequences still shape Lithuanian (and Baltic) energy policy 15 years later:</p>
-    <ul>
-      <li><strong>The capacity gap:</strong> Ignalina generated 12-14 TWh/year — more than Lithuania's entire current annual electricity consumption (~12 TWh). Its closure created an immediate 12+ TWh gap that was filled by: gas-fired generation (expensive), electricity imports from Poland and Russia (geopolitically uncomfortable), and NordBalt/LitPol Link (which themselves cost €500M+ to build). The total cost of replacing Ignalina's generation over 15 years — including higher electricity prices, import costs, and interconnector investment — significantly exceeds the closure's decommissioning aid.</li>
-      <li><strong>The decommissioning saga:</strong> Ignalina decommissioning is the most complex nuclear decommissioning project in EU history. RBMK-1000 reactors are graphite-moderated, water-cooled — unlike Western PWR/BWR designs — and contain graphite blocks that cannot be simply removed without extensive radiation management. The Ignalina International Decommissioning Support Fund (IISF), funded by the EU and donor countries (~€2.5B total), supports the project. Completion timeline has slipped repeatedly; current estimate: major decommissioning complete by 2038, final site clearance by ~2045+.</li>
-      <li><strong>Spent fuel management:</strong> Ignalina's RBMK-1000 reactors left ~22,000 spent fuel assemblies requiring secure dry cask storage for decades. The Ignalina ISFSF (Interim Spent Fuel Storage Facility) is under construction at site — a €400M facility to safely store spent fuel until permanent disposal becomes available (likely not before 2060). Lithuania has no final deep geological repository (DGR) — and the EU as a whole lacks a single operational DGR for spent nuclear fuel.</li>
-      <li><strong>The political backlash:</strong> Lithuanian public opinion overwhelmingly supported keeping Ignalina open; surveys showed 60-70% opposition to closure even in 2008-09. The closure was an EU accession condition — imposed as a non-negotiable price for EU membership — which created lasting resentment about external constraints on Lithuanian sovereignty over energy policy. This resentment partly explains Lithuania's strong advocacy for SMR development as a sovereign nuclear option that does not require EU safety dispensation.</li>
-    </ul>
-
-    <div class="callout">
-      Lithuania is the clearest case in Europe of a country that had a functioning low-carbon, low-cost electricity system (Ignalina nuclear, 80% of generation) and was required to shut it down as a price of EU integration — resulting in 15 years of higher electricity costs, gas dependency, and import reliance. The Klaipeda LNG FSRU and the Baltic synchronisation are both consequences of that forced closure: Lithuania had to build alternative supply infrastructure and grid architecture because the EU eliminated its indigenous baseload. Now Lithuania is studying whether SMRs can restore the nuclear baseload that Ignalina provided — from a position of much greater sovereignty than 2004.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Lithuania's 2014 decision to commission the Klaipeda LNG FSRU — at a time when Russian pipeline gas was cheap and LNG was expensive — is the most prescient energy security investment made by any EU member state in the past two decades, and its vindication by the 2022 Russia-Ukraine crisis should inform how the EU evaluates energy security investments that appear economically suboptimal at the time of decision.</strong> In 2014, the Klaipeda FSRU was criticised as overpriced, politically motivated, and unnecessary. Lithuanian Prime Minister Butkevičius was mocked for naming the vessel "Independence." By 2023, it was the most valuable energy security asset in the Baltic region — enabling Lithuania, Latvia, and Estonia to replace Russian gas without crisis-level supply disruption. The lesson: energy security premia on supply diversification infrastructure are often worth paying before you need them, not after.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Lithuania's role as the HVDC anchor for Baltic-Continental synchronisation — providing the physical frequency lock between the Baltic grid and Poland/Continental Europe — gives it a central grid management responsibility that exceeds what its 2.8 million population and modest generation base would otherwise warrant.</strong> Lithuania hosts LitPol Link (the synchronisation gateway), NordBalt (Nordic market access), Kruonis pumped storage (Baltic frequency stabilisation), and will host the second LitPol Link. This infrastructure concentration makes Litgrid one of the most technically demanding TSO operations in the EU relative to system size. Lithuania's grid management capability must evolve to match its infrastructure responsibility — a human capital and institutional investment challenge as much as a technical one.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>The forced closure of Ignalina NPP — 12-14 TWh/year of clean nuclear electricity eliminated as a condition of EU membership — created a negative externality for Lithuanian and Baltic electricity consumers that has never been formally quantified or compensated by the EU, and which provides important context for the region's scepticism about EU-mandated energy decisions.</strong> The EU paid €2.5B+ in decommissioning aid — but this compensates Lithuania for the cost of demolishing the plant, not for the lost generation value or the higher consumer costs over 15 years. A full social cost accounting of the Ignalina closure decision would likely show that the EU's RBMK safety concern, while technically justified, was handled in a way that imposed disproportionate cost on Lithuania without adequate economic compensation. This history shapes Baltic negotiating positions in every subsequent EU energy debate.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Lithuania's wind deployment — reaching 1.5 GW onshore by 2024, with a pipeline of 3-4 GW offshore in the Baltic — represents the most credible path to energy independence in its history: the first time Lithuania has a domestic RE resource large enough to approach full electricity self-sufficiency without nuclear or Russian dependence.</strong> Lithuanian Baltic offshore wind (Pomeranian Bay zone, 5+ GW potential) at 40% capacity factor generates more electricity annually than Ignalina's two units ever did. Combined with onshore wind (expanding toward 3+ GW), solar (~1 GW and growing), and biomass CHP, Lithuania has a realistic pathway to 80%+ domestic RE by 2030 — something it could not have said at any point in its independent history. The energy security position of 2030 Lithuania will be structurally better than 2009 Lithuania even without new nuclear.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>The Ignalina New NPP SMR study — politically motivated as much as technically — reflects a genuine Baltic energy policy gap: if all three Baltic states achieve 80-100% annual RE by 2030, they will still need winter baseload when wind and solar are simultaneously low across the entire Baltic region, and no amount of interconnection can fully substitute for on-demand firm generation in a dark, windless January week.</strong> The Baltic "winter dunkelflaute" (dark windless period) scenario — low solar, low wind, cold temperatures, high heating demand — is the planning extreme that RE-only advocates have difficulty solving without either massive cross-regional imports (expensive and not always available) or firm generation (gas, nuclear, or large-scale storage). SMR development for the late 2030s is Lithuania's hedge against this risk — not a rejection of RE, but an insurance policy against RE's structural seasonal limits in high-latitude northern Europe.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Litgrid — Lithuanian TSO, annual report 2025 ·
-      VERT (Valstybinė energetikos reguliavimo taryba) — Lithuanian energy regulator ·
-      Ignitis Group — annual report 2024 ·
-      IEA — Baltic energy security and Lithuania energy data ·
-      Ember — Lithuania electricity mix 2025 ·
-      IISF — Ignalina International Decommissioning Support Fund ·
-      Ministry of Energy Lithuania — National Energy Independence Strategy ·
-      European Commission — Baltic synchronisation project documentation
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">7.8</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">8.9</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer. Pumped storage is not included.</p>
+<p>The regulator puts 2025 generation at 9.7 TWh, above Ember's 8.9 TWh, as national data include the 900 MW Kruonis pumped-storage plant.</p>
+<ul>
+  <li>Wind (32% of capacity, 45% of generation in 2025): all onshore. The largest farm is Ignitis' 314 MW Kelmė (2025).</li>
+  <li>Solar (42% of capacity, 19% of generation): utility plants and 123,973 prosumers at end-2024, 86.5% of them households.</li>
+  <li>Gas (22% of capacity, 17% of generation): Ignitis Gamyba's Elektrėnai complex (1,055 MW, including a 455 MW combined-cycle unit) and the Kaunas combined heat and power (CHP) plant.</li>
+  <li>Bioenergy (10% of generation): biomass and waste CHP plants, including Ignitis' units in Vilnius and Kaunas.</li>
+  <li>Hydro (4% of generation): mainly the 101 MW Kaunas plant. A fifth 110 MW unit at Kruonis is due by the end of 2026.</li>
+  <li>Oil and other fossil fuels, including non-renewable waste: 6% of generation.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Demand is generation plus net imports. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Final consumption was 11.7 TWh in 2025, up 2%. Domestic plants covered all demand on 70 days in 2025, against 5 days in 2024. The 2024 strategy expects demand to rise sixfold by 2050, half of it for hydrogen production.</p>
+<div class="callout"><strong>Prices and tariffs:</strong> day-ahead price of €87.34/MWh in the Lithuanian zone in 2024. Public supply price for low-voltage households of 16.48 ct/kWh before VAT in the first half of 2025, rising by 5.5 ct/kWh from January 2027.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>Litgrid runs the 330 kV and 110 kV grid. It has built new 330 kV lines in western Lithuania, such as Kruonis–Bitėnai, to run without the lines to Belarus and the Kaliningrad region of the Russian Federation.</p>
+<table>
+  <tr><th>Link</th><th>Type and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>NordBalt (Sweden)</strong></td><td>HVDC subsea cable Klaipėda–Nybro, in service 2016</td><td>700 MW. Main import route</td></tr>
+  <tr><td><strong>LitPol Link (Poland)</strong></td><td>400 kV AC Alytus–Ełk, in service 2015 with a 500 MW back-to-back converter. Synchronous tie since February 2025</td><td>Trading capacity planned at 500 MW export and 353 MW import from 2027</td></tr>
+  <tr><td><strong>Harmony Link (Poland)</strong></td><td>Double-circuit 220 kV AC line Ełk Bis–Gižai, agreed July 2024 in place of a subsea HVDC design. Due by end-2030</td><td>700 MW</td></tr>
+  <tr><td><strong>Latvia</strong></td><td>330 kV AC lines, in service</td><td>Baltic market and frequency block</td></tr>
+  <tr><td><strong>Belarus, Kaliningrad (Russian Federation)</strong></td><td>330 kV AC lines, disconnected 8 February 2025</td><td>No commercial trade since 2020 (Belarus) and 2022 (Russian Federation)</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Physical imports (above zero) and exports (below zero) by neighbour, 2015–2024 (GWh)</div>
+<div class="chart-wrap" style="height:230px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 4. Cross-border physical flows by neighbour, 2015–2024. Flows with Belarus and the Russian Federation after 2020 are physical flows on the shared grid, not trade. Source: ENTSO-E Transparency Platform, Cross-Border Physical Flows (2024), as shown in this explorer.</p>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Sweden <span class="trade-badge">Main source</span></div>
+      <p class="trade-body">NordBalt links Lithuania to Sweden's SE4 bidding zone within EU market coupling. In 2024 it carried 5,263 GWh to Lithuania, 64% of physical imports.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Poland <span class="trade-badge trade-badge-grey">Synchronous tie</span></div>
+      <p class="trade-body">Since February 2025 LitPol Link has held the Baltic grids in step with Continental Europe and is used mainly for system security, which cut the capacity offered to the market. Litgrid plans to raise export capacity to 500 MW from 2027, against 350 MW before synchronisation. Harmony Link would add 700 MW by the end of 2030.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Belarus and the Russian Federation <span class="trade-badge trade-badge-grey">Disconnected</span></div>
+      <p class="trade-body">Lithuania stopped trade with Belarus in November 2020, when the Astravets nuclear plant came online, and Nord Pool stopped trading Russian electricity in May 2022. Physical flows on the shared grid continued until 8 February 2025.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Lithuania is one bidding zone in Nord Pool's day-ahead and intraday markets, coupled with the rest of the EU; Eesti Energia, Ignitis and Centrica Energy Trading made 83% of exchange sales in 2024. Litgrid, the transmission system operator (TSO), sits under the state holding EPSO-G, apart from generation; ESO, the main distribution company, belongs to the Ignitis group. Non-household customers have bought at market prices since 2013, and at the end of 2024, 1.24 million of 1.71 million household customers had an independent supplier. Vulnerable and low-consumption households may stay on the regulated public supply of Ignitis until 2030. The three Baltic TSOs now run one frequency control block with a joint balancing capacity auction.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>Ministry of Energy</strong></td><td>Energy policy, strategy, offshore wind and nuclear plans</td><td>Government; sole shareholder of EPSO-G</td></tr>
+  <tr><td><strong>Ministry of Finance</strong></td><td>Shareholder of Ignitis Group</td><td>Government (74.99%)</td></tr>
+  <tr><td><strong>NERC (VERT)</strong></td><td>Regulator: network tariffs, public supply price, licences, offshore wind tenders</td><td>State regulatory council</td></tr>
+  <tr><td><strong>EPSO-G</strong></td><td>Holding of Litgrid, Amber Grid (gas TSO) and Energy Cells</td><td>State</td></tr>
+  <tr><td><strong>Litgrid</strong></td><td>TSO: grid, dispatch, interconnectors, balancing</td><td>EPSO-G majority, listed on Nasdaq Vilnius</td></tr>
+  <tr><td><strong>Energy Cells</strong></td><td>200 MW battery reserve for isolated operation</td><td>EPSO-G</td></tr>
+  <tr><td><strong>Ignitis Group</strong></td><td>Generation (Ignitis Gamyba, Ignitis Renewables), distribution (ESO), public and retail supply</td><td>State 74.99%, listed in Vilnius and London since 2020</td></tr>
+  <tr><td><strong>Independent suppliers</strong></td><td>38 licences, 4 serving households (2024), such as Elektrum and Enefit</td><td>Private and Baltic state groups</td></tr>
+  <tr><td><strong>Private developers</strong></td><td>Onshore wind and solar</td><td>Private</td></tr>
+  <tr><td><strong>Nord Pool</strong></td><td>Power exchange for the Lithuanian bidding zone</td><td>Euronext majority</td></tr>
+  <tr><td><strong>ENTSO-E, ACER</strong></td><td>EU network codes, regulatory oversight</td><td>EU bodies</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Lithuanian electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: owners, regulator and EU layer -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">Ministry of Finance</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">74.99% of Ignitis</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">Ministry of Energy</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · owns EPSO-G</text>
+<rect x="370" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="445" y="34" text-anchor="middle" dominant-baseline="central">EPSO-G</text>
+<text class="ns" x="445" y="54" text-anchor="middle" dominant-baseline="central">State grid holding</text>
+<rect x="545" y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="620" y="34" text-anchor="middle" dominant-baseline="central">NERC (VERT)</text>
+<text class="ns" x="620" y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="720" y="18" width="180" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="810" y="34" text-anchor="middle" dominant-baseline="central">ACER · ENTSO-E</text>
+<text class="ns" x="810" y="54" text-anchor="middle" dominant-baseline="central">EU market and grid rules</text>
+<line x1="345" y1="44" x2="368" y2="44" class="arrd"/>
+<line x1="720" y1="44" x2="697" y2="44" class="arrd"/>
+
+<!-- ownership and regulation arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">owns Ignitis</text>
+<line x1="445" y1="70" x2="445" y2="118" class="arrd"/>
+<text class="lbl" x="438" y="100" text-anchor="end">owns</text>
+<path d="M570 70 L570 96 L500 96 L500 118" class="arrd"/>
+<line x1="620" y1="70" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="628" y="100">network tariffs</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">Ignitis Gamyba,</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">private wind, solar</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Nord Pool</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">LT bidding zone</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">EU market coupling</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">Litgrid</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · 330 kV · dispatch</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">ESO</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">(Ignitis Group)</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">1.9 million (2024)</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">Ignitis, Elektrum, Enefit</text>
+
+<!-- ROW 3: generators -->
+<path d="M95 190 L95 226 M82 226 L217 226 M82 226 L82 238 M217 226 L217 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="125" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="82"  y="258" text-anchor="middle" dominant-baseline="central">Ignitis Gamyba</text>
+<text class="ns" x="82"  y="274" text-anchor="middle" dominant-baseline="central">Elektrėnai, Kruonis,</text>
+<text class="ns" x="82"  y="290" text-anchor="middle" dominant-baseline="central">Kaunas hydro</text>
+<rect x="155" y="240" width="125" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="217" y="258" text-anchor="middle" dominant-baseline="central">Private IPPs</text>
+<text class="ns" x="217" y="274" text-anchor="middle" dominant-baseline="central">Wind and solar</text>
+<text class="ns" x="217" y="290" text-anchor="middle" dominant-baseline="central">+124k prosumers</text>
+
+<!-- ROW 3: battery reserve and interconnectors -->
+<rect x="370" y="240" width="150" height="72" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="258" text-anchor="middle" dominant-baseline="central">Energy Cells</text>
+<text class="ns" x="445" y="274" text-anchor="middle" dominant-baseline="central">200 MW batteries</text>
+<text class="ns" x="445" y="290" text-anchor="middle" dominant-baseline="central">(EPSO-G)</text>
+<line x1="445" y1="240" x2="445" y2="192" class="arrd"/>
+<text class="lbl" x="438" y="222" text-anchor="end">reserve</text>
+<rect x="545" y="240" width="180" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="635" y="258" text-anchor="middle" dominant-baseline="central">Interconnectors</text>
+<text class="ns" x="635" y="274" text-anchor="middle" dominant-baseline="central">NordBalt 700 MW (Sweden)</text>
+<text class="ns" x="635" y="290" text-anchor="middle" dominant-baseline="central">LitPol (Poland), Latvia</text>
+<path d="M600 240 L600 212 L505 212 L505 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="608" y="230">imports / exports</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Government / EU / links</text>
+<rect x="190" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="204" y="349">Regulator</text>
+<rect x="280" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="294" y="349">Grid / market</text>
+<rect x="390" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="404" y="349">Generation</text>
+<rect x="480" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="494" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 5. Actor map of the Lithuanian electricity sector. Ignitis Group, 74.99% owned by the Ministry of Finance, also owns ESO and the public supplier. Prosumers from NERC, end-2024.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Synchronisation and system reserves</h3>
+<p>The Baltic TSOs disconnected from IPS/UPS on 8 February 2025, ran as an island for about a day and joined the Continental European synchronous area on 9 February. For isolated operation Lithuania installed 200 MW of batteries at four substations, owned by EPSO-G's Energy Cells and part-financed with €87.6 million from the EU Recovery and Resilience Facility, and Litgrid booked 891 MW at Elektrėnai for 2025. Litgrid connected two battery plants of 272 MW in total in November 2026, and Ignitis has taken investment decisions for 292 MW more. Average interruption time on the transmission grid fell to 0.41 minutes in 2025, from 0.86 minutes in 2024.</p>
+
+<h3>4.2 Offshore wind</h3>
+<p>The 2030 targets are 4.5 GW of onshore wind, 1.4 GW offshore from two 700 MW sites, and 4.1 GW of solar; the IEA's 2025 review found the pace not yet sufficient. Ignitis and Ocean Winds won the first offshore site in 2023, and Ignitis became sole owner of the Curonian Nord project, estimated at €3 billion, when Ocean Winds left in October 2025. The second tender was declared void in April 2024 and again in October 2025, each time with a single bidder. In July 2026 the energy minister said Curonian Nord was not viable on commercial terms, and in October 2026 Ignitis proposed postponing it until market or financing conditions improve.</p>
+
+<h3>4.3 Ignalina and small modular reactors</h3>
+<p>Decommissioning Ignalina is estimated to cost over €2.5 billion; by mid-2026 about 46% of the planned dismantling of unit 2 was done. A new 3,400 MW plant at Visaginas was rejected by 63% of voters in a non-binding referendum in 2012 and later shelved. The 2024 strategy plans a decision on small modular reactors by 2028 and a first unit of about 500 MW by 2038.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Wind and solar produced 64% of generation in 2025, and domestic plants met 71% of demand, up from 58% in 2024.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>The Baltic grids left the Russian-controlled IPS/UPS system and synchronised with Continental Europe on 8–9 February 2025.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>NordBalt to Sweden carried 64% of physical imports in 2024, and Harmony Link to Poland (700 MW) is due by the end of 2030.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The first 700 MW offshore wind project, Curonian Nord, may be postponed, and the second tender drew a single bidder twice.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>The state controls the TSO through EPSO-G and the main generator, distributor and supplier through its 74.99% stake in Ignitis Group.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; ENTSO-E, Transparency Platform: Cross-Border Physical Flows (2025) &nbsp;·&nbsp; National Energy Regulatory Council (NERC), Annual Report on Electricity and Natural Gas Markets of the Republic of Lithuania to the European Commission, 2024 (2025) &nbsp;·&nbsp; National Energy Regulatory Council (NERC), Annual report on electricity and natural gas markets submitted to the European Commission (2026) &nbsp;·&nbsp; EPSO-G, EPSO-G Group Reports 2025 Results (2026) &nbsp;·&nbsp; Litgrid, 2025 results and news (2026) &nbsp;·&nbsp; Litgrid, Litgrid to increase electricity transmission capacity with Poland (2025) &nbsp;·&nbsp; Ignitis Group, 2025 results: record strategic progress, 0.7 GW of new green capacities installed (2026) &nbsp;·&nbsp; Ignitis Group, Reserve capacities and pumped storage (2026) &nbsp;·&nbsp; IEA, Lithuania 2025 Energy Policy Review (2025) &nbsp;·&nbsp; World Nuclear Association, Nuclear Power in Lithuania (2026) &nbsp;·&nbsp; PSE, PSE and Litgrid signed cooperation agreement to build Harmony Link interconnector as overland line (2024) &nbsp;·&nbsp; Ministry of Energy of Lithuania, Lithuania, Latvia and Estonia successfully disconnected from the Russian electricity grid (2025) &nbsp;·&nbsp; Ministry of Energy of Lithuania, Pumped-storage hydroelectricity plant Kruonis (5th block) (2024) &nbsp;·&nbsp; EPSO-G, Lithuanian Electricity Storage Facilities System Project (2023) &nbsp;·&nbsp; LRT, Lithuania blocks electricity trade with Belarus as Astravyets nuclear plant goes online (2020) &nbsp;·&nbsp; LRT, Baltic states give up Russian electricity after Nord Pool suspends trade (2022) &nbsp;·&nbsp; LRT, Lithuania's second offshore wind farm tender declared void with only one bid received (2025) &nbsp;·&nbsp; LRT, Lithuania's first offshore wind farm not viable without state funding, minister says (2026) &nbsp;·&nbsp; LRT, Hormuz tensions drive higher electricity and gas prices in Lithuania, regulator says (2026) &nbsp;·&nbsp; offshoreWIND.biz, Ignitis to become sole owner of Lithuania's first offshore wind farm as Ocean Winds plans exit (2025) &nbsp;·&nbsp; Windtech International, Ignitis proposes postponing Curonian Nord offshore wind project (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Wind (onshore)', 'Natural gas (CCGT + OCGT)', 'Solar PV', 'Biomass + biogas CHP', 'Hydro (Kaunas, Kruonis pumped)'],
-    datasets: [{ data: [32, 35, 12, 13, 8], backgroundColor: ['#6AB0DE','#C85020','#FFD700','#4CAF50','#1B6CA8'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/LTU.json)
+legend('leg1',['Wind','Solar','Gas','Bioenergy','Hydro','Oil &amp; other fossil','Other renewables'],['#44DAEC','#FFD700','#9A7040','#52C860','#1E9AF5','#7A7068','#D4A820']);
+const L1=['Solar','Wind','Gas','Bioenergy','Hydro','Other renewables'];
+const C1=['#FFD700','#44DAEC','#9A7040','#52C860','#1E9AF5','#D4A820'];
+const D1=[3300,2510,1680,180,120,20];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const L2=['Wind','Solar','Gas','Bioenergy','Oil & other fossil','Hydro'];
+const C2=['#44DAEC','#FFD700','#9A7040','#52C860','#7A7068','#1E9AF5'];
+const D2=[3980,1670,1480,890,510,350];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L2,datasets:[{data:D2,backgroundColor:C2,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const wind=[810,1140,1360,1140,1500,1550,1360,1510,2540,3410,3980];
+const solar=[70,70,70,90,90,130,190,340,690,1400,1670];
+const gas=[1980,990,600,330,520,1700,1220,510,580,840,1480];
+const bio=[450,440,500,540,530,590,690,710,760,980,890];
+const oil=[570,540,430,390,350,430,460,510,280,320,510];
+const hydro=[350,450,600,430,350,300,380,460,450,440,350];
+const dem=[11440,11900,12240,12550,12680,12610,13340,12610,12230,12790,12480];
+legend('leg3',['Wind','Solar','Gas','Bioenergy','Oil &amp; other fossil','Hydro','Demand'],['#44DAEC','#FFD700','#9A7040','#52C860','#7A7068','#1E9AF5','#1B3A5C'],[0,0,0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Bioenergy',data:bio,backgroundColor:'#52C860',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Hydro',data:hydro,backgroundColor:'#1E9AF5',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 4: ENTSO-E physical flows by neighbour, 2015-2024, GWh (public/data/trade/LTU.json); exports shown below zero
+const ty=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+const P=['Sweden','Latvia','Poland','Belarus','Russian Federation'];
+const PC=['#1B3A5C','#2E75B6','#0F7B72','#B7770D','#8A94A6'];
+const IM=[
+  [0.0,2652.3,3180.6,2996.4,3727.0,4740.0,3589.0,5073.9,4908.1,5262.6],
+  [3265.3,2906.0,3251.9,3562.1,2667.1,1450.1,2058.3,2642.7,2352.7,739.7],
+  [64.5,440.1,494.4,717.4,384.7,380.7,695.6,942.7,997.6,1646.6],
+  [2125.0,1435.5,1266.2,1696.1,2960.3,2251.8,3346.8,1675.2,1295.6,523.3],
+  [1886.6,2224.4,2689.3,2959.3,2669.2,2051.7,1899.3,808.9,61.8,67.9]];
+const EX=[
+  [0.0,120.0,113.6,215.8,278.2,94.2,248.4,38.9,28.8,54.0],
+  [29.6,120.3,71.9,84.4,158.7,474.7,411.5,339.4,427.7,1184.9],
+  [13.6,1033.5,1536.6,1615.2,2280.4,2158.7,1684.4,1731.6,1530.5,681.5],
+  [101.2,398.6,390.8,274.6,160.5,65.6,46.4,199.7,113.6,526.0],
+  [87.4,50.9,31.4,3.2,1.2,0.5,3.0,23.4,65.0,57.6]];
+legend('leg4',P,PC);
+const tds=[];
+P.forEach((p,i)=>{tds.push({label:p+' (imports)',data:IM[i],backgroundColor:PC[i],stack:'flow'});tds.push({label:p+' (exports)',data:EX[i].map(v=>-v),backgroundColor:PC[i]+'99',stack:'flow'})});
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ty,datasets:tds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${Math.abs(c.parsed.y).toLocaleString('en-GB')} GWh`}}},scales:{x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:'GWh',color:tc,font:{size:10}}}}}});
 </script>
 </body>
 </html>

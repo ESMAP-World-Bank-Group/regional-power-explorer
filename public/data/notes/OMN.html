@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oman Electricity Sector — Briefing Note</title>
+<title>Oman Electricity Sector: Briefing Note</title>
 <link href="../../fonts/open-sans.css" rel="stylesheet">
 <script src="../../vendor/chart.js/chart.umd.js"></script>
 <style>
-  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF}
+  :root{--navy:#1B3A5C;--blue:#2E75B6;--lblue:#D6E8F5;--teal:#0F7B72;--amber:#B7770D;--coral:#C0392B;--green:#1A7A4A;--purple:#5B3FA0;--grey:#F4F5F7;--border:#E2E6EA;--text:#1A2332;--muted:#5A6474;--light:#8A94A6;--white:#FFFFFF;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Open Sans',sans-serif;font-size:15px;color:var(--text);background:#F0F2F5;line-height:1.7}
   .page{max-width:900px;margin:0 auto;background:var(--white);box-shadow:0 4px 40px rgba(0,0,0,.08);min-height:100vh}
@@ -17,22 +17,22 @@
   .doc-title{font-family:'Open Sans',sans-serif;font-size:42px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:10px;position:relative;z-index:1}
   .doc-sub{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;position:relative;z-index:1}
   .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
-  .kpi{padding:18px 22px;border-right:1px solid var(--border)}
-  .kpi:last-child{border-right:none}
+  .kpi{padding:18px 22px;border-right:1px solid var(--border)}.kpi:last-child{border-right:none}
   .kpi-val{font-family:'Open Sans',sans-serif;font-size:26px;color:var(--navy);line-height:1;margin-bottom:3px}
   .kpi-lbl{font-size:11.5px;color:var(--muted)}
   .body{padding:48px 56px}
   h2{font-family:'Open Sans',sans-serif;font-size:22px;font-weight:400;color:var(--navy);margin:44px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--lblue)}
   h2:first-child{margin-top:0}
+  h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:26px 0 10px}
   p{margin-bottom:11px}
   ul{padding-left:20px;margin:7px 0 13px}
-  li{margin-bottom:5px;font-size:14px}
-  li strong{color:var(--navy)}
+  li{margin-bottom:5px;font-size:14px}li strong{color:var(--navy)}
   .callout{background:var(--lblue);border-left:4px solid var(--blue);padding:13px 17px;margin:14px 0;font-size:13px;color:var(--navy);line-height:1.65;border-radius:0 4px 4px 0}
   .chart-legend{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12px;color:var(--muted);margin-bottom:9px}
   .chart-legend span{display:flex;align-items:center;gap:5px}
   .lsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:7px 0}
+  .chart-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:7px 0}
   .chart-wrap{position:relative}
   .chart-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
   .chart-center-val{font-family:'Open Sans',sans-serif;font-size:17px;color:var(--navy);line-height:1.1}
@@ -40,11 +40,21 @@
   .chart-title{font-size:12px;font-weight:600;color:var(--text);text-align:center;margin-bottom:5px}
   .fig-caption{font-size:11px;color:var(--light);margin-top:4px;margin-bottom:.8rem;font-style:italic}
   .stat-note{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
-  .stat-item{font-size:12px;line-height:1.5}
-  .stat-item strong{color:var(--navy);display:block}
+  .stat-item{font-size:12px;line-height:1.5}.stat-item strong{color:var(--navy);display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:7px 0 14px}
+  th{background:var(--navy);color:var(--white);padding:8px 11px;text-align:left;font-weight:500;font-size:12px}
+  td{padding:7px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:var(--grey)}tr:last-child td{border-bottom:none}td strong{color:var(--navy)}
+  .trade-box{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:13px 0 16px;background:var(--white);box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .trade-item{display:flex;gap:17px;padding:18px 20px}.trade-flag{font-size:26px;flex-shrink:0;margin-top:2px}
+  .trade-content{flex:1}.trade-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .trade-badge{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:2px 7px;border-radius:20px;font-family:'Open Sans',sans-serif}
+  .trade-badge-grey{background:#8A94A6}
+  .trade-body{font-size:13px;line-height:1.7;color:var(--text);margin-bottom:7px}.trade-body:last-child{margin-bottom:0}
+  .trade-divider{height:1px;background:var(--border);margin:0 20px}
+  .actor-map-wrap{margin:11px 0;overflow-x:auto}.actor-map-wrap svg{min-width:700px}
   .five-pts{margin:10px 0}
-  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .pt:last-child{border-bottom:none}
+  .pt{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.pt:last-child{border-bottom:none}
   .pt-n{font-family:'Open Sans',sans-serif;font-size:20px;color:var(--blue);min-width:24px;line-height:1}
   .sources{margin-top:38px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
   .sources strong{color:var(--navy)}
@@ -53,101 +63,290 @@
 </head>
 <body>
 <div class="page">
-  <div class="doc-header">
-    <div class="label">Electricity Sector Briefing · June 2026</div>
-    <div class="doc-title">Oman</div>
-    <div class="doc-sub">9.3 GW peak demand · 1,550 MW renewable · 9.46% clean energy share · Ibri II + Manah I &amp; II (1,500 MW solar) · 8.8 GW RE by 2030 · Duqm green hydrogen · OETC RO 250M</div>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">9.3 GW</div><div class="kpi-lbl">Peak demand (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">1,550 MW</div><div class="kpi-lbl">Renewable installed (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">9.46%</div><div class="kpi-lbl">Clean energy share of grid (2025)</div></div>
-    <div class="kpi"><div class="kpi-val">8.8 GW</div><div class="kpi-lbl">RE pipeline to ~2030</div></div>
-  </div>
 
-  <div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
+<div class="doc-header">
+  <div class="label">Sector Briefing Note</div>
+  <div class="doc-title">The Omani electricity<br>sector</div>
+  <div class="doc-sub">Structure, actors and key dynamics &nbsp;·&nbsp; December 2026</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-val">15.3 GW</div><div class="kpi-lbl">Installed capacity (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">52.8 TWh</div><div class="kpi-lbl">Generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">91.9%</div><div class="kpi-lbl">Gas share of generation (2025)</div></div>
+  <div class="kpi"><div class="kpi-val">7,863 MW</div><div class="kpi-lbl">MIS peak demand, Nama PWP (2025)</div></div>
+</div>
+
+<div style="padding:16px 56px 0;font-family:'Open Sans',sans-serif;font-size:12px;font-style:italic;line-height:1.6;color:#8A94A6">Produced with AI assistance. It is recommended to double-check figures and sources before use.</div>
 <div class="body">
-    <h2>Generation Mix &amp; Capacity</h2>
-    <p>Oman's electricity system serves a peak demand of approximately <strong>9.3 GW</strong>, dominated by natural gas-fired generation (the main grid plus industrial complexes in Salalah/Sohar/Duqm). Renewable energy reached <strong>9.46% of grid electricity</strong> in 2025 — significantly below the 16% target for the year — from four operational projects totalling <strong>1,550 MW</strong>: Dhofar Wind I (50 MW), Ibri II Solar (500 MW), Manah I Solar (500 MW), and Manah II Solar (500 MW). Oman has an additional <strong>~7,300 MW of renewable pipeline</strong> under development and planning, targeting approximately 8.8 GW total by ~2030 and a 30% renewable share.</p>
 
-    <div class="chart-grid-2">
-      <div>
-        <div class="chart-title">Installed capacity by source (2025)</div>
-        <div class="chart-legend">
-          <span><span class="lsq" style="background:#C85020"></span>Natural gas (CCGT + OCGT)</span>
-          <span><span class="lsq" style="background:#FFD700"></span>Solar PV (Ibri II + Manah I&amp;II)</span>
-          <span><span class="lsq" style="background:#6AB0DE"></span>Wind (Dhofar I)</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="capMixChart" height="200"></canvas>
-          <div class="chart-center">
-            <div class="chart-center-val">~12 GW</div>
-            <div class="chart-center-lbl">total capacity</div>
-          </div>
-        </div>
-        <p class="fig-caption">Source: Zawya/Omanet; OETC PWP 7-Year Statement 2025–31; Climatescope 2024; Oxford Business Group Oman 2025</p>
-      </div>
-      <div class="stat-note" style="padding-left:8px">
-        <div class="stat-item"><strong>Ibri II Solar: 500 MW</strong>Interior region; ACWA Power; 25-year PPA with OPWP; record tariff at bid; one of Oman's first utility-scale solar; operational ~2022; proving solar viability in Oman's market</div>
-        <div class="stat-item"><strong>Manah I &amp; II Solar: 500+500 MW</strong>Al Dakhiliyah governorate; consortium-developed; co-located design reduces infrastructure cost; total 1,000 MW solar from Manah area; key milestone in Oman's solar scale-up</div>
-        <div class="stat-item"><strong>Dhofar Wind I: 50 MW</strong>Dhofar region; Masdar; Oman's first utility-scale wind; khareef monsoon enables consistent wind resource May–September; proof-of-concept for Omani wind sector</div>
-        <div class="stat-item"><strong>OETC pipeline: 3 wind + 1 solar</strong>OETC awarded grid connections for 1,220 MW wind (3 plants) + 500 MW solar in 2025; RO 250M investment; expected to reduce emissions by 1.9M tonnes/year</div>
-        <div class="stat-item"><strong>Green hydrogen: Khazzan Duqm</strong>ACWA Power + OQ (Oman's energy company); 25 GW electrolyser target; Duqm port for hydrogen/ammonia export; Oman as Gulf hydrogen exporter to Europe</div>
-      </div>
-    </div>
+<h2>1. Energy context</h2>
+<p>Oman produced about 1.0 million barrels a day of oil and 152 million cubic metres a day of gas in 2025, and hydrocarbon revenue equalled about 20% of GDP. Under the 2004 sector law, private gas-fired plants selling to a state single buyer supply almost all grid power. Access to electricity was 100% in 2024. The Ministry of Energy and Minerals (MEM) targets 30–40% renewable generation by 2030 and 60–70% by 2040, against about 9% in 2025, mainly to free gas for industry. The southern Dhofar grid is due to join the Main Interconnected System (MIS) by the end of 2026.</p>
 
-    <h2>OETC Grid Expansion &amp; Integration</h2>
-    <p>The Oman Electricity Transmission Company (OETC) is managing a rapid expansion programme to integrate the growing renewable pipeline:</p>
-    <ul>
-      <li>In 2025, OETC awarded <strong>35 grid projects worth RO 250 million</strong>, including connections for three wind farms (1,220 MW combined) and a 500 MW solar plant. This represents the largest single-year grid investment in Oman's history.</li>
-      <li>Peak demand grew 7% in 2024, reaching 8.6 GW, with further growth expected to 9.3 GW in 2025 and 13 GW by 2029 — requiring major capacity additions to avoid supply shortfalls as gas-fired plants age.</li>
-      <li>Oman's grid integration challenge differs from most: its Governorate of Dhofar (southern region) remains partly isolated from the main interconnected system, requiring separate renewable deployment programmes alongside the main grid expansion.</li>
-      <li>The 7-Year Statement 2025–2031 from OETC/PWP projects a 40% increase in peak load — making renewable additions a necessity for supply adequacy, not just decarbonisation.</li>
-    </ul>
-
-    <div class="callout">
-      Oman is pursuing one of the Gulf's most orderly renewable energy transitions — not the most ambitious (Saudi Arabia's 130 GW) nor the most successful (UAE's Barakah + Al Dhafra), but arguably the most systematically planned. OPWP (Oman Power and Water Procurement Company) runs transparent competitive tenders; OETC plans grid infrastructure years ahead of generation; PWP publishes detailed 7-year forecasts. This institutional rigour puts Oman ahead of most MENA peers in execution quality, even if it lags in headline capacity numbers.
-    </div>
-
-    <h2>Five Strategic Takeaways</h2>
-    <div class="five-pts">
-      <div class="pt"><div class="pt-n">1</div><div><strong>Oman's missed 16% RE target for 2025 (achieved 9.46%) reflects the gap between planned procurement and actual grid delivery timelines.</strong> OPWP tender processes are efficient; the 1,550 MW operational represents projects tendered in 2018–2020 coming online. The 7,300 MW pipeline currently in various development stages represents 2021–2024 tenders that will materialise through 2027–2030. The target-setting process has consistently led the delivery timeline by 2–3 years — suggesting 2030 targets will likely be met in 2032–2033 at current pace.</div></div>
-      <div class="pt"><div class="pt-n">2</div><div><strong>Oman's Duqm green hydrogen project (25 GW electrolyser target) is the most ambitious industrial hydrogen project in the Gulf after NEOM.</strong> The combination of Oman's exceptional wind resource (Dhofar khareef), high solar irradiance, and Duqm port's deep-water access and industrial zone infrastructure makes it a credible hydrogen export platform. Unlike NEOM (desert solar), Oman's southern coast wind provides a higher capacity factor (35–40%) crucial for electrolyser utilisation economics. First production at commercial scale is targeted for 2028–2030.</div></div>
-      <div class="pt"><div class="pt-n">3</div><div><strong>Oman's gas depletion trajectory creates a structural imperative for renewable transition that purely aspirational targets do not.</strong> Oman's gas reserves are significantly smaller than Qatar's, UAE's, or Saudi Arabia's; production is declining from mature fields. The power sector — which consumes ~20% of Oman's gas production — faces a long-term gas availability constraint that makes renewable transition existentially necessary, not merely desirable. This structural pressure means Oman's RE targets have stronger underlying necessity than neighbours with effectively unlimited gas.</div></div>
-      <div class="pt"><div class="pt-n">4</div><div><strong>Oman's recent grid integration of two separate systems (main grid + Dhofar) is a significant infrastructure milestone.</strong> The interconnection of Oman's previously isolated Dhofar grid with the main system — completed in stages — allows the khareef (monsoon) wind energy from Dhofar to serve demand in Muscat, and provides backup capacity across regions. This creates the transmission infrastructure backbone for scaling both Dhofar wind and southern coastal hydrogen production.</div></div>
-      <div class="pt"><div class="pt-n">5</div><div><strong>Oman's institutional model — OPWP competitive tenders, OETC grid planning, OQ industrial development — is the most replicable Gulf electricity model for developing countries.</strong> Unlike Saudi Arabia's state-directed programme or UAE's sovereign wealth-funded mega-projects, Oman's approach relies on competitive IPP procurement with transparent tariff-setting, a regulated grid company, and industrial co-development. These institutions can be exported and adapted to energy-transition contexts in Sub-Saharan Africa, South Asia, and Southeast Asia — and Oman has increasingly been sharing this expertise through South-South partnerships.</div></div>
-    </div>
-
-    <div class="sources">
-      <strong>Sources &amp; references:</strong><br>
-      Zawya/Omanet — Oman's clean energy share reaches nearly 10% in 2025 ·
-      OETC/PWP — 7-Year Statement 2025–2031 (Issue 19) ·
-      Oxford Business Group — Oman 2025 Report: Power Surge (integration and investment) ·
-      Oman Observer — 35 projects worth RO 250 million power Oman's grid expansion ·
-      Climatescope 2024 — Oman country profile ·
-      Mordor Intelligence — Oman Power Market Analysis ·
-      Omanet — Oman Boosts Economy with RO 250 Million Grid Expansion
+<h2>2. The electricity system</h2>
+<h3>2.1 Generation mix</h3>
+<div class="chart-legend" id="leg1"></div>
+<div class="chart-grid-2">
+  <div>
+    <div class="chart-title">Installed capacity (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c1"></canvas>
+      <div class="chart-center"><div class="chart-center-val">15.3</div><div class="chart-center-lbl">GW total</div></div>
     </div>
   </div>
-  <div class="doc-footer">
-  <span>Pilot &mdash; unofficial, AI-drafted, not fact-checked &nbsp;·&nbsp; Not for citation</span>
-  <span>June 2026</span>
+  <div>
+    <div class="chart-title">Generation by source (2025)</div>
+    <div class="chart-wrap" style="height:185px">
+      <canvas id="c2"></canvas>
+      <div class="chart-center"><div class="chart-center-val">52.8</div><div class="chart-center-lbl">TWh</div></div>
+    </div>
+  </div>
+</div>
+<p class="fig-caption">Fig. 1–2. Installed capacity and generation by source, 2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>Nama Power and Water Procurement Company (Nama PWP) reports 4.4 TWh from its three solar plants in 2025; Ember's 2025 solar figure (2.3 TWh) is unchanged from 2024 and does not yet include a full year of Manah I and II.</p>
+<ul>
+  <li>Gas (87.9% of capacity, 91.9% of generation in 2025): the largest plants are Sur (2,018 MW, Phoenix Power, 2014), Sohar III (1,748 MW) and Ibri (1,557 MW), both from 2019, and Barka III and Sohar II (750 MW each, 2013).</li>
+  <li>Solar (10.9% of capacity, 4.4% of generation): Ibri II (500 MW, ACWA Power), Manah I (500 MW, EDF and KOWEPO) and Manah II (500 MW, Sembcorp and Jinko Power), the last two in operation since 2025.</li>
+  <li>Wind (0.3% of capacity): Dhofar Wind (50 MW), built by Masdar and in service since 2019.</li>
+  <li>Oil and other fossil (3.6% of generation): Nama Electricity Generation Company runs small plants in remote areas outside the main grids.</li>
+</ul>
+
+<h3>2.2 Demand</h3>
+<div class="chart-legend" id="leg3"></div>
+<div class="chart-title">Generation by source and demand, 2015–2025 (GWh)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+<p class="fig-caption">Fig. 3. Generation by source (bars) and electricity demand (line), 2015–2025. Source: Ember Yearly Electricity Data (2025), as shown in this explorer.</p>
+<p>MIS peak demand rose from 6,353 MW in 2019 to 7,863 MW in 2025, and the Dhofar peak grew 25.5% in 2024. MIS supply in June, driven by air conditioning, is more than twice that of January. Nama PWP expects MIS peak demand of 12,198 MW in 2031, with bulk industrial loads rising from 973 MW of average demand in 2024 to 3,022 MW.</p>
+<div class="callout"><strong>Tariffs (2025):</strong> Basic residential accounts pay 14 baisa/kWh up to 4,000 kWh a month, 18 baisa up to 6,000 kWh and 32 baisa above; non-residential users pay 25 baisa. Nama PWP paid an average 16.7 baisa/kWh for MIS power in 2025.</div>
+
+<h3>2.3 Grid and interconnections</h3>
+<p>The Oman Electricity Transmission Company (OETC) owns and operates the 400, 220 and 132 kV grid and dispatches the plants. Its 2026–30 transmission statement, approved in June 2026, plans RO 1,285 million of investment and an increase from 117 to 157 grid stations by 2030.</p>
+<table>
+  <tr><th>Link</th><th>Voltage and status</th><th>Capacity and use</th></tr>
+  <tr><td><strong>Mahadha (Al Wasit)–Al Ouhah (United Arab Emirates)</strong></td><td>220 kV double circuit, in service since November 2011</td><td>About 400 MW. Reserve sharing with Abu Dhabi and the GCCIA grid</td></tr>
+  <tr><td><strong>Ibri–Al Silaa (United Arab Emirates), Oman direct link</strong></td><td>400 kV, 528 km. Under construction since early 2026, due 2027</td><td>Up to 1,600 MW. Built by the GCCIA</td></tr>
+  <tr><td><strong>North–South Interconnector, phase 1 (Nahada–Duqm–Mahout)</strong></td><td>400 kV, 670 km. Completed Q4 2023</td><td>Joined Duqm to the MIS</td></tr>
+  <tr><td><strong>North–South Interconnector, phase 2 (Duqm–Dhofar)</strong></td><td>400 kV, about 550 km. Due Q4 2026</td><td>About 860 MW (N-1). Joins Dhofar to the MIS</td></tr>
+  <tr><td><strong>Thumrait–Harweel (PDO)</strong></td><td>132 kV, in service</td><td>Up to 150 MW between Dhofar and the oil company grid</td></tr>
+  <tr><td><strong>Musandam–MIS</strong></td><td>220 kV, about 141 km of submarine cable. Planned for 2030</td><td>Joins the Musandam exclave to the MIS</td></tr>
+</table>
+
+<h3>2.4 Cross-border trade</h3>
+<div class="trade-box">
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">United Arab Emirates and the GCC grid <span class="trade-badge">In service</span></div>
+      <p class="trade-body">The Mahadha–Al Ouhah line links the MIS to Abu Dhabi's grid and, through it, to the Gulf Cooperation Council Interconnection Authority (GCCIA) network. Nama PWP counts it as non-firm reserve sharing. It reported RO 20.5 million of export revenue in 2025 without giving volumes, and Ember records no net imports for 2015–2025.</p>
+    </div>
+  </div>
+  <div class="trade-divider"></div>
+  <div class="trade-item">
+    <div class="trade-flag"></div>
+    <div class="trade-content">
+      <div class="trade-title">Oman direct link <span class="trade-badge trade-badge-grey">Under construction</span></div>
+      <p class="trade-body">The GCCIA signed the construction contracts in November 2025 and began building the line in early 2026, at a cost of about US$700 million. Sohar International Bank provided US$500 million of interim finance and the Qatar Development Fund US$100 million. OETC expects transfer capacity with the GCC grid to reach about 1,700 MW in the third quarter of 2027.</p>
+    </div>
+  </div>
+</div>
+
+<h2>3. Sector organisation and actors</h2>
+<h3>3.1 Market structure</h3>
+<p>Oman runs a single-buyer model. Nama PWP plans capacity, tenders new plants and buys their output under 15- to 20-year agreements, then sells it to the supply companies at a bulk supply tariff approved by the Authority for Public Services Regulation (APSR). Since January 2022 it has also run a spot market for plants without a contract. State Grid of China has owned 49% of OETC since 2020. In June 2023 Nama merged four distribution and supply companies into Nama Electricity Distribution and Nama Supply, which serve every governorate except Dhofar, where Nama Dhofar Services handles electricity and water.</p>
+
+<h3>3.2 Key actors</h3>
+<table>
+  <tr><th>Actor</th><th>Role</th><th>Ownership</th></tr>
+  <tr><td><strong>MEM</strong></td><td>Energy policy, renewable targets, gas</td><td>Government</td></tr>
+  <tr><td><strong>APSR</strong></td><td>Licences, tariffs, bulk supply tariff approval</td><td>Government authority</td></tr>
+  <tr><td><strong>OIA, Nama Holding</strong></td><td>Owner of the state power and water companies</td><td>Oman Investment Authority</td></tr>
+  <tr><td><strong>Nama PWP</strong></td><td>Single buyer, capacity planning, tenders, spot market operator</td><td>Nama Holding</td></tr>
+  <tr><td><strong>OETC</strong></td><td>Transmission owner and system operator</td><td>Nama Holding 51%, State Grid (China) 49%</td></tr>
+  <tr><td><strong>Nama Electricity Distribution, Nama Supply</strong></td><td>Networks and metering; billing and collection (outside Dhofar)</td><td>Nama Holding</td></tr>
+  <tr><td><strong>Nama Dhofar Services</strong></td><td>Distribution, supply and water in Dhofar</td><td>Nama Holding</td></tr>
+  <tr><td><strong>Nama Electricity Generation Company</strong></td><td>Plants in remote areas</td><td>Nama Holding</td></tr>
+  <tr><td><strong>Private IPPs</strong></td><td>Phoenix Power, ACWA Power, Sembcorp, EDF, KOWEPO, Jinko Power and others</td><td>Private, some listed in Muscat</td></tr>
+  <tr><td><strong>OQ Alternative Energy</strong></td><td>Partner in the Dhofar II and Jaalan Bani Bu Ali wind plants</td><td>OQ (state energy group)</td></tr>
+  <tr><td><strong>PDO</strong></td><td>Oil company with its own grid, linked to the MIS and Dhofar</td><td>Government 60%, Shell, TotalEnergies, PTTEP</td></tr>
+  <tr><td><strong>GCCIA</strong></td><td>Regional grid, Oman direct link</td><td>GCC member states</td></tr>
+</table>
+
+<h3>3.3 Actor map</h3>
+<div class="actor-map-wrap">
+<svg width="100%" viewBox="0 0 920 390" role="img">
+<title>Omani electricity sector actor map</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>.nt{font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;fill:#fff}.ns{font-family:'Open Sans',sans-serif;font-size:10px;fill:rgba(255,255,255,.7)}.arr{stroke:#6B7280;stroke-width:1.4;fill:none;marker-end:url(#ar)}.arrd{stroke:#6B7280;stroke-width:1.2;stroke-dasharray:5 3;fill:none;marker-end:url(#ar)}.lbl{font-family:'Open Sans',sans-serif;font-size:10px;fill:#9CA3AF}</style>
+
+<!-- ROW 1: regulation, policy, ownership -->
+<rect x="20"  y="18" width="150" height="52" rx="8" fill="#5B3FA0"/>
+<text class="nt" x="95"  y="34" text-anchor="middle" dominant-baseline="central">APSR</text>
+<text class="ns" x="95"  y="54" text-anchor="middle" dominant-baseline="central">Regulator · tariffs</text>
+<rect x="195" y="18" width="150" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="270" y="34" text-anchor="middle" dominant-baseline="central">MEM</text>
+<text class="ns" x="270" y="54" text-anchor="middle" dominant-baseline="central">Policy · RE targets</text>
+<rect x="370" y="18" width="210" height="52" rx="8" fill="#4A5568"/>
+<text class="nt" x="475" y="34" text-anchor="middle" dominant-baseline="central">OIA · Nama Holding</text>
+<text class="ns" x="475" y="54" text-anchor="middle" dominant-baseline="central">Owns PWP, OETC, distribution</text>
+
+<!-- mandate and ownership arrows (dashed down) -->
+<line x1="95" y1="70" x2="95" y2="118" class="arrd"/>
+<text class="lbl" x="102" y="100">licences, tariffs</text>
+<line x1="230" y1="70" x2="230" y2="118" class="arrd"/>
+<text class="lbl" x="237" y="90">RE targets</text>
+<path d="M475 70 L475 96 M300 96 L620 96" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="300" y1="96" x2="300" y2="118" class="arrd"/>
+<line x1="445" y1="96" x2="445" y2="118" class="arrd"/>
+<line x1="620" y1="96" x2="620" y2="118" class="arrd"/>
+<text class="lbl" x="482" y="88">owns</text>
+
+<!-- ROW 2: power chain -->
+<rect x="20"  y="120" width="150" height="70" rx="8" fill="#0F7B72"/>
+<text class="nt" x="95"  y="145" text-anchor="middle" dominant-baseline="central">Generators</text>
+<text class="ns" x="95"  y="163" text-anchor="middle" dominant-baseline="central">IPPs under PPAs</text>
+<text class="ns" x="95"  y="178" text-anchor="middle" dominant-baseline="central">15.3 GW (2025)</text>
+<line x1="170" y1="155" x2="193" y2="155" class="arr"/>
+<rect x="195" y="120" width="150" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="270" y="145" text-anchor="middle" dominant-baseline="central">Nama PWP</text>
+<text class="ns" x="270" y="163" text-anchor="middle" dominant-baseline="central">Single buyer</text>
+<text class="ns" x="270" y="178" text-anchor="middle" dominant-baseline="central">Spot market (2022)</text>
+<line x1="345" y1="155" x2="368" y2="155" class="arr"/>
+<rect x="370" y="120" width="150" height="70" rx="8" fill="#2E75B6"/>
+<text class="nt" x="445" y="145" text-anchor="middle" dominant-baseline="central">OETC</text>
+<text class="ns" x="445" y="163" text-anchor="middle" dominant-baseline="central">TSO · dispatch</text>
+<text class="ns" x="445" y="178" text-anchor="middle" dominant-baseline="central">400/220/132 kV</text>
+<line x1="520" y1="155" x2="543" y2="155" class="arr"/>
+<rect x="545" y="120" width="150" height="70" rx="8" fill="#C0392B"/>
+<text class="nt" x="620" y="145" text-anchor="middle" dominant-baseline="central">Distribution</text>
+<text class="ns" x="620" y="163" text-anchor="middle" dominant-baseline="central">Nama Distribution</text>
+<text class="ns" x="620" y="178" text-anchor="middle" dominant-baseline="central">+ Nama Dhofar Services</text>
+<line x1="695" y1="155" x2="718" y2="155" class="arr"/>
+<rect x="720" y="120" width="180" height="70" rx="8" fill="#1B3A5C"/>
+<text class="nt" x="810" y="145" text-anchor="middle" dominant-baseline="central">Consumers</text>
+<text class="ns" x="810" y="163" text-anchor="middle" dominant-baseline="central">About 1.45 million</text>
+<text class="ns" x="810" y="178" text-anchor="middle" dominant-baseline="central">billed by Nama Supply, NDS</text>
+
+<!-- ROW 3: generator groups -->
+<path d="M95 190 L95 226 M72 226 L298 226 M72 226 L72 238 M185 226 L185 238 M298 226 L298 238" fill="none" stroke="#CBD5E0" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="20"  y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="72"  y="258" text-anchor="middle" dominant-baseline="central">Gas plants</text>
+<text class="ns" x="72"  y="274" text-anchor="middle" dominant-baseline="central">13.5 GW</text>
+<text class="ns" x="72"  y="290" text-anchor="middle" dominant-baseline="central">Sur, Ibri, Barka</text>
+<rect x="133" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="185" y="258" text-anchor="middle" dominant-baseline="central">Solar + wind</text>
+<text class="ns" x="185" y="274" text-anchor="middle" dominant-baseline="central">1.7 GW</text>
+<text class="ns" x="185" y="290" text-anchor="middle" dominant-baseline="central">Ibri II, Manah</text>
+<rect x="246" y="240" width="105" height="72" rx="6" fill="#0F7B72"/>
+<text class="nt" x="298" y="258" text-anchor="middle" dominant-baseline="central">NGEC</text>
+<text class="ns" x="298" y="274" text-anchor="middle" dominant-baseline="central">Rural plants</text>
+<text class="ns" x="298" y="290" text-anchor="middle" dominant-baseline="central">remote areas</text>
+
+<!-- ROW 3: OETC shareholder and regional grid -->
+<rect x="375" y="240" width="145" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="447" y="258" text-anchor="middle" dominant-baseline="central">State Grid (SGID)</text>
+<text class="ns" x="447" y="274" text-anchor="middle" dominant-baseline="central">China · 49% of OETC</text>
+<text class="ns" x="447" y="290" text-anchor="middle" dominant-baseline="central">since 2020</text>
+<line x1="447" y1="240" x2="447" y2="192" class="arrd"/>
+<rect x="560" y="240" width="200" height="72" rx="8" fill="#4A5568"/>
+<text class="nt" x="660" y="258" text-anchor="middle" dominant-baseline="central">GCCIA / UAE grid</text>
+<text class="ns" x="660" y="274" text-anchor="middle" dominant-baseline="central">220 kV link, about 400 MW</text>
+<text class="ns" x="660" y="290" text-anchor="middle" dominant-baseline="central">400 kV link due 2027</text>
+<path d="M600 240 L600 215 L500 215 L500 192" class="arr" style="marker-start:url(#ar)"/>
+<text class="lbl" x="550" y="209" text-anchor="middle">exchanges</text>
+
+<!-- Legend -->
+<rect x="20"  y="340" width="10" height="10" rx="2" fill="#4A5568"/><text class="lbl" x="34"  y="349">Ministry / owner</text>
+<rect x="135" y="340" width="10" height="10" rx="2" fill="#5B3FA0"/><text class="lbl" x="149" y="349">Regulator</text>
+<rect x="220" y="340" width="10" height="10" rx="2" fill="#2E75B6"/><text class="lbl" x="234" y="349">Grid / single buyer</text>
+<rect x="358" y="340" width="10" height="10" rx="2" fill="#0F7B72"/><text class="lbl" x="372" y="349">Generation</text>
+<rect x="448" y="340" width="10" height="10" rx="2" fill="#C0392B"/><text class="lbl" x="462" y="349">Distribution</text>
+<line x1="20"  y1="366" x2="42"  y2="366" stroke="#6B7280" stroke-width="1.4" marker-end="url(#ar)"/>
+<text class="lbl" x="48" y="370">power / money</text>
+<line x1="160" y1="366" x2="182" y2="366" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text class="lbl" x="188" y="370">ownership / mandate</text>
+</svg>
+</div>
+<p class="fig-caption">Fig. 4. Actor map of the Omani electricity sector. Capacity from Ember (2025); customers from Nama PWP, 7-Year Statement 2025–2031.</p>
+
+<h2>4. Key issues and dynamics</h2>
+<h3>4.1 Solar and wind procurement</h3>
+<div class="chart-legend" id="leg4"></div>
+<div class="chart-title">Solar, wind and waste-to-energy capacity contracted or planned by Nama PWP, 2023–2031 (MW)</div>
+<div class="chart-wrap" style="height:220px"><canvas id="c4"></canvas></div>
+<p class="fig-caption">Fig. 5. Capacity in operation or planned at year end, 2023–2031. Source: Nama PWP, 7-Year Statement Power, Issue 19 (2025–2031), 2025. Issue 20 (2026–2032) raises the 2032 plan to 15.9 GW.</p>
+<p>Nama PWP buys renewable power through competitive tenders; its recent PPAs run for 20 years. In 2025 it signed the PPA for Ibri III (500 MW with a 25 MW, four-hour battery), its first plant with storage, and for two wind plants: Dhofar II (125 MW, Sembcorp and OQ Alternative Energy) and Jaalan Bani Bu Ali (120 MW, EDF power solutions, Al Khadra Partners and OQ Alternative Energy). The 2026–2032 statement adds three projects that combine solar, wind and four-hour batteries, and puts renewables at 39% of generation in 2032. OETC's 2026–30 grid plan dropped 2,480 MW of planned combined-cycle capacity.</p>
+
+<h3>4.2 Gas use and expiring contracts</h3>
+<p>Plants supplying the MIS and Dhofar burned about 9.3 billion cubic metres of gas in 2025, close to a sixth of national gas production. Nama PWP plans to cut gas use per MWh from 193 cubic metres in 2025 to about 91 in 2032. The contracts of Barka III and Sohar II (750 MW each) and Sur (2,018 MW) end in 2028 and 2029. In 2025 Nama PWP received extension bids from their owners for 3,500 MW, with awards planned for early 2026, and extended Salalah IWPP (465 MW) for 10 years.</p>
+
+<h3>4.3 Tariffs and subsidies</h3>
+<p>APSR decision 44/2024, in force since January 2025, sets a cost-reflective tariff for users of more than 100 MWh a year, who can choose variable or fixed seasonal prices. APSR also cut summer bills for basic residential accounts in 2025 and 2026. The IMF put energy subsidies at about 2% of GDP in 2024–2025, with electricity at 43% of the subsidy bill; the authorities plan to phase out untargeted electricity subsidies by 2030. Debt of state-owned enterprises rose from 30.8% of GDP at the end of 2024 to 32% in September 2025, mainly from borrowing for utilities and logistics.</p>
+
+<h2>5. Key points</h2>
+<div class="five-pts">
+  <div class="pt"><div class="pt-n">1</div><div>Gas produced 91.9% of Oman's electricity in 2025, mostly in private plants that sell to Nama PWP under 15- to 20-year contracts.</div></div>
+  <div class="pt"><div class="pt-n">2</div><div>Solar and wind gave about 9% of supply in 2025, and Nama PWP plans 15.9 GW of them and a 39% share by 2032.</div></div>
+  <div class="pt"><div class="pt-n">3</div><div>MIS peak demand reached 7,863 MW in 2025 and Nama PWP expects 12,198 MW by 2031 as large industrial loads connect.</div></div>
+  <div class="pt"><div class="pt-n">4</div><div>The North–South Interconnector is due to join Dhofar to the MIS by the end of 2026, and a 400 kV line due in 2027 will raise transfer capacity with the GCC grid to about 1,700 MW.</div></div>
+  <div class="pt"><div class="pt-n">5</div><div>Residential tariffs of 14–32 baisa/kWh have applied since January 2025, and the authorities plan to end untargeted electricity subsidies by 2030.</div></div>
+</div>
+
+<div class="sources"><strong>Sources</strong><br>
+Nama Power and Water Procurement Company, Annual Report 2025 (2026) &nbsp;·&nbsp; Nama Power and Water Procurement Company, 7-Year Statement Power, Issue 19 (2025–2031) (2025) &nbsp;·&nbsp; Ember, Yearly Electricity Data (2026) &nbsp;·&nbsp; World Bank, World Development Indicators: Access to electricity (2026) &nbsp;·&nbsp; IMF, Oman: 2025 Article IV Consultation, Staff Report (2026) &nbsp;·&nbsp; Oman Observer, New cost-reflective electricity tariff system announced (2024) &nbsp;·&nbsp; Khaleej Times, Oman residents to pay lower electricity tariffs for summer 2026 (2026) &nbsp;·&nbsp; Renewable Watch, Grid Buildout: Oman plans for higher renewable integration (2026) &nbsp;·&nbsp; TaiyangNews, Oman Plans Nearly 16 GW Solar &amp; Wind Capacity By 2032 (2026) &nbsp;·&nbsp; MEED, Oman plans second GCC grid link (2023) &nbsp;·&nbsp; Powerline, GCCIA signs contracts for 400 kV Oman–GCC interconnection project (2025) &nbsp;·&nbsp; Zawya, GCCIA starts construction of $700mln Oman power interconnection project (2026) &nbsp;·&nbsp; Zawya, GCCIA, QDF sign $100mln financing deal for Oman direct interconnection project (2025) &nbsp;·&nbsp; Enerdata, China's State Grid acquires 49% stake in Oman Electricity Transmission (2019) &nbsp;·&nbsp; Enerdata, Oman completes merger of Nama Group power distribution and supply companies (2023) &nbsp;·&nbsp; MEED, Oman signs PPA for 125MW Dhofar 2 wind project (2025) &nbsp;·&nbsp; EDF power solutions, EDF power solutions, Al Khadra Partners and OQAE reach financial close on the 120 MW JBB wind project (2026) &nbsp;·&nbsp; pv magazine, Oman's 500 MW Manah I solar project begins operating (2025) &nbsp;·&nbsp; The Energy Year, Hydrom awards Oman's third green hydrogen round in Duqm (2026)
 </div>
 </div>
+
+<div class="doc-footer">
+  <span>Pilot · unofficial, AI-drafted, not fact-checked · Not for citation</span>
+  <span>December 2026</span>
+</div>
+</div>
+
 <script>
-Chart.defaults.font.family = "'Open Sans', sans-serif";
-new Chart(document.getElementById('capMixChart'), {
-  type: 'doughnut',
-  data: {
-    labels: ['Natural gas (CCGT + OCGT)', 'Solar PV (Ibri II + Manah I&II)', 'Wind (Dhofar I)'],
-    datasets: [{ data: [10450, 1500, 50], backgroundColor: ['#C85020','#FFD700','#6AB0DE'], borderWidth: 2, borderColor: '#fff' }]
-  },
-  options: {
-    cutout: '62%', animation: { duration: 900 },
-    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed} MW` }}},
-    layout: { padding: 4 }
-  }
-});
+const isDark=matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=isDark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';const tc=isDark?'#c2c0b6':'#3d3d3a';
+const base={responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}},layout:{padding:6}};
+function legend(id,labels,colors,line){const el=document.getElementById(id);labels.forEach((l,i)=>{const shape=line&&line[i]?'height:3px;border-radius:0':'';el.innerHTML+=`<span><span class="lsq" style="background:${colors[i]};${shape}"></span>${l}</span>`})}
+
+// Fig. 1-2: Ember 2025, MW and GWh (public/data/supply/OMN.json)
+legend('leg1',['Gas','Oil &amp; other fossil','Solar','Wind'],['#9A7040','#7A7068','#FFD700','#44DAEC']);
+const L1=['Gas','Oil & other fossil','Solar','Wind'];
+const C1=['#9A7040','#7A7068','#FFD700','#44DAEC'];
+const D1=[13480,140,1670,50];
+const T1=D1.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c1'),{type:'doughnut',data:{labels:L1,datasets:[{data:D1,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} MW (${(100*c.parsed/T1).toFixed(1)}%)`}}}}});
+const D2=[48540,1900,2300,100];
+const T2=D2.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:L1,datasets:[{data:D2,backgroundColor:C1,borderWidth:1.5,borderColor:'rgba(255,255,255,.3)',hoverOffset:5}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed.toLocaleString('en-GB')} GWh (${(100*c.parsed/T2).toFixed(1)}%)`}}}}});
+
+// Fig. 3: Ember generation by fuel and demand, 2015-2025, GWh
+const yrs=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
+const gas=[31890,33290,35090,36580,37710,37200,38800,38800,41200,44800,48540];
+const oil=[860,940,1040,1130,1120,900,1500,1700,1600,1900,1900];
+const solar=[0,0,20,50,50,100,600,1800,2100,2300,2300];
+const wind=[0,0,0,0,10,0,100,100,100,100,100];
+const dem=[32750,34230,36150,37760,38890,38200,41000,42400,45000,49100,52840];
+legend('leg3',['Gas','Oil &amp; other fossil','Solar','Wind','Demand'],['#9A7040','#7A7068','#FFD700','#44DAEC','#1B3A5C'],[0,0,0,0,1]);
+const axes=(unit)=>({x:{stacked:true,ticks:{color:tc,font:{size:10}},grid:{display:false},border:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:tc,font:{size:10},callback:v=>v.toLocaleString('en-GB')},grid:{color:gc},border:{display:false},title:{display:true,text:unit,color:tc,font:{size:10}}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:yrs,datasets:[
+  {label:'Gas',data:gas,backgroundColor:'#9A7040',stack:'gen'},
+  {label:'Oil & other fossil',data:oil,backgroundColor:'#7A7068',stack:'gen'},
+  {label:'Solar',data:solar,backgroundColor:'#FFD700',stack:'gen'},
+  {label:'Wind',data:wind,backgroundColor:'#44DAEC',stack:'gen'},
+  {label:'Demand',data:dem,type:'line',stack:'dem',borderColor:'#1B3A5C',backgroundColor:'#1B3A5C',borderWidth:2,pointRadius:3,tension:0.3,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} GWh`}}},scales:axes('GWh')}});
+
+// Fig. 5: Nama PWP 7-Year Statement Issue 19, table T-01, MW at year end
+const ry=['2023','2024','2025','2026','2027','2028','2029','2030','2031'];
+const rsolar=[500,500,1500,1500,2000,2680,4080,7080,10080];
+const rwind=[50,50,50,50,50,1507,2007,2007,2007];
+const rwte=[0,0,0,0,0,0,0,0,95];
+legend('leg4',['Solar','Wind','Waste-to-energy'],['#FFD700','#44DAEC','#52C860']);
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ry,datasets:[
+  {label:'Solar',data:rsolar,backgroundColor:'#FFD700'},
+  {label:'Wind',data:rwind,backgroundColor:'#44DAEC'},
+  {label:'Waste-to-energy',data:rwte,backgroundColor:'#52C860'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-GB')} MW`}}},scales:axes('MW')}});
 </script>
 </body>
 </html>
