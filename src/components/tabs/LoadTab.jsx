@@ -3,6 +3,7 @@ import { fetchData } from '../../utils/dataCache';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { getT } from '../../constants';
 import ChartCaption from '../ChartCaption';
+import { latestPeak } from '../../utils/supplyPeak';
 import {
   downloadBlob, GRANULARITIES, GRANULARITY_LABEL, AXIS_TITLE,
   dayOf, hourTimestampLabel, fmtValue, getPeriods, periodOptionLabel,
@@ -46,14 +47,17 @@ const ISO3_TO_ISO2 = {
 };
 
 // ENTSO-E countries: the 'entsoe' region of regions.json, plus Kosovo. They get
-// the typical European weekday shape and the Transparency Platform link.
+// the Transparency Platform link.
 const ENTSOE_ISO3 = new Set([
   'ALB','AUT','BEL','BIH','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU',
   'GRC','HUN','ISL','IRL','ITA','LVA','LTU','LUX','MDA','MNE','NLD','MKD','NOR',
   'POL','PRT','ROU','SRB','SVK','SVN','ESP','SWE','CHE','TUR','UKR','GBR','KOS',
 ]);
 
-const PROFILE_EUROPEAN = [42,38,35,33,32,33,38,56,75,82,85,86,87,87,85,83,84,88,93,96,91,78,65,52];
+// The daily load profile is the country's own, measured: `load_profile` in its
+// supply file ({source, year, note, unit: 'MW', weekday: [24 hourly values]}).
+// A country without one shows none. (Until December 2026 every ENTSO-E country,
+// Türkiye included, showed one generic European shape.)
 
 
 function linearFit(pts) {
@@ -74,6 +78,11 @@ function fmtTWh(v) {
   if (v >= 1000) return `${(v / 1000).toFixed(1)}k`;
   if (v >= 10)   return v.toFixed(0);
   return v.toFixed(1);
+}
+
+// KPI cards: full figure ("2,083 TWh"); the axis keeps the short form.
+function fmtKpiTWh(v) {
+  return v >= 10 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1);
 }
 
 function TrendChart({ historical, projected, t }) {
@@ -137,10 +146,11 @@ function TrendChart({ historical, projected, t }) {
   );
 }
 
+// profile: 24 hourly values in MW (hour 0 = midnight to 1 am, local time).
 function ProfileChart({ profile, color, t }) {
-  const W = 226, H = 56, pL = 10, pR = 6, pT = 6, pB = 18;
+  const W = 226, H = 64, pL = 34, pR = 6, pT = 6, pB = 18;
   const iW = W - pL - pR, iH = H - pT - pB;
-  const maxV = Math.max(...profile);
+  const maxV = Math.max(...profile) * 1.08;
   const toX = i => pL + (i / (profile.length - 1)) * iW;
   const toY = v => pT + iH - (v / maxV) * iH;
   const pts = profile.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
@@ -149,8 +159,18 @@ function ProfileChart({ profile, color, t }) {
     ...profile.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`),
     `${pL + iW},${pT + iH}`,
   ].join(' ');
+  const gw = v => (v / 1000 >= 10 ? (v / 1000).toFixed(0) : (v / 1000).toFixed(1));
   return (
     <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', overflow: 'visible' }}>
+      {[0, maxV / 2, maxV].map(v => (
+        <g key={v}>
+          <line x1={pL} y1={toY(v)} x2={pL + iW} y2={toY(v)}
+            stroke={t.panelBorder} strokeWidth={0.26} strokeDasharray="2,2" />
+          <text x={pL - 2} y={toY(v) + 3} textAnchor="end" fill={t.lblMuted} fontSize={4.2}>{gw(v)}</text>
+        </g>
+      ))}
+      <text transform={`translate(8, ${pT + iH / 2}) rotate(-90)`}
+        textAnchor="middle" fill={t.lblMuted} fontSize={3.9}>GW</text>
       <polygon points={fill} fill={color} opacity={0.12} />
       <polyline points={pts} fill="none" stroke={color}
         strokeWidth={0.8} strokeLinejoin="round" strokeLinecap="round" />
@@ -164,37 +184,51 @@ function ProfileChart({ profile, color, t }) {
 }
 
 // ── Annual demand — the Load tab's original (and still default) content:
-// KPI cards, TEİAŞ/WDI trend chart with the 2035 linear projection, and the
-// ENTSO-E daily load-shape chart. Unchanged from before the Real-time
-// consumption sub-tab was added.
+// KPI cards, demand trend chart with the 2035 linear projection, and the
+// country's measured daily load profile when its supply file has one.
 function AnnualDemand({ iso, theme }) {
   const t = getT(theme);
   const [pts,     setPts]     = useState(null); // [[year, TWh]]
-  const [peakMW,  setPeakMW]  = useState(null); // from supply capacity data if available
+  const [peak,    setPeak]    = useState(null); // latest published peak, see utils/supplyPeak
+  const [profile, setProfile] = useState(null); // supply file's load_profile
+  // National grid demand on its own basis (India: CEA, fiscal year), shown beside
+  // the annual demand and never merged into its series.
+  const [gridDemand, setGridDemand] = useState(null);
   const [source,  setSource]  = useState(null); // data source label
+  const [demandNote, setDemandNote] = useState(null); // what "demand" measures, on hover
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState(false);
 
   useEffect(() => {
-    setLoading(true); setError(false); setPts(null); setPeakMW(null); setSource(null);
+    setLoading(true); setError(false); setPts(null); setPeak(null); setProfile(null); setGridDemand(null);
+    setSource(null); setDemandNote(null);
 
     // Try supply JSON first (authoritative national source)
     fetchData(dataPath(`supply/${iso}.json`))
       .then(data => {
+        // Peak and profile have their own sources and stand without the demand series.
+        setPeak(latestPeak(data));
+        if (data.load_profile?.weekday?.length === 24) setProfile(data.load_profile);
+        const gd = data.grid_demand;
+        if (gd?.values?.length) {
+          const i = gd.values.length - 1;
+          setGridDemand({
+            twh: gd.values[i] / 1000,
+            label: gd.basis === 'fiscal' ? `FY ${gd.period_labels?.[i] ?? gd.years[i]}` : String(gd.years[i]),
+            tip: [gd.source, gd.note].filter(Boolean).join('\n'),
+            source: gd.source,
+            note: gd.note,
+          });
+        }
         const gen = data.generation;
-        const cap = data.capacity;
         if (!gen?.demand || !gen?.years) throw new Error('no demand field');
         const merged = gen.years
           .map((yr, i) => gen.demand[i] != null ? [yr, +(gen.demand[i] / 1000).toFixed(3)] : null)
           .filter(Boolean);
         if (!merged.length) throw new Error('empty');
         setPts(merged);
-        // Use actual peak from capacity section if available
-        if (cap?.peak_demand?.length) {
-          const lastPeak = [...cap.peak_demand].reverse().find(v => v != null);
-          if (lastPeak != null) setPeakMW(lastPeak);
-        }
         setSource(gen.source || data.country);
+        setDemandNote(gen.demand_note || gen.note || null);
         setLoading(false);
       })
       .catch(() => {
@@ -246,11 +280,10 @@ function AnnualDemand({ iso, theme }) {
 
   const lastTWh  = historical.length ? historical[historical.length - 1][1] : null;
   const lastYear = historical.length ? historical[historical.length - 1][0] : null;
-  // Peak: use actual from supply data if available, otherwise estimate from load factor
-  const peakGW = peakMW != null
-    ? (peakMW / 1000).toFixed(1)
-    : lastTWh != null ? (lastTWh * 1000 / (8760 * 0.55)).toFixed(1) : null;
-  const peakEstimated = peakMW == null;
+  // Peak: the published one only, with its own year. No estimate from a load
+  // factor: that put India at ~432 GW against a measured 250 GW.
+  const peakGW = peak ? (peak.mw / 1000).toFixed(1) : null;
+  const peakTip = peak ? [peak.date && `Recorded ${peak.date}`, peak.source, peak.note].filter(Boolean).join('\n') : undefined;
 
   const hasEntsoe = ENTSOE_ISO3.has(iso);
 
@@ -281,28 +314,41 @@ function AnnualDemand({ iso, theme }) {
       {historical.length > 0 && (
         <>
           {/* KPI row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5, marginBottom: 8 }}>
-            <div style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${1 + !!gridDemand + !!peak}, 1fr)`, gap: 5, marginBottom: 8 }}>
+            <div title={demandNote || undefined}
+              style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
               <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
                 Annual demand
               </div>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
-                {lastTWh != null ? `${fmtTWh(lastTWh)} TWh` : '—'}
+                {lastTWh != null ? `${fmtKpiTWh(lastTWh)} TWh` : '—'}
               </div>
               <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{lastYear}</div>
             </div>
-            <div style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
-              <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
-                Peak demand
+            {gridDemand && (
+              <div title={gridDemand.tip}
+                style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
+                <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
+                  Grid demand
+                </div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
+                  {fmtKpiTWh(gridDemand.twh)} TWh
+                </div>
+                <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{gridDemand.label}</div>
               </div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
-                {peakGW != null ? `${peakEstimated ? '~' : ''}${peakGW} GW` : '—'}
+            )}
+            {peak && (
+              <div title={peakTip}
+                style={{ padding: '6px 8px', borderRadius: 5, backgroundColor: t.cardBg, border: `1px solid ${t.cardBorder}` }}>
+                <div style={{ fontSize: '0.62rem', color: t.lblMuted, marginBottom: 2 }}>
+                  Peak demand
+                </div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
+                  {peakGW} GW
+                </div>
+                <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{peak.year}</div>
               </div>
-              <div style={{ fontSize: '0.42rem', color: t.lblMuted }}
-                title={peakEstimated ? 'Annual demand at a 55% load factor' : undefined}>
-                {peakEstimated ? 'Estimate' : lastYear}
-              </div>
-            </div>
+            )}
           </div>
 
           <TrendChart historical={historical} projected={projected} t={t} />
@@ -353,7 +399,14 @@ function AnnualDemand({ iso, theme }) {
             </div>
           </div>
           <div style={{ marginBottom: 14 }}>
-            <ChartCaption source={source} t={t} />
+            {/* One caption for the section: annual demand, then grid demand and peak, each with its own source. */}
+            <ChartCaption t={t}
+              sources={[source, gridDemand?.source, peak?.source].filter(Boolean)}
+              extra={[
+                demandNote && `Annual demand: ${demandNote}`,
+                gridDemand?.note && `Grid demand: ${gridDemand.note}`,
+                peak && `Peak demand: ${[peak.note, peak.date && `Recorded ${peak.date}.`].filter(Boolean).join(' ')}`,
+              ].filter(Boolean).join('\n') || undefined} />
           </div>
         </>
       )}
@@ -361,12 +414,13 @@ function AnnualDemand({ iso, theme }) {
       {/* ── Daily load profile ────────────────── */}
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 10 }}>
         <span style={sec}>Daily load profile</span>
-        {hasEntsoe ? (
+        {profile ? (
           <>
-            <ProfileChart profile={PROFILE_EUROPEAN} color="#74C0FC" t={t} />
-            <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic', lineHeight: 1.5 }}>
-              Typical weekday, ENTSO-E shape
+            <ProfileChart profile={profile.weekday} color="#74C0FC" t={t} />
+            <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 5, lineHeight: 1.5 }}>
+              Average weekday, {profile.year}
             </p>
+            <ChartCaption source={profile.source} extra={profile.note || undefined} t={t} />
           </>
         ) : (
           <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data</p>

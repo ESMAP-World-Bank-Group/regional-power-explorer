@@ -155,6 +155,8 @@ def _load_token():
         return token
     candidates = [
         ROOT / 'config' / 'api_tokens.ini',
+        # The Black Sea EPM project's config (folder blacksea_2026; the old name had an underscore).
+        ROOT.parent / 'blacksea_2026' / 'EPM' / 'pre-analysis' / 'config' / 'api_tokens.ini',
         ROOT.parent / 'black_sea_2026' / 'EPM' / 'pre-analysis' / 'config' / 'api_tokens.ini',
     ]
     for path in candidates:

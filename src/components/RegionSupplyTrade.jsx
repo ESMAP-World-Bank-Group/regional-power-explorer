@@ -106,11 +106,14 @@ function aggregateNetTrade(tradeByIso, members) {
   // "unreported" = interconnected but no usable series in the source.
   // Conflating them would let a reader conclude that a country does not trade
   // when in fact nobody declared its flows.
-  const isolated = [], joint = [], unreported = [];
+  // "fiscal" = published by fiscal year only (India, April to March): left out
+  // rather than added to other members' calendar years.
+  const isolated = [], joint = [], unreported = [], fiscal = [];
   members.forEach(({ iso, name }, i) => {
     const d = tradeByIso[iso];
     if (!d) { unreported.push(iso); return; }
     if (d.status) { (d.status === 'merged' ? joint : isolated).push(iso); return; }
+    if (d.year_basis === 'fiscal') { fiscal.push(iso); return; }
     const imp = d.imports || {}, exp = d.exports || {};
     if (!Object.keys(imp).length && !Object.keys(exp).length) { unreported.push(iso); return; }
     const net = {};
@@ -126,11 +129,11 @@ function aggregateNetTrade(tradeByIso, members) {
   // Strict common window across members that have data → no jump.
   const start = Math.max(...have.map(r => r.years[0]));
   const end   = Math.min(...have.map(r => r.years[r.years.length - 1]));
-  if (start > end) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, joint, unreported };
+  if (start > end) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, joint, unreported, fiscal };
   const years = [];
   for (let y = start; y <= end; y++) years.push(y);
   const rows = have.map(({ iso, name, net, color }) => ({ iso, name, color, net }));
-  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, joint, unreported };
+  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, joint, unreported, fiscal };
 }
 
 // Members absent from a chart are named on hover, so an absent country is never
@@ -141,6 +144,7 @@ function aggregateNetTrade(tradeByIso, members) {
 const absentTip = net => [
   net.isolated?.length && `No interconnection: ${net.isolated.join(', ')}`,
   net.joint?.length && `Reported jointly: ${net.joint.join(', ')}`,
+  net.fiscal?.length && `Fiscal years only, not combined: ${net.fiscal.join(', ')}`,
 ].filter(Boolean).join('\n');
 
 // ── hover wrapper + tooltip ───────────────────────────────────────────────────

@@ -1,0 +1,70 @@
+# Data review, region by region
+
+Started December 2026. Every dataset the explorer shows is checked country by country
+against the best national, regional or transparency-platform source, and replaced,
+completed, labelled or removed where that source is better. This folder holds the rules,
+the decisions and the evidence.
+
+## What is reviewed
+
+Annual generation and capacity by fuel, annual demand, peak demand and daily load profile,
+cross-border trade by partner, market prices, plants and grid (map layers), access,
+tariffs, and the country notes (realigned last). Renewable resource atlases (Global Solar
+Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
+
+## Rules
+
+1. **Source order:** official national source (statistics office, ministry, regulator, grid
+   operator), then regional body (ENTSO-E, power pools, AUPTDE, OLADE, ASEAN Centre for
+   Energy), then compilations (Ember, UN, IEA, IRENA, EIA). A national source replaces Ember
+   only if it is more complete, more recent or fixes a proven error, **and** measures the
+   same thing.
+2. **One definition per series, written down:** generation of all plants, own-use
+   (captive) plants included, calendar year; demand = generation + net imports.
+3. **A series is replaced whole,** never one year; a gap is filled only with a documented
+   overlap between the two sources.
+4. **Every corrected value is cited** (source, table or page, link, access date) in a file
+   under `data-source/raw/<ISO3>/` with its entry in `data-source/sources/<ISO3>.yaml`, and
+   applied by a pipeline, so an Ember refresh does not overwrite it.
+5. **Second, independent check** of every changed figure against the primary source before
+   publication.
+6. **Review thresholds:** more than 5% on a total or 10% on a fuel, a copied or missing
+   year, a physically impossible capacity factor, or trade that the two sides of a border
+   report differently.
+7. **No source, no figure:** no peak estimated from annual demand, no unsourced tariff.
+   Where nothing better than Ember exists, Ember stays and that is said.
+
+## Decisions (16 December 2026)
+
+1. **Demand** stays generation + net imports for every country. Grid demand and the grid
+   operator's peak are shown beside it, labelled, never merged into it.
+2. **Fiscal years** (India, Pakistan, Bangladesh, Nepal, Egypt, Kenya, Ethiopia...): converted
+   to calendar years from monthly data when it exists; otherwise kept as fiscal years,
+   labelled, and never spliced into a calendar series or summed with other countries'
+   calendar years.
+3. **Market prices** outside Türkiye: second phase, after the data review.
+
+## Lots and status
+
+| Lot | Countries | Status |
+|---|---|---|
+| 0. Pilot | Türkiye, India | **Done**, deployed 16 December 2026, see [PILOT_TUR_IND.md](PILOT_TUR_IND.md) |
+| 1. Europe | EU, Western Balkans, rest of ENTSO-E (37) | To do |
+| 2. Black Sea | Romania, Bulgaria, Georgia, Armenia, Azerbaijan | To do |
+| 3. South Asia | Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Afghanistan, Maldives | To do |
+| 4. Central Asia | Kazakhstan, Kyrgyz Republic, Tajikistan, Turkmenistan, Uzbekistan | To do |
+| 5. EAPP | 13 countries and Madagascar | To do |
+| 6. SAPP | 10 countries | To do |
+| 7. WAPP and CAPP | 21 countries | To do |
+| 8. Pan-Arab | 15 countries and Mauritania | To do |
+| 9. ASEAN | 10 countries | To do |
+| 10. Americas | 19 countries | To do |
+| 11. Small island states | 33 countries | To do |
+
+## Files
+
+- `NOTES_FINDINGS.md`: leads found while the country notes were rewritten (December 2026),
+  to check during each lot. Not verified corrections.
+- `sources/<ISO3>.md`: the source inventory written for each country, with links, tables
+  and open doubts.
+- `PILOT_TUR_IND.md`: what the pilot changed and why.

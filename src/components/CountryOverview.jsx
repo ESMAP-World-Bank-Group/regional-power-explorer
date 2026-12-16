@@ -1,5 +1,5 @@
 import { FUEL_COLORS, FUEL_LABELS, PLANT_SOURCE_LABEL, getT } from '../constants';
-import { RelFlag } from './ChartCaption';
+import ChartCaption, { RelFlag } from './ChartCaption';
 
 const RE_FUELS = new Set(['solar', 'wind', 'hydro', 'geothermal', 'biomass', 'biogas', 'wood']);
 
@@ -100,10 +100,10 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
 
       {/* ── Electricity tariff ───────────────── */}
       {tariffData && (() => {
-        const avg = (tariffData.res != null && tariffData.ind != null)
-          ? (tariffData.res + tariffData.ind) / 2 : null;
-        const maxVal = Math.max(tariffData.res ?? 0, tariffData.ind ?? 0, avg ?? 0) * 1000;
+        const maxVal = Math.max(tariffData.res ?? 0, tariffData.ind ?? 0) * 1000;
         const scale = maxVal > 0 ? maxVal * 1.25 : 300;
+        // A country entry with its own source (e.g. Eurostat) is not "indicative".
+        const own = Boolean(tariffData.source);
         return (
           <div style={{ marginBottom: 16 }}>
             <span style={sec}>Electricity tariffs</span>
@@ -111,7 +111,6 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
               {[
                 ['Residential', tariffData.res],
                 ['Industrial',  tariffData.ind],
-                ...(avg != null ? [['Average', avg]] : []),
               ].map(([label, val]) => (
                 val != null ? (
                   <div key={label}>
@@ -133,9 +132,10 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
                 ) : null
               ))}
             </div>
-            <p title={tariffs.source} style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-              Indicative, {tariffs.year}
-            </p>
+            <ChartCaption t={t}
+              source={own ? tariffData.source : tariffs.source}
+              label={own ? `${tariffData.source.split(' ')[0]}, ${tariffData.year}` : `Indicative, ${tariffs.year}`}
+              extra={(own ? tariffData.note : tariffs.note) || undefined} />
           </div>
         );
       })()}

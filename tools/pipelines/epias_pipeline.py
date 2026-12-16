@@ -69,6 +69,7 @@ import os
 import re
 import time
 import warnings
+import calendar
 from calendar import monthrange
 from configparser import ConfigParser
 from datetime import date, timedelta
@@ -163,6 +164,8 @@ def _load_credentials() -> tuple[str, str]:
 
     candidates = [
         ROOT / 'config' / 'api_tokens.ini',
+        # The Black Sea EPM project's config (folder blacksea_2026; the old name had an underscore).
+        ROOT.parent / 'blacksea_2026' / 'EPM' / 'pre-analysis' / 'config' / 'api_tokens.ini',
         ROOT.parent / 'black_sea_2026' / 'EPM' / 'pre-analysis' / 'config' / 'api_tokens.ini',
     ]
     for path in candidates:
@@ -289,13 +292,48 @@ def _aggregate(hourly: pd.Series) -> dict:
     index — otherwise every "day" would actually span 21:00 UTC the previous
     day through 20:00 UTC that day, a 3-hour-shifted window that doesn't match
     the real Turkish trading day. The values themselves are unaffected; only
-    which day/month/year each hour is grouped into changes."""
+    which day/month/year each hour is grouped into changes.
+
+    No yearly figures here: a run fetches only a few weeks, so a year
+    computed from it would cover those weeks only. See _yearly_from_daily."""
     local = hourly.tz_convert('Europe/Istanbul')
     return {
         'daily':   _stats_by(hourly, local.index.date),
         'monthly': _stats_by(hourly, local.index.to_period('M')),
-        'yearly':  _stats_by(hourly, local.index.year),
     }
+
+
+# A past year is published only if its daily block covers at least this share
+# of its days: 2017 starts on 1 November, and two months are not a year.
+MIN_YEAR_COVERAGE = 0.9
+
+
+def _yearly_from_daily(daily: dict) -> dict:
+    """Yearly {mean, min, max} rolled up from the merged daily block, so every
+    year covers all the days on file and not just this run's fetch window.
+
+    Until December 2026 the yearly figures came from each run's own window and
+    overwrote the stored ones: 2026 showed the last few weeks only (DAM 61.0
+    against 46.5 USD/MWh for the year to date) and 2021 a partial backfill
+    (517.6 against 508.1 TL/MWh). Mean of daily means equals the hourly mean
+    because Turkish days all have 24 hours (no DST since 2016); checked against
+    the monthly block for 2018-2025. Min and max are exact. The current year is
+    kept as year to date; an earlier year missing more than 10% of its days is
+    left out."""
+    by_year: dict[str, list[str]] = {}
+    for day in daily.get('mean', {}):
+        by_year.setdefault(day[:4], []).append(day)
+    this_year = str(pd.Timestamp.now(tz='Europe/Istanbul').year)
+    out = {'mean': {}, 'min': {}, 'max': {}}
+    for year in sorted(by_year):
+        days = by_year[year]
+        n_days = 366 if calendar.isleap(int(year)) else 365
+        if year != this_year and len(days) < MIN_YEAR_COVERAGE * n_days:
+            continue
+        out['mean'][year] = round(sum(daily['mean'][d] for d in days) / len(days), 2)
+        out['min'][year] = min(daily['min'][d] for d in days)
+        out['max'][year] = max(daily['max'][d] for d in days)
+    return out
 
 
 def _merge_stats(old: dict | None, new: dict) -> dict:
@@ -324,14 +362,15 @@ def _recent_hourly(hourly: pd.Series, old_hourly: dict) -> dict:
 
 
 def _build_series_block(old_block: dict, label: str, unit: str, hourly: pd.Series) -> dict:
-    agg = _aggregate(hourly) if len(hourly) else {'daily': {}, 'monthly': {}, 'yearly': {}}
+    agg = _aggregate(hourly) if len(hourly) else {'daily': {}, 'monthly': {}}
+    daily = _merge_stats(old_block.get('daily'), agg['daily'])
     return {
         'label':   label,
         'unit':    unit,
         'hourly':  _recent_hourly(hourly, old_block.get('hourly', {})),
-        'daily':   _merge_stats(old_block.get('daily'),   agg['daily']),
+        'daily':   daily,
         'monthly': _merge_stats(old_block.get('monthly'), agg['monthly']),
-        'yearly':  _merge_stats(old_block.get('yearly'),  agg['yearly']),
+        'yearly':  _yearly_from_daily(daily),
     }
 
 

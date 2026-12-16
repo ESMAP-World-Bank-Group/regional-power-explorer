@@ -1,0 +1,96 @@
+country: India
+iso3: IND
+updated: 2026-12
+reviewed: 2026-12-16 (data review pilot, docs/data-review/)
+
+# CEA serves reports through listing pages; download links carry tokens that can
+# change, so the listing page is the reference. Grid-India's site (grid-india.in)
+# refuses connections from the World Bank network; CERC's site works only from a
+# browser there.
+
+annual_series:
+  source: Ember, Yearly Electricity Data (unchanged; tools/pipelines/reconcile_supply.py)
+  why_kept: >
+    Ember's annual India data come from the Energy Institute and include captive
+    (industrial) generation, the explorer's definition. Checked against CEA: CEA
+    utilities for calendar 2024 (1,804,918 GWh, built from CEA monthly reports)
+    plus a time-weighted share of CEA's fiscal-year captive generation gives
+    2,037,217 GWh, against Ember's 2,036,520 (-0.03%); 2023: -0.40%. Nuclear and
+    wind equal CEA's calendar-year utility figures within 30 GWh.
+  known_differences: >
+    Solar: Ember is 7% (2024) and 19% (2025) above CEA's monitored utility solar,
+    which leaves out unmonitored, rooftop and off-grid plants; no official
+    generation estimate exists for those. Bioenergy: Ember is 5-6 TWh above CEA
+    utilities (captive cogeneration). Oil: CEA's captive diesel rises from 2.0 TWh
+    (FY2022-23) to 10.2 TWh (FY2023-24) while Ember stays near 4 TWh; unresolved.
+    Capacity: Ember's coal (GEM) is 24 GW above CEA utility coal and lignite, and
+    its hydro 7 GW below CEA (pumped storage left out, unverified). Ember's annual
+    net imports appear to be fiscal-year values (2019 equals CEA FY2019-20); the
+    effect on demand is under 0.2%.
+
+sources:
+
+  - id: cea_peak
+    name: CEA, Power Supply Position (Peak), monthly reports
+    description: All-India peak demand and peak met by month (MW), January 2019 to October 2026
+    url: https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10011&lang=en
+    raw_file: data-source/raw/IND/cea_peak_monthly.csv
+    notes: >
+      Parsed from the 94 monthly PDFs; May 2024 (249,854), June 2025 (242,493),
+      May 2026 (270,820) and September 2023 (239,931) checked by hand. Compiled from
+      state utilities' returns; Grid-India's SCADA maxima are within 0.1% (250,070 MW
+      on 30 May 2024, PIB release 2256313).
+    used_by: tools/pipelines/ind_pipeline.py -> public/data/supply/IND.json#peak (highest month of each calendar year)
+
+  - id: cea_psp_energy
+    name: CEA, Power Supply Position (Energy), March reports
+    description: All-India energy requirement and energy supplied by fiscal year (MU = GWh), FY2015-16 to FY2025-26
+    url: https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10010&lang=en
+    raw_file: data-source/raw/IND/cea_psp_energy_fy.csv
+    notes: >
+      All eleven March reports checked by hand. Grid demand compiled from state
+      utilities, excluding exports to Bangladesh and captive plants' own use; not
+      comparable with Ember's demand (CEA's own all-plants equivalent is General
+      Review Table 1.0, "total energy available").
+    used_by: tools/pipelines/ind_pipeline.py -> public/data/supply/IND.json#grid_demand
+
+  - id: cerc_trade
+    name: CERC, Report on Short-term Power Market in India 2024-25, Chapter III, Table-35
+    description: Net cross-border flow with Bhutan, Nepal, Bangladesh and Myanmar by fiscal year (MU), FY2013-14 to FY2024-25
+    url: https://cercind.gov.in/2025/market_monitoring/Annual-2024-25/Chapter%20III.pdf
+    raw_file: data-source/raw/IND/cerc_cross_border_net_fy.csv
+    notes: >
+      Source given in the table: Grid-India monthly reports. Net values only (+ import,
+      - export); partners sum to the India net column (checked by the pipeline). Gross
+      flows by partner exist only in scattered Parliament answers, which disagree with
+      each other on exports to Bhutan. Calendar years would need Grid-India's monthly
+      reports. Exports to Bangladesh probably leave out the Godda plant (1.6 GW,
+      dedicated line to Bangladesh since 2023): check against Bangladesh's figures in
+      the South Asia lot.
+    used_by: tools/pipelines/ind_pipeline.py -> public/data/trade/IND.json
+
+  - id: gridindia_psp
+    name: Grid-India, Daily PSP Report (sheet "TimeSeries")
+    description: All-India demand met every 15 minutes (instantaneous SCADA values), calendar year 2025
+    url: https://grid-india.in (file API https://webapi.grid-india.in/api/v1/file, type DAILY_PSP_REPORT)
+    access: Answers only from Indian IP addresses (downloaded 16 December 2026 through a VPN exit in India).
+    raw_file: >
+      data-source/raw/IND/gridindia_demand_met_hourly_2025.csv (hourly means, committed);
+      the 364 daily Excel reports (104 MB) stay in data-source/raw/IND/grid_india_psp/, not committed
+    notes: >
+      99.1% of the year's hours. Gaps in Grid-India's own publication: 15 July and 20 August
+      (empty 15-minute sheet), 10 November (PDF only), 2 October (63 of 96 values). No day's
+      15-minute maximum exceeds the daily maximum printed in the same report (printed maxima
+      0.11% higher on median: minute-level values). Each month's printed maximum equals CEA's
+      monthly peak met (10 months exactly, January and February within 0.03%). Energy of the
+      covered hours 1,688.9 TWh, about 1,704 TWh for the full year, against CEA's grid
+      requirement of 1,707 TWh for FY2025-26.
+    used_by: tools/pipelines/gridindia_load_profile.py -> public/data/supply/IND.json#load_profile
+
+not_available:
+  - Grid-India data from outside India (needs an Indian IP address). CEA's 2-minute feed
+    (https://cea.nic.in/api/merit-india/demand-met?date=YYYY-MM-DD) is reachable from
+    anywhere but starts on 25 October 2026.
+  - A national tariff. CEA's tariff book (March 2026) gives state and utility rates
+    and national maxima and minima, no all-India average. The explorer's earlier
+    0.085 / 0.065 USD/kWh had no source and was removed.

@@ -1,7 +1,9 @@
+import { useState } from 'react';
+
 // ── Shared chart source attribution ──────────────────────────────────────────
 // Every chart that shows numbers a reader might quote says where they come from,
-// in as few words as possible ("Ember", "Comtrade"). The full source names and
-// any caveat live in the hover tooltip, not on screen.
+// in as few words as possible ("Ember", "Comtrade"). Clicking the name unfolds
+// the full source names, with links, and any caveat.
 
 // Reliability tiers:
 //   high   : official statistics (national statistics, or the system operator's own)
@@ -13,21 +15,26 @@ export function getSourceMeta(src) {
   const s = src.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // Grid-operator data, but some cross-border flows are under-counted and annual
   // totals miss generators (docs/TRADE_AUDIT.md, public/data/methodology.md).
-  if (s.includes('entso-e'))                      return { short: 'ENTSO-E',     rel: 'low',
+  if (s.includes('entso-e'))                      return { short: 'ENTSO-E',     rel: 'low',     url: 'https://transparency.entsoe.eu',
     note: /capacity|generation/.test(s) ? 'Small and embedded plants may be missing' : 'Some cross-border flows are under-counted' };
-  if (s.includes('eapp'))                         return { short: 'EAPP',        rel: 'high',   note: 'Official annual interconnection statistics' };
-  if (s.includes('epias'))                        return { short: 'EPİAŞ',       rel: 'high',   note: 'Official Turkish market operator data' };
-  if (s.includes('teias'))                        return { short: 'TEİAŞ',       rel: 'high',   note: 'Official Turkish TSO data' };
+  if (s.includes('eapp'))                         return { short: 'EAPP',        rel: 'high',   note: 'Official annual interconnection statistics', url: 'https://eappool.org' };
+  if (s.includes('epias'))                        return { short: 'EPİAŞ',       rel: 'high',   note: 'Official Turkish market operator data', url: 'https://seffaflik.epias.com.tr' };
+  if (s.includes('teias'))                        return { short: 'TEİAŞ',       rel: 'high',   note: 'Official Turkish TSO data', url: 'https://www.teias.gov.tr/turkiye-elektrik-uretim-iletim-istatistikleri' };
+  if (/\bcerc\b/.test(s))                         return { short: 'CERC',        rel: 'high',   note: 'Indian regulator, from Grid-India monthly reports', url: 'https://cercind.gov.in' };
+  if (/\bcea\b/.test(s))                          return { short: 'CEA',         rel: 'high',   note: 'Central Electricity Authority of India', url: 'https://cea.nic.in' };
+  if (s.includes('eurostat'))                     return { short: 'Eurostat',    rel: 'high',   note: '', url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table' };
+  // The older tariff table: several sources, not checked country by country.
+  if (s.includes('globalpetrolprices'))           return { short: 'Approximate', rel: 'medium', note: 'Approximate figures from several sources, being replaced country by country' };
   // Georgia's capacity source names the World Bank repository: not WDI.
   if (s.startsWith('gse'))                        return { short: 'GSE',         rel: null,     note: '' };
   // OWID's strings also name Ember, so they are matched first. Shown as "OWID"
   // alone: "Ember · OWID/Ember" read as a duplicate; the hover has the full name.
-  if (s.includes('owid') || s.includes('our world in data')) return { short: 'OWID',        rel: 'medium', note: 'Cross-validated estimates; small countries may be approximate' };
-  if (s.includes('ember'))                        return { short: 'Ember',       rel: 'high',   note: 'National statistics compiled by Ember' };
-  if (s.includes('siat'))                         return { short: 'SIAT',        rel: 'high',   note: 'National Statistics Committee of Uzbekistan' };
-  if (s.includes('armstat'))                      return { short: 'IEA/Armstat', rel: null,     note: '' };
-  if (s.includes('comtrade'))                     return { short: 'Comtrade',    rel: 'medium', note: 'Customs declarations, not metered flows; a year with no declaration reads as zero' };
-  if (s.includes('wdi') || s.includes('world bank')) return { short: 'WDI',      rel: 'medium', note: 'Per-capita electricity use × population' };
+  if (s.includes('owid') || s.includes('our world in data')) return { short: 'OWID',        rel: 'medium', note: 'Cross-validated estimates; small countries may be approximate', url: 'https://ourworldindata.org/energy' };
+  if (s.includes('ember'))                        return { short: 'Ember',       rel: 'high',   note: 'National statistics compiled by Ember', url: 'https://ember-energy.org/data/yearly-electricity-data/' };
+  if (s.includes('siat'))                         return { short: 'SIAT',        rel: 'high',   note: 'National Statistics Committee of Uzbekistan', url: 'https://stat.uz' };
+  if (s.includes('armstat'))                      return { short: 'IEA/Armstat', rel: null,     note: '', url: 'https://armstat.am' };
+  if (s.includes('comtrade'))                     return { short: 'Comtrade',    rel: 'medium', note: 'Customs declarations, not metered flows; a year with no declaration reads as zero', url: 'https://comtradeplus.un.org' };
+  if (s.includes('wdi') || s.includes('world bank')) return { short: 'WDI',      rel: 'medium', note: 'Per-capita electricity use × population', url: 'https://data.worldbank.org' };
   if (s.includes('grid review') || s.includes('status review') || s.includes('system review')) return { short: 'Grid review', rel: 'low', note: 'Desk review of national grid documentation; no bilateral time series' };
   // Unknown source: assume a named official/national source, shown as its first
   // three words with no reliability flag.
@@ -72,15 +79,18 @@ function weakest(metas) {
 
 /**
  * Source caption for a chart: short source name(s) and a reliability badge when
- * the data are not official. When part of the chart has no data, the badge
- * reads "Incomplete" and the hover lists what is missing.
+ * the data are not official. Clicking the names unfolds the full sources (with
+ * links), what is missing and any caveat. When part of the chart has no data,
+ * the badge reads "Incomplete".
  *
  * @param source   single source string (country-level charts)
  * @param sources  array of source strings (region charts aggregate members)
  * @param missing  what the chart lacks: ISO codes or "Wind 2015-2016" (string or array)
- * @param extra    longer caveat, shown on hover only
+ * @param extra    longer caveat, shown when unfolded (line breaks kept)
+ * @param label    text to show instead of the short source names
  */
-export default function ChartCaption({ source, sources, missing, extra, t }) {
+export default function ChartCaption({ source, sources, missing, extra, label, t }) {
+  const [open, setOpen] = useState(false);
   const list = (sources?.length ? sources : [source]).filter(Boolean);
   const gaps = [missing].flat().filter(Boolean);
   if (!list.length && !gaps.length) return null;
@@ -88,16 +98,45 @@ export default function ChartCaption({ source, sources, missing, extra, t }) {
   const uniq = [...new Set(list)];
   const metas = uniq.map(getSourceMeta);
   const worst = gaps.length ? 'low' : weakest(metas)?.rel;
-  // Two names at most on screen ("TEİAŞ · Ember +2"); the hover lists them all.
+  // Two names at most on screen ("TEİAŞ, Ember +2"); the details list them all.
   const names = metas.map(m => m.short).filter((v, i, a) => v && a.indexOf(v) === i);
-  const label = names.slice(0, 2).join(' · ') + (names.length > 2 ? ` +${names.length - 2}` : '');
+  const shown = label || (names.slice(0, 2).join(', ') + (names.length > 2 ? ` +${names.length - 2}` : '')) || 'Sources';
   const notes = [...new Set(metas.filter(m => m.rel && m.rel !== 'high' && m.note).map(m => m.note))];
-  const tip = [gaps.length && `No data: ${gaps.join(', ')}`, ...uniq, ...notes, extra].filter(Boolean).join('\n');
 
   return (
-    <p title={tip} style={{ margin: '6px 0 0', fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.45, fontStyle: 'italic' }}>
-      {label}
-      {worst && worst !== 'high' && <RelFlag rel={worst} />}
-    </p>
+    <div style={{ margin: '6px 0 0' }}>
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: 3, padding: 0, border: 'none', background: 'none',
+          cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.5rem', lineHeight: 1.45, fontStyle: 'italic',
+          color: t.lblMuted, textAlign: 'left',
+        }}>
+        <span style={{ textDecoration: 'underline', textDecorationStyle: 'dotted', textUnderlineOffset: 2 }}>{shown}</span>
+        <span aria-hidden="true" style={{ fontStyle: 'normal', fontSize: '0.45rem' }}>{open ? '▾' : '▸'}</span>
+        {worst && worst !== 'high' && <RelFlag rel={worst} />}
+      </button>
+      {open && (
+        <div style={{
+          marginTop: 4, padding: '4px 0 4px 8px', borderLeft: `2px solid ${t.panelBorder}`,
+          fontSize: '0.52rem', lineHeight: 1.5, color: t.lblMuted, display: 'flex', flexDirection: 'column', gap: 3,
+        }}>
+          {gaps.length > 0 && <div>No data: {gaps.join(', ')}</div>}
+          {uniq.map((src, i) => {
+            // Some source strings in the data files carry a long dash ("Ember — Yearly ..."): shown as a comma.
+            const text = src.replace(/\s+—\s+/g, ', ');
+            return (
+              <div key={src}>
+                {metas[i].url
+                  ? <a href={metas[i].url} target="_blank" rel="noopener noreferrer"
+                      style={{ color: 'rgba(74,143,204,0.9)', textDecoration: 'none' }}>{text} <span aria-hidden="true">↗</span></a>
+                  : <span style={{ color: t.lbl }}>{text}</span>}
+              </div>
+            );
+          })}
+          {notes.map(n => <div key={n}>{n}</div>)}
+          {extra && <div style={{ whiteSpace: 'pre-line' }}>{extra}</div>}
+        </div>
+      )}
+    </div>
   );
 }

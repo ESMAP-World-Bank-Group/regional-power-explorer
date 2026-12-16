@@ -32,7 +32,14 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 - **Installed capacity (MW, GW):** the maximum output of power plants. A stock, not a flow.
 - **Generation (GWh, TWh):** electricity produced over a year. 1 TWh = 1,000 GWh.
-- **Demand:** generation plus net imports (Ember's definition), in GWh.
+- **Demand:** generation plus net imports (Ember's definition), in GWh, calendar year. It
+  includes industry's own plants and grid losses, so it is higher than the grid demand a
+  system operator reports. TEİAŞ's gross demand (Türkiye) has the same definition.
+- **Peak demand:** the highest load of the year as published by the system operator, with
+  its own source and date (TEİAŞ for Türkiye: instantaneous peak of the interconnected
+  system). Shown only where published, never estimated from annual demand.
+- **Daily load profile:** average weekday (Monday to Friday) of a full year of measured
+  hourly load, local time. Shown only where a full year of hourly data is published.
 - **Net imports:** imports minus exports. Negative means a net exporter.
 - **Gross vs net flows:** gross counts each direction separately; net is the balance. Gross
   cross-border flows differ between sources by definition (how simultaneous flows on different
@@ -101,14 +108,20 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 - **Access:** World Bank WDI (EG.ELC.ACCS.ZS) / SE4All; total, urban and rural; each country
   carries its own reference year.
-- **Tariffs:** approximate residential and industrial tariffs in USD/kWh (World Bank,
-  GlobalPetrolPrices, IRENA), mostly 2022–2024. Indicative; verify before publication.
+- **Tariffs:** residential and industrial prices in USD/kWh. A country entry with its own
+  year and source is sourced: Türkiye from Eurostat (households 2,500-4,999 kWh a year, all
+  taxes; non-households 2,000-19,999 MWh a year, excluding VAT and recoverable taxes; mean
+  of the two semesters, ECB annual USD/EUR rate). The other entries are approximate
+  (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
+  by country; treat them as indicative.
 
 ## Wholesale market [market]
 
 - **Source:** EPİAŞ Transparency Platform (Türkiye only), updated daily.
 - **Series:** day-ahead price (TL/MWh, also USD and EUR), intraday price, balancing market
-  price, and matched volumes; yearly mean/min/max and monthly means.
+  price, and matched volumes; yearly mean/min/max and monthly means. A yearly mean is the
+  mean of the year's daily means; the current year is year to date, and 2017 (November and
+  December only) has no yearly figure.
 
 ## Planning-model zones [zones]
 

@@ -1,57 +1,88 @@
 country: Turkiye
 iso3: TUR
-updated: 2026-06
+updated: 2026-12
+reviewed: 2026-12-16 (data review pilot, docs/data-review/)
+
+# All TEİAŞ files come from the annual statistics, 2025 edition (page updated
+# 2026-10-09). The older page /istatistikler/istatistik-yayinlari is dead.
+# Download links follow https://webim.teias.gov.tr/file/<id>?download; the ids
+# change with each edition, so look them up on the page.
+page: https://www.teias.gov.tr/turkiye-elektrik-uretim-iletim-istatistikleri
+definitions: >
+  TEİAŞ "TANIMLAR 2025" and table footnotes. Gross generation is measured at the
+  generator terminals and covers all plants, autoproducers and unlicensed plants
+  included. Gross demand = gross generation + imports - exports. Peak load is the
+  instantaneous peak of the interconnected system. 2025 is marked provisional
+  (file 60) and may be revised in the 2026 edition.
 
 sources:
 
   - id: teias_generation
-    name: TEİAŞ Annual Statistics — File 63
-    description: Gross electricity generation by primary energy source (GWh), 2000–2024
-    provider: TEİAŞ (Turkish Electricity Transmission Corporation)
-    url: https://www.teias.gov.tr/istatistikler/istatistik-yayinlari
-    access: Manual download — XLS file from the annual statistics publication
+    name: TEİAŞ annual statistics, file 63
+    description: Gross electricity generation by primary energy source (GWh), 2000-2025
+    url: https://webim.teias.gov.tr/file/c7c504e8-7656-42b0-8034-4ae46992127d?download
     raw_file: data-source/raw/TUR/teias_63_generation.xls
-    coverage: 2000–2024
-    notes: >
-      Wind and Geothermal are combined in this file (column 15).
-      Separation is only available in the capacity file (file 9).
-    used_by: tools/pipelines/tur_pipeline.py → public/data/supply/TUR.json#generation
+    notes: Wind and geothermal are one column here; file 64 splits them.
+    used_by: tools/pipelines/tur_pipeline.py -> public/data/supply/TUR.json#generation
+
+  - id: teias_renewables
+    name: TEİAŞ annual statistics, file 64
+    description: Renewable generation by source, wind and geothermal apart (GWh), 2000-2025
+    url: https://webim.teias.gov.tr/file/1ba44795-18a3-450b-97db-3bf2f6df3e55?download
+    raw_file: data-source/raw/TUR/teias_64_renewables.xlsx
+    notes: Geothermal + wind equals file 63's combined column (checked by the pipeline, 0.5 GWh tolerance for rounding before 2015).
+    used_by: tools/pipelines/tur_pipeline.py -> public/data/supply/TUR.json#generation (Wind, Geothermal)
 
   - id: teias_capacity
-    name: TEİAŞ Annual Statistics — File 9
-    description: Installed capacity by primary energy source (MW), 2006–2024
-    provider: TEİAŞ (Turkish Electricity Transmission Corporation)
-    url: https://www.teias.gov.tr/istatistikler/istatistik-yayinlari
-    access: Manual download — XLS file from the annual statistics publication
+    name: TEİAŞ annual statistics, file 9
+    description: Installed capacity by primary energy source, end of year (MW), 2006-2025
+    url: https://webim.teias.gov.tr/file/a54df758-ab25-4c41-87c1-5359c986d77d?download
     raw_file: data-source/raw/TUR/teias_9_capacity.xls
-    coverage: 2006–2024
     notes: >
-      Wind and Geothermal are separately reported here (unlike file 63).
-      Multi-fuel plants distributed across fuel categories.
-    used_by: tools/pipelines/tur_pipeline.py → public/data/supply/TUR.json#capacity
+      Hard coal includes imported coal and asphaltite. Multi-fuel plants go to gas
+      (liquid + gas) or other thermal (solid + liquid). For 2006 and 2007 the
+      geothermal column includes wind (footnote ***), published as Wind+Geothermal.
+    used_by: tools/pipelines/tur_pipeline.py -> public/data/supply/TUR.json#capacity
 
-  - id: teias_demand
-    name: TEİAŞ Annual Statistics — File 26
-    description: Gross demand (GWh) + installed capacity + peak demand (MW), 1980–2024
-    provider: TEİAŞ (Turkish Electricity Transmission Corporation)
-    url: https://www.teias.gov.tr/istatistikler/istatistik-yayinlari
-    access: Manual download — XLS file from the annual statistics publication
-    raw_file: data-source/raw/TUR/teias_26_demand.xls
-    coverage: 1980–2024
+  - id: teias_peak
+    name: TEİAŞ annual statistics, files 26 and 33
+    description: Instantaneous and hourly peak load (MW), 1980-2025 (file 26); date and time of the peaks, 2017-2025 (file 33)
+    url: https://webim.teias.gov.tr/file/04975c61-4cba-4fb2-87fa-dc5c2133a8dd?download
+    url_times: https://webim.teias.gov.tr/file/64fb3acb-b4d5-4879-aba2-9a2333e35085?download
+    raw_file: data-source/raw/TUR/teias_26_demand.xls, data-source/raw/TUR/teias_33_peak_times.xlsx
     notes: >
-      Used to extract gross demand GWh (col 5) and peak instantaneous demand MW (col 3).
-      These are added as overlay lines to generation and capacity charts.
-    used_by: tools/pipelines/tur_pipeline.py → public/data/supply/TUR.json#generation.demand + capacity.peak_demand
+      File 26's gross demand column is not used: for 2020 and 2025 it repeats
+      gross generation (306,703 and 366,920 GWh instead of 306,109 and 364,830).
+    used_by: tools/pipelines/tur_pipeline.py -> public/data/supply/TUR.json#peak
 
-  - id: teias_trade
-    name: TEİAŞ Annual Statistics — Cross-border flows
-    description: Annual electricity imports and exports by partner country (GWh), 1975–2024
-    provider: TEİAŞ (Turkish Electricity Transmission Corporation)
-    url: https://www.teias.gov.tr/istatistikler/istatistik-yayinlari
-    access: Manual compilation from TEİAŞ XLS monthly files (86–92) into CSV
-    raw_file: data-source/raw/TUR/tur_cross_border_flows.csv
-    coverage: 1975–2024
+  - id: teias_balance
+    name: TEİAŞ annual statistics, files 47 and 48
+    description: Gross generation, imports and exports by country, gross demand (GWh), 1996-2011 and 2012-2025
+    url: https://webim.teias.gov.tr/file/25bd6851-7dde-43b9-b783-33a5adde6acd?download
+    url_2012: https://webim.teias.gov.tr/file/3ecae1f1-1713-417d-97f7-83755a327b9f?download
+    raw_file: data-source/raw/TUR/teias_47_balance.xls, data-source/raw/TUR/teias_48_balance.xlsx
     notes: >
-      Compiled from monthly TEİAŞ files into an annual tidy CSV.
-      Turkmenistan flows are via Iran transit; USSR/Former-USSR mapped to Russia/USSR.
-    used_by: tools/pipelines/tur_pipeline.py → public/data/trade/TUR.json
+      Replaces tur_cross_border_flows.csv (compiled by hand from the monthly files 86-92).
+      Both agree except two years. 2015: 372 GWh of exports are Iraq in file 48 and
+      "Turkmenistan-(Iran)" in monthly file 88; file 48 is kept. 2020: file 48 puts the
+      exports to Bulgaria in Syria's column; corrected from file 88 (Bulgaria 325.987,
+      Syria 1.584 GWh), which ENTSO-E's Bulgarian data confirm (324.8 GWh).
+      Partners are borders: Iran includes Turkmen power wheeled through Iran, Georgia
+      includes power carried through Georgia, Azerbaijan is the Nakhchivan border.
+    used_by: tools/pipelines/tur_pipeline.py -> public/data/supply/TUR.json#generation.demand, public/data/trade/TUR.json
+
+  - id: epias_rt_cons
+    name: EPİAŞ Transparency Platform, real-time consumption (Gerçek Zamanlı Tüketim)
+    description: Hourly consumption (MWh per hour), full calendar year 2025
+    url: https://seffaflik.epias.com.tr
+    access: >
+      EPİAŞ account (free, required since 26 August 2024). Credentials are read from
+      env vars or api_tokens.ini (this repo's config/, or the Black Sea EPM project's
+      pre-analysis/config/), never committed.
+    raw_file: data-source/raw/EPIAS/rt_cons_2025.csv (not committed)
+    notes: >
+      8,760 hours. Daily means equal the explorer's market file to 0.005 MWh; the
+      highest hour (59,504 MW, 28 July 2025, 14:00-15:00) equals TEİAŞ's hourly
+      peak. Energy 352.5 TWh, 3.4% below TEİAŞ gross demand. Türkiye is not in
+      ENTSO-E's load data (Transparency Platform and monthly hourly load files).
+    used_by: tools/pipelines/epias_load_profile.py -> public/data/supply/TUR.json#load_profile

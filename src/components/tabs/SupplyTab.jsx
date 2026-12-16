@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { FUEL_COLORS, getT } from '../../constants';
 import ChartCaption from '../ChartCaption';
 import { downloadBlob } from './chartHelpers';
+import { peakSeries, peakOnYears } from '../../utils/supplyPeak';
 
 // ── Chart palette (blue-teal-amber) ──────────────────────────────────────────
 const P = {
@@ -310,7 +311,7 @@ function TradeChart({ data, hiddenPartners, hoveredYi, onColHover, t, colorMap }
 
             {yr % yrStep === 0 && (
               <text x={x + barW / 2} y={pT + iH + 9} textAnchor="middle"
-                fill={hoveredYi === yi ? t.lbl : t.lblMuted} fontSize={5.8}>{yr}</text>
+                fill={hoveredYi === yi ? t.lbl : t.lblMuted} fontSize={5.8}>{data.period_labels?.[yi] ?? yr}</text>
             )}
 
             <rect x={pL + yi * slotW} y={pT} width={slotW} height={iH}
@@ -433,9 +434,14 @@ export default function SupplyTab({ iso, theme }) {
     if (supplyLoading) return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8 }}>Loading…</p>;
     if (!supplyData)   return <p style={{ fontSize: '0.7rem', color: t.lblMuted, marginTop: 8, fontStyle: 'italic' }}>No data</p>;
 
-    const section     = view === 'generation' ? supplyData.generation : supplyData.capacity;
+    // The capacity chart's peak line has its own source (utils/supplyPeak), laid
+    // on the capacity years. "Demand" is generation plus net imports, not grid demand.
+    const baseSection = view === 'generation' ? supplyData.generation : supplyData.capacity;
+    const peakLine    = view === 'capacity' && baseSection ? peakOnYears(supplyData, baseSection.years) : null;
+    const section     = peakLine ? { ...baseSection, peak_demand: peakLine } : baseSection;
+    const peakSource  = peakLine ? peakSeries(supplyData)?.source : null;
     const demandKey   = view === 'generation' ? 'demand' : 'peak_demand';
-    const demandLabel = view === 'generation' ? 'Demand (grid)' : 'Peak demand';
+    const demandLabel = view === 'generation' ? 'Demand' : 'Peak demand';
 
     const toggle = (
       <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
@@ -513,7 +519,8 @@ export default function SupplyTab({ iso, theme }) {
           ))}
         />
 
-        <ChartCaption source={section.source} missing={gaps} t={t} />
+        <ChartCaption sources={[section.source, peakSource].filter(Boolean)} missing={gaps}
+          extra={view === 'generation' ? (section.demand_note || section.note || undefined) : undefined} t={t} />
       </>
     );
   })();
@@ -552,7 +559,8 @@ export default function SupplyTab({ iso, theme }) {
 
     const tipContent = tip ? (() => {
       const yi  = tip.yi;
-      const yr  = tradeData.years[yi];
+      // Fiscal-year files label their periods ("2024-25"); see trade/IND.json.
+      const yr  = tradeData.period_labels?.[yi] ?? tradeData.years[yi];
       const impRows = Object.keys(imp).filter(p => !hiddenPartners.has(p) && (imp[p][yi] ?? 0) > 0)
         .map(p => ({ p, v: imp[p][yi] ?? 0 }));
       const expRows = Object.keys(exp).filter(p => !hiddenPartners.has(p) && (exp[p][yi] ?? 0) > 0)
@@ -612,7 +620,7 @@ export default function SupplyTab({ iso, theme }) {
     return (
       <>
         {chart}
-        <ChartCaption source={tradeData.source} t={t} />
+        <ChartCaption source={tradeData.source} extra={tradeData.note || undefined} t={t} />
       </>
     );
   })();

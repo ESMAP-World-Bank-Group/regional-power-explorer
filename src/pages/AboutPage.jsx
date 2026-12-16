@@ -521,14 +521,11 @@ export default function AboutPage() {
               ]} />
 
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, marginBottom: 14, maxWidth: 660 }}>
-              <strong style={{ color: t.lbl }}>Peak demand.</strong> When missing, estimated from annual
-              demand with an assumed load factor (LF) and shown with a ~ prefix.
-            </p>
-            <Formula t={t} label="Peak demand: load factor"
-              eq="P_peak [GW] = E_annual [TWh] × 1000 / (8760 h × LF)"
-              note={['LF = 0.55  (assumed; typical developing-grid range 0.40–0.75)']} />
-            <p style={{ fontSize: '0.62rem', color: t.lblMuted, fontStyle: 'italic', lineHeight: 1.6 }}>
-              A rough assumption: LF is often lower with strong seasons or heavy air conditioning.
+              <strong style={{ color: t.lbl }}>Peak demand and daily profile.</strong> Shown only where the
+              grid operator publishes them: the highest demand of the year, and an average weekday built
+              from a full year of hourly load. Neither is estimated from annual demand. A load factor
+              varies too much between systems (India's 2024 peak was 250 GW; a typical 55% load factor
+              would have given about 420 GW).
             </p>
           </div>
 

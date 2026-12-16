@@ -1,4 +1,5 @@
 import { FUEL_COLORS, FUEL_LABELS, PLANT_SOURCE_LABEL, getT } from '../constants';
+import ChartCaption from './ChartCaption';
 
 const RE_FUELS = new Set(['solar', 'wind', 'hydro', 'geothermal', 'biomass', 'biogas', 'wood']);
 
@@ -209,9 +210,14 @@ export default function CapacityChart({ capacity, region, theme, source = 'osm',
               </span>
             </div>
           ))}
-          <p title={tariffs.source} style={{ fontSize: '0.5rem', color: t.lblMuted, marginTop: 5, fontStyle: 'italic' }}>
-            Indicative, {tariffs.year}
-          </p>
+          {(() => {
+            // Entries can carry their own year and source (tools/pipelines/eurostat_tariffs.py).
+            const ent = [tMinIso, tMaxIso].map(i => tariffs.countries[i]);
+            const years = [...new Set(ent.map(e => e.year ?? tariffs.year))].sort();
+            const srcs = [...new Set(ent.map(e => e.source ?? tariffs.source))];
+            const indicative = ent.some(e => !e.source);
+            return <ChartCaption t={t} sources={srcs} label={`${indicative ? 'Indicative, ' : ''}${years.join(' and ')}`} />;
+          })()}
         </div>
       )}
 

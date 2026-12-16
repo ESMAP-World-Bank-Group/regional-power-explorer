@@ -29,8 +29,17 @@ Pipelines:
             Runs after OWID pipeline.
   Comtrade — UN Comtrade HS 2716 API -> trade/{ISO3}.json for any country list
              Requires [api_tokens] comtrade key in config/api_tokens.ini
-  Reconcile — runs last: checks every supply/{ISO3}.json against Ember, replaces
+  Reconcile — checks every supply/{ISO3}.json against Ember, replaces
              incomplete ENTSO-E series, refreshes Ember ones, writes docs/SUPPLY_QA.md
+  IND     — runs after Reconcile: CEA and CERC tables (data-source/raw/IND/) ->
+            peak and grid demand added to supply/IND.json (Ember series untouched),
+            trade/IND.json by fiscal year
+
+Run by hand, not here (they need the network or a token):
+  eurostat_tariffs.py    — Eurostat retail prices -> tariffs.json, per country
+  entsoe_load_profile.py — ENTSO-E hourly load -> load_profile in supply/{ISO3}.json
+  epias_load_profile.py  — EPİAŞ real-time consumption -> load_profile in supply/TUR.json
+  gridindia_load_profile.py — Grid-India daily reports (Indian IP needed) -> load_profile in supply/IND.json
   ENTSO-E — ENTSO-E API -> entsoe/{ISO3}.json (fuel detail) + trade/{ISO3}.json for 36 countries
              First run ~30-60 min; subsequent runs use cached CSVs (instant).
              Cache: data-source/raw/ENTSOE/  (gitignored)
@@ -51,6 +60,7 @@ from pipelines import (
     comtrade_pipeline,
     entsoe_supply_pipeline,
     reconcile_supply,
+    ind_pipeline,
 )
 import check_notes
 
@@ -100,6 +110,12 @@ if __name__ == '__main__':
     # pipelines left incomplete (see tools/pipelines/reconcile_supply.py).
     print('=== Supply reconciliation (Ember check) ===')
     reconcile_supply.run()
+    print()
+
+    # National figures added on top of the Ember series (top-level keys, which
+    # reconcile_supply.py does not touch).
+    print('=== IND pipeline (CEA peak and grid demand, CERC trade) ===')
+    ind_pipeline.run()
     print()
 
     print('=== Briefing notes check ===')

@@ -12,6 +12,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import files from 'virtual:data-manifest';
 import { appPath } from '../utils/paths';
 import { fetchData } from '../utils/dataCache';
+import { peakSeries } from '../utils/supplyPeak';
 
 // The app's shared data cache: a failed download is not kept, so a network blip
 // doesn't read as "no data" until reload. undefined = not available.
@@ -82,7 +83,7 @@ function summariseSupply(block, fromYear) {
     totalByYear: Object.fromEntries(years.map((y, i) => [y,
       Object.entries(fuels).reduce((a, [f, v]) => a + (f === 'Hydro Pumped Storage' ? 0 : Number(v[i]) || 0), 0)])),
     demandByYear: block.demand ? byYear(years, pick(block.demand)) : undefined,
-    peakDemandByYear: block.peak_demand ? byYear(years, pick(block.peak_demand)) : undefined,
+    // Peak demand is returned once per country (peakDemandMW), with its own source.
   };
 }
 
@@ -176,7 +177,8 @@ export function buildDataServer() {
     'Annual generation (GWh) and installed capacity (MW) by fuel, with electricity demand, for up to 10 countries. ' +
     'Use it for generation mix, capacity mix, demand, growth over time, renewable shares and comparisons between countries. ' +
     'Figures are national statistics compiled by Ember for most countries, or a named national source (Türkiye, Azerbaijan, Georgia, Uzbekistan); each block says which. ' +
-    'Returns every published year by fuel, latest values, yearly totals, demand and, where published, peak demand. ' +
+    'Returns every published year by fuel, latest values, yearly totals, demand and, where published, the measured peak demand ' +
+    '(with its own source) and an average weekday load profile. A country without a published peak has none: never estimate one from annual demand. ' +
     'Capacity here is national statistics and differs from the plant databases (capacity, pipeline and plants tools); do not mix the two.',
     {
       isos: z.array(iso3).min(1).max(10).describe('Countries to return, as ISO3 codes.'),
@@ -185,8 +187,19 @@ export function buildDataServer() {
     async ({ isos, fromYear }) => {
       const countries = Object.fromEntries(await Promise.all(isos.map(async iso => {
         const d = await getJson(`data/supply/${iso}.json`);
+        const peak = d && peakSeries(d);
         return [iso, d
-          ? { country: d.country, generation: summariseSupply(d.generation, fromYear), capacity: summariseSupply(d.capacity, fromYear) }
+          ? {
+            country: d.country, generation: summariseSupply(d.generation, fromYear), capacity: summariseSupply(d.capacity, fromYear),
+            peakDemandMW: peak ? {
+              source: peak.source, note: peak.note ?? undefined,
+              byYear: Object.fromEntries(peak.years.map((y, i) => [y, peak.values[i]])
+                .filter(([y, v]) => v != null && (!fromYear || y >= fromYear))),
+            } : undefined,
+            loadProfile: d.load_profile ?? undefined,
+            // National grid demand on its own basis (India: CEA, fiscal year); not the same measure as demand.
+            gridDemand: d.grid_demand ?? undefined,
+          }
           : { available: false, message: `No supply data published for ${iso}.` }];
       })));
       return ok({ countries });
@@ -300,6 +313,8 @@ export function buildDataServer() {
         .sort((a, b) => b[1] - a[1]).slice(0, topN);
       return ok({
         country: d.country, iso, source: d.source, unit: d.unit, latestYear: last(d.years),
+        // Fiscal-year files (India): years are the first calendar year of each fiscal year.
+        ...(d.year_basis === 'fiscal' ? { yearBasis: 'fiscal year April to March; 2024 means 2024-25', note: d.note } : {}),
         caveats: tradeCaveats(iso, d.source),
         netImportsByYear: Object.fromEntries(d.years.map((y, i) => [y, +(imp[i] - exp[i]).toFixed(1)])),
         latestTopImportPartners: Object.fromEntries(top(imports)),
@@ -318,7 +333,7 @@ export function buildDataServer() {
       const [access, tariffs] = await Promise.all([getJson('data/access.json'), getJson('data/tariffs.json')]);
       return ok({
         access: { source: access?.source, headlineYear: access?.year, unit: '% of population', note: access?.note },
-        tariffs: { source: tariffs?.source, year: tariffs?.year, unit: 'USD/kWh', fields: 'res = residential, ind = industrial', note: tariffs?.note },
+        tariffs: { source: tariffs?.source, year: tariffs?.year, unit: 'USD/kWh', fields: 'res = residential, ind = industrial; a country entry with its own year and source (e.g. Eurostat) replaces the file-level ones', note: tariffs?.note },
         countries: Object.fromEntries(isos.map(code => [code, {
           access: access?.countries?.[code] ?? null, tariffs: tariffs?.countries?.[code] ?? null,
         }])),

@@ -370,6 +370,8 @@ export default function RegionPage() {
         if (sExp >= sImp) netExp++; else netImp++;
         // Volume traded: sum each member's latest-year imports (each cross-border
         // inflow counted once → avoids double-counting intra-region pairs).
+        // Fiscal-year files (India) are net by partner and on another year: left out.
+        if (d.year_basis === 'fiscal') continue;
         const li = (d.years?.length || 1) - 1;
         tradedGwh += Object.values(imp).reduce((s, a) => s + (a[li] || 0), 0);
         const yr = d.years?.[li];
@@ -1208,11 +1210,14 @@ export default function RegionPage() {
     if (!tariffs || !region) return;
     const rows = region.countries.map(c => {
       const d = tariffs.countries?.[c.iso] || {};
+      const has = d.res != null || d.ind != null;
       return [c.name, c.iso,
         d.res != null ? Math.round(d.res * 1000) : '',
-        d.ind != null ? Math.round(d.ind * 1000) : ''];
+        d.ind != null ? Math.round(d.ind * 1000) : '',
+        has ? (d.year ?? tariffs.year) : '',
+        has ? `"${(d.source ?? tariffs.source).replace(/"/g, "'")}"` : ''];
     });
-    downloadBlob(['country,iso,residential_usd_mwh,industrial_usd_mwh', ...rows.map(r => r.join(','))].join('\n'),
+    downloadBlob(['country,iso,residential_usd_mwh,industrial_usd_mwh,year,source', ...rows.map(r => r.join(','))].join('\n'),
       `tariffs_${regionId}.csv`, 'text/csv');
     track('data_download', { type: 'tariffs', format: 'csv', region: regionId });
   }, [tariffs, region, regionId]);
