@@ -1,0 +1,96 @@
+name: Build line tiles
+
+# The region page draws the transmission lines from vector tiles
+# (public/data/tiles/region_lines_<id>.pmtiles and _attrs.json), built from
+# public/data/cache/region_lines_<id>.geojson by tools/prepare_line_tiles.py.
+# tippecanoe only runs on Linux and macOS, so the tiles are built here when a
+# line file changes on main, then committed back. Pushes made with
+# GITHUB_TOKEN start no workflow, so the commit below does not loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/data/cache/region_lines_*.geojson'
+      - 'tools/prepare_line_tiles.py'
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: 'Region ids separated by spaces (empty for all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: line-tiles
+  cancel-in-progress: false
+
+jobs:
+  tiles:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tippecanoe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tippecanoe
+          tippecanoe --version 2>&1 | tee version.txt
+          # PMTiles output needs 2.17 or later
+          python3 -c "import re,sys; v=tuple(map(int,re.search(r'(\d+)\.(\d+)',open('version.txt').read()).groups())); sys.exit(0 if v>=(2,17) else 'tippecanoe too old: %s.%s' % v)"
+          rm version.txt
+
+      - name: Pick the regions to build
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.regions }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            regions="$INPUT"
+          elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            regions=""
+          elif git diff --name-only "$BEFORE" HEAD -- tools/prepare_line_tiles.py | grep -q .; then
+            regions=""
+          else
+            # Added or modified only: a deleted line file has nothing to build.
+            regions=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'public/data/cache/region_lines_*.geojson' \
+              | grep -v '_first\.geojson$' \
+              | sed -E 's|.*/region_lines_(.*)\.geojson$|\1|' | tr '\n' ' ')
+            if [ -z "$regions" ]; then echo "No line file changed"; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          case "$regions" in *[!a-z0-9\ -]*) echo "::error::Bad region list: $regions"; exit 1;; esac
+          echo "regions=$regions" >> "$GITHUB_OUTPUT"
+          echo "Building: ${regions:-all regions}"
+
+      - name: Build tiles
+        if: steps.pick.outputs.skip != '1'
+        env:
+          REGIONS: ${{ steps.pick.outputs.regions }}
+        run: |
+          python tools/prepare_line_tiles.py $REGIONS
+          # A region that gets tiles for the first time is flagged here (lines.tiles)
+          # and loses its _first file; for the others this changes nothing.
+          python tools/prepare_region_summary.py
+
+      - name: Commit and push
+        if: steps.pick.outputs.skip != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A public/data/tiles public/data/cache
+          if git diff --staged --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "chore: rebuild line tiles"
+          git pull --rebase origin main
+          git push origin HEAD:main

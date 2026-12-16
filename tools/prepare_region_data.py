@@ -1,6 +1,7 @@
 """
 Prepares region-level HV lines, power plant, and substation data for EPM Explorer.
-Clips to actual country polygon boundaries (not just bbox).
+Clips to the region's outline (not just its bbox): the member countries, plus
+the areas the Bank attributes to no country that the region's map draws.
 
 Data source: maps/worldwide.gpkg  (sibling of epm-explorer-v2, not committed to git)
 
@@ -19,8 +20,10 @@ import json
 import math
 import sqlite3
 import yaml
+from functools import lru_cache
 from pathlib import Path
 
+import shapely
 from shapely.geometry import shape
 from shapely.wkb import loads as wkb_loads
 from shapely.ops import unary_union
@@ -61,27 +64,44 @@ def load_regions(only=None):
     return regions
 
 
-def load_region_countries(region_id):
-    """The region's member polygons from its detail extract. The coarse world
-    file drops islands under 0.2 deg and shifts coasts by kilometres, which
-    misplaces coastal plants and loses small-island regions entirely."""
+def _shape_dropping_slivers(geometry):
+    """shape(), except that a ring the topology quantized below 4 points is
+    dropped instead of failing the whole feature. One of Ghana's islets does
+    that, and the failure used to drop Ghana from WAPP without a word."""
+    try:
+        return shape(geometry), 0
+    except ValueError:
+        if geometry["type"] not in ("Polygon", "MultiPolygon"):
+            raise
+    polys = geometry["coordinates"]
+    if geometry["type"] == "Polygon":
+        polys = [polys]
+    kept = [[poly[0]] + [ring for ring in poly[1:] if len(ring) >= 4]
+            for poly in polys if len(poly[0]) >= 4]
+    dropped = sum(map(len, polys)) - sum(map(len, kept))
+    return shape({"type": "MultiPolygon", "coordinates": kept}), dropped
+
+
+@lru_cache(maxsize=1)
+def _region_polygons(region_id):
+    """(properties, polygon) for every feature of the region's detail extract.
+    The coarse world file drops islands under 0.2 deg and shifts coasts by
+    kilometres, which misplaces coastal plants and loses small-island regions
+    entirely."""
     path = DATA_DIR.parent / "public" / "data" / "geo" / "region" / f"{region_id}.topo.json"
     if not path.exists():
         print(f"  {path.name} not found -- run tools/prepare_gad.py first")
-        return []
-    gj = read_topology(path)
+        return ()
     rows, repaired = [], 0
-    for feat in gj["features"]:
+    for feat in read_topology(path)["features"]:
         p = feat["properties"]
-        # Skip the areas the Bank does not attribute to a country; they carry no
-        # code and belong to no region. See tools/prepare_gad.py.
-        if p.get("STATUS") == "non-determined":
+        if not feat.get("geometry"):
+            print(f"  WARNING: {p.get('ISO_A3') or p.get('NAME')}: no geometry")
             continue
-        iso = p.get("ISO_A3") or ""
-        try:
-            geom = shape(feat["geometry"])
-        except Exception:
-            continue
+        geom, dropped = _shape_dropping_slivers(feat["geometry"])
+        if dropped:
+            print(f"  WARNING: {p.get('ISO_A3') or p.get('NAME')}: dropped {dropped} "
+                  f"ring(s) under 4 points")
         # A few boundary polygons self-intersect, and GEOS refuses to union them
         # ("side location conflict"). make_valid repairs them while keeping the
         # area, unlike buffer(0) which can quietly swallow slivers.
@@ -96,10 +116,28 @@ def load_region_countries(region_id):
                     continue
                 geom = unary_union(polys)
             repaired += 1
-        rows.append({"ISO_A3": iso, "geometry": geom})
+        if not geom.is_empty:
+            rows.append((p, geom))
     if repaired:
-        print(f"Repaired {repaired} invalid country polygon(s)")
-    return rows
+        print(f"Repaired {repaired} invalid boundary polygon(s)")
+    return tuple(rows)
+
+
+def load_region_countries(region_id):
+    """The region's member countries. The areas the Bank does not attribute to
+    a country (see tools/prepare_gad.py) are left out: they carry no code."""
+    return [{"ISO_A3": p.get("ISO_A3") or "", "geometry": g}
+            for p, g in _region_polygons(region_id)
+            if p.get("STATUS") != "non-determined"]
+
+
+def load_unattributed_areas(region_id):
+    """The non-determined areas the region's map draws (Abyei, Jammu and
+    Kashmir, Western Sahara...). They join the clipping union, so the grid
+    there stays on the map, but no country: plants there get no ISO and count
+    in no capacity total."""
+    return [g for p, g in _region_polygons(region_id)
+            if p.get("STATUS") == "non-determined"]
 
 
 def _gpkg_wkb_to_shapely(raw):
@@ -218,6 +256,12 @@ def build_lines(region_id, region_union, min_kv=LINE_MIN_KV):
     print(f"  {len(tagged):,} lines >= {min_kv//1000} kV in bbox "
           f"({len(unknown):,} with no voltage tag)")
 
+    # Preparing the union indexes its edges. Without it every line is tested
+    # against the whole outline: North America's bbox crosses the antimeridian
+    # (Aleutians), so it reads 2.2M lines and took hours. Only the lines that
+    # cross the border still need the full intersection.
+    shapely.prepare(region_union)
+
     def clip_to_segments(rows_in):
         out_segments = []
         for row in rows_in:
@@ -225,7 +269,10 @@ def build_lines(region_id, region_union, min_kv=LINE_MIN_KV):
             if geom is None or geom.is_empty:
                 continue
             try:
-                clipped = geom.intersection(region_union)
+                if not region_union.intersects(geom):
+                    continue
+                clipped = (geom if region_union.contains(geom)
+                           else geom.intersection(region_union))
             except Exception:
                 continue
             if clipped.is_empty:
@@ -287,6 +334,7 @@ def build_plants(region_id, region_union, region_countries):
     print(f"  {len(rows):,} plants in bbox")
 
     region_buf = region_union.buffer(0.05)
+    shapely.prepare(region_buf)
     plants_in = []
     for row in rows:
         g = row["geometry"]
@@ -294,11 +342,14 @@ def build_plants(region_id, region_union, region_countries):
             continue
         pt = g.centroid if g.geom_type != "Point" else g
         try:
-            if pt.within(region_buf):
+            if region_buf.contains(pt):    # = pt.within(), on the prepared side
                 plants_in.append((row, pt))
         except Exception:
             pass
     print(f"  {len(plants_in):,} plants within region")
+
+    for c in region_countries:
+        shapely.prepare(c["geometry"])
 
     def find_country(pt):
         for c in region_countries:
@@ -356,6 +407,7 @@ def build_substations(region_id, region_union):
         print(f"  Warning: {e}")
         return
     region_buf = region_union.buffer(0.02)
+    shapely.prepare(region_buf)
     tagged, untagged = [], []
     for row in rows:
         v_raw = row.get("max_voltage")
@@ -370,7 +422,7 @@ def build_substations(region_id, region_union):
         if geom is None or geom.is_empty:
             continue
         try:
-            if not geom.within(region_buf):
+            if not region_buf.contains(geom):
                 continue
         except Exception:
             continue
@@ -420,7 +472,14 @@ if __name__ == "__main__":
         if not region_countries:
             print("  No matching countries, skipping")
             continue
-        region_union = unary_union([c["geometry"] for c in region_countries])
+        # A member with no outline would vanish from all three layers unnoticed.
+        missing = ({c["iso"] for c in region.get("countries", [])}
+                   - {c["ISO_A3"] for c in region_countries})
+        if missing:
+            print(f"  WARNING: no outline for {', '.join(sorted(missing))} "
+                  f"-- run tools/prepare_gad.py")
+        region_union = unary_union([c["geometry"] for c in region_countries]
+                                   + load_unattributed_areas(region["id"]))
         if "lines" in args.layers:
             build_lines(region["id"], region_union, region.get("min_kv", LINE_MIN_KV))
         if "plants" in args.layers:
