@@ -52,13 +52,12 @@ def build_peak():
         values.append(mw)
         dates.append(month)
     last_months = len(by_year[years[-1]])
-    note = ('Highest monthly peak demand met in the calendar year, all-India (excluding supply to '
-            'Bangladesh), from the state utilities\' returns compiled by CEA.')
+    note = 'Highest monthly peak met.'
     if last_months < 12:
         last = max(m for _, m in by_year[years[-1]])
-        note += f' {years[-1]}: January to {calendar.month_name[int(last[5:])]} only.'
+        note += f' {years[-1]} to {calendar.month_name[int(last[5:])]}.'
     return {
-        'source': 'CEA, Power Supply Position (peak), monthly reports',
+        'source': 'CEA, Power Supply Position',
         'note': note,
         'unit': 'MW',
         'years': years,
@@ -70,10 +69,8 @@ def build_peak():
 def build_grid_demand():
     rows = _rows('cea_psp_energy_fy.csv')
     return {
-        'source': 'CEA, Power Supply Position (energy), March reports',
-        'note': ('Energy requirement of the grid as reported by state utilities, fiscal year April to March. '
-                 'It leaves out captive plants\' own use and exports to Bangladesh, so it is lower than the '
-                 'annual demand above (generation plus net imports, calendar year).'),
+        'source': 'CEA, Power Supply Position',
+        'note': 'Fiscal year (April to March), without captive use.',
         'basis': 'fiscal',
         'unit': 'GWh',
         'years': [int(r['fy'][:4]) for r in rows],
@@ -99,11 +96,8 @@ def build_trade():
     return {
         'country': 'India',
         'unit': 'GWh',
-        'source': 'CERC, Report on Short-term Power Market in India 2024-25, Table-35 (from Grid-India monthly reports)',
-        'note': ('Net flow with each neighbour per fiscal year (April to March): a neighbour shows as an import or '
-                 'an export by the sign of the year\'s balance. Gross flows by neighbour are published only for some '
-                 'years (CEA General Review), with imports from Nepal and Bhutan combined. '
-                 'Exports to Bangladesh probably leave out the Godda plant, which has its own line (since 2023).'),
+        'source': 'CERC, short-term power market report 2024-25',
+        'note': 'Net flow per neighbour, fiscal year (April to March). Bangladesh probably excludes the Godda plant.',
         'year_basis': 'fiscal',
         'years': [int(r['fy'][:4]) for r in rows],
         'period_labels': [r['fy'] for r in rows],

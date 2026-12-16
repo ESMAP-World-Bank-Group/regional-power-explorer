@@ -146,19 +146,24 @@ function TrendChart({ historical, projected, t }) {
   );
 }
 
-// profile: 24 hourly values in MW (hour 0 = midnight to 1 am, local time).
-function ProfileChart({ profile, color, t }) {
+// profile: 24 hourly values in MW (hour 0 = midnight to 1 am, local time); a
+// missing hour is null and breaks the line. reference: optional second profile
+// drawn dashed (the year's average weekday). Hovering an hour shows its value.
+function ProfileChart({ profile, reference, color, t }) {
   const W = 226, H = 64, pL = 34, pR = 6, pT = 6, pB = 18;
   const iW = W - pL - pR, iH = H - pT - pB;
-  const maxV = Math.max(...profile) * 1.08;
-  const toX = i => pL + (i / (profile.length - 1)) * iW;
+  const all = [...profile, ...(reference || [])].filter(v => v != null);
+  const maxV = (all.length ? Math.max(...all) : 1) * 1.08;
+  const toX = i => pL + (i / 23) * iW;
   const toY = v => pT + iH - (v / maxV) * iH;
-  const pts = profile.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
-  const fill = [
-    `${pL},${pT + iH}`,
-    ...profile.map((v, i) => `${toX(i).toFixed(1)},${toY(v).toFixed(1)}`),
-    `${pL + iW},${pT + iH}`,
-  ].join(' ');
+  // Runs of consecutive non-null hours, each drawn as its own line.
+  const runs = arr => arr.reduce((acc, v, i) => {
+    if (v == null) return acc;
+    if (i === 0 || arr[i - 1] == null) acc.push([]);
+    acc[acc.length - 1].push([toX(i), toY(v)]);
+    return acc;
+  }, []);
+  const line = pts => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const gw = v => (v / 1000 >= 10 ? (v / 1000).toFixed(0) : (v / 1000).toFixed(1));
   return (
     <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', overflow: 'visible' }}>
@@ -171,15 +176,166 @@ function ProfileChart({ profile, color, t }) {
       ))}
       <text transform={`translate(8, ${pT + iH / 2}) rotate(-90)`}
         textAnchor="middle" fill={t.lblMuted} fontSize={3.9}>GW</text>
-      <polygon points={fill} fill={color} opacity={0.12} />
-      <polyline points={pts} fill="none" stroke={color}
-        strokeWidth={0.8} strokeLinejoin="round" strokeLinecap="round" />
+      {reference && runs(reference).map((r, k) => (
+        <polyline key={`r${k}`} points={line(r)} fill="none" stroke={t.lblMuted}
+          strokeWidth={0.6} strokeDasharray="2,2" opacity={0.7} />
+      ))}
+      {runs(profile).map((r, k) => (
+        <g key={`p${k}`}>
+          <polygon points={[`${r[0][0].toFixed(1)},${pT + iH}`, line(r), `${r[r.length - 1][0].toFixed(1)},${pT + iH}`].join(' ')}
+            fill={color} opacity={0.12} />
+          <polyline points={line(r)} fill="none" stroke={color}
+            strokeWidth={0.8} strokeLinejoin="round" strokeLinecap="round" />
+        </g>
+      ))}
       {[0, 6, 12, 18, 23].map(h => (
         <text key={h} x={toX(h)} y={H - 3} textAnchor="middle" fill={t.lblMuted} fontSize={3.75}>
           {h}h
         </text>
       ))}
+      {profile.map((v, h) => (
+        <rect key={h} x={toX(h) - iW / 46} y={pT} width={iW / 23} height={iH} fill="transparent">
+          <title>{`${h}:00 to ${h + 1}:00  ${v == null ? 'no data' : `${gw(v)} GW`}`}</title>
+        </rect>
+      ))}
     </svg>
+  );
+}
+
+// What "demand" means when the file does not say: the explorer's definition.
+const DEMAND_DEFINITION = 'Generation plus net imports, calendar year.';
+
+// "2026-05" -> "May 2026"; "2025-07-28 15:00" -> "28 Jul 2025, 15:00".
+function fmtWhen(s) {
+  if (!s) return '';
+  const [d, time] = s.split(' ');
+  const parts = d.split('-');
+  const dt = new Date(Date.UTC(+parts[0], +parts[1] - 1, +(parts[2] || 1)));
+  const opts = parts.length === 2 ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' };
+  return dt.toLocaleDateString('en-GB', { ...opts, timeZone: 'UTC' }) + (time ? `, ${time}` : '');
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December'];
+const longDate = iso => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB',
+  { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Mean of each hour over the given days, skipping missing hours.
+function meanProfile(days) {
+  return Array.from({ length: 24 }, (_, h) => {
+    const v = days.map(d => d.vals[h]).filter(x => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  });
+}
+
+// ── Daily load profile. With a full year of hourly data (public/data/load/<ISO3>.json)
+// the reader picks the day: average weekday or weekend day, the peak day, the
+// lowest day, or any date, for the year or one month, and can download the hours.
+// Without it, the supply file's average weekday is shown as is.
+function DailyProfile({ iso, profile, t }) {
+  const [load, setLoad]   = useState(undefined);   // undefined: loading; null: no file
+  const [view, setView]   = useState('weekday');   // weekday | weekend | peak | low | day
+  const [month, setMonth] = useState(0);           // 0 = whole year
+  const [day, setDay]     = useState('');
+
+  useEffect(() => {
+    let off = false;
+    fetchData(dataPath(`load/${iso}.json`))
+      .then(d => { if (!off) setLoad(d); })
+      .catch(() => { if (!off) setLoad(null); });
+    return () => { off = true; };
+  }, [iso]);
+
+  const days = useMemo(() => {
+    if (!load?.days) return null;
+    const t0 = Date.parse(`${load.start}T00:00:00Z`);
+    return load.days.map((vals, i) => {
+      const dt = new Date(t0 + i * 86400000);
+      return { date: dt.toISOString().slice(0, 10), dow: dt.getUTCDay(), month: dt.getUTCMonth() + 1, vals };
+    });
+  }, [load]);
+
+  const sel = useMemo(() => {
+    if (!days) return null;
+    const pool = days.filter(d => !month || d.month === month);
+    const complete = pool.filter(d => d.vals.filter(v => v != null).length >= 20);
+    const period = month ? `${MONTHS[month - 1]} ${load.year}` : String(load.year);
+    const pick = d => d && { values: d.vals, date: d.date };
+    if (view === 'weekday') return { values: meanProfile(pool.filter(d => d.dow >= 1 && d.dow <= 5)), label: `Average weekday, ${period}` };
+    if (view === 'weekend') return { values: meanProfile(pool.filter(d => d.dow === 0 || d.dow === 6)), label: `Average weekend day, ${period}` };
+    if (view === 'peak') {
+      const d = pool.reduce((b, x) => (Math.max(...x.vals.filter(v => v != null), -1) > Math.max(...(b?.vals.filter(v => v != null) ?? []), -1) ? x : b), null);
+      return d && { ...pick(d), label: `Peak day, ${longDate(d.date)}` };
+    }
+    if (view === 'low') {
+      const mean = x => x.vals.filter(v => v != null).reduce((a, b) => a + b, 0) / x.vals.filter(v => v != null).length;
+      const d = complete.reduce((b, x) => (!b || mean(x) < mean(b) ? x : b), null);
+      return d && { ...pick(d), label: `Lowest day, ${longDate(d.date)}` };
+    }
+    const d = days.find(x => x.date === day) || days.find(x => x.vals.some(v => v != null));
+    return d && { ...pick(d), label: longDate(d.date) };
+  }, [days, view, month, day, load]);
+
+  const reference = useMemo(() => (days && (view !== 'weekday' || month)
+    ? meanProfile(days.filter(d => d.dow >= 1 && d.dow <= 5)) : null), [days, view, month]);
+
+  const download = () => {
+    const rows = days.flatMap(d => d.vals.map((v, h) => `${d.date},${h},${v ?? ''}`));
+    downloadBlob(['date,hour,demand_mw', ...rows].join('\n'), `hourly_load_${iso}_${load.year}.csv`, 'text/csv');
+  };
+
+  const select = {
+    fontSize: '0.58rem', padding: '2px 5px', borderRadius: 4, fontFamily: 'inherit',
+    border: `1px solid ${t.panelBorder}`, backgroundColor: t.panel, color: t.lbl, outline: 'none',
+  };
+
+  if (!days) {
+    if (load === undefined) return null;
+    return profile ? (
+      <>
+        <ProfileChart profile={profile.weekday} color="#74C0FC" t={t} />
+        <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 5, lineHeight: 1.5 }}>Average weekday, {profile.year}</p>
+        <ChartCaption source={profile.source} extra={profile.note || undefined} t={t} />
+      </>
+    ) : <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data</p>;
+  }
+
+  return (
+    <>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 6 }}>
+        <select value={view} onChange={e => setView(e.target.value)} style={select} aria-label="Day shown">
+          <option value="weekday">Average weekday</option>
+          <option value="weekend">Average weekend day</option>
+          <option value="peak">Peak day</option>
+          <option value="low">Lowest day</option>
+          <option value="day">Choose a day</option>
+        </select>
+        {view === 'day' ? (
+          <input type="date" value={day || sel?.date || ''} min={days[0].date} max={days[days.length - 1].date}
+            onChange={e => setDay(e.target.value)} style={select} aria-label="Date" />
+        ) : (
+          <select value={month} onChange={e => setMonth(+e.target.value)} style={select} aria-label="Period">
+            <option value={0}>Whole year</option>
+            {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+          </select>
+        )}
+      </div>
+      {sel && <ProfileChart profile={sel.values} reference={reference} color="#74C0FC" t={t} />}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 5 }}>
+        <span style={{ fontSize: '0.46rem', color: t.lblMuted }}>
+          {sel?.label}{reference ? ', dashed: average weekday of the year' : ''}
+        </span>
+        <button title="Download hourly data (CSV)" onClick={download} style={{
+          background: 'none', border: 'none', cursor: 'pointer', padding: '1px 3px', color: t.lblMuted,
+          display: 'inline-flex', alignItems: 'center', opacity: 0.7,
+        }}>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+      </div>
+      <ChartCaption source={load.source} extra={load.note || undefined} t={t} />
+    </>
   );
 }
 
@@ -228,7 +384,7 @@ function AnnualDemand({ iso, theme }) {
         if (!merged.length) throw new Error('empty');
         setPts(merged);
         setSource(gen.source || data.country);
-        setDemandNote(gen.demand_note || gen.note || null);
+        setDemandNote(gen.demand_note || DEMAND_DEFINITION);
         setLoading(false);
       })
       .catch(() => {
@@ -283,7 +439,7 @@ function AnnualDemand({ iso, theme }) {
   // Peak: the published one only, with its own year. No estimate from a load
   // factor: that put India at ~432 GW against a measured 250 GW.
   const peakGW = peak ? (peak.mw / 1000).toFixed(1) : null;
-  const peakTip = peak ? [peak.date && `Recorded ${peak.date}`, peak.source, peak.note].filter(Boolean).join('\n') : undefined;
+  const peakTip = peak ? [peak.date && fmtWhen(peak.date), peak.source, peak.note].filter(Boolean).join('\n') : undefined;
 
   const hasEntsoe = ENTSOE_ISO3.has(iso);
 
@@ -405,7 +561,7 @@ function AnnualDemand({ iso, theme }) {
               extra={[
                 demandNote && `Annual demand: ${demandNote}`,
                 gridDemand?.note && `Grid demand: ${gridDemand.note}`,
-                peak && `Peak demand: ${[peak.note, peak.date && `Recorded ${peak.date}.`].filter(Boolean).join(' ')}`,
+                peak && `Peak: ${[peak.date && `${fmtWhen(peak.date)}.`, peak.note].filter(Boolean).join(' ')}`,
               ].filter(Boolean).join('\n') || undefined} />
           </div>
         </>
@@ -414,17 +570,7 @@ function AnnualDemand({ iso, theme }) {
       {/* ── Daily load profile ────────────────── */}
       <div style={{ borderTop: `1px solid ${t.panelBorder}`, paddingTop: 10 }}>
         <span style={sec}>Daily load profile</span>
-        {profile ? (
-          <>
-            <ProfileChart profile={profile.weekday} color="#74C0FC" t={t} />
-            <p style={{ fontSize: '0.46rem', color: t.lblMuted, marginTop: 5, lineHeight: 1.5 }}>
-              Average weekday, {profile.year}
-            </p>
-            <ChartCaption source={profile.source} extra={profile.note || undefined} t={t} />
-          </>
-        ) : (
-          <p style={{ fontSize: '0.62rem', color: t.muted, fontStyle: 'italic' }}>No data</p>
-        )}
+        <DailyProfile key={iso} iso={iso} profile={profile} t={t} />
       </div>
 
       {/* ── Explore further — demand data sources ────── */}

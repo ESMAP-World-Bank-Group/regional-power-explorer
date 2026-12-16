@@ -53,6 +53,8 @@ RAW  = ROOT / 'data-source' / 'raw' / 'TUR'
 OUT_SUPPLY = ROOT / 'public' / 'data' / 'supply' / 'TUR.json'
 OUT_TRADE  = ROOT / 'public' / 'data' / 'trade'  / 'TUR.json'
 FIRST_YEAR = 2000
+# Shown in the app; the file numbers and checks are in data-source/sources/TUR.yaml.
+TEIAS = 'TEİAŞ, annual statistics 2025'
 
 
 def _num(v) -> float:
@@ -168,13 +170,7 @@ def _build_peak():
 # import countries and TOTAL, the export countries and TOTAL, then gross demand.
 PARTNER = {'BULGARIA': 'Bulgaria', 'GREECE': 'Greece', 'AZERBAIJAN': 'Azerbaijan', 'GEORGIA': 'Georgia',
            'SYRIA': 'Syria', 'IRAN': 'Iran', 'IRAQ': 'Iraq'}
-TRADE_NOTE = ('Flows as TEİAŞ records them at each border. Georgia\'s own statistics show '
-              '1.3 TWh of exports to Türkiye in 2023, against 4.7 TWh here: most of the gap is '
-              'power from Azerbaijan carried through Georgia (2.1 TWh to Türkiye in Azerbaijan\'s '
-              'statistics). Iran includes power from Turkmenistan carried through Iran; Azerbaijan '
-              'is the Nakhchivan border. 2020 exports to Bulgaria and Syria are from TEİAŞ\'s '
-              'monthly file 88: the annual table puts both in Syria\'s column. A blank in '
-              'TEİAŞ\'s tables reads as 0.')
+TRADE_NOTE = 'By border: Georgia includes power from Azerbaijan, Iran includes power from Turkmenistan.'
 
 
 def _balance_table(path):
@@ -249,10 +245,10 @@ def run():
     supply.update({
         "country": "Turkiye",
         "generation": {
-            "source": "TEİAŞ annual statistics, files 63 and 64 (generation) and 47-48 (gross demand)",
+            "source": TEIAS,
             "unit": "GWh",
-            "note": "Gross generation of all plants, including autoproducers and unlicensed solar.",
-            "demand_note": "Gross generation plus imports minus exports, calendar year (TEİAŞ gross demand).",
+            "note": "Gross generation, all plants.",
+            "demand_note": "Generation plus net imports, calendar year.",
             "years": gen_years,
             "fuels": {
                 f: [_r(v) for v in gen[f]]
@@ -261,17 +257,16 @@ def run():
             "demand": [_r(bal[y]['demand']) if y in bal else None for y in gen_years],
         },
         "capacity": {
-            "source": "TEİAŞ annual statistics, file 9 (installed capacity, end of year)",
+            "source": TEIAS,
             "unit": "MW",
-            "note": ("Multi-fuel plants are counted under gas (liquid and gas) or other thermal (solid and liquid). "
-                     "TEİAŞ reports wind and geothermal together for 2006 and 2007."),
+            "note": "End of year. Wind and geothermal combined in 2006-2007.",
             "years": cap.index.tolist(),
             "fuels": {f: [_r(v) for v in cap[f]] for f in cap.columns},
         },
         # Top level, with its own source: see src/utils/supplyPeak.js.
         "peak": {
-            "source": "TEİAŞ annual statistics, files 26 and 33 (peak load)",
-            "note": "Highest instantaneous load of the interconnected system in the year.",
+            "source": TEIAS,
+            "note": "Instantaneous peak.",
             "unit": "MW",
             "years": peak_years,
             "values": peak_values,
@@ -295,7 +290,7 @@ def run():
     trade = {
         "country": "Turkiye",
         "unit": "GWh",
-        "source": "TEİAŞ annual statistics, files 47-48 (imports and exports by country) and 88 (2020 exports)",
+        "source": TEIAS,
         "note": TRADE_NOTE,
         "years": years,
         "imports": partners['imports'],

@@ -24,7 +24,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import epias_pipeline as ep  # noqa: E402
-from entsoe_load_profile import profile  # noqa: E402
+from entsoe_load_profile import profile, write_load_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data-source' / 'raw' / 'EPIAS'
@@ -59,18 +59,12 @@ def run(year: int) -> None:
         print('  not written: incomplete year')
         return
     supply = json.loads(OUT.read_text(encoding='utf-8'))
-    supply['load_profile'] = {
-        'source': 'EPİAŞ Transparency Platform, real-time consumption',
-        'year': year,
-        'unit': 'MW',
-        'note': (f'Average of every Monday-to-Friday hour of {year}, public holidays included, local time; '
-                 f'{stats["coverage"]:.1%} of the year\'s hours. EPİAŞ real-time consumption '
-                 f'({stats["energy_twh"]:.1f} TWh in {year}) runs a little below TEİAŞ gross demand; its highest '
-                 f'hour ({stats["max_mw"]:,.0f} MW, {stats["max_at"][:10]}) matches TEİAŞ\'s hourly peak.'),
-        'weekday': weekday,
-    }
+    # Checks behind these figures (coverage, match with TEİAŞ's peak): data-source/sources/TUR.yaml.
+    source, note = 'EPİAŞ Transparency Platform', 'Real-time consumption, local time (UTC+3).'
+    supply['load_profile'] = {'source': source, 'year': year, 'unit': 'MW', 'note': note, 'weekday': weekday}
     OUT.write_text(json.dumps(supply, indent=2, ensure_ascii=False, allow_nan=False), encoding='utf-8')
     print(f'  load_profile written to {OUT.relative_to(ROOT)}')
+    write_load_file('TUR', year, s, source, note, 'UTC+3')
 
 
 if __name__ == '__main__':

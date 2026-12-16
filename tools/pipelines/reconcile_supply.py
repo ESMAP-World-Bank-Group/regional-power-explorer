@@ -116,7 +116,7 @@ def ember_block(tables: dict, block: str, code: str) -> dict | None:
         out['note'] = ('Values converted from TWh (Ember) to GWh. Demand = Ember electricity demand '
                        '(generation plus net imports). A fuel Ember does not report for a year is left empty, not 0.')
         out['demand'] = [round(float(d[(code, y)]), 1) if (code, y) in d.index else None for y in years]
-        out['demand_note'] = 'Generation plus net imports, calendar year (Ember electricity demand).'
+        out['demand_note'] = 'Generation plus net imports, calendar year.'
     return out
 
 

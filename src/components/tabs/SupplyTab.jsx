@@ -520,7 +520,7 @@ export default function SupplyTab({ iso, theme }) {
         />
 
         <ChartCaption sources={[section.source, peakSource].filter(Boolean)} missing={gaps}
-          extra={view === 'generation' ? (section.demand_note || section.note || undefined) : undefined} t={t} />
+          extra={view === 'generation' ? `Demand: ${section.demand_note || 'generation plus net imports, calendar year.'}` : (section.note || undefined)} t={t} />
       </>
     );
   })();

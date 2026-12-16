@@ -80,11 +80,8 @@ def run(countries: list[str], year: int | None) -> None:
         tariffs['countries'][iso] = {
             **usd,
             'year': y,
-            'source': ('Eurostat nrg_pc_204 (households, 2,500-4,999 kWh, all taxes) and nrg_pc_205 '
-                       '(non-households, 2,000-19,999 MWh, excluding VAT and recoverable taxes); '
-                       'ECB annual USD/EUR rate'),
-            'note': (f'Mean of {y}-S1 and {y}-S2: residential {eur["res"]:.4f}, industrial {eur["ind"]:.4f} EUR/kWh, '
-                     f'at {rates[y]:.4f} USD/EUR.'),
+            'source': 'Eurostat (nrg_pc_204, nrg_pc_205)',
+            'note': f'Households with taxes, industry without VAT; {y} average at the ECB rate.',
         }
         print(f'{iso} {y}: {tariffs["countries"][iso]}')
     _write(tariffs, countries)

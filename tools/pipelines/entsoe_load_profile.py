@@ -93,6 +93,26 @@ def profile(hourly: pd.Series, year: int) -> tuple[list[float] | None, dict]:
     return [round(float(by_hour[h]), 0) for h in range(24)], stats
 
 
+LOAD = ROOT / 'public' / 'data' / 'load'
+
+
+def write_load_file(iso: str, year: int, hourly, source: str, note: str, timezone: str) -> None:
+    """public/data/load/<ISO3>.json: one row of 24 hourly values (MW, local clock
+    hours) per day of the year, null where nothing was reported. Read by the Load
+    tab (day views, download). One day per line keeps diffs readable."""
+    by = {(t.strftime('%Y-%m-%d'), t.hour): v for t, v in hourly.items()}
+    days = pd.date_range(f'{year}-01-01', f'{year}-12-31', freq='D').strftime('%Y-%m-%d')
+    rows = [[None if (d, h) not in by else round(float(by[(d, h)])) for h in range(24)] for d in days]
+    head = {'iso': iso, 'year': year, 'unit': 'MW', 'timezone': timezone,
+            'source': source, 'note': note, 'start': f'{year}-01-01'}
+    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "days": [\n'
+    text += ',\n'.join(json.dumps(r) for r in rows) + '\n]}\n'
+    json.loads(text)
+    LOAD.mkdir(parents=True, exist_ok=True)
+    (LOAD / f'{iso}.json').write_text(text, encoding='utf-8')
+    print(f'  {iso}: hourly file written to public/data/load/{iso}.json')
+
+
 def run(year: int, countries: list[str]) -> None:
     for iso in countries:
         iso2, tz, provider = AREAS[iso]

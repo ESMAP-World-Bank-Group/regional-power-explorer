@@ -38,8 +38,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 - **Peak demand:** the highest load of the year as published by the system operator, with
   its own source and date (TEİAŞ for Türkiye: instantaneous peak of the interconnected
   system). Shown only where published, never estimated from annual demand.
-- **Daily load profile:** average weekday (Monday to Friday) of a full year of measured
-  hourly load, local time. Shown only where a full year of hourly data is published.
+- **Daily load profile:** measured hourly load of a full year, local time: average weekday or
+  weekend day, the peak day, the lowest day or any date, for the year or one month. The
+  hourly data can be downloaded. Shown only where a full year of hourly data is published.
 - **Net imports:** imports minus exports. Negative means a net exporter.
 - **Gross vs net flows:** gross counts each direction separately; net is the balance. Gross
   cross-border flows differ between sources by definition (how simultaneous flows on different

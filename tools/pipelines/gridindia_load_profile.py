@@ -34,7 +34,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from entsoe_load_profile import profile  # noqa: E402
+from entsoe_load_profile import profile, write_load_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / 'data-source' / 'raw' / 'IND'
@@ -158,21 +158,34 @@ def run(year: int) -> None:
     if weekday is None:
         print('  not written: incomplete year')
         return
+    publish(year, hourly, weekday)
+
+
+def publish(year: int, hourly: pd.Series, weekday: list[float]) -> None:
+    # Checks behind these figures (coverage, match with CEA's peaks): data-source/sources/IND.yaml.
+    source, note = 'Grid-India, daily reports', 'All-India demand met, Indian time (UTC+5:30).'
     supply = json.loads(OUT.read_text(encoding='utf-8'))
-    supply['load_profile'] = {
-        'source': 'Grid-India, daily PSP reports (all-India demand met, 15-minute SCADA values)',
-        'year': year,
-        'unit': 'MW',
-        'note': (f'Average of every Monday-to-Friday hour of {year}, public holidays included, Indian time; '
-                 f'hourly means of the 15-minute values; {stats["coverage"]:.1%} of the year\'s hours. '
-                 f'Grid demand met, without captive plants\' own use.'),
-        'weekday': weekday,
-    }
+    supply['load_profile'] = {'source': source, 'year': year, 'unit': 'MW', 'note': note, 'weekday': weekday}
     OUT.write_text(json.dumps(supply, indent=2, ensure_ascii=False, allow_nan=False), encoding='utf-8')
     print(f'  load_profile written to {OUT.relative_to(ROOT)}')
+    write_load_file('IND', year, hourly, source, note, 'UTC+5:30')
+
+
+def from_cache(year: int) -> None:
+    """Rebuild the published files from the committed hourly CSV (no Grid-India access needed)."""
+    df = pd.read_csv(RAW / f'gridindia_demand_met_hourly_{year}.csv')
+    hourly = pd.Series(df['demand_met_mw'].values,
+                       index=pd.to_datetime(df['hour_start_ist']).dt.tz_localize(TZ), dtype=float)
+    weekday, stats = profile(hourly, year)
+    print(f'IND {year} (from the hourly CSV): {stats}')
+    if weekday is not None:
+        publish(year, hourly, weekday)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description="India load profile from Grid-India's daily reports")
     ap.add_argument('--year', type=int, required=True)
-    run(ap.parse_args().year)
+    ap.add_argument('--from-cache', action='store_true',
+                    help='rebuild from data-source/raw/IND/gridindia_demand_met_hourly_<year>.csv, without downloading')
+    a = ap.parse_args()
+    from_cache(a.year) if a.from_cache else run(a.year)
