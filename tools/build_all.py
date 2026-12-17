@@ -37,7 +37,9 @@ Pipelines:
 
 Run by hand, not here (they need the network or a token):
   eurostat_tariffs.py    — Eurostat retail prices -> tariffs.json, per country
-  entsoe_load_profile.py — ENTSO-E hourly load -> load_profile in supply/{ISO3}.json
+  entsoe_load_profile.py — ENTSO-E hourly load -> load/{ISO3}.json and load_profile in supply/{ISO3}.json (34 countries)
+  neso_load_profile.py   — NESO half-hourly demand -> load/GBR.json and supply/GBR.json load_profile
+  eia_load_profile.py    — EIA-930 US48 hourly demand -> load/USA.json and supply/USA.json load_profile
   epias_load_profile.py  — EPİAŞ real-time consumption -> load_profile in supply/TUR.json
   gridindia_load_profile.py — Grid-India daily reports (Indian IP needed) -> load_profile in supply/IND.json
   ENTSO-E — ENTSO-E API -> entsoe/{ISO3}.json (fuel detail) + trade/{ISO3}.json for 36 countries

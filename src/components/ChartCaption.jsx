@@ -13,9 +13,11 @@ export function getSourceMeta(src) {
   if (!src) return { short: '', rel: null, note: '' };
   // Accents stripped so "TEİAŞ" matches "teias".
   const s = src.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // Hourly load as reported by each system operator.
+  if (s.includes('entso-e') && s.includes('total load')) return { short: 'ENTSO-E', rel: 'high', note: '', url: 'https://transparency.entsoe.eu' };
   // Grid-operator data, but some cross-border flows are under-counted and annual
   // totals miss generators (docs/TRADE_AUDIT.md, public/data/methodology.md).
-  if (s.includes('entso-e'))                      return { short: 'ENTSO-E',     rel: 'low',     url: 'https://transparency.entsoe.eu',
+  if (s.includes('entso-e'))                    return { short: 'ENTSO-E',     rel: 'low',     url: 'https://transparency.entsoe.eu',
     note: /capacity|generation/.test(s) ? 'Small and embedded plants may be missing' : 'Some cross-border flows are under-counted' };
   if (s.includes('eapp'))                         return { short: 'EAPP',        rel: 'high',   note: 'Official annual interconnection statistics', url: 'https://eappool.org' };
   if (s.includes('epias'))                        return { short: 'EPİAŞ',       rel: 'high',   note: 'Official Turkish market operator data', url: 'https://seffaflik.epias.com.tr' };
@@ -23,6 +25,8 @@ export function getSourceMeta(src) {
   if (s.includes('grid-india'))                   return { short: 'Grid-India',  rel: 'high',   note: '', url: 'https://grid-india.in' };
   if (/\bcerc\b/.test(s))                         return { short: 'CERC',        rel: 'high',   note: 'Indian regulator, from Grid-India monthly reports', url: 'https://cercind.gov.in' };
   if (/\bcea\b/.test(s))                          return { short: 'CEA',         rel: 'high',   note: 'Central Electricity Authority of India', url: 'https://cea.nic.in' };
+  if (s.includes('eia-930'))                      return { short: 'EIA',         rel: 'high',   note: '', url: 'https://www.eia.gov/electricity/gridmonitor/' };
+  if (/^neso\b/.test(s))                          return { short: 'NESO',        rel: 'high',   note: '', url: 'https://www.neso.energy/data-portal/historic-demand-data' };
   if (s.includes('eurostat'))                     return { short: 'Eurostat',    rel: 'high',   note: '', url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table' };
   // The older tariff table: several sources, not checked country by country.
   if (s.includes('globalpetrolprices'))           return { short: 'Approximate', rel: 'medium', note: 'Approximate figures from several sources, being replaced country by country' };

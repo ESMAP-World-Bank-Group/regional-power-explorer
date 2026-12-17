@@ -68,3 +68,5 @@ Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
 - `sources/<ISO3>.md`: the source inventory written for each country, with links, tables
   and open doubts.
 - `PILOT_TUR_IND.md`: what the pilot changed and why.
+- `sources/HOURLY_LOAD.md`: hourly load 2025 for 38 countries (ENTSO-E, NESO, EIA, EPİAŞ,
+  Grid-India): method, cleaning, checks, countries left out. Done 17 December 2026.
