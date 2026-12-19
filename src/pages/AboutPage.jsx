@@ -45,7 +45,7 @@ const SOURCES = [
         version: 'nrg_ti_eh, nrg_te_eh, nrg_bal_peh, nrg_inf_epc, nrg_pc_204/205',
         updated: '2024–2025',
         freq:    'Annual',
-        coverage:'33 European countries (generation), 30 (trade), 34 (prices)',
+        coverage:'36 European and Black Sea countries (generation), 32 (trade), 37 (prices)',
         quality: 'Good. National statistics as each country reports them; the two sides of a border can differ.',
         url:     'https://ec.europa.eu/eurostat/web/energy/database',
       },
@@ -83,25 +83,25 @@ const SOURCES = [
         url:     'https://www.teias.gov.tr',
       },
       {
-        layer:   'Generation mix, installed capacity, electricity trade (Azerbaijan)',
-        source:  'State Statistical Committee of Azerbaijan',
-        abbr:    'SSC Azerbaijan',
-        version: '—',
+        layer:   'Generation mix, installed capacity, demand (Azerbaijan, Armenia)',
+        source:  'State Statistical Committee of Azerbaijan; ArmStat',
+        abbr:    'SSC, ArmStat',
+        version: 'Energy tables 5.3, 5.4, 3.1.18; yearbook energy chapter',
         updated: '2024–2025',
         freq:    'Annual',
-        coverage:'Azerbaijan',
-        quality: 'Good. Official statistics (tables 5.3, 5.4); trade also from Caliber.az and Galt & Taggart.',
+        coverage:'Azerbaijan, Armenia',
+        quality: 'Good. Official statistics; trade partners from the energy ministries.',
         url:     'https://stat.gov.az',
       },
       {
-        layer:   'Generation mix, installed capacity, electricity trade (Georgia)',
-        source:  'ESCO Georgia, GNERC',
-        abbr:    'ESCO / GNERC',
-        version: '—',
+        layer:   'Trade by partner, 2025 generation, capacity, peak (Georgia)',
+        source:  'GSE electricity balances, GNERC annual reports',
+        abbr:    'GSE / GNERC',
+        version: 'Actual yearly balances; annual reports',
         updated: '2024–2025',
         freq:    'Annual',
         coverage:'Georgia',
-        quality: 'Good. ESCO electricity balance; trade from GNERC reports.',
+        quality: 'Good. Trade with transit equals Eurostat\'s totals.',
         url:     'https://gnerc.org',
       },
     ],
@@ -516,7 +516,7 @@ export default function AboutPage() {
             <ol style={{ paddingLeft: 18, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
                 <strong style={{ color: t.lbl }}>National supply file</strong>: Ember, Eurostat for most of Europe, or national
-                statistics for a few countries (TEİAŞ, SSC Azerbaijan, GSE Georgia, SIAT, DESNZ). The Load tab shows
+                statistics for a few countries (TEİAŞ, ArmStat, SSC Azerbaijan, SIAT, DESNZ). The Load tab shows
                 an <em>Official</em> or <em>Estimated</em> badge.
               </li>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>

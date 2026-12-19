@@ -19,6 +19,14 @@ function KpiCard({ label, value, accent, t }) {
   );
 }
 
+// Short publisher name for a tariff entry: the name before any comma or bracket when it is
+// one or two words ("Tariff Council"), else its first word ("ElCom median tariffs" -> "ElCom").
+function tariffShort(src) {
+  const head = src.split(/[(,]/)[0].trim();
+  const words = head.split(/\s+/);
+  return words.length <= 2 ? head : words[0];
+}
+
 export default function CountryOverview({ iso, capacity, fleetAge, tariffs, access, theme, source = 'osm' }) {
   const t = getT(theme);
   const sec = {
@@ -134,7 +142,7 @@ export default function CountryOverview({ iso, capacity, fleetAge, tariffs, acce
             </div>
             <ChartCaption t={t}
               source={own ? tariffData.source : tariffs.source}
-              label={own ? `${tariffData.source.split(' ')[0]}, ${tariffData.year}` : `Indicative, ${tariffs.year}`}
+              label={own ? `${tariffShort(tariffData.source)}, ${tariffData.year}` : `Indicative, ${tariffs.year}`}
               extra={(own ? tariffData.note : tariffs.note) || undefined} />
           </div>
         );

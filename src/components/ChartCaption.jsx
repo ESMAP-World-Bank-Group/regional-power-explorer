@@ -36,14 +36,16 @@ export function getSourceMeta(src) {
     url: `https://ec.europa.eu/eurostat/databrowser/view/${s.match(/nrg_[a-z0-9_]+/)?.[0] ?? 'nrg_pc_204'}/default/table` };
   // The older tariff table: several sources, not checked country by country.
   if (s.includes('globalpetrolprices'))           return { short: 'Approximate', rel: 'medium', note: 'Approximate figures from several sources, being replaced country by country' };
-  // Georgia's capacity source names the World Bank repository: not WDI.
-  if (s.startsWith('gse'))                        return { short: 'GSE',         rel: null,     note: '' };
+  // Georgia's grid operator (balances, trade by partner).
+  if (s.startsWith('gse'))                        return { short: 'GSE',         rel: 'high',   note: '', url: 'https://www.gse.com.ge' };
   // OWID's strings also name Ember, so they are matched first. Shown as "OWID"
   // alone: "Ember · OWID/Ember" read as a duplicate; the hover has the full name.
   if (s.includes('owid') || s.includes('our world in data')) return { short: 'OWID',        rel: 'medium', note: 'Cross-validated estimates; small countries may be approximate', url: 'https://ourworldindata.org/energy' };
   if (s.includes('ember'))                        return { short: 'Ember',       rel: 'high',   note: 'National statistics compiled by Ember', url: 'https://ember-energy.org/data/yearly-electricity-data/' };
   if (s.includes('siat'))                         return { short: 'SIAT',        rel: 'high',   note: 'National Statistics Committee of Uzbekistan', url: 'https://stat.uz' };
-  if (s.includes('armstat'))                      return { short: 'IEA/Armstat', rel: null,     note: '', url: 'https://armstat.am' };
+  if (s.includes('armstat'))                      return { short: 'ArmStat',     rel: 'high',   note: '', url: 'https://armstat.am/en/?nid=586' };
+  if (s.includes('state statistical committee of azerbaijan') || /^ssc\b/.test(s))
+                                                  return { short: 'SSC',         rel: 'high',   note: '', url: 'https://stat.gov.az/source/balance_fuel/' };
   if (s.includes('comtrade'))                     return { short: 'Comtrade',    rel: 'medium', note: 'Customs declarations, not metered flows; a year with no declaration reads as zero', url: 'https://comtradeplus.un.org' };
   if (s.includes('wdi') || s.includes('world bank')) return { short: 'WDI',      rel: 'medium', note: 'Per-capita electricity use × population', url: 'https://data.worldbank.org' };
   if (s.includes('grid review') || s.includes('status review') || s.includes('system review')) return { short: 'Grid review', rel: 'low', note: 'Desk review of national grid documentation; no bilateral time series' };

@@ -18,9 +18,6 @@ Usage:
 
 Pipelines:
   TUR     — TEİAS XLS -> supply/TUR.json + trade/TUR.json
-  AZE     — SSC XLS + CSV -> supply/AZE.json + trade/AZE.json
-  GEO     — ESCO PDFs + TYNDP xlsx -> supply/GEO.json
-  ARM     — OWID/Ember + IEA/Armstat + ESCO PDFs -> supply/ARM.json + trade/ARM.json
   EPIAS   — EPIAS Transparency Platform (eptr2) -> market/TUR.json
             Requires [api_tokens] epias_username/epias_password in config/api_tokens.ini
   OWID    — OWID/Ember CSV -> supply/{ISO3}.json for any country list
@@ -34,11 +31,12 @@ Pipelines:
   IND     — runs after Reconcile: CEA and CERC tables (data-source/raw/IND/) ->
             peak and grid demand added to supply/IND.json (Ember series untouched),
             trade/IND.json by fiscal year
-  Europe  — runs after Reconcile: eurostat_supply.py (generation for ALB, KOS, MKD, BIH;
-            capacity for ISL, ALB), eurostat_trade.py (trade/{ISO3}.json, 30 countries),
-            europe_national.py (CHE, GBR, DEU, MDA, UKR, KOS, ALB, BIH, MNE from
-            data-source/raw/<ISO3>/; tariffs for CHE and GBR), europe_peaks.py
-            (grid operators' annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
+  Europe and Black Sea — runs after Reconcile: eurostat_supply.py (generation and demand
+            for 36 countries; capacity for ISL, ALB), eurostat_trade.py (trade/{ISO3}.json,
+            32 countries), europe_national.py (CHE, GBR, DEU, MDA, UKR, KOS, ALB, BIH, MNE;
+            tariffs for CHE and GBR), blacksea_national.py (ARM, AZE, GEO; tariffs for ARM
+            and AZE), all from data-source/raw/<ISO3>/, then europe_peaks.py (grid
+            operators' annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
 
 Run by hand, not here (they need the network or a token):
   eurostat_tariffs.py    — Eurostat retail prices -> tariffs.json, per country
@@ -59,9 +57,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 from pipelines import (
     tur_pipeline,
     epias_pipeline,
-    aze_pipeline,
-    geo_pipeline,
-    arm_pipeline,
     owid_pipeline,
     uzb_pipeline,
     comtrade_pipeline,
@@ -71,6 +66,7 @@ from pipelines import (
     eurostat_supply,
     eurostat_trade,
     europe_national,
+    blacksea_national,
     europe_peaks,
 )
 import check_notes
@@ -89,15 +85,6 @@ if __name__ == '__main__':
             print()
             print('=== EPIAS pipeline (TUR market prices) ===')
             epias_pipeline.run()
-            print()
-            print('=== AZE pipeline ===')
-            aze_pipeline.run()
-            print()
-            print('=== GEO pipeline ===')
-            geo_pipeline.run()
-            print()
-            print('=== ARM pipeline ===')
-            arm_pipeline.run()
             print()
 
         print('=== OWID pipeline (Central Asia) ===')
@@ -129,14 +116,16 @@ if __name__ == '__main__':
     ind_pipeline.run()
     print()
 
-    # Europe (data review lot 1): Eurostat where Ember is proven wrong, Eurostat trade by
-    # partner, then national sources (Switzerland, United Kingdom, Germany, Moldova,
-    # Ukraine, Kosovo, Albania, Bosnia, Montenegro). Eurostat responses are cached in
-    # data-source/raw/EUROSTAT/ and fetched (no token) when missing.
-    print('=== Europe: Eurostat supply and trade, national sources ===')
+    # Europe and the Black Sea (data review lots 1 and 2): Eurostat generation and demand
+    # for the countries it covers, Eurostat trade by partner, then national sources
+    # (Switzerland, United Kingdom, Germany, Moldova, Ukraine, Kosovo, Albania, Bosnia,
+    # Montenegro; Armenia, Georgia, Azerbaijan), then grid operators' peaks. Eurostat
+    # responses are cached in data-source/raw/EUROSTAT/ and fetched (no token) when missing.
+    print('=== Europe and Black Sea: Eurostat supply and trade, national sources ===')
     eurostat_supply.run()
     eurostat_trade.run(sorted(eurostat_trade.COUNTRIES), check=False)
     europe_national.run()
+    blacksea_national.run()
     europe_peaks.run()
     print()
 

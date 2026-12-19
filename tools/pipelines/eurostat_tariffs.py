@@ -45,6 +45,7 @@ GEO = {
     'HUN': 'HU', 'IRL': 'IE', 'ISL': 'IS', 'ITA': 'IT', 'KOS': 'XK', 'LTU': 'LT', 'LUX': 'LU',
     'LVA': 'LV', 'MDA': 'MD', 'MKD': 'MK', 'MLT': 'MT', 'MNE': 'ME', 'NLD': 'NL', 'NOR': 'NO',
     'POL': 'PL', 'PRT': 'PT', 'SRB': 'RS', 'SVK': 'SK', 'SVN': 'SI', 'SWE': 'SE', 'UKR': 'UA',
+    'BGR': 'BG', 'ROU': 'RO', 'GEO': 'GE',
 }
 SERIES = {
     'res': ('nrg_pc_204', 'KWH2500-4999', 'I_TAX'),

@@ -1,8 +1,8 @@
 """
-Annual peak load for European countries, as published by each grid operator or
-regulator (data review lot 1, docs/data-review/LOT1_EUROPE.md). Writes the top-level
-`peak` block of public/data/supply/<ISO3>.json (read by src/utils/supplyPeak.js), which
-reconcile_supply.py leaves alone.
+Annual peak load for European and Black Sea countries, as published by each grid
+operator or regulator (data review lots 1 and 2, docs/data-review/LOT1_EUROPE.md and
+LOT2_BLACKSEA.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
+(read by src/utils/supplyPeak.js), which reconcile_supply.py leaves alone.
 
 Input: data-source/raw/<ISO3>/<iso3>_peak.csv (year, mw, when_local, source), one series
 and one definition per country, transcribed from the reports cited in each row.
@@ -16,7 +16,7 @@ Exception: Norway, from ENTSO-E's monthly hourly load values, which equal every 
 Statnett has published (2016, 2021, 2024). Finland and Sweden publish winter peaks; each is
 filed under the year of its date (a winter that peaked in December leaves the next year
 empty). A country whose operator publishes no peak (Netherlands, North Macedonia, Ukraine
-since 2022) has none.
+since 2022, Armenia) has none.
 
 Usage:
   python tools/pipelines/europe_peaks.py
@@ -67,6 +67,10 @@ META = {   # ISO3: (source, note)
     'SRB': ('EMS', 'Hourly, without Kosovo.'),
     'SVK': ('SEPS, yearbooks', f'{GROSS}, hourly.'),
     'SVN': ('ELES, annual reports', 'Hourly offtake from the transmission grid.'),
+    # lot 2 (Black Sea)
+    'BGR': ('ESO EAD, statistical pocketbooks', f'{GROSS}, hourly.'),
+    'ROU': ('Transelectrica, annual reports', "Hourly, net of plants' own use."),
+    'GEO': ('GNERC, activity report 2025 (annex 4)', 'System peak load.'),
 }
 
 

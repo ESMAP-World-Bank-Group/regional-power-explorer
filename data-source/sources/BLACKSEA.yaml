@@ -1,0 +1,70 @@
+region: Black Sea (data review lot 2)
+countries: ROU BGR GEO ARM AZE
+updated: 2026-12
+reviewed: 2026-12-19 (docs/data-review/LOT2_BLACKSEA.md)
+accessed: 2026-12-19 for every source below
+details: docs/data-review/sources/GEO.md, ARM.md, AZE.md, PEAKS_ROU_BGR.md (pages, tables, links)
+
+sources:
+
+  - id: eurostat
+    name: Eurostat nrg_bal_peh, nrg_cb_e (generation, imports, exports); nrg_ti_eh, nrg_te_eh (trade by partner); nrg_pc_204, nrg_pc_205 (prices)
+    url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
+    raw_file: data-source/raw/EUROSTAT/ (API responses, not committed)
+    used_by: >
+      eurostat_supply.py -> supply/{ROU,BGR,GEO}.json#generation (GEO to 2024);
+      eurostat_trade.py -> trade/{ROU,BGR}.json; eurostat_tariffs.py -> tariffs.json (ROU, BGR, GEO)
+
+  - id: gse_balance
+    name: GSE (Georgian State Electrosystem), electricity balance of Georgia, actual, yearly 2015-2025
+    url: https://www.gse.com.ge
+    raw_file: data-source/raw/GEO/geo_trade_gse.csv, geo_generation_gse.csv (each row cites its PDF and row)
+    notes: >
+      Trade by partner with transit rows (Eurostat has Georgia's totals only, partner "not specified");
+      2025 generation (2024 equals Eurostat). The 2016 transit split is from ESCO's 2016 balance.
+    used_by: blacksea_national.py -> trade/GEO.json, supply/GEO.json#generation (2025)
+
+  - id: gnerc
+    name: GNERC (Georgian energy regulator), annual and activity reports 2015-2025
+    url: https://gnerc.org/en/annual-reports
+    raw_file: data-source/raw/GEO/geo_capacity_gnerc.csv, geo_peak.csv
+    used_by: blacksea_national.py -> supply/GEO.json#capacity (2017-2024); europe_peaks.py -> supply/GEO.json#peak
+
+  - id: armstat
+    name: ArmStat, Statistical Yearbook of Armenia, energy chapter (editions 2020-2026)
+    url: https://armstat.am/en/?nid=586
+    raw_file: data-source/raw/ARM/arm_generation.csv, arm_capacity.csv, arm_balance.csv, arm_trade.csv
+    notes: >
+      Partners 2018-2019 from the Ministry of Territorial Administration and Infrastructure's energy
+      balances (Internet Archive copies); 2015-2017 and 2020 totals only.
+    used_by: blacksea_national.py -> supply/ARM.json, trade/ARM.json
+
+  - id: psrc
+    name: PSRC (Armenian regulator), electricity tariffs, decision 478-N as amended; CBA annual average exchange rate
+    url: https://www.psrc.am/contents/info/for_customers/electricity-tariffs
+    raw_file: data-source/raw/ARM/arm_tariffs_psrc_2025.csv, arm_fx.csv
+    used_by: blacksea_national.py -> tariffs.json (ARM)
+
+  - id: ssc_azerbaijan
+    name: State Statistical Committee of Azerbaijan, energy tables 5.3 (capacity), 5.4 (production), 3.1.18 (electricity balance)
+    url: https://stat.gov.az/source/balance_fuel/
+    raw_file: data-source/raw/AZE/aze_generation_ssc.csv, aze_capacity_ssc.csv, aze_balance_ssc.csv, 005_3en.xls, 005_4en.xls, 003_1.18en.xls
+    used_by: blacksea_national.py -> supply/AZE.json
+
+  - id: minenergy_azerbaijan
+    name: Ministry of Energy of Azerbaijan, annual reports 2018-2025 (exports and imports by partner)
+    url: https://minenergy.gov.az
+    raw_file: data-source/raw/AZE/aze_trade_minenergy.csv
+    used_by: blacksea_national.py -> trade/AZE.json (totals from SSC)
+
+  - id: tariff_council_azerbaijan
+    name: Tariff (Price) Council of Azerbaijan, decision No 19 of 29 December 2024
+    url: https://tariff.gov.az
+    raw_file: data-source/raw/AZE/aze_tariffs_2025.csv, aze_fx.csv
+    used_by: blacksea_national.py -> tariffs.json (AZE)
+
+  - id: peaks_rou_bgr
+    name: ESO EAD statistical pocketbooks (Bulgaria); Transelectrica annual reports (Romania)
+    url: https://www.eso.bg ; https://www.transelectrica.ro
+    raw_file: data-source/raw/BGR/bgr_peak.csv, data-source/raw/ROU/rou_peak.csv
+    used_by: europe_peaks.py -> supply/{BGR,ROU}.json#peak

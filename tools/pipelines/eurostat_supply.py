@@ -14,9 +14,11 @@ has published: 2025 for EU members since 17 December 2026; other reporters (Norw
 Iceland, the Western Balkans) end in 2024 until their 2025 is out. No year is filled in
 from another source.
 
-Generation (Eurostat), 33 countries: every lot 1 country except Switzerland (not covered),
+Generation (Eurostat), 36 countries: every lot 1 country except Switzerland (not covered),
 the UK (to 2019 only; DESNZ instead), Ukraine (to 2020 only; Ember) and Moldova (right bank
-only; Ember with both banks). Why not Ember, which copies Eurostat for past years:
+only; Ember with both banks), and from lot 2 Romania, Bulgaria and Georgia (Georgia's 2025
+is added from GSE's balance by blacksea_national.py). Why not Ember, which copies Eurostat
+for past years:
   - 2015-2024 Ember is within 2% of Eurostat for most countries, but its latest year is
     an estimate from monthly grid data. Against Eurostat 2025 it is off by up to 6.5%
     (LTU -6.5%, AUT +6.0%, DEU -3.8%, GRC -3.4%, ITA -3.2%): monthly data miss
@@ -65,9 +67,10 @@ GENERATION = {
     'AUT': 'AT', 'BEL': 'BE', 'CYP': 'CY', 'CZE': 'CZ', 'DEU': 'DE', 'DNK': 'DK', 'ESP': 'ES',
     'EST': 'EE', 'FIN': 'FI', 'FRA': 'FR', 'GRC': 'EL', 'HRV': 'HR', 'HUN': 'HU', 'IRL': 'IE',
     'ITA': 'IT', 'LTU': 'LT', 'LUX': 'LU', 'LVA': 'LV', 'MLT': 'MT', 'NLD': 'NL', 'POL': 'PL',
-    'PRT': 'PT', 'SVK': 'SK', 'SVN': 'SI', 'SWE': 'SE',
+    'PRT': 'PT', 'SVK': 'SK', 'SVN': 'SI', 'SWE': 'SE', 'BGR': 'BG', 'ROU': 'RO',
     # other reporters
     'NOR': 'NO', 'ISL': 'IS', 'SRB': 'RS', 'MNE': 'ME', 'ALB': 'AL', 'KOS': 'XK', 'MKD': 'MK', 'BIH': 'BA',
+    'GEO': 'GE',
 }
 CAPACITY = {'ISL': ('IS', 'Oil & Other Fossil'), 'ALB': ('AL', 'Oil & Other Fossil')}   # where CF goes
 

@@ -15,8 +15,12 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   within 1%: net imports for Norway (Statistics Norway), Spain (Red Eléctrica), Kenya (KNBS)
   and Switzerland, and Norway's generation.
 - **A national source replaces Ember where the explorer was built on it on purpose:** Türkiye
-  (TEİAŞ), Azerbaijan (State Statistical Committee), Georgia (ESCO, GSE) and Uzbekistan (SIAT
-  for solar and wind).
+  (TEİAŞ) and Uzbekistan (SIAT for solar and wind).
+- **Black Sea (reviewed December 2026):** Eurostat for Romania, Bulgaria and Georgia (Georgia
+  reports as an Energy Community member; its 2025 from the grid operator GSE, equal to
+  Eurostat in 2024). Armenia from ArmStat (Ember's 2022 hydro repeats the nuclear figure, its
+  2025 is 14% low), Azerbaijan from the State Statistical Committee. Georgia's capacity from
+  the regulator GNERC, Armenia's and Azerbaijan's from their statistics offices.
 - **Europe (reviewed December 2026):** generation and demand come from Eurostat (the
   national statistics each country reports) for the 33 countries it covers. Ember copies
   Eurostat for past years, but its latest year is an estimate: up to 6.5% off Eurostat's
@@ -48,8 +52,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   system operator reports. TEİAŞ's gross demand (Türkiye) has the same definition.
 - **Peak demand:** the highest load of the year as published by the system operator or
   regulator, with its own source, date and definition (TEİAŞ for Türkiye: instantaneous peak
-  of the interconnected system; 34 European operators: hourly or quarter-hour, gross or net
-  of plants' own use, as each publishes it). Definitions differ, so peaks are compared
+  of the interconnected system; 36 European operators and Georgia's regulator: hourly or
+  quarter-hour, gross or net of plants' own use, as each publishes it). None is published
+  for Armenia and Azerbaijan. Definitions differ, so peaks are compared
   between countries with care. Shown only where published, never estimated from annual
   demand.
 - **Daily load profile:** measured hourly load of a full year, local time: average weekday or
@@ -71,8 +76,8 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 ## Generation, capacity and demand by country [supply]
 
 - **Source:** Ember Yearly Electricity Data (CC BY 4.0), compiled from national statistics;
-  Eurostat for generation and demand in 33 European countries; national sources for Türkiye,
-  Azerbaijan, Georgia, Uzbekistan and the United Kingdom (see [principles]).
+  Eurostat for generation and demand in 36 European and Black Sea countries; national sources
+  for Türkiye, Armenia, Azerbaijan, Uzbekistan and the United Kingdom (see [principles]).
 - **Coverage:** 175 countries. Years 2015 to 2024 or 2025, depending on the country.
 - **Fuels:** coal, gas, oil & other fossil, nuclear, hydro, solar, wind, bioenergy, other
   renewables (mostly geothermal). National sources use their own categories.
@@ -108,11 +113,11 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 ## Cross-border trade [trade]
 
-- **Sources:** Eurostat imports and exports by partner (30 European countries, 2015-2024
+- **Sources:** Eurostat imports and exports by partner (32 European countries, 2015-2024
   and 2025 where published), national sources (Switzerland SFOE, United Kingdom DESNZ,
   Germany Destatis, Moldova Moldelectrica, Ukraine ENTSO-E scheduled exchanges matching
-  the regulator's totals, Kosovo KOSTT, Türkiye, Georgia, Azerbaijan, Armenia, India),
-  ENTSO-E physical flows (Bulgaria and Romania, until their review), UN Comtrade customs
+  the regulator's totals, Kosovo KOSTT, Türkiye, Georgia GSE with transit, Armenia ArmStat,
+  Azerbaijan SSC totals with the Ministry of Energy's partners, India), UN Comtrade customs
   declarations, EAPP Secretariat (net annual flows). Other countries carry a status note
   (e.g. no interconnection).
 - **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
@@ -132,11 +137,13 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 - **Access:** World Bank WDI (EG.ELC.ACCS.ZS) / SE4All; total, urban and rural; each country
   carries its own reference year.
 - **Tariffs:** residential and industrial prices in USD/kWh. A country entry with its own
-  year and source is sourced: Türkiye and 34 European countries from Eurostat (households
+  year and source is sourced: Türkiye and 37 European and Black Sea countries from Eurostat (households
   2,500-4,999 kWh a year, all taxes; non-households 2,000-19,999 MWh a year, excluding VAT
   and recoverable taxes; mean of the two semesters, ECB annual USD/EUR rate), Switzerland
   from ElCom (median tariffs H4 with VAT, C7 without), the United Kingdom from DESNZ
-  (average household bill, Medium non-domestic band). The other entries are approximate
+  (average household bill, Medium non-domestic band), Armenia from the regulator PSRC and
+  Azerbaijan from the Tariff Council (households with VAT, industry without, central bank
+  rate). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 

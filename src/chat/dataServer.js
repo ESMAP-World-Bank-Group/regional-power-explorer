@@ -175,7 +175,7 @@ export function buildDataServer() {
   server.tool('supply',
     'Annual generation (GWh) and installed capacity (MW) by fuel, with electricity demand, for up to 10 countries. ' +
     'Use it for generation mix, capacity mix, demand, growth over time, renewable shares and comparisons between countries. ' +
-    'Figures are national statistics compiled by Ember for most countries, or a named national source (Türkiye, Azerbaijan, Georgia, Uzbekistan); each block says which. ' +
+    'Figures are national statistics compiled by Ember for most countries, or a named national source (Eurostat in Europe and Georgia; Türkiye, Armenia, Azerbaijan, Uzbekistan); each block says which. ' +
     'Returns every published year by fuel, latest values, yearly totals, demand and, where published, the measured peak demand ' +
     '(with its own source) and an average weekday load profile. A country without a published peak has none: never estimate one from annual demand. ' +
     'Capacity here is national statistics and differs from the plant databases (capacity, pipeline and plants tools); do not mix the two.',

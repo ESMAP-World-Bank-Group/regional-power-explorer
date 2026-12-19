@@ -28,6 +28,9 @@ Serbia's "not specified" partner is Kosovo from 2021 and is labelled so.
 Albania's own split is replaced for 2021-2024 by its neighbours' reports, and Montenegro
 gets 2025 from its grid operator (europe_national.py, which runs after this script).
 
+Lot 2 adds Romania and Bulgaria. Georgia is left out: it books all its trade as partner
+"not specified"; its file comes from GSE's balances (blacksea_national.py).
+
 Germany is left out: its partner breakdown omits Belgium, Switzerland, Denmark,
 Norway and Sweden in most years. Switzerland is not in Eurostat, the United
 Kingdom only to 2019, Ukraine only to 2020; they come from national sources.
@@ -63,13 +66,15 @@ COUNTRIES = {
     'ITA': 'IT', 'KOS': 'XK', 'LTU': 'LT', 'LUX': 'LU', 'LVA': 'LV', 'MKD': 'MK', 'MLT': 'MT',
     'MNE': 'ME', 'NLD': 'NL', 'NOR': 'NO', 'POL': 'PL', 'PRT': 'PT', 'SRB': 'RS', 'SVK': 'SK',
     'SVN': 'SI',  'SWE': 'SE',
+    # lot 2 (Black Sea); Georgia has no partner breakdown in Eurostat (national source instead)
+    'BGR': 'BG', 'ROU': 'RO',
 }
 # Partner codes -> ISO3 (for the display name in regions.json); others keep Eurostat's label.
 PARTNERS = {
     **{v: k for k, v in COUNTRIES.items()},
     'DE': 'DEU', 'CH': 'CHE', 'UK': 'GBR', 'UA': 'UKR', 'MD': 'MDA', 'BG': 'BGR', 'RO': 'ROU',
     'TR': 'TUR', 'GE': 'GEO', 'CY': 'CYP', 'IS': 'ISL', 'MA': 'MAR', 'TN': 'TUN', 'DZ': 'DZA',
-    'LY': 'LBY', 'EG': 'EGY', 'AM': 'ARM', 'AZ': 'AZE', 'IR': 'IRN',
+    'LY': 'LBY', 'EG': 'EGY', 'AM': 'ARM', 'AZ': 'AZE', 'IR': 'IRN', 'RU': 'RUS', 'BY': 'BLR',
 }
 OTHER = 'Other or not specified'
 
