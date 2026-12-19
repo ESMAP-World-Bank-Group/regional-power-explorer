@@ -10,7 +10,13 @@ Source:
   https://ember-energy.org/data/yearly-electricity-data/
 
 Cache:
-  data-source/raw/EMBER/yearly_full_release_long_format.csv  (gitignored)
+  data-source/raw/EMBER/release_generation_yearly_global.csv  (gitignored)
+
+Ember stopped updating its long-format file (yearly_full_release_long_format.csv)
+in 2026; that URL now returns a one-line notice. The current file has one row per
+country, year and source, with generation (TWh) and capacity (GW) as columns.
+load_ember_csv() reshapes it into the old long format (Category, Variable, Unit,
+Value), so the code that reads it is unchanged.
 
 Usage:
   python tools/pipelines/ember_capacity_pipeline.py
@@ -29,13 +35,15 @@ import requests
 
 ROOT       = Path(__file__).resolve().parents[2]
 CACHE_DIR  = ROOT / 'data-source' / 'raw' / 'EMBER'
-CACHE_FILE = CACHE_DIR / 'yearly_full_release_long_format.csv'
+CACHE_FILE = CACHE_DIR / 'release_generation_yearly_global.csv'
 OUT_SUPPLY = ROOT / 'public' / 'data' / 'supply'
 
 EMBER_URL = (
-    'https://files.ember-energy.org/public-downloads/'
-    'yearly_full_release_long_format.csv'
+    'https://files.ember-energy.org/public-downloads/generation/outputs/'
+    'release_generation_yearly_global.csv'
 )
+# The new file's source names -> the long format's variable names.
+_NEW_NAMES = {'Other fossil': 'Other Fossil', 'Other renewables': 'Other Renewables'}
 
 # Years to include in capacity output (must match generation years)
 YEARS = list(range(2015, 2024))  # 2015-2023
@@ -55,15 +63,34 @@ EMBER_FUEL_MAP: dict[str, str] = {
 
 
 def load_ember_csv(refresh: bool = False) -> pd.DataFrame:
-    """The whole Ember long-format CSV, downloaded once and cached."""
+    """Ember's yearly data in long format (Category, Variable, Unit, Value), downloaded once and cached."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     if not CACHE_FILE.exists() or refresh:
-        print('  Downloading Ember yearly electricity data (~50 MB)...')
-        r = requests.get(EMBER_URL, timeout=180)
+        print('  Downloading Ember yearly electricity data (~16 MB)...')
+        r = requests.get(EMBER_URL, timeout=300)
         r.raise_for_status()
+        if not r.content.startswith(b'Area,'):
+            raise RuntimeError(f'Unexpected Ember file (moved again?): {r.content[:200]!r}')
         CACHE_FILE.write_bytes(r.content)
         print(f'  Cached -> {CACHE_FILE}')
-    return pd.read_csv(CACHE_FILE, low_memory=False)
+    return _to_long(pd.read_csv(CACHE_FILE, low_memory=False))
+
+
+def _to_long(wide: pd.DataFrame) -> pd.DataFrame:
+    """One row per country, year and source -> one row per category, variable and unit."""
+    keys = ['Area', 'ISO 3 code', 'Year', 'Area type']
+    w = wide.assign(Variable=wide['Electricity source'].replace(_NEW_NAMES))
+    fuel = w[~w['Is aggregated source'].astype(bool) & (w['Variable'] != 'Net imports')]
+    parts = [
+        fuel[keys + ['Variable']].assign(Category='Electricity generation', Unit='TWh', Value=fuel['Generation (TWh)']),
+        fuel[keys + ['Variable']].assign(Category='Capacity', Unit='GW', Value=fuel['Capacity (GW)']),
+    ]
+    dem = w[w['Variable'] == 'Demand']
+    parts.append(dem[keys + ['Variable']].assign(Category='Electricity demand', Unit='TWh', Value=dem['Generation (TWh)']))
+    imp = w[w['Variable'] == 'Net imports']
+    parts.append(imp[keys].assign(Variable='Net Imports', Category='Electricity imports', Unit='TWh',
+                                  Value=imp['Generation (TWh)']))
+    return pd.concat(parts, ignore_index=True).dropna(subset=['Value'])
 
 
 def _load_ember(refresh: bool = False) -> pd.DataFrame:

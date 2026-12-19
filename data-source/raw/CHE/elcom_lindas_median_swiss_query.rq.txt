@@ -1,0 +1,9 @@
+PREFIX cube: <https://cube.link/>
+PREFIX d: <https://energy.ld.admin.ch/elcom/electricityprice/dimension/>
+SELECT ?period ?cat ?prod ?total ?energy ?gridusage ?charge ?aidfee ?meteringrate WHERE {
+  <https://energy.ld.admin.ch/elcom/electricityprice-swiss> cube:observationSet ?set .
+  ?set cube:observation ?obs .
+  ?obs d:period ?period ; d:category ?cat ; d:product ?prod ; d:total ?total .
+  OPTIONAL { ?obs d:energy ?energy } OPTIONAL { ?obs d:gridusage ?gridusage } OPTIONAL { ?obs d:charge ?charge } OPTIONAL { ?obs d:aidfee ?aidfee } OPTIONAL { ?obs d:meteringrate ?meteringrate }
+  FILTER(STR(?period) IN ("2023","2024","2025","2026"))
+} ORDER BY ?cat ?prod ?period

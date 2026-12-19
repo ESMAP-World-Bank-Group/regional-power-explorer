@@ -49,7 +49,7 @@ Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
 | Lot | Countries | Status |
 |---|---|---|
 | 0. Pilot | Türkiye, India | **Done**, deployed 16 December 2026, see [PILOT_TUR_IND.md](PILOT_TUR_IND.md) |
-| 1. Europe | EU, Western Balkans, rest of ENTSO-E (37) | To do |
+| 1. Europe | EU, Western Balkans, rest of ENTSO-E (37) | **Done** 18 December 2026, see [LOT1_EUROPE.md](LOT1_EUROPE.md) |
 | 2. Black Sea | Romania, Bulgaria, Georgia, Armenia, Azerbaijan | To do |
 | 3. South Asia | Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Afghanistan, Maldives | To do |
 | 4. Central Asia | Kazakhstan, Kyrgyz Republic, Tajikistan, Turkmenistan, Uzbekistan | To do |
@@ -68,5 +68,7 @@ Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
 - `sources/<ISO3>.md`: the source inventory written for each country, with links, tables
   and open doubts.
 - `PILOT_TUR_IND.md`: what the pilot changed and why.
+- `LOT1_EUROPE.md`: lot 1 (37 European countries): Ember against Eurostat, trade from Eurostat
+  and national sources, grid operators' peaks, tariffs, the second check.
 - `sources/HOURLY_LOAD.md`: hourly load 2025 for 38 countries (ENTSO-E, NESO, EIA, EPİAŞ,
   Grid-India): method, cleaning, checks, countries left out. Done 17 December 2026.

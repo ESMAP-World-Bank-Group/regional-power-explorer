@@ -17,6 +17,7 @@ tariffs.json (other sources, other years) is left as it is.
 Raw responses are cached in data-source/raw/EUROSTAT/ (not committed).
 
 Usage:
+  python tools/pipelines/eurostat_tariffs.py                 # every country in GEO
   python tools/pipelines/eurostat_tariffs.py --countries TUR
 """
 from __future__ import annotations
@@ -26,6 +27,7 @@ import csv
 import io
 import json
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -35,7 +37,15 @@ RAW = ROOT / 'data-source' / 'raw' / 'EUROSTAT'
 API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
 ECB = 'https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?format=csvdata'
 
-GEO = {'TUR': 'TR'}   # ISO3 -> Eurostat geo code; more countries come with the Europe lot
+# ISO3 -> Eurostat geo code. Switzerland and the United Kingdom are not in these tables.
+GEO = {
+    'TUR': 'TR',
+    'ALB': 'AL', 'AUT': 'AT', 'BEL': 'BE', 'BIH': 'BA', 'CYP': 'CY', 'CZE': 'CZ', 'DEU': 'DE',
+    'DNK': 'DK', 'ESP': 'ES', 'EST': 'EE', 'FIN': 'FI', 'FRA': 'FR', 'GRC': 'EL', 'HRV': 'HR',
+    'HUN': 'HU', 'IRL': 'IE', 'ISL': 'IS', 'ITA': 'IT', 'KOS': 'XK', 'LTU': 'LT', 'LUX': 'LU',
+    'LVA': 'LV', 'MDA': 'MD', 'MKD': 'MK', 'MLT': 'MT', 'MNE': 'ME', 'NLD': 'NL', 'NOR': 'NO',
+    'POL': 'PL', 'PRT': 'PT', 'SRB': 'RS', 'SVK': 'SK', 'SVN': 'SI', 'SWE': 'SE', 'UKR': 'UA',
+}
 SERIES = {
     'res': ('nrg_pc_204', 'KWH2500-4999', 'I_TAX'),
     'ind': ('nrg_pc_205', 'MWH2000-19999', 'X_VAT'),
@@ -53,7 +63,11 @@ def semesters(dataset: str, band: str, tax: str, geo: str) -> dict[str, float]:
     """{'2025-S1': EUR/kWh, ...} for one country."""
     url = (f'{API}{dataset}?format=JSON&lang=EN&geo={geo}&nrg_cons={band}'
            f'&currency=EUR&unit=KWH&tax={tax}&sinceTimePeriod=2020-S1')
-    d = json.loads(_get(url, RAW / f'{dataset}_{geo}_{band}_{tax}.json'))
+    try:
+        d = json.loads(_get(url, RAW / f'{dataset}_{geo}_{band}_{tax}.json'))
+    except urllib.error.HTTPError as e:   # Eurostat answers 500 to a query with no data
+        print(f'  {dataset} {geo}: HTTP {e.code}')
+        return {}
     index = d['dimension']['time']['category']['index']
     return {t: d['value'][str(i)] for t, i in index.items() if str(i) in d['value']}
 

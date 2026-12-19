@@ -8,8 +8,10 @@ Capacity goes to entsoe/<ISO3>.json for the AI assistant's fuel_detail tool (its
 finer split: hydro run-of-river, reservoir and pumped storage; lignite and hard
 coal; onshore and offshore wind); the generation in those files comes from
 ENTSO-E's harmonised statistics (entsoe_stats_pipeline.py). The explorer's supply
-series come from Ember (public/data/methodology.md). Trade stays ENTSO-E's, with
-known problems under investigation (docs/TRADE_AUDIT.md).
+series come from Ember (public/data/methodology.md). Trade comes from Eurostat
+(eurostat_trade.py) or national sources for most countries since the December 2026
+review (docs/data-review/LOT1_EUROPE.md); this script rewrites a trade file only
+if it is still ENTSO-E's (known problems: docs/TRADE_AUDIT.md).
 
 Data sources:
   Generation (GWh): A75 — Actual Generation per Production Type
@@ -450,7 +452,14 @@ def _annual_xborder_gwh(client, iso2, year, direction, refresh):
 
 
 def _build_trade(client, iso2, iso3, name, refresh):
-    """Build and write trade/{ISO3}.json for one ENTSO-E country."""
+    """Build and write trade/{ISO3}.json for one ENTSO-E country, unless its file
+    already comes from another source (Eurostat, a national source): those are kept."""
+    current = OUT_TRADE / f'{iso3}.json'
+    if current.exists():
+        src = json.loads(current.read_text(encoding='utf-8')).get('source', '')
+        if not src.startswith('ENTSO-E Transparency Platform'):
+            print(f'  trade: kept {current.name} ({src[:50]})')
+            return
     exp_by_year: dict[int, dict] = {}
     imp_by_year: dict[int, dict] = {}
 

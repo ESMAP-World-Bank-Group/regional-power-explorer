@@ -17,11 +17,22 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 - **A national source replaces Ember where the explorer was built on it on purpose:** Türkiye
   (TEİAŞ), Azerbaijan (State Statistical Committee), Georgia (ESCO, GSE) and Uzbekistan (SIAT
   for solar and wind).
+- **Europe (reviewed December 2026):** generation and demand come from Eurostat (the
+  national statistics each country reports) for the 33 countries it covers. Ember copies
+  Eurostat for past years, but its latest year is an estimate: up to 6.5% off Eurostat's
+  2025. EU members have 2025; Norway, Iceland and the Western Balkans end in 2024 until
+  Eurostat publishes their 2025. DESNZ for the United Kingdom (Ember adds storage output to
+  fossil generation and its net imports are 4-12 TWh low from 2020). Ember stays for
+  Switzerland, Ukraine and Moldova, which covers both banks of the Dniester (national
+  statistics cover the right bank only). Capacity stays Ember (equal to Eurostat for wind,
+  solar, hydro and nuclear), except Eurostat for Iceland and Albania and the regulators'
+  figures for Bosnia and Herzegovina and Kosovo.
 - **ENTSO-E** (the European grid operators' platform) is official too, but measures something
   narrower: generation metered on the grid, mostly net of the plants' own use, without some
   small and embedded generators. Its totals run 4–15% below national statistics, more for some
-  countries (Switzerland, Ireland, Austria). The explorer uses ENTSO-E for European
-  cross-border flows and for the finer fuel split, not for annual totals.
+  countries (Switzerland, Ireland, Austria). The explorer uses ENTSO-E for hourly load and
+  for the finer fuel split, not for annual totals; European trade comes from Eurostat and
+  national sources since December 2026.
 - **Plant-level data** (capacity by plant, the pipeline of new plants) comes from plant
   databases (GEM, GPPD, OpenStreetMap). They count plants differently from national statistics,
   so their totals differ from the national capacity figures. Never mix or average them.
@@ -35,9 +46,12 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 - **Demand:** generation plus net imports (Ember's definition), in GWh, calendar year. It
   includes industry's own plants and grid losses, so it is higher than the grid demand a
   system operator reports. TEİAŞ's gross demand (Türkiye) has the same definition.
-- **Peak demand:** the highest load of the year as published by the system operator, with
-  its own source and date (TEİAŞ for Türkiye: instantaneous peak of the interconnected
-  system). Shown only where published, never estimated from annual demand.
+- **Peak demand:** the highest load of the year as published by the system operator or
+  regulator, with its own source, date and definition (TEİAŞ for Türkiye: instantaneous peak
+  of the interconnected system; 34 European operators: hourly or quarter-hour, gross or net
+  of plants' own use, as each publishes it). Definitions differ, so peaks are compared
+  between countries with care. Shown only where published, never estimated from annual
+  demand.
 - **Daily load profile:** measured hourly load of a full year, local time: average weekday or
   weekend day, the peak day, the lowest day or any date, for the year or one month. The
   hourly data can be downloaded. Shown where at least 90% of the year's hours are
@@ -57,7 +71,8 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 ## Generation, capacity and demand by country [supply]
 
 - **Source:** Ember Yearly Electricity Data (CC BY 4.0), compiled from national statistics;
-  national sources for Türkiye, Azerbaijan, Georgia and Uzbekistan (see [principles]).
+  Eurostat for generation and demand in 33 European countries; national sources for Türkiye,
+  Azerbaijan, Georgia, Uzbekistan and the United Kingdom (see [principles]).
 - **Coverage:** 175 countries. Years 2015 to 2024 or 2025, depending on the country.
 - **Fuels:** coal, gas, oil & other fossil, nuclear, hydro, solar, wind, bioenergy, other
   renewables (mostly geothermal). National sources use their own categories.
@@ -66,7 +81,7 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   year is left empty, not 0.
 - **Caveats:** small island states may be approximate (Ember's own caution). For 12
   countries the capacity series stays on an earlier Ember release, because the current one
-  drops a fuel, mostly geothermal (Kenya, Indonesia, the Philippines and others). Albania,
+  drops a fuel, mostly geothermal (Kenya, Indonesia, the Philippines and others).
   Micronesia and Tuvalu are not in Ember.
 
 ## Plant databases: capacity by plant and region [plants]
@@ -93,14 +108,19 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 ## Cross-border trade [trade]
 
-- **Sources:** ENTSO-E physical flows (33 European countries), UN Comtrade customs
-  declarations (32), EAPP Secretariat (8, net annual flows), national sources (Türkiye,
-  Georgia, Azerbaijan, Armenia). 46 countries carry a status note instead (e.g. no
-  interconnection).
-- **Known problems (audit in progress, `docs/TRADE_AUDIT.md`):**
-  - ENTSO-E: some borders are counted up to 4× too low; Norway, Sweden and Denmark cover one
-    price zone each (internal flows appear as trade with themselves). Treat volumes as
-    indicative and say so; the direction of the net balance is more reliable than the size.
+- **Sources:** Eurostat imports and exports by partner (30 European countries, 2015-2024
+  and 2025 where published), national sources (Switzerland SFOE, United Kingdom DESNZ,
+  Germany Destatis, Moldova Moldelectrica, Ukraine ENTSO-E scheduled exchanges matching
+  the regulator's totals, Kosovo KOSTT, Türkiye, Georgia, Azerbaijan, Armenia, India),
+  ENTSO-E physical flows (Bulgaria and Romania, until their review), UN Comtrade customs
+  declarations, EAPP Secretariat (net annual flows). Other countries carry a status note
+  (e.g. no interconnection).
+- **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
+  the two sides of a border can differ. Net imports equal the national energy balance.
+  Germany: physical flows to 2022, scheduled exchanges from 2023 (Destatis method change).
+- **Known problems (`docs/TRADE_AUDIT.md`):**
+  - ENTSO-E physical flows: some borders are counted too low. Treat volumes as indicative;
+    the direction of the net balance is more reliable than the size.
   - Comtrade: whole years of declarations are often missing and read as zero; partner
     declarations disagree.
   - EAPP: one net value per border; borders with countries outside the pool are missing.
@@ -112,9 +132,11 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 - **Access:** World Bank WDI (EG.ELC.ACCS.ZS) / SE4All; total, urban and rural; each country
   carries its own reference year.
 - **Tariffs:** residential and industrial prices in USD/kWh. A country entry with its own
-  year and source is sourced: Türkiye from Eurostat (households 2,500-4,999 kWh a year, all
-  taxes; non-households 2,000-19,999 MWh a year, excluding VAT and recoverable taxes; mean
-  of the two semesters, ECB annual USD/EUR rate). The other entries are approximate
+  year and source is sourced: Türkiye and 34 European countries from Eurostat (households
+  2,500-4,999 kWh a year, all taxes; non-households 2,000-19,999 MWh a year, excluding VAT
+  and recoverable taxes; mean of the two semesters, ECB annual USD/EUR rate), Switzerland
+  from ElCom (median tariffs H4 with VAT, C7 without), the United Kingdom from DESNZ
+  (average household bill, Medium non-domestic band). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 

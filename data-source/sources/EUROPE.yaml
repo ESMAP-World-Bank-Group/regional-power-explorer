@@ -1,0 +1,133 @@
+region: Europe (data review lot 1)
+countries: ALB AUT BEL BIH CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA KOS LTU LUX LVA MDA MKD MLT MNE NLD NOR POL PRT SRB SVK SVN SWE UKR
+updated: 2026-12
+reviewed: 2026-12-18 (docs/data-review/LOT1_EUROPE.md)
+accessed: 2026-12-18 for every source below
+
+shared:
+
+  - id: ember
+    name: Ember, Yearly Electricity Data (release_generation_yearly_global.csv)
+    url: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv
+    notes: >
+      The long-format file used before (yearly_full_release_long_format.csv) is no longer
+      updated. Used for capacity in most countries, and for generation and demand in Switzerland,
+      Moldova and Ukraine.
+    used_by: tools/pipelines/reconcile_supply.py (--only for one lot), ember_capacity_pipeline.load_ember_csv
+
+  - id: eurostat_balance
+    name: Eurostat nrg_bal_peh (gross electricity production by fuel), nrg_cb_e (imports, exports), nrg_inf_epc (capacity)
+    url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
+    raw_file: data-source/raw/EUROSTAT/ (API responses, not committed; fetched again when missing)
+    notes: >
+      Generation and demand for 33 countries. EU members' 2025 published 17 December 2026;
+      the other reporters end in 2024 for now.
+    used_by: tools/pipelines/eurostat_supply.py -> supply/<ISO3>.json#generation (33 countries), supply/{ISL,ALB}.json#capacity
+
+  - id: eurostat_trade
+    name: Eurostat nrg_ti_eh, nrg_te_eh (imports and exports of electricity by partner)
+    url: https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_eh/default/table
+    raw_file: data-source/raw/EUROSTAT/ (not committed)
+    used_by: tools/pipelines/eurostat_trade.py -> trade/<ISO3>.json (30 countries)
+
+  - id: eurostat_prices
+    name: Eurostat nrg_pc_204 (households, band DC, all taxes), nrg_pc_205 (non-households, band ID, without VAT)
+    url: https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table
+    used_by: tools/pipelines/eurostat_tariffs.py -> tariffs.json (34 countries)
+
+  - id: peaks
+    name: Annual peak load of each grid operator or regulator
+    raw_file: data-source/raw/<ISO3>/<iso3>_peak.csv (year, mw, when_local, source with document and page)
+    notes: One series and one definition per country; the definitions are in europe_peaks.py and LOT1_EUROPE.md.
+    used_by: tools/pipelines/europe_peaks.py -> supply/<ISO3>.json#peak
+
+national:
+
+  CHE:
+    - id: sfoe_trade
+      name: SFOE, Physikalische Einfuhr und Ausfuhr der Schweiz von Elektrizitaet nach Laendern, sheet "pro Jahr"
+      url: https://pubdb.bfe.admin.ch/de/publication/download/9333
+      raw_file: data-source/raw/CHE/bfe_9333_physikalische_einfuhr_ausfuhr_nach_laendern.xlsx
+      used_by: europe_national.py -> trade/CHE.json
+    - id: elcom_tariffs
+      name: ElCom median electricity prices (LINDAS cube electricityprice-swiss), 2025, categories H4 and C7, standard product
+      url: https://energy.ld.admin.ch/elcom/electricityprice-swiss
+      raw_file: data-source/raw/CHE/elcom_lindas_median_swiss_2023_2026.json
+      notes: Published without VAT; 8.1% VAT added for households. ECB 2025 rates in raw/CHE/ecb_chf_gbp_usd_eur_annual.csv.
+      used_by: europe_national.py -> tariffs.json#CHE
+    - id: swissgrid_peak
+      name: Swissgrid, Energieuebersicht Schweiz (EnergieUebersichtCH-<year>.xlsx), "Summe verbrauchte Energie Regelblock Schweiz", quarter-hour
+      url: https://www.swissgrid.ch/dam/dataimport/energy-statistic/EnergieUebersichtCH-2025.xlsx (one file a year)
+      raw_file: data-source/raw/CHE/che_peak.csv
+      used_by: europe_peaks.py
+
+  GBR:
+    - id: desnz_et51
+      name: DESNZ Energy Trends table 5.1 (December 2026), sheet Annual, table 5.1b, all generating companies
+      url: https://assets.publishing.service.gov.uk/media/6b217723e5a4867a05ed26d2/ET_5.1_DEC_26.xlsx
+      raw_file: data-source/raw/GBR/desnz_ET_5.1_DEC_26.xlsx
+      used_by: europe_national.py -> supply/GBR.json#generation (pumped and battery storage left out)
+    - id: desnz_et56
+      name: DESNZ Energy Trends table 5.6 (December 2026), sheet "Annual imports and exports"
+      url: https://assets.publishing.service.gov.uk/media/6b21774c79d576f302ed26d8/ET_5.6_DEC_26.xlsx
+      raw_file: data-source/raw/GBR/desnz_ET_5.6_DEC_26.xlsx
+      used_by: europe_national.py -> trade/GBR.json, supply/GBR.json#generation.demand
+    - id: desnz_qep
+      name: DESNZ Quarterly Energy Prices, tables 2.2.1 (average domestic bill, 3,400 kWh, GBP 1,069.34 in 2025) and 3.4.2 (non-domestic Medium band with CCL, 25.91 p/kWh)
+      url: https://assets.publishing.service.gov.uk/media/6b22a4d8151adcdc01d0c94a/table_221.xlsx, https://assets.publishing.service.gov.uk/media/6b229fbffb80a545f4290f75/table_341.xlsx
+      raw_file: data-source/raw/GBR/desnz_qep_table_221.xlsx, desnz_qep_table_341.xlsx
+      used_by: europe_national.py -> tariffs.json#GBR
+    - id: neso_peak
+      name: NESO historic demand data, National Demand (ND), half-hourly
+      url: https://www.neso.energy/data-portal/historic-demand-data
+      raw_file: data-source/raw/GBR/gbr_peak.csv
+      used_by: europe_peaks.py
+
+  DEU:
+    - id: destatis_trade
+      name: Destatis foreign trade statistics, CN 27160000 (electrical energy), supplementary quantity in MWh, by partner, via Eurostat Comext DS-045409
+      url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&reporter=DE&product=27160000&freq=A&indicators=SUPPLEMENTARY_QUANTITY&flow=1
+      raw_file: data-source/raw/DEU/eurostat_comext_DS045409_DE_27160000_flow1.json, flow2.json
+      notes: Physical flows to 2022, scheduled commercial exchanges from 2023 (https://www.destatis.de/DE/Themen/Wirtschaft/Aussenhandel/strom.html).
+      used_by: europe_national.py -> trade/DEU.json
+
+  MDA:
+    - id: moldelectrica
+      name: Moldelectrica, technical-economic indicators (quarterly, 2018 onwards), rows 1 (peak), 2 (imports by origin), 4 (exports)
+      url: https://moldelectrica.md/ro/network/annual_report
+      raw_file: data-source/raw/MDA/mda_trade_commercial.csv (with Eurostat partner UA rows for 2015-2017), data-source/raw/MDA/mda_peak.csv
+      notes: Sums of quarters; the 2025 annual column prints 17.2 GWh of exports to Ukraine (quarters 117.2).
+      used_by: europe_national.py -> trade/MDA.json, supply/MDA.json#generation.demand; europe_peaks.py
+
+  UKR:
+    - id: entsoe_scheduled
+      name: ENTSO-E Transparency, scheduled commercial exchanges (A09), Ukraine with PL, SK, HU, RO, MD, 2023-2025
+      raw_file: data-source/raw/UKR/ukr_trade_scheduled.csv (yearly sums of hourly files fetched with entsoe-py, not committed)
+      check: NEURC annual reports 2023-2025 (imports and exports totals equal within 1 GWh)
+      used_by: europe_national.py -> trade/UKR.json
+
+  KOS:
+    - id: ero_kostt
+      name: ERO annual reports 2022, 2024, 2025 (flows by border, installed capacity, Tab. 6.3 annual peak 2015-2025); Eurostat geo XK for 2015-2021 and 2023
+      url: https://www.ero-ks.org/zrre/sq/publikimet/raportet-vjetore
+      raw_file: data-source/raw/KOS/kos_trade.csv, kos_capacity_ero.csv, kos_peak.csv
+      used_by: europe_national.py -> trade/KOS.json, supply/KOS.json#capacity; europe_peaks.py
+
+  ALB:
+    - id: mirror
+      name: Neighbours' reports for 2021-2024 (Eurostat EL and ME partner AL; Kosovo from raw/KOS/kos_trade.csv)
+      used_by: europe_national.py -> trade/ALB.json (split by partner; totals stay Albania's)
+
+  BIH:
+    - id: derk_capacity
+      name: DERK annual reports, Annex D (installed capacity by technology)
+      url: https://www.derk.ba/DocumentsPDFs/DERK-Izvjestaj-o-radu-2025-s.pdf (also the 2019, 2020 and 2024 editions)
+      raw_file: data-source/raw/BIH/bih_capacity_derk.csv
+      used_by: europe_national.py -> supply/BIH.json#capacity (Capljina pumped storage left out)
+
+  MNE:
+    - id: cges_flows
+      name: CGES business reports 2024 and 2025, metered flows by border
+      url: https://cges.me/wp-content/uploads/2025/12/Izvjestaj-o-poslovanju-za-2025.-godinu.pdf
+      raw_file: data-source/raw/MNE/mne_trade_cges.csv
+      used_by: europe_national.py -> trade/MNE.json (2025)

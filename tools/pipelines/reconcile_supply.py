@@ -41,6 +41,7 @@ Usage:
   python tools/pipelines/reconcile_supply.py            # all countries
   python tools/pipelines/reconcile_supply.py --refresh  # fetch the latest Ember release first
   python tools/pipelines/reconcile_supply.py --dry-run  # report only, change nothing
+  python tools/pipelines/reconcile_supply.py --only=FRA,DEU  # these countries only, report untouched
 """
 from __future__ import annotations
 
@@ -264,23 +265,31 @@ def write_report(rows: list[dict], ember_release: str, entsoe: list[dict]) -> No
     REPORT.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def run(refresh: bool = False, dry_run: bool = False) -> None:
+def run(refresh: bool = False, dry_run: bool = False, only: set[str] | None = None) -> None:
+    """only: reconcile these countries and leave the others and the report alone
+    (a data-review lot moves one region to the current Ember release at a time)."""
     raw = load_ember_csv(refresh)
     tables = ember_tables(raw)
     release = f"data to {int(raw['Year'].max())}"
     rows = []
     for path in sorted(SUPPLY.glob('*.json')):
+        if only and path.stem not in only:
+            continue
         supply = json.loads(path.read_text(encoding='utf-8'))
         before = json.dumps(supply, sort_keys=True)
         rows += reconcile(path.stem, supply, tables)
         if not dry_run and json.dumps(supply, sort_keys=True) != before:
             path.write_text(json.dumps(supply, indent=2, ensure_ascii=False, allow_nan=False), encoding='utf-8')
-    write_report(rows, release, entsoe_rows(tables))
     df = pd.DataFrame(rows)
+    if only:
+        print(df[['iso', 'block', 'action', 'years', 'now']].to_string(index=False))
+        return
+    write_report(rows, release, entsoe_rows(tables))
     print(df.groupby(['block', 'action']).size().to_string())
     print(f'Report -> {REPORT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    run(refresh='--refresh' in args, dry_run='--dry-run' in args)
+    only = next((set(a.split('=', 1)[1].split(',')) for a in args if a.startswith('--only=')), None)
+    run(refresh='--refresh' in args, dry_run='--dry-run' in args, only=only)

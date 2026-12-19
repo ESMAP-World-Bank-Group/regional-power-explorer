@@ -34,6 +34,11 @@ Pipelines:
   IND     — runs after Reconcile: CEA and CERC tables (data-source/raw/IND/) ->
             peak and grid demand added to supply/IND.json (Ember series untouched),
             trade/IND.json by fiscal year
+  Europe  — runs after Reconcile: eurostat_supply.py (generation for ALB, KOS, MKD, BIH;
+            capacity for ISL, ALB), eurostat_trade.py (trade/{ISO3}.json, 30 countries),
+            europe_national.py (CHE, GBR, DEU, MDA, UKR, KOS, ALB, BIH, MNE from
+            data-source/raw/<ISO3>/; tariffs for CHE and GBR), europe_peaks.py
+            (grid operators' annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
 
 Run by hand, not here (they need the network or a token):
   eurostat_tariffs.py    — Eurostat retail prices -> tariffs.json, per country
@@ -42,7 +47,7 @@ Run by hand, not here (they need the network or a token):
   eia_load_profile.py    — EIA-930 US48 hourly demand -> load/USA.json and supply/USA.json load_profile
   epias_load_profile.py  — EPİAŞ real-time consumption -> load_profile in supply/TUR.json
   gridindia_load_profile.py — Grid-India daily reports (Indian IP needed) -> load_profile in supply/IND.json
-  ENTSO-E — ENTSO-E API -> entsoe/{ISO3}.json (fuel detail) + trade/{ISO3}.json for 36 countries
+  ENTSO-E — ENTSO-E API -> entsoe/{ISO3}.json (fuel detail); trade/{ISO3}.json only where that file is still ENTSO-E's
              First run ~30-60 min; subsequent runs use cached CSVs (instant).
              Cache: data-source/raw/ENTSOE/  (gitignored)
 """
@@ -63,6 +68,10 @@ from pipelines import (
     entsoe_supply_pipeline,
     reconcile_supply,
     ind_pipeline,
+    eurostat_supply,
+    eurostat_trade,
+    europe_national,
+    europe_peaks,
 )
 import check_notes
 
@@ -118,6 +127,17 @@ if __name__ == '__main__':
     # reconcile_supply.py does not touch).
     print('=== IND pipeline (CEA peak and grid demand, CERC trade) ===')
     ind_pipeline.run()
+    print()
+
+    # Europe (data review lot 1): Eurostat where Ember is proven wrong, Eurostat trade by
+    # partner, then national sources (Switzerland, United Kingdom, Germany, Moldova,
+    # Ukraine, Kosovo, Albania, Bosnia, Montenegro). Eurostat responses are cached in
+    # data-source/raw/EUROSTAT/ and fetched (no token) when missing.
+    print('=== Europe: Eurostat supply and trade, national sources ===')
+    eurostat_supply.run()
+    eurostat_trade.run(sorted(eurostat_trade.COUNTRIES), check=False)
+    europe_national.run()
+    europe_peaks.run()
     print()
 
     print('=== Briefing notes check ===')

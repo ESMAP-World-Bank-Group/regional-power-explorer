@@ -25,16 +25,16 @@ Reasons a figure differs, and what to do:
 
 | Measure | Compared | Within 15% | Differ by more |
 |---|---|---|---|
-| Generation (GWh) | 96 | 96 | 0 |
-| Installed capacity (MW) | 158 | 153 | 5 |
+| Generation (GWh) | 97 | 95 | 2 |
+| Installed capacity (MW) | 160 | 157 | 3 |
 | Electricity access (%) | 100 | 100 | 0 |
 
 ### Figures that differ by more than 15%
 
 | Country | Note says | Note label | Measure | Year | Explorer data | Data source | Difference |
 |---|---|---|---|---|---|---|---|
-| ALB | 3.5 GW | Installed capacity, ERE (end-2025) | Installed capacity (MW) | 2024 | 2,495 | ENTSO-E Transparency Platform — Installed Generation Capacity Aggregated | +40% |
+| MNE | 2.5 TWh | Generation (2025) | Generation (GWh) | 2024 | 3,552 | Eurostat, gross electricity production by fuel | -30% |
+| LUX | 1.54 TWh | Generation (2025) | Generation (GWh) | 2025 | 1,821 | Eurostat, gross electricity production by fuel | -15% |
 | NIC | 1.65 GW | Installed capacity, INE (2024) | Installed capacity (MW) | 2023 | 1,210 | Ember — Yearly Electricity Data | +36% |
-| ISL | 3.0 GW | Installed capacity, Orkustofnun (2023) | Installed capacity (MW) | 2023 | 2,230 | Ember — Yearly Electricity Data | +35% |
 | SLV | 3.1 GW | Installed capacity, SIGET (2024) | Installed capacity (MW) | 2023 | 2,400 | Ember — Yearly Electricity Data | +29% |
 | UZB | 25.8 GW | Installed capacity, Ministry of Energy (end-2025) | Installed capacity (MW) | 2023 | 20,400 | National Statistics Committee of Uzbekistan — SIAT portal | +26% |

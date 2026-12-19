@@ -15,6 +15,10 @@ export function getSourceMeta(src) {
   const s = src.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // Hourly load as reported by each system operator.
   if (s.includes('entso-e') && s.includes('total load')) return { short: 'ENTSO-E', rel: 'high', note: '', url: 'https://transparency.entsoe.eu' };
+  // Norway's peaks (equal to Statnett's published records) and Ukraine's scheduled
+  // exchanges (equal to the regulator's totals): not the physical-flow files below.
+  if (s.includes('entso-e') && s.includes('power statistics')) return { short: 'ENTSO-E', rel: 'high', note: '', url: 'https://www.entsoe.eu/data/power-stats/' };
+  if (s.includes('entso-e') && s.includes('scheduled')) return { short: 'ENTSO-E', rel: 'high', note: '', url: 'https://transparency.entsoe.eu' };
   // Grid-operator data, but some cross-border flows are under-counted and annual
   // totals miss generators (docs/TRADE_AUDIT.md, public/data/methodology.md).
   if (s.includes('entso-e'))                    return { short: 'ENTSO-E',     rel: 'low',     url: 'https://transparency.entsoe.eu',
@@ -27,7 +31,9 @@ export function getSourceMeta(src) {
   if (/\bcea\b/.test(s))                          return { short: 'CEA',         rel: 'high',   note: 'Central Electricity Authority of India', url: 'https://cea.nic.in' };
   if (s.includes('eia-930'))                      return { short: 'EIA',         rel: 'high',   note: '', url: 'https://www.eia.gov/electricity/gridmonitor/' };
   if (/^neso\b/.test(s))                          return { short: 'NESO',        rel: 'high',   note: '', url: 'https://www.neso.energy/data-portal/historic-demand-data' };
-  if (s.includes('eurostat'))                     return { short: 'Eurostat',    rel: 'high',   note: '', url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table' };
+  // Only sources that are Eurostat's: others cite it as a route (Destatis via Comext).
+  if (/^eurostat\b/.test(s))                      return { short: 'Eurostat',    rel: 'high',   note: '',
+    url: `https://ec.europa.eu/eurostat/databrowser/view/${s.match(/nrg_[a-z0-9_]+/)?.[0] ?? 'nrg_pc_204'}/default/table` };
   // The older tariff table: several sources, not checked country by country.
   if (s.includes('globalpetrolprices'))           return { short: 'Approximate', rel: 'medium', note: 'Approximate figures from several sources, being replaced country by country' };
   // Georgia's capacity source names the World Bank repository: not WDI.

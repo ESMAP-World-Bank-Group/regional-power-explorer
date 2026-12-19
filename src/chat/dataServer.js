@@ -49,17 +49,16 @@ const PARTNER_ALIAS = {
   DE_AT_LU: 'Germany', IE_SEM: 'Ireland', IT_GR: 'Italy', IT_BRNN: 'Italy', IT_NORD_CH: 'Italy', IT_NORD_FR: 'Italy',
   'Russian Federation': 'Russia', 'Russia/USSR': 'Russia',
 };
-const ONE_ZONE_TRADE = { NOR: 'NO_1', SWE: 'SE_3', DNK: 'DK_1' };
 
 function tradeCaveats(iso, source) {
   const s = source.toLowerCase();
   const out = [];
   if (s.includes('entso-e')) {
     out.push('ENTSO-E flows: some borders are under-counted, up to 4x (audit in progress). Treat volumes as indicative; the direction of the net balance is more reliable than its size.');
-    if (ONE_ZONE_TRADE[iso]) out.push(`Covers one price zone (${ONE_ZONE_TRADE[iso]}) only, so most of this country's trade is missing. For its net position use national statistics: the supply tool's demand minus generation.`);
   }
   if (s.includes('comtrade')) out.push('Customs declarations (UN Comtrade): years with no declaration read as zero, and the two sides of a border often disagree.');
   if (s.includes('eapp')) out.push('EAPP: one net annual value per border; borders with countries outside the pool are not included.');
+  if (s.includes('eurostat') && !s.includes('none reported')) out.push("Eurostat: each country's own figures (physical or scheduled flows, by its convention), so the two sides of a border can differ. Net imports match the national energy balance.");
   return out;
 }
 
@@ -285,7 +284,7 @@ export function buildDataServer() {
 
   server.tool('trade',
     'Cross-border electricity trade for one country: net imports by year, the leading partners in the latest year, and every published year by partner (GWh). ' +
-    'Use it for imports, exports, interconnection partners and net import positions. Sources differ by country (ENTSO-E, UN Comtrade, EAPP or a national source) and several have known problems: ' +
+    'Use it for imports, exports, interconnection partners and net import positions. Sources differ by country (Eurostat, ENTSO-E, UN Comtrade, EAPP or a national source) and several have known problems: ' +
     'the result lists caveats, which must accompany any figure you give. For some countries the result is a status note (e.g. no interconnection) instead of figures.',
     {
       iso: iso3,

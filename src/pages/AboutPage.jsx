@@ -39,14 +39,36 @@ const SOURCES = [
         url:     'https://ember-energy.org/data/yearly-electricity-data/',
       },
       {
-        layer:   'Cross-border flows, fuel detail for the AI assistant',
+        layer:   'Generation, demand and trade by partner; retail prices (Europe)',
+        source:  'Eurostat energy statistics',
+        abbr:    'Eurostat',
+        version: 'nrg_ti_eh, nrg_te_eh, nrg_bal_peh, nrg_inf_epc, nrg_pc_204/205',
+        updated: '2024–2025',
+        freq:    'Annual',
+        coverage:'33 European countries (generation), 30 (trade), 34 (prices)',
+        quality: 'Good. National statistics as each country reports them; the two sides of a border can differ.',
+        url:     'https://ec.europa.eu/eurostat/web/energy/database',
+      },
+      {
+        layer:   'Trade, generation and peak demand (Europe, by country)',
+        source:  'National statistics, regulators and grid operators',
+        abbr:    'National',
+        version: 'Per country',
+        updated: '2024–2025',
+        freq:    'Annual',
+        coverage:'Switzerland, United Kingdom, Germany, Moldova, Ukraine, Kosovo; peaks for 34 countries',
+        quality: 'Good. Each figure cited in docs/data-review/LOT1_EUROPE.md.',
+        url:     'https://github.com/ESMAP-World-Bank-Group/regional-power-explorer/blob/main/docs/data-review/LOT1_EUROPE.md',
+      },
+      {
+        layer:   'Hourly load; fuel detail for the AI assistant',
         source:  'ENTSO-E Transparency Platform',
         abbr:    'ENTSO-E',
-        version: 'A11 / A75 / A68',
+        version: 'A65 / A75 / A68',
         updated: '2024–2025',
-        freq:    'Annual / monthly',
+        freq:    'Hourly / monthly',
         coverage:'European countries',
-        quality: 'Variable. Trade flows as reported. Annual totals can miss whole fuels, so charts use Ember; the finer fuel split feeds the AI assistant.',
+        quality: 'Good for load. Annual totals can miss whole fuels, so charts use Eurostat; the finer fuel split feeds the AI assistant.',
         url:     'https://transparency.entsoe.eu',
       },
       {
@@ -493,8 +515,8 @@ export default function AboutPage() {
             </p>
             <ol style={{ paddingLeft: 18, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
-                <strong style={{ color: t.lbl }}>National supply file</strong>: Ember, or national statistics
-                for a few countries (TEİAŞ, SSC Azerbaijan, GSE Georgia, SIAT). The Load tab shows
+                <strong style={{ color: t.lbl }}>National supply file</strong>: Ember, Eurostat for most of Europe, or national
+                statistics for a few countries (TEİAŞ, SSC Azerbaijan, GSE Georgia, SIAT, DESNZ). The Load tab shows
                 an <em>Official</em> or <em>Estimated</em> badge.
               </li>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
@@ -598,8 +620,8 @@ export default function AboutPage() {
               Daily Load Profile
             </h3>
             <p style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.7, maxWidth: 660 }}>
-              Countries with ENTSO-E data get a typical European weekday shape: 24 hours, peak = 100,
-              from ENTSO-E averages. Other countries have no profile.
+              Measured hourly load of a full year, in local time, from the grid operator or ENTSO-E.
+              Countries without such data have no profile.
             </p>
           </div>
         </div>
