@@ -75,6 +75,8 @@ META = {   # ISO3: (source, note)
     'BGD': ('PGCB, monthly reports', 'Maximum generation, imports included.'),
     'LKA': ('CEB, Statistical Digests', 'Night maximum demand.'),
     'BTN': ('BPC, annual reports', 'Domestic system, heavy industry included.'),
+    # lot 4 (Central Asia); no annual peak published for the other four
+    'KAZ': ('KEGOC; Ministry of Energy for 2019', 'Maximum consumption of the unified power system; 2021-2022 with crypto mining curtailed.'),
 }
 
 

@@ -18,7 +18,7 @@ Cache:
 Usage:
   python tools/pipelines/comtrade_pipeline.py
   python tools/pipelines/comtrade_pipeline.py --refresh
-  python tools/pipelines/comtrade_pipeline.py KAZ UZB
+  python tools/pipelines/comtrade_pipeline.py SEN GHA
 """
 from __future__ import annotations
 
@@ -142,7 +142,11 @@ QTY_TO_GWH: dict[int, float] = {
     133: 1.0,     # GWh → GWh
 }
 
-DEFAULT_COUNTRIES = list(M49.keys())
+# Central Asia's trade comes from national sources since data review lot 4
+# (centralasia_national.py): customs records miss most of the region's flows. Their M49
+# codes stay above, for partner names.
+NATIONAL = {'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM'}
+DEFAULT_COUNTRIES = [k for k in M49 if k not in NATIONAL]
 
 
 def _load_api_key() -> str | None:

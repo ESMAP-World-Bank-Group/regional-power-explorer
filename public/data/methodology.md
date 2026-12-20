@@ -15,7 +15,7 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   within 1%: net imports for Norway (Statistics Norway), Spain (Red Eléctrica), Kenya (KNBS)
   and Switzerland, and Norway's generation.
 - **A national source replaces Ember where the explorer was built on it on purpose:** Türkiye
-  (TEİAŞ) and Uzbekistan (SIAT for solar and wind).
+  (TEİAŞ).
 - **Black Sea (reviewed December 2026):** Eurostat for Romania, Bulgaria and Georgia (Georgia
   reports as an Energy Community member; its 2025 from the grid operator GSE, equal to
   Eurostat in 2024). Armenia from ArmStat (Ember's 2022 hydro repeats the nuclear figure, its
@@ -27,6 +27,13 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   calendar years, stopped subtracting Bhutan's exports from 2021 and left out the Maldives'
   resorts. Pakistan keeps Ember (equal to NEPRA within 1% except solar, where Ember adds its
   own estimate of rooftop solar), with NEPRA's grid demand and NTDC's peak beside it.
+- **Central Asia (reviewed December 2026):** national statistics for all five: Kazakhstan's
+  BNS (capacity, trade and peak from the system operator KEGOC), the Kyrgyz Republic's NSC,
+  TajStat, Uzbekistan's Statistics Agency (SIAT, hydro and gross trade from the UN
+  Statistics Division) and, for Turkmenistan, which publishes almost nothing, the UN
+  Statistics Division (2015-2024, 2023 left empty). No office in the region splits its
+  thermal plants' output by fuel: shown as "Thermal" (coal, gas and oil together), not
+  estimated. Ember's coal and gas split for Kazakhstan was its own.
 - **Fiscal years:** a series published by fiscal year (Pakistan, Bangladesh: July to June;
   Nepal: mid-July to mid-July; India: April to March) is converted to calendar years only when
   monthly figures cover all of it. Otherwise it is shown by fiscal year, labelled ("2024-25"),
@@ -65,8 +72,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   regulator, with its own source, date and definition (TEİAŞ for Türkiye: instantaneous peak
   of the interconnected system; 36 European operators and Georgia's regulator: hourly or
   quarter-hour, gross or net of plants' own use, as each publishes it; in South Asia PGCB,
-  CEB and BPC by calendar year, NTDC and NEA by fiscal year). None is published for Armenia,
-  Azerbaijan, Afghanistan and the Maldives. Definitions differ, so peaks are compared
+  CEB and BPC by calendar year, NTDC and NEA by fiscal year; KEGOC for Kazakhstan). None is
+  published for Armenia, Azerbaijan, Afghanistan, the Maldives, the Kyrgyz Republic,
+  Tajikistan, Turkmenistan and Uzbekistan. Definitions differ, so peaks are compared
   between countries with care. Shown only where published, never estimated from annual
   demand.
 - **Daily load profile:** measured hourly load of a full year, local time: average weekday or
@@ -131,8 +139,10 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   Germany Destatis, Moldova Moldelectrica, Ukraine ENTSO-E scheduled exchanges matching
   the regulator's totals, Kosovo KOSTT, Türkiye, Georgia GSE with transit, Armenia ArmStat,
   Azerbaijan SSC totals with the Ministry of Energy's partners, India CERC and Pakistan NEPRA
-  by fiscal year, Bangladesh PGCB, Nepal NEA by fiscal year, Bhutan NSB, Afghanistan NSIA),
-  UN Comtrade customs
+  by fiscal year, Bangladesh PGCB, Nepal NEA by fiscal year, Bhutan NSB, Afghanistan NSIA;
+  in Central Asia the national balances' totals, by partner from KEGOC, the regional
+  dispatch centre CDC Energiya and Afghanistan's import records where they fit within the
+  totals), UN Comtrade customs
   declarations, EAPP Secretariat (net annual flows). Other countries carry a status note
   (e.g. no interconnection).
 - **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
@@ -157,9 +167,11 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   and recoverable taxes; mean of the two semesters, ECB annual USD/EUR rate), Switzerland
   from ElCom (median tariffs H4 with VAT, C7 without), the United Kingdom from DESNZ
   (average household bill, Medium non-domestic band), Armenia from the regulator PSRC and
-  Azerbaijan from the Tariff Council, and the South Asian regulators (NEPRA, Bangladesh's
-  Power Division, PUCSL, ERC, ERA, URA): households with VAT, industry without, central bank
-  rate (docs/data-review/LOT3_SOUTHASIA.md). The other entries are approximate
+  Azerbaijan from the Tariff Council, the South Asian regulators (NEPRA, Bangladesh's
+  Power Division, PUCSL, ERC, ERA, URA) and the Central Asian tariff acts (Almaty's supplier,
+  Kyrgyz Cabinet, Tajik and Uzbek governments, Turkmenistan's 2017 decree): households with
+  VAT, industry without, central bank rate (docs/data-review/LOT3_SOUTHASIA.md,
+  LOT4_CENTRALASIA.md). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 

@@ -72,6 +72,12 @@ const partialMembers = (list, years, yearsOf) => list
   .map(m => ({ iso: m.iso, gap: years.filter(Y => !yearsOf(m).includes(Y)) }))
   .filter(m => m.gap.length).map(m => `${m.iso} ${runs(m.gap)}`);
 
+// Years with at least one fuel value: a year whose fuels are all empty was not published.
+const reported = (s, key) => {
+  const g = s[key], fuels = Object.values(g.fuels || {});
+  return g.years.filter((_, i) => fuels.some(a => a[i] != null));
+};
+
 function aggregateSupply(supplies, key) {
   // Only members that actually have this section, over a COMMON year window
   // [max(first years), min(last years)] so the same countries contribute to every
@@ -94,22 +100,33 @@ function aggregateSupply(supplies, key) {
   const end   = Math.min(...span.map(s => s[key].years[s[key].years.length - 1]));
   if (start > end) return { years: [], fuels: {}, demand: null, unit, nMembers: members.length, window: null, fiscal, partial: [] };
 
-  const years = [];
-  for (let y = start; y <= end; y++) years.push(y);
+  // A year a larger member did not report (Turkmenistan's 2023, kept in its series with
+  // every fuel empty) is left out rather than drawn as a fall in the region's total; the
+  // caption names it.
+  const years = [], dropped = [];
+  for (let y = start; y <= end; y++) {
+    const gap = span.filter(s => !reported(s, key).includes(y)).map(s => s.iso);
+    if (gap.length) dropped.push(`${y} (${gap.join(', ')})`); else years.push(y);
+  }
   const fuels = {};
   const demand = years.map(() => 0);
+  const noDemand = {};   // iso -> years
   let hasDemand = false;
   for (const s of members) {
     const g = s[key];
+    const have = reported(s, key);
     years.forEach((Y, yi) => {
       const idx = g.years.indexOf(Y);
-      if (idx < 0) return;
+      if (idx < 0 || !have.includes(Y)) return;
       for (const [f, arr] of Object.entries(g.fuels || {})) {
         if (!fuels[f]) fuels[f] = years.map(() => 0);
         fuels[f][yi] += num(arr[idx]);
       }
       const d = g.demand?.[idx];
-      if (d != null) { demand[yi] += num(d); hasDemand = true; }
+      if (d != null) { if (demand[yi] != null) demand[yi] += num(d); hasDemand = true; }
+      // A member with a demand series but none this year (Turkmenistan, where exports are
+      // not published) leaves the region's demand unknown that year rather than too low.
+      else if (g.demand) { demand[yi] = null; (noDemand[s.iso] ||= []).push(Y); }
     });
   }
   const entries = Object.entries(fuels)
@@ -118,8 +135,9 @@ function aggregateSupply(supplies, key) {
   // Distinct upstream sources across contributing members — a region chart can
   // mix OWID/Ember with national statistics, and the caption must say so.
   const sources = [...new Set(members.map(s => s[key].source).filter(Boolean))];
-  const partial = partialMembers(members, years, s => s[key].years);
-  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources, fiscal, partial };
+  const partial = partialMembers(members, years, s => reported(s, key));
+  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources, fiscal, partial, dropped,
+    noDemand: Object.entries(noDemand).map(([iso, ys]) => `${iso} ${runs(ys)}`) };
 }
 
 function aggregateNetTrade(tradeByIso, members) {
@@ -444,7 +462,7 @@ export default function RegionSupplyTrade({ region, theme }) {
     const fuels = Object.keys(sec.fuels);
     const header = ['year', ...fuels.map(f => f.replace(/,/g, ' ')), ...(sec.demand ? ['demand'] : [])].join(',');
     const rows = sec.years.map((y, i) =>
-      [y, ...fuels.map(f => num(sec.fuels[f][i]).toFixed(1)), ...(sec.demand ? [num(sec.demand[i]).toFixed(1)] : [])].join(','));
+      [y, ...fuels.map(f => num(sec.fuels[f][i]).toFixed(1)), ...(sec.demand ? [sec.demand[i] == null ? '' : num(sec.demand[i]).toFixed(1)] : [])].join(','));
     downloadBlob([header, ...rows].join('\n'), `region_${slug}_${key}_${sec.unit.toLowerCase()}.csv`);
   };
   const exportNetTrade = () => {
@@ -531,7 +549,10 @@ export default function RegionSupplyTrade({ region, theme }) {
               }
             />
             <ChartCaption sources={supplySec.sources} missing={[...noSupply, ...(supplySec.partial || [])]} t={t}
-              extra={supplySec.fiscal?.length ? `Fiscal years only, not combined: ${supplySec.fiscal.join(', ')}` : undefined} />
+              extra={[supplySec.fiscal?.length && `Fiscal years only, not combined: ${supplySec.fiscal.join(', ')}.`,
+                supplySec.dropped?.length && `Years left out, not reported: ${supplySec.dropped.join('; ')}.`,
+                supplySec.noDemand?.length && `Demand left out where a member's trade is not published: ${supplySec.noDemand.join('; ')}.`]
+                .filter(Boolean).join(' ') || undefined} />
           </>
         ) : (
           <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>

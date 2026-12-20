@@ -42,7 +42,7 @@ export function getSourceMeta(src) {
   // alone: "Ember · OWID/Ember" read as a duplicate; the hover has the full name.
   if (s.includes('owid') || s.includes('our world in data')) return { short: 'OWID',        rel: 'medium', note: 'Cross-validated estimates; small countries may be approximate', url: 'https://ourworldindata.org/energy' };
   if (s.includes('ember'))                        return { short: 'Ember',       rel: 'high',   note: 'National statistics compiled by Ember', url: 'https://ember-energy.org/data/yearly-electricity-data/' };
-  if (s.includes('siat'))                         return { short: 'SIAT',        rel: 'high',   note: 'National Statistics Committee of Uzbekistan', url: 'https://stat.uz' };
+  if (s.includes('siat'))                         return { short: 'SIAT',        rel: 'high',   note: 'Statistics Agency of Uzbekistan', url: 'https://stat.uz' };
   if (s.includes('armstat'))                      return { short: 'ArmStat',     rel: 'high',   note: '', url: 'https://armstat.am/en/?nid=586' };
   if (s.includes('state statistical committee of azerbaijan') || /^ssc\b/.test(s))
                                                   return { short: 'SSC',         rel: 'high',   note: '', url: 'https://stat.gov.az/source/balance_fuel/' };

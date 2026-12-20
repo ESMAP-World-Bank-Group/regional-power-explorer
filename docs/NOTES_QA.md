@@ -26,7 +26,7 @@ Reasons a figure differs, and what to do:
 | Measure | Compared | Within 15% | Differ by more |
 |---|---|---|---|
 | Generation (GWh) | 97 | 95 | 2 |
-| Installed capacity (MW) | 160 | 154 | 6 |
+| Installed capacity (MW) | 160 | 155 | 5 |
 | Electricity access (%) | 100 | 100 | 0 |
 
 ### Figures that differ by more than 15%
@@ -38,6 +38,5 @@ Reasons a figure differs, and what to do:
 | MDV | 680 MW | Installed capacity (2024) | Installed capacity (MW) | 2022 | 406 | URA, Energy Supply and Demand Study 2018-2022 | +67% |
 | NIC | 1.65 GW | Installed capacity, INE (2024) | Installed capacity (MW) | 2023 | 1,210 | Ember — Yearly Electricity Data | +36% |
 | SLV | 3.1 GW | Installed capacity, SIGET (2024) | Installed capacity (MW) | 2023 | 2,400 | Ember — Yearly Electricity Data | +29% |
-| UZB | 25.8 GW | Installed capacity, Ministry of Energy (end-2025) | Installed capacity (MW) | 2023 | 20,400 | National Statistics Committee of Uzbekistan — SIAT portal | +26% |
 | BGD | 29.7 GW | Installed capacity (2025) | Installed capacity (MW) | 2024 | 24,718 | BPDB, annual reports | +20% |
 | NPL | 3.5 GW | Installed capacity (2024) | Installed capacity (MW) | 2025 | 4,120 | NEA, annual reports | -15% |

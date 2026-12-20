@@ -1,0 +1,92 @@
+region: Central Asia (data review lot 4)
+countries: KAZ KGZ TJK TKM UZB
+updated: 2026-12
+reviewed: 2026-12-20 (docs/data-review/LOT4_CENTRALASIA.md)
+accessed: 2026-12-20 for every source below
+details: docs/data-review/sources/KAZ.md, KGZ.md, TJK.md, TKM.md, UZB.md, CAPS.md (pages, tables, links)
+notes: >
+  Thermal plants are not split by fuel in any national statistics of the region (fuel inputs
+  only): shown as "Thermal". UN Comtrade is no longer used for these countries. A partner
+  split is kept only where it fits within the national total (0.5%).
+
+sources:
+
+  - id: bns_kazakhstan
+    name: Bureau of National Statistics (BNS), fuel and energy balances and yearly compilations (generation by plant type, imports, exports)
+    url: https://stat.gov.kz
+    raw_file: data-source/raw/KAZ/kaz_generation_bns.csv, kaz_balance_bns.csv
+    used_by: centralasia_national.py -> supply/KAZ.json#generation
+
+  - id: kegoc
+    name: KEGOC, annual reports and wholesale market analyses (capacity on 31 December, flows by partner, peak); Ministry of Energy and government briefings for 2019 and 2024 peaks
+    url: https://www.kegoc.kz
+    raw_file: data-source/raw/KAZ/kaz_capacity_kegoc.csv, kaz_trade_kegoc.csv, kaz_peak.csv
+    used_by: centralasia_national.py -> supply/KAZ.json#capacity, trade/KAZ.json; europe_peaks.py -> supply/KAZ.json#peak
+
+  - id: kaz_tariff
+    name: Energosbyt Almaty (Alatau Zharyq Kompaniyasy), tariff notices 2025; National Bank of Kazakhstan rate; Tax Code article 422
+    url: https://esalmaty.kz
+    raw_file: data-source/raw/KAZ/kaz_tariffs_2025.csv, kaz_fx.csv
+    used_by: centralasia_national.py -> tariffs.json (KAZ)
+
+  - id: nsc_kyrgyz
+    name: National Statistical Committee (NSC), dynamic tables 1.05.01.02 and 1.05.01.03, yearbooks "Promyshlennost" (generation, balance, capacity)
+    url: https://stat.gov.kg
+    raw_file: data-source/raw/KGZ/kgz_generation_nsc.csv, kgz_balance_nsc.csv, kgz_capacity_nsc.csv
+    used_by: centralasia_national.py -> supply/KGZ.json, trade/KGZ.json (totals)
+
+  - id: kgz_tariff
+    name: NESK tariff page (January-April 2025, Internet Archive) and Cabinet Resolution No. 227 of 24 April 2025; NSC/NBKR rate; Tax Code
+    url: https://cbd.minjust.gov.kg/7-40808/edition/30913/ru
+    raw_file: data-source/raw/KGZ/kgz_tariffs_2025.csv, kgz_fx.csv
+    used_by: centralasia_national.py -> tariffs.json (KGZ)
+
+  - id: tajstat
+    name: TajStat, statistical yearbooks 2021 and 2025, "Tajikistan in figures 2026", January-December 2025 report (generation, capacity, balance)
+    url: https://www.stat.tj
+    raw_file: data-source/raw/TJK/tjk_generation_tajstat.csv, tjk_capacity_tajstat.csv, tjk_balance_tajstat.csv
+    used_by: centralasia_national.py -> supply/TJK.json, trade/TJK.json (totals)
+
+  - id: tjk_tariff
+    name: Government resolutions No. 546 (as amended) and No. 165 (Continent extracts; household rates from press reports); National Bank of Tajikistan rate
+    raw_file: data-source/raw/TJK/tjk_tariffs_2025.csv, tjk_fx.csv
+    used_by: centralasia_national.py -> tariffs.json (TJK)
+
+  - id: unsd
+    name: UN Statistics Division, Energy Statistics Database (UNdata record views): Turkmenistan generation and exports; Uzbekistan hydro, imports and exports
+    url: https://data.un.org/Data.aspx?d=EDATA
+    raw_file: data-source/raw/TKM/tkm_generation_unsd.csv, tkm_trade.csv; data-source/raw/UZB/uzb_generation.csv, uzb_balance.csv
+    notes: >
+      Turkmenistan: 2023 not used (every item repeats 2022); 2020 exports from the Minister of
+      Energy (TDH). Uzbekistan: UNSD's gross production not used (estimated autoproducers).
+    used_by: centralasia_national.py -> supply/TKM.json#generation, trade/TKM.json, supply/UZB.json#generation, trade/UZB.json
+
+  - id: tkm_tariff
+    name: Presidential decree of October 2017 on prices (TDH, government portal); Central Bank of Turkmenistan rate; Tax Code article 103
+    raw_file: data-source/raw/TKM/tkm_tariffs_2017.csv, tkm_fx.csv
+    used_by: centralasia_national.py -> tariffs.json (TKM)
+
+  - id: siat
+    name: Statistics Agency of Uzbekistan, SIAT indicators 1.02.02.0001-0007 and 0028 (generation, solar, wind, supply, capacity); stat.uz energy balances 2020 and 2025; Ministry of Energy (2025 hydro)
+    url: https://siat.stat.uz
+    raw_file: data-source/raw/UZB/uzb_generation.csv, uzb_balance.csv, uzb_capacity_siat.csv
+    used_by: centralasia_national.py -> supply/UZB.json, trade/UZB.json (2025 totals)
+
+  - id: uzb_tariff
+    name: Cabinet of Ministers Resolution No. 204 of 2024 as amended by No. 194 of 2025 (lex.uz); Central Bank of Uzbekistan annual report 2025; Tax Code article 258
+    url: https://lex.uz
+    raw_file: data-source/raw/UZB/uzb_tariffs_2025.csv, uzb_fx.csv
+    used_by: centralasia_national.py -> tariffs.json (UZB)
+
+  - id: cdc_energiya
+    name: CDC Energiya (Coordinating Dispatch Centre, Tashkent), export-by-import matrices 2015-2018 and flows 2021-2024 (CAREC and UNECE-ESCAP presentations)
+    raw_file: data-source/raw/KGZ/kgz_trade_cdc.csv, data-source/raw/TJK/tjk_trade_partners.csv, data-source/raw/TKM/tkm_trade.csv, data-source/raw/UZB/uzb_trade_partners.csv
+    notes: >
+      A regional dispatch centre's presentation figures (metered or scheduled not stated); used
+      by partner only where they fit within the national totals.
+    used_by: centralasia_national.py -> trade/KGZ.json, TJK.json, TKM.json, UZB.json (partners)
+
+  - id: nsia_mirror
+    name: NSIA (Afghanistan), statistical yearbooks, imports by partner (as in lot 3)
+    raw_file: data-source/raw/TJK/tjk_trade_partners.csv, data-source/raw/TKM/tkm_trade.csv, data-source/raw/UZB/uzb_trade_partners.csv
+    used_by: centralasia_national.py -> trade/TJK.json, TKM.json, UZB.json (exports to Afghanistan, 2015-2020)

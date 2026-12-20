@@ -14,7 +14,7 @@ Cache:
 Usage:
   python tools/pipelines/owid_pipeline.py
   python tools/pipelines/owid_pipeline.py --refresh        # force re-download
-  python tools/pipelines/owid_pipeline.py KAZ UZB KGZ     # specific countries
+  python tools/pipelines/owid_pipeline.py SEN GHA NGA     # specific countries
 """
 from __future__ import annotations
 
@@ -51,7 +51,8 @@ OWID_FUEL_MAP = {
 # Countries to process by default — add any ISO3 here
 # Maps ISO3 → display name
 DEFAULT_COUNTRIES: dict[str, str] = {
-    # Central Asia
+    # Central Asia: national sources since data review lot 4 (centralasia_national.py);
+    # kept here for a run by hand only (see NATIONAL)
     'KAZ': 'Kazakhstan',
     'UZB': 'Uzbekistan',
     'KGZ': 'Kyrgyzstan',
@@ -270,6 +271,11 @@ def _build_supply(df: pd.DataFrame, iso3: str, country_name: str) -> dict | None
     return {'country': country_name, 'generation': generation}
 
 
+# Countries whose supply comes from national statistics (data review lot 4): not rebuilt from
+# OWID by default, since this pipeline rewrites the whole supply file.
+NATIONAL = {'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM'}
+
+
 def run(
     countries: dict[str, str] | None = None,
     refresh: bool = False,
@@ -278,11 +284,11 @@ def run(
     Generate supply JSONs for all given countries.
 
     Args:
-        countries: {ISO3: display_name} — defaults to DEFAULT_COUNTRIES
+        countries: {ISO3: display_name} — defaults to DEFAULT_COUNTRIES less NATIONAL
         refresh:   force re-download of OWID CSV
     """
     if countries is None:
-        countries = DEFAULT_COUNTRIES
+        countries = {k: v for k, v in DEFAULT_COUNTRIES.items() if k not in NATIONAL}
 
     print(f'  Loading OWID data ({len(countries)} countries)...')
     df = _load_owid(refresh)
@@ -304,7 +310,7 @@ if __name__ == '__main__':
     refresh = '--refresh' in args
     iso3_filter = [a for a in args if not a.startswith('--')]
 
-    countries = DEFAULT_COUNTRIES
+    countries = None
     if iso3_filter:
         countries = {k: v for k, v in DEFAULT_COUNTRIES.items() if k in iso3_filter}
         unknown = [k for k in iso3_filter if k not in DEFAULT_COUNTRIES]

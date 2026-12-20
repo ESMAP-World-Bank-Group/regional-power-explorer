@@ -53,6 +53,8 @@ const PARTNER_COLORS = {
   'iraq':         P.amberDark,
   'syria':        P.grey,
   'turkmenistan': P.tealLight,
+  // The unassigned rest of a national total: neutral, so it never reads as a country.
+  'other or not specified': '#A8A49A',
 };
 
 // Curated palette — blues, teals, slates, with amber accents.
@@ -75,10 +77,15 @@ function buildPartnerColorMap(partners) {
     const fixed = PARTNER_COLORS[p.toLowerCase()];
     if (fixed) colorMap[p] = fixed;
   }
+  // Palette colors a fixed partner already uses are skipped (Turkmenistan's teal is
+  // also the palette's fourth color), and the navy next to Russia's.
+  const used = new Set(Object.values(colorMap));
+  if (used.has(P.navyDark)) used.add(P.navyMid);
+  const free = _PALETTE.filter(c => !used.has(c));
   let i = 0;
   for (const p of partners) {
     if (!colorMap[p]) {
-      colorMap[p] = _PALETTE[i % _PALETTE.length];
+      colorMap[p] = free[i % free.length];
       i++;
     }
   }

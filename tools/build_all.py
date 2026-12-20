@@ -13,19 +13,17 @@ Usage:
   # ENTSO-E only, specific countries:
   python tools/build_all.py --entsoe-only BG RO GR
 
-  # Central Asia only (OWID + Comtrade + enrichments):
+  # Skip TUR, EPIAS and ENTSO-E (OWID and Comtrade, then reconciliation and national sources):
   python tools/build_all.py --ca-only
 
 Pipelines:
   TUR     — TEİAS XLS -> supply/TUR.json + trade/TUR.json
   EPIAS   — EPIAS Transparency Platform (eptr2) -> market/TUR.json
             Requires [api_tokens] epias_username/epias_password in config/api_tokens.ini
-  OWID    — OWID/Ember CSV -> supply/{ISO3}.json for any country list
-            Default countries: KAZ UZB KGZ TJK TKM
-  UZB     — SIAT JSONs -> enriches supply/UZB.json with capacity (MW)
-            Runs after OWID pipeline.
-  Comtrade — UN Comtrade HS 2716 API -> trade/{ISO3}.json for any country list
-             Requires [api_tokens] comtrade key in config/api_tokens.ini
+  OWID    — OWID/Ember CSV -> supply/{ISO3}.json for its default list (Africa and others;
+            Central Asia left out since lot 4, see centralasia_national.py)
+  Comtrade — UN Comtrade HS 2716 API -> trade/{ISO3}.json for its default list (Central
+             Asia left out since lot 4). Requires [api_tokens] comtrade key in config/api_tokens.ini
   Reconcile — checks every supply/{ISO3}.json against Ember, replaces
              incomplete ENTSO-E series, refreshes Ember ones, writes docs/SUPPLY_QA.md
   IND     — runs after Reconcile: CEA and CERC tables (data-source/raw/IND/) ->
@@ -36,8 +34,9 @@ Pipelines:
             32 countries), europe_national.py (CHE, GBR, DEU, MDA, UKR, KOS, ALB, BIH, MNE;
             tariffs for CHE and GBR), blacksea_national.py (ARM, AZE, GEO; tariffs for ARM
             and AZE), southasia_national.py (PAK, BGD, LKA, MDV, AFG, NPL, BTN; fiscal years
-            labelled), all from data-source/raw/<ISO3>/, then europe_peaks.py (grid
-            operators' annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
+            labelled), centralasia_national.py (KAZ, TKM, KGZ, TJK, UZB; tariffs for all
+            five), all from data-source/raw/<ISO3>/, then europe_peaks.py (grid operators'
+            annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
 
 Run by hand, not here (they need the network or a token):
   eurostat_tariffs.py    — Eurostat retail prices -> tariffs.json, per country
@@ -59,7 +58,6 @@ from pipelines import (
     tur_pipeline,
     epias_pipeline,
     owid_pipeline,
-    uzb_pipeline,
     comtrade_pipeline,
     entsoe_supply_pipeline,
     reconcile_supply,
@@ -69,6 +67,7 @@ from pipelines import (
     europe_national,
     blacksea_national,
     southasia_national,
+    centralasia_national,
     europe_peaks,
 )
 import check_notes
@@ -89,15 +88,11 @@ if __name__ == '__main__':
             epias_pipeline.run()
             print()
 
-        print('=== OWID pipeline (Central Asia) ===')
+        print('=== OWID pipeline ===')
         owid_pipeline.run()
         print()
 
-        print('=== UZB enrichment (SIAT capacity) ===')
-        uzb_pipeline.run()
-        print()
-
-        print('=== Comtrade pipeline (Central Asia) ===')
+        print('=== Comtrade pipeline ===')
         comtrade_pipeline.run()
         print()
 
@@ -121,14 +116,16 @@ if __name__ == '__main__':
     # Europe and the Black Sea (data review lots 1 and 2): Eurostat generation and demand
     # for the countries it covers, Eurostat trade by partner, then national sources
     # (Switzerland, United Kingdom, Germany, Moldova, Ukraine, Kosovo, Albania, Bosnia,
-    # Montenegro; Armenia, Georgia, Azerbaijan), then grid operators' peaks. Eurostat
-    # responses are cached in data-source/raw/EUROSTAT/ and fetched (no token) when missing.
-    print('=== Europe and Black Sea: Eurostat supply and trade, national sources ===')
+    # Montenegro; Armenia, Georgia, Azerbaijan), South Asia and Central Asia (lots 3 and 4),
+    # then grid operators' peaks. Eurostat responses are cached in data-source/raw/EUROSTAT/
+    # and fetched (no token) when missing.
+    print('=== Europe, Black Sea, South and Central Asia: Eurostat and national sources ===')
     eurostat_supply.run()
     eurostat_trade.run(sorted(eurostat_trade.COUNTRIES), check=False)
     europe_national.run()
     blacksea_national.run()
     southasia_national.run()
+    centralasia_national.run()
     europe_peaks.run()
     print()
 
