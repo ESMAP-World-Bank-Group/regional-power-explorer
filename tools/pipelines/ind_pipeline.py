@@ -97,7 +97,7 @@ def build_trade():
         'country': 'India',
         'unit': 'GWh',
         'source': 'CERC, short-term power market report 2024-25',
-        'note': 'Net flow per neighbour, fiscal year (April to March). Bangladesh probably excludes the Godda plant.',
+        'note': 'Net flow per neighbour, fiscal year (April to March). Bangladesh excludes the Godda plant.',
         'year_basis': 'fiscal',
         'years': [int(r['fy'][:4]) for r in rows],
         'period_labels': [r['fy'] for r in rows],

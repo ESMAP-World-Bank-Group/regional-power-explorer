@@ -21,6 +21,16 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   Eurostat in 2024). Armenia from ArmStat (Ember's 2022 hydro repeats the nuclear figure, its
   2025 is 14% low), Azerbaijan from the State Statistical Committee. Georgia's capacity from
   the regulator GNERC, Armenia's and Azerbaijan's from their statistics offices.
+- **South Asia (reviewed December 2026):** national figures for Bangladesh (BPDB), Nepal
+  (NEA), Bhutan (NSB), Sri Lanka (CEB), Afghanistan (NSIA, 2015-2021) and the Maldives (URA,
+  2018-2022, resorts included). Ember had labelled Bangladesh's and Nepal's fiscal years as
+  calendar years, stopped subtracting Bhutan's exports from 2021 and left out the Maldives'
+  resorts. Pakistan keeps Ember (equal to NEPRA within 1% except solar, where Ember adds its
+  own estimate of rooftop solar), with NEPRA's grid demand and NTDC's peak beside it.
+- **Fiscal years:** a series published by fiscal year (Pakistan, Bangladesh: July to June;
+  Nepal: mid-July to mid-July; India: April to March) is converted to calendar years only when
+  monthly figures cover all of it. Otherwise it is shown by fiscal year, labelled ("2024-25"),
+  and never added to other countries' calendar years: region charts leave it out and say so.
 - **Europe (reviewed December 2026):** generation and demand come from Eurostat (the
   national statistics each country reports) for the 33 countries it covers. Ember copies
   Eurostat for past years, but its latest year is an estimate: up to 6.5% off Eurostat's
@@ -47,14 +57,16 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 - **Installed capacity (MW, GW):** the maximum output of power plants. A stock, not a flow.
 - **Generation (GWh, TWh):** electricity produced over a year. 1 TWh = 1,000 GWh.
-- **Demand:** generation plus net imports (Ember's definition), in GWh, calendar year. It
+- **Demand:** generation plus net imports (Ember's definition), in GWh, calendar year (fiscal
+  year where the country publishes only that, labelled). It
   includes industry's own plants and grid losses, so it is higher than the grid demand a
   system operator reports. TEİAŞ's gross demand (Türkiye) has the same definition.
 - **Peak demand:** the highest load of the year as published by the system operator or
   regulator, with its own source, date and definition (TEİAŞ for Türkiye: instantaneous peak
   of the interconnected system; 36 European operators and Georgia's regulator: hourly or
-  quarter-hour, gross or net of plants' own use, as each publishes it). None is published
-  for Armenia and Azerbaijan. Definitions differ, so peaks are compared
+  quarter-hour, gross or net of plants' own use, as each publishes it; in South Asia PGCB,
+  CEB and BPC by calendar year, NTDC and NEA by fiscal year). None is published for Armenia,
+  Azerbaijan, Afghanistan and the Maldives. Definitions differ, so peaks are compared
   between countries with care. Shown only where published, never estimated from annual
   demand.
 - **Daily load profile:** measured hourly load of a full year, local time: average weekday or
@@ -77,7 +89,8 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
 
 - **Source:** Ember Yearly Electricity Data (CC BY 4.0), compiled from national statistics;
   Eurostat for generation and demand in 36 European and Black Sea countries; national sources
-  for Türkiye, Armenia, Azerbaijan, Uzbekistan and the United Kingdom (see [principles]).
+  for Türkiye, Armenia, Azerbaijan, Uzbekistan, the United Kingdom, Bangladesh, Nepal, Bhutan,
+  Sri Lanka, Afghanistan and the Maldives (see [principles]).
 - **Coverage:** 175 countries. Years 2015 to 2024 or 2025, depending on the country.
 - **Fuels:** coal, gas, oil & other fossil, nuclear, hydro, solar, wind, bioenergy, other
   renewables (mostly geothermal). National sources use their own categories.
@@ -117,7 +130,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   and 2025 where published), national sources (Switzerland SFOE, United Kingdom DESNZ,
   Germany Destatis, Moldova Moldelectrica, Ukraine ENTSO-E scheduled exchanges matching
   the regulator's totals, Kosovo KOSTT, Türkiye, Georgia GSE with transit, Armenia ArmStat,
-  Azerbaijan SSC totals with the Ministry of Energy's partners, India), UN Comtrade customs
+  Azerbaijan SSC totals with the Ministry of Energy's partners, India CERC and Pakistan NEPRA
+  by fiscal year, Bangladesh PGCB, Nepal NEA by fiscal year, Bhutan NSB, Afghanistan NSIA),
+  UN Comtrade customs
   declarations, EAPP Secretariat (net annual flows). Other countries carry a status note
   (e.g. no interconnection).
 - **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
@@ -142,8 +157,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   and recoverable taxes; mean of the two semesters, ECB annual USD/EUR rate), Switzerland
   from ElCom (median tariffs H4 with VAT, C7 without), the United Kingdom from DESNZ
   (average household bill, Medium non-domestic band), Armenia from the regulator PSRC and
-  Azerbaijan from the Tariff Council (households with VAT, industry without, central bank
-  rate). The other entries are approximate
+  Azerbaijan from the Tariff Council, and the South Asian regulators (NEPRA, Bangladesh's
+  Power Division, PUCSL, ERC, ERA, URA): households with VAT, industry without, central bank
+  rate (docs/data-review/LOT3_SOUTHASIA.md). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 

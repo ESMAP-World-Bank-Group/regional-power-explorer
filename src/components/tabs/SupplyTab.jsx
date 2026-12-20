@@ -109,6 +109,15 @@ const fmt = v =>
   : v >= 1000 ? `${(v / 1000).toFixed(0)}k`
   : v.toFixed(1);
 
+// What a generation block's note says about the figures, without the pipelines' standard
+// sentences (unit conversion, the demand definition, empty fuels): "Grid only", "Both
+// banks of the Dniester", "2025 from GSE's balance".
+function captionNote(note) {
+  return (note || '').split(/(?<=\.)\s+/)
+    .filter(x => x && !/^(Values converted from|Demand = |A fuel .* does not report)/.test(x))
+    .join(' ');
+}
+
 // Fuel-years with no value. They draw as zero, so the caption marks the chart
 // "Incomplete". Nulls before a fuel's first value are not gaps: the fuel was
 // not there yet (wind before a country's first wind farm).
@@ -116,8 +125,9 @@ function fuelGaps(section) {
   const out = [];
   for (const [fuel, vals] of Object.entries(section.fuels)) {
     const first = vals.findIndex(v => v != null);
-    const years = section.years.filter((_, i) => first >= 0 && i > first && vals[i] == null);
-    if (years.length) out.push(`${fuel} ${yearRuns(years)}`);
+    const idx = section.years.map((_, i) => i).filter(i => first >= 0 && i > first && vals[i] == null);
+    if (!idx.length) continue;
+    out.push(`${fuel} ${section.period_labels ? idx.map(i => section.period_labels[i]).join(', ') : yearRuns(idx.map(i => section.years[i]))}`);
   }
   return out;
 }
@@ -157,7 +167,8 @@ function StackedBarChart({ section, demandKey, hiddenFuels, hoveredYi, onColHove
     .map((v, i) => v != null ? `${(barX(i) + barW / 2).toFixed(1)},${toY(v).toFixed(1)}` : null)
     .filter(Boolean).join(' ');
 
-  const yrStep = years.length > 15 ? 5 : years.length > 8 ? 2 : 1;
+  // Fiscal-year labels ("2024-25") are wider than years: one in two from 7 bars.
+  const yrStep = years.length > 15 ? 5 : years.length > (section.period_labels ? 6 : 8) ? 2 : 1;
   const hlFill = t.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
 
   return (
@@ -191,7 +202,7 @@ function StackedBarChart({ section, demandKey, hiddenFuels, hoveredYi, onColHove
             })}
             {yr % yrStep === 0 && (
               <text x={x + barW / 2} y={pT + iH + 9} textAnchor="middle"
-                fill={hoveredYi === yi ? t.lbl : t.lblMuted} fontSize={5.8}>{yr}</text>
+                fill={hoveredYi === yi ? t.lbl : t.lblMuted} fontSize={5.8}>{section.period_labels?.[yi] ?? yr}</text>
             )}
             <rect x={pL + yi * slotW} y={pT} width={slotW} height={iH}
               fill="transparent" style={{ cursor: 'default' }}
@@ -437,7 +448,9 @@ export default function SupplyTab({ iso, theme }) {
     // The capacity chart's peak line has its own source (utils/supplyPeak), laid
     // on the capacity years. "Demand" is generation plus net imports, not grid demand.
     const baseSection = view === 'generation' ? supplyData.generation : supplyData.capacity;
-    const peakLine    = view === 'capacity' && baseSection ? peakOnYears(supplyData, baseSection.years) : null;
+    // A fiscal-year capacity block gets no calendar-year peak line.
+    const peakLine    = view === 'capacity' && baseSection && baseSection.basis !== 'fiscal'
+      ? peakOnYears(supplyData, baseSection.years) : null;
     const section     = peakLine ? { ...baseSection, peak_demand: peakLine } : baseSection;
     const peakSource  = peakLine ? peakSeries(supplyData)?.source : null;
     const demandKey   = view === 'generation' ? 'demand' : 'peak_demand';
@@ -472,7 +485,8 @@ export default function SupplyTab({ iso, theme }) {
     // tooltip content
     const tipContent = tip ? (() => {
       const yi = tip.yi;
-      const yr = section.years[yi];
+      // Fiscal-year blocks label their periods ("FY 2024-25"); see supply/BGD.json.
+      const yr = section.period_labels ? `FY ${section.period_labels[yi]}` : section.years[yi];
       const visFuels = allFuels.filter(f => !hiddenFuels.has(f));
       const rows = visFuels.map(f => ({ f, v: section.fuels[f][yi] ?? 0 })).filter(r => r.v > 0);
       const total = rows.reduce((s, r) => s + r.v, 0);
@@ -520,7 +534,9 @@ export default function SupplyTab({ iso, theme }) {
         />
 
         <ChartCaption sources={[section.source, peakSource].filter(Boolean)} missing={gaps}
-          extra={view === 'generation' ? `Demand: ${section.demand_note || 'generation plus net imports, calendar year.'}` : (section.note || undefined)} t={t} />
+          extra={view === 'generation'
+            ? [captionNote(section.note), `Demand: ${section.demand_note || 'generation plus net imports, calendar year.'}`].filter(Boolean).join(' ')
+            : (section.note || undefined)} t={t} />
       </>
     );
   })();
@@ -560,7 +576,7 @@ export default function SupplyTab({ iso, theme }) {
     const tipContent = tip ? (() => {
       const yi  = tip.yi;
       // Fiscal-year files label their periods ("2024-25"); see trade/IND.json.
-      const yr  = tradeData.period_labels?.[yi] ?? tradeData.years[yi];
+      const yr  = tradeData.period_labels ? `FY ${tradeData.period_labels[yi]}` : tradeData.years[yi];
       const impRows = Object.keys(imp).filter(p => !hiddenPartners.has(p) && (imp[p][yi] ?? 0) > 0)
         .map(p => ({ p, v: imp[p][yi] ?? 0 }));
       const expRows = Object.keys(exp).filter(p => !hiddenPartners.has(p) && (exp[p][yi] ?? 0) > 0)
@@ -631,9 +647,10 @@ export default function SupplyTab({ iso, theme }) {
     const gen = supplyData.generation;
     if (!gen) return;
     const fuels = Object.keys(gen.fuels);
-    const header = ['year', ...fuels.map(f => `${f}_gwh`), 'demand_gwh'].join(',');
+    const fiscal = gen.basis === 'fiscal';
+    const header = [fiscal ? 'fiscal_year' : 'year', ...fuels.map(f => `${f}_gwh`), 'demand_gwh'].join(',');
     const rows = gen.years.map((yr, i) => [
-      yr,
+      fiscal ? gen.period_labels[i] : yr,
       ...fuels.map(f => (gen.fuels[f]?.[i] ?? '').toString()),
       (gen.demand?.[i] ?? '').toString(),
     ].join(','));
@@ -642,16 +659,16 @@ export default function SupplyTab({ iso, theme }) {
 
   const handleDownloadTrade = () => {
     if (!tradeData) return;
-    const { years, imports = {}, exports = {} } = tradeData;
+    const { years, imports = {}, exports = {}, period_labels: labels } = tradeData;
     const impP = Object.keys(imports);
     const expP = Object.keys(exports);
     const allP = [...new Set([...impP, ...expP])];
-    const header = ['year', ...allP.map(p => `imp_${p}_gwh`), ...allP.map(p => `exp_${p}_gwh`), 'net_gwh'].join(',');
+    const header = [labels ? 'fiscal_year' : 'year', ...allP.map(p => `imp_${p}_gwh`), ...allP.map(p => `exp_${p}_gwh`), 'net_gwh'].join(',');
     const rows = years.map((yr, i) => {
       const impVals = allP.map(p => (imports[p]?.[i] ?? 0));
       const expVals = allP.map(p => (exports[p]?.[i] ?? 0));
       const net = impVals.reduce((s, v) => s + v, 0) - expVals.reduce((s, v) => s + v, 0);
-      return [yr, ...impVals, ...expVals, net.toFixed(1)].join(',');
+      return [labels ? labels[i] : yr, ...impVals, ...expVals, net.toFixed(1)].join(',');
     });
     downloadBlob([header, ...rows].join('\n'), `trade_flows_${iso}.csv`, 'text/csv');
   };

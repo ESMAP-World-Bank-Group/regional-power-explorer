@@ -85,7 +85,10 @@ function fmtKpiTWh(v) {
   return v >= 10 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1);
 }
 
-function TrendChart({ historical, projected, t }) {
+// A fiscal year starting in July 2024 is labelled "2024-25"; its point sits on 2024.
+const fyLabel = y => `${y}-${String(y + 1).slice(2)}`;
+
+function TrendChart({ historical, projected, fiscal, t }) {
   if (!historical.length) return null;
   const all     = [...historical, ...projected];
   const years   = all.map(([y]) => y);
@@ -139,7 +142,7 @@ function TrendChart({ historical, projected, t }) {
       )}
       {[minYear, Math.round((minYear + maxYear) / 2), maxYear].map(yr => (
         <text key={yr} x={toX(yr)} y={H - 2} textAnchor="middle" fill={t.lblMuted} fontSize={3.75}>
-          {yr}
+          {fiscal ? fyLabel(yr) : yr}
         </text>
       ))}
     </svg>
@@ -352,12 +355,13 @@ function AnnualDemand({ iso, theme }) {
   const [gridDemand, setGridDemand] = useState(null);
   const [source,  setSource]  = useState(null); // data source label
   const [demandNote, setDemandNote] = useState(null); // what "demand" measures, on hover
+  const [fiscal,  setFiscal]  = useState(false); // demand series by fiscal year (Bangladesh)
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState(false);
 
   useEffect(() => {
     setLoading(true); setError(false); setPts(null); setPeak(null); setProfile(null); setGridDemand(null);
-    setSource(null); setDemandNote(null);
+    setSource(null); setDemandNote(null); setFiscal(false);
 
     // Try supply JSON first (authoritative national source)
     fetchData(dataPath(`supply/${iso}.json`))
@@ -383,6 +387,7 @@ function AnnualDemand({ iso, theme }) {
           .filter(Boolean);
         if (!merged.length) throw new Error('empty');
         setPts(merged);
+        setFiscal(gen.basis === 'fiscal');
         setSource(gen.source || data.country);
         setDemandNote(gen.demand_note || DEMAND_DEFINITION);
         setLoading(false);
@@ -479,7 +484,7 @@ function AnnualDemand({ iso, theme }) {
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
                 {lastTWh != null ? `${fmtKpiTWh(lastTWh)} TWh` : '—'}
               </div>
-              <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{lastYear}</div>
+              <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{fiscal && lastYear != null ? `FY ${fyLabel(lastYear)}` : lastYear}</div>
             </div>
             {gridDemand && (
               <div title={gridDemand.tip}
@@ -502,12 +507,12 @@ function AnnualDemand({ iso, theme }) {
                 <div style={{ fontSize: '0.88rem', fontWeight: 700, color: t.lbl }}>
                   {peakGW} GW
                 </div>
-                <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{peak.year}</div>
+                <div style={{ fontSize: '0.42rem', color: t.lblMuted }}>{peak.label ?? peak.year}</div>
               </div>
             )}
           </div>
 
-          <TrendChart historical={historical} projected={projected} t={t} />
+          <TrendChart historical={historical} projected={projected} fiscal={fiscal} t={t} />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 5 }}>
             <div style={{ display: 'flex', gap: 12 }}>

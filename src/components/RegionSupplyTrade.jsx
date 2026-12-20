@@ -57,18 +57,42 @@ const _PALETTE = [
 const countryColor = (iso, i) => COUNTRY_ZONE_COLORS?.[iso] || _PALETTE[i % _PALETTE.length];
 
 // ── aggregation ───────────────────────────────────────────────────────────────
+// [2015, 2016, 2017, 2023] -> "2015-2017, 2023"
+function runs(years) {
+  const out = [];
+  for (const y of years) {
+    const last = out[out.length - 1];
+    if (last && y === last[1] + 1) last[1] = y; else out.push([y, y]);
+  }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`)).join(', ');
+}
+
+// Members that lack some of the window's years: "AFG 2022-2024".
+const partialMembers = (list, years, yearsOf) => list
+  .map(m => ({ iso: m.iso, gap: years.filter(Y => !yearsOf(m).includes(Y)) }))
+  .filter(m => m.gap.length).map(m => `${m.iso} ${runs(m.gap)}`);
+
 function aggregateSupply(supplies, key) {
-  // Only members that actually have this section, and keep a strict COMMON year
-  // window [max(first years), min(last years)] so the same set of countries
-  // contributes to every year — no artificial jump when a country's series
-  // starts/ends mid-range.
-  const members = supplies.filter(s => s?.[key]?.years?.length);
+  // Only members that actually have this section, over a COMMON year window
+  // [max(first years), min(last years)] so the same countries contribute to every
+  // year: no artificial jump when a large country's series starts or ends. Members
+  // under 1% of the region's generation or capacity (the Maldives, Afghanistan in
+  // South Asia) do not narrow the window: they count for the years they have, and
+  // the caption lists the years they lack.
+  // Fiscal-year series (Bangladesh, July to June) are not added to calendar years.
+  const fiscal  = supplies.filter(s => s?.[key]?.years?.length && s[key].basis === 'fiscal').map(s => s.iso);
+  const members = supplies.filter(s => s?.[key]?.years?.length && s[key].basis !== 'fiscal');
   if (!members.length) return null;
   let unit = key === 'capacity' ? 'MW' : 'GWh';
   members.forEach(s => { if (s[key].unit) unit = s[key].unit; });
-  const start = Math.max(...members.map(s => s[key].years[0]));
-  const end   = Math.min(...members.map(s => s[key].years[s[key].years.length - 1]));
-  if (start > end) return { years: [], fuels: {}, demand: null, unit, nMembers: members.length, window: null };
+  const latest = s => { const g = s[key]; const i = g.years.length - 1;
+    return Object.values(g.fuels || {}).reduce((a, arr) => a + num(arr[i]), 0); };
+  const grand = members.reduce((a, s) => a + latest(s), 0);
+  const core  = members.filter(s => latest(s) >= 0.01 * grand);
+  const span  = core.length ? core : members;
+  const start = Math.max(...span.map(s => s[key].years[0]));
+  const end   = Math.min(...span.map(s => s[key].years[s[key].years.length - 1]));
+  if (start > end) return { years: [], fuels: {}, demand: null, unit, nMembers: members.length, window: null, fiscal, partial: [] };
 
   const years = [];
   for (let y = start; y <= end; y++) years.push(y);
@@ -94,7 +118,8 @@ function aggregateSupply(supplies, key) {
   // Distinct upstream sources across contributing members — a region chart can
   // mix OWID/Ember with national statistics, and the caption must say so.
   const sources = [...new Set(members.map(s => s[key].source).filter(Boolean))];
-  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources };
+  const partial = partialMembers(members, years, s => s[key].years);
+  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources, fiscal, partial };
 }
 
 function aggregateNetTrade(tradeByIso, members) {
@@ -126,14 +151,18 @@ function aggregateNetTrade(tradeByIso, members) {
   });
   if (!have.length) return null;
   const sources = [...new Set(have.map(r => r.source).filter(Boolean))];
-  // Strict common window across members that have data → no jump.
-  const start = Math.max(...have.map(r => r.years[0]));
-  const end   = Math.min(...have.map(r => r.years[r.years.length - 1]));
-  if (start > end) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, joint, unreported, fiscal };
+  // Each country is its own bar, so a member that lacks a year leaves only its own
+  // gap: the window is every year at least half of the members report, and the
+  // caption lists the members' missing years.
+  const all = [...new Set(have.flatMap(r => r.years))].sort((a, b) => a - b);
+  const kept = all.filter(Y => have.filter(r => r.years.includes(Y)).length * 2 >= have.length);
+  if (!kept.length) return { years: [], rows: [], nMembers: have.length, window: null, sources, isolated, joint, unreported, fiscal, partial: [] };
+  const start = kept[0], end = kept[kept.length - 1];
   const years = [];
   for (let y = start; y <= end; y++) years.push(y);
   const rows = have.map(({ iso, name, net, color }) => ({ iso, name, color, net }));
-  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, joint, unreported, fiscal };
+  const partial = partialMembers(have, years, r => r.years);
+  return { years, rows, nMembers: have.length, window: [start, end], sources, isolated, joint, unreported, fiscal, partial };
 }
 
 // Members absent from a chart are named on hover, so an absent country is never
@@ -402,7 +431,7 @@ export default function RegionSupplyTrade({ region, theme }) {
   const members = region.countries.map(c => ({ iso: c.iso, name: c.name }));
   const supplySec = aggregateSupply(supplies, view);
   const net = aggregateNetTrade(tradeByIso, members);
-  const withSupply = new Set(supplies.filter(s => s?.[view]?.years?.length).map(s => s.iso));
+  const withSupply = new Set(supplies.filter(s => s?.[view]?.years?.length && s[view].basis !== 'fiscal').map(s => s.iso));
   const noSupply = members.map(m => m.iso).filter(iso => !withSupply.has(iso));
   // All members island systems (Pacific SIDS): say so rather than "No data".
   const noLinks = members.every(m => tradeByIso[m.iso]?.status === 'none');
@@ -501,7 +530,8 @@ export default function RegionSupplyTrade({ region, theme }) {
                 </SideLegend>
               }
             />
-            <ChartCaption sources={supplySec.sources} missing={noSupply} t={t} />
+            <ChartCaption sources={supplySec.sources} missing={[...noSupply, ...(supplySec.partial || [])]} t={t}
+              extra={supplySec.fiscal?.length ? `Fiscal years only, not combined: ${supplySec.fiscal.join(', ')}` : undefined} />
           </>
         ) : (
           <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>
@@ -526,7 +556,7 @@ export default function RegionSupplyTrade({ region, theme }) {
                 </SideLegend>
               }
             />
-            <ChartCaption sources={net.sources} missing={net.unreported} extra={absentTip(net)} t={t} />
+            <ChartCaption sources={net.sources} missing={[...net.unreported, ...(net.partial || [])]} extra={absentTip(net)} t={t} />
           </>
         ) : (
           <p style={{ fontSize: '0.7rem', color: t.lblMuted, fontStyle: 'italic' }}>

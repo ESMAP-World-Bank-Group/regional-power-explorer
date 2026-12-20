@@ -48,7 +48,8 @@ export default function StatsPanel({ region, theme, fleetAge, access }) {
         const entry = {};
         for (const key of ['generation', 'capacity']) {
           const g = d[key];
-          if (!g?.years) continue;
+          // Fiscal-year series are not compared with calendar years.
+          if (!g?.years || g.basis === 'fiscal') continue;
           const byYear = {};
           g.years.forEach((y, yi) => {
             const fuels = {};

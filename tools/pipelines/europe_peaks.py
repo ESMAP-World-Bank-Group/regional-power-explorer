@@ -1,7 +1,7 @@
 """
-Annual peak load for European and Black Sea countries, as published by each grid
-operator or regulator (data review lots 1 and 2, docs/data-review/LOT1_EUROPE.md and
-LOT2_BLACKSEA.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
+Annual peak load for European, Black Sea and South Asian countries, as published by each
+grid operator or regulator (data review lots 1 to 3, docs/data-review/LOT1_EUROPE.md,
+LOT2_BLACKSEA.md, LOT3_SOUTHASIA.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
 (read by src/utils/supplyPeak.js), which reconcile_supply.py leaves alone.
 
 Input: data-source/raw/<ISO3>/<iso3>_peak.csv (year, mw, when_local, source), one series
@@ -71,6 +71,10 @@ META = {   # ISO3: (source, note)
     'BGR': ('ESO EAD, statistical pocketbooks', f'{GROSS}, hourly.'),
     'ROU': ('Transelectrica, annual reports', "Hourly, net of plants' own use."),
     'GEO': ('GNERC, activity report 2025 (annex 4)', 'System peak load.'),
+    # lot 3 (South Asia); Pakistan's fiscal-year peak is written by southasia_national.py
+    'BGD': ('PGCB, monthly reports', 'Maximum generation, imports included.'),
+    'LKA': ('CEB, Statistical Digests', 'Night maximum demand.'),
+    'BTN': ('BPC, annual reports', 'Domestic system, heavy industry included.'),
 }
 
 

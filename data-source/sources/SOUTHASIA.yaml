@@ -1,0 +1,87 @@
+region: South Asia (data review lot 3; India in the pilot, sources/IND.yaml)
+countries: PAK BGD LKA NPL BTN AFG MDV
+updated: 2026-12
+reviewed: 2026-12-20 (docs/data-review/LOT3_SOUTHASIA.md)
+accessed: 2026-12-19 and 2026-12-20 for every source below
+details: docs/data-review/sources/PAK.md, BGD.md, LKA.md, NPL.md, BTN.md, AFG.md, MDV.md (pages, tables, links)
+
+sources:
+
+  - id: nepra
+    name: NEPRA, State of Industry Reports (national generation by fiscal year, imports from Iran); uniform tariff
+    url: https://nepra.org.pk
+    raw_file: data-source/raw/PAK/pak_grid_demand_nepra.csv, pak_trade_iran.csv, pak_tariffs_2025.csv, pak_fx.csv
+    used_by: southasia_national.py -> supply/PAK.json#grid_demand, trade/PAK.json, tariffs.json (PAK)
+
+  - id: ntdc
+    name: NTDC, Power System Statistics (recorded maximum demand, fiscal year)
+    url: https://ntdc.gov.pk (Internet Archive copies of the 45th and 47th editions)
+    raw_file: data-source/raw/PAK/pak_peak_ntdc.csv
+    used_by: southasia_national.py -> supply/PAK.json#peak
+
+  - id: bpdb
+    name: BPDB, annual reports (generation by fuel, capacity on 30 June, imports by route; fiscal year)
+    url: https://bpdb.gov.bd
+    raw_file: data-source/raw/BGD/bgd_generation_bpdb.csv, bgd_capacity_bpdb.csv
+    used_by: southasia_national.py -> supply/BGD.json#generation, #capacity
+
+  - id: pgcb
+    name: PGCB, monthly reports (imports, maximum generation)
+    url: https://pgcb.gov.bd
+    raw_file: data-source/raw/BGD/bgd_trade_pgcb.csv, bgd_peak.csv
+    used_by: southasia_national.py -> trade/BGD.json; europe_peaks.py -> supply/BGD.json#peak
+
+  - id: bgd_tariff
+    name: Power Division, S.R.O. 43-Law/2024 (tariff in force through 2025); Bangladesh Bank monthly rates
+    raw_file: data-source/raw/BGD/bgd_tariffs_2025.csv, bgd_fx.csv
+    used_by: southasia_national.py -> tariffs.json (BGD)
+
+  - id: ceb
+    name: CEB, Sales and Generation Data Books (gross generation) and Statistical Digests (capacity, peak)
+    url: https://www.ceb.lk
+    raw_file: data-source/raw/LKA/lka_generation_ceb.csv, lka_capacity_ceb.csv, lka_peak.csv
+    used_by: southasia_national.py -> supply/LKA.json; europe_peaks.py -> supply/LKA.json#peak
+
+  - id: pucsl
+    name: PUCSL, tariff decisions of January and June 2025; CBSL annual average rate
+    url: https://www.pucsl.gov.lk
+    raw_file: data-source/raw/LKA/lka_tariffs_2025.csv, lka_fx.csv
+    used_by: southasia_national.py -> tariffs.json (LKA)
+
+  - id: nea
+    name: NEA, annual reports ("A Year in Review"; fiscal year mid-July to mid-July)
+    url: https://www.nea.org.np (Internet Archive copies; the site blocks automated access)
+    raw_file: data-source/raw/NPL/npl_generation_nea.csv, npl_trade_nea.csv, npl_capacity_nea.csv, npl_peak_nea.csv
+    used_by: southasia_national.py -> supply/NPL.json, trade/NPL.json
+
+  - id: erc_nepal
+    name: ERC, tariff order 2078; IMF rate via World Bank WDI (Nepal Rastra Bank site unreachable)
+    raw_file: data-source/raw/NPL/npl_tariffs_2025.csv, npl_fx.csv
+    used_by: southasia_national.py -> tariffs.json (NPL)
+
+  - id: nsb_bhutan
+    name: NSB, Statistical Yearbooks of Bhutan (generation, exports and imports; calendar year)
+    url: https://www.nsb.gov.bt
+    raw_file: data-source/raw/BTN/btn_generation_nsb.csv, btn_trade_nsb.csv
+    used_by: southasia_national.py -> supply/BTN.json#generation, trade/BTN.json
+
+  - id: bpc_bhutan
+    name: BPC, annual reports (national peak); ERA tariffs; Royal Monetary Authority rates
+    url: https://www.bpc.bt
+    raw_file: data-source/raw/BTN/btn_peak.csv, btn_tariffs_2025.csv, btn_fx.csv
+    used_by: europe_peaks.py -> supply/BTN.json#peak; southasia_national.py -> tariffs.json (BTN)
+
+  - id: nsia
+    name: NSIA (formerly CSO), Afghanistan Statistical Yearbooks (generation by plant, imports by partner)
+    url: https://www.nsia.gov.af (Internet Archive copies)
+    raw_file: data-source/raw/AFG/afg_generation_nsia.csv, afg_trade_nsia.csv
+    notes: >
+      Fiscal years 1394-1400 (late December to late December), equated by NSIA with 2015-2021.
+      Thermal plant fuels: sources/AFG.md, section "Fuel of the thermal plants".
+    used_by: southasia_national.py -> supply/AFG.json#generation, trade/AFG.json
+
+  - id: ura_maldives
+    name: URA, Energy Supply and Demand Study for the Maldives 2018-2022 (August 2025); URA tariffs; MMA rate
+    url: https://www.ura.gov.mv
+    raw_file: data-source/raw/MDV/mdv_generation_ura.csv, mdv_capacity_ura.csv, mdv_tariffs_2025.csv, mdv_fx.csv
+    used_by: southasia_national.py -> supply/MDV.json, tariffs.json (MDV)

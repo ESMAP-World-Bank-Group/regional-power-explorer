@@ -77,6 +77,8 @@ function summariseSupply(block, fromYear) {
         // Not a prefix test: Uzbekistan's OWID base has its solar and wind replaced by SIAT.
         : s.startsWith('Our World in Data / Ember — Yearly') ? 'OWID/Ember' : 'national source',
     unit: block.unit, note: block.note, latestYear: last(years),
+    // Fiscal-year blocks: years are the year each fiscal year starts; labels name the period.
+    ...(block.basis === 'fiscal' ? { yearBasis: 'fiscal', periodLabels: Object.fromEntries(keep.map(([y, i]) => [y, block.period_labels?.[i]])) } : {}),
     latestByFuel: Object.fromEntries(Object.entries(fuels).map(([f, v]) => [f, last(v)])),
     byFuelByYear: seriesByYear(years, fuels),
     totalByYear: Object.fromEntries(years.map((y, i) => [y,
@@ -192,6 +194,8 @@ export function buildDataServer() {
             country: d.country, generation: summariseSupply(d.generation, fromYear), capacity: summariseSupply(d.capacity, fromYear),
             peakDemandMW: peak ? {
               source: peak.source, note: peak.note ?? undefined,
+              yearBasis: peak.basis === 'fiscal' ? 'fiscal (years are the start year; see labels)' : undefined,
+              labels: peak.labels ? Object.fromEntries(peak.years.map((y, i) => [y, peak.labels[i]])) : undefined,
               byYear: Object.fromEntries(peak.years.map((y, i) => [y, peak.values[i]])
                 .filter(([y, v]) => v != null && (!fromYear || y >= fromYear))),
             } : undefined,

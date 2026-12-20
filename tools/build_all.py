@@ -35,7 +35,8 @@ Pipelines:
             for 36 countries; capacity for ISL, ALB), eurostat_trade.py (trade/{ISO3}.json,
             32 countries), europe_national.py (CHE, GBR, DEU, MDA, UKR, KOS, ALB, BIH, MNE;
             tariffs for CHE and GBR), blacksea_national.py (ARM, AZE, GEO; tariffs for ARM
-            and AZE), all from data-source/raw/<ISO3>/, then europe_peaks.py (grid
+            and AZE), southasia_national.py (PAK, BGD, LKA, MDV, AFG, NPL, BTN; fiscal years
+            labelled), all from data-source/raw/<ISO3>/, then europe_peaks.py (grid
             operators' annual peaks, data-source/raw/<ISO3>/<iso3>_peak.csv)
 
 Run by hand, not here (they need the network or a token):
@@ -67,6 +68,7 @@ from pipelines import (
     eurostat_trade,
     europe_national,
     blacksea_national,
+    southasia_national,
     europe_peaks,
 )
 import check_notes
@@ -126,6 +128,7 @@ if __name__ == '__main__':
     eurostat_trade.run(sorted(eurostat_trade.COUNTRIES), check=False)
     europe_national.run()
     blacksea_national.run()
+    southasia_national.run()
     europe_peaks.run()
     print()
 

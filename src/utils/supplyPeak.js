@@ -14,7 +14,9 @@
 export function peakSeries(supply) {
   const p = supply?.peak;
   if (p?.years?.length && p.values?.some(v => v != null)) {
-    return { years: p.years, values: p.values, dates: p.dates || [], source: p.source, note: p.note };
+    // basis 'fiscal': one peak per fiscal year, labelled by period_labels ("2024-25").
+    return { years: p.years, values: p.values, dates: p.dates || [], source: p.source, note: p.note,
+      basis: p.basis, labels: p.period_labels };
   }
   const cap = supply?.capacity;
   if (cap?.peak_demand?.some(v => v != null)) {
@@ -29,7 +31,8 @@ export function latestPeak(supply) {
   if (!s) return null;
   for (let i = s.years.length - 1; i >= 0; i--) {
     if (s.values[i] != null) {
-      return { year: s.years[i], mw: s.values[i], date: s.dates[i] || null, source: s.source, note: s.note };
+      return { year: s.years[i], mw: s.values[i], date: s.dates[i] || null, source: s.source, note: s.note,
+        label: s.labels ? `FY ${s.labels[i]}` : String(s.years[i]) };
     }
   }
   return null;
@@ -38,7 +41,7 @@ export function latestPeak(supply) {
 /** The peak series laid on other years (e.g. the capacity block's), null where absent. */
 export function peakOnYears(supply, years) {
   const s = peakSeries(supply);
-  if (!s) return null;
+  if (!s || s.basis === 'fiscal') return null;     // fiscal years do not lay on calendar years
   const byYear = new Map(s.years.map((y, i) => [y, s.values[i]]));
   const out = years.map(y => byYear.get(y) ?? null);
   return out.some(v => v != null) ? out : null;

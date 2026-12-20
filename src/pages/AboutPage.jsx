@@ -61,6 +61,17 @@ const SOURCES = [
         url:     'https://github.com/ESMAP-World-Bank-Group/regional-power-explorer/blob/main/docs/data-review/LOT1_EUROPE.md',
       },
       {
+        layer:   'Generation, demand, trade and peak demand (South Asia)',
+        source:  'BPDB and PGCB, NEA, NSB and BPC, CEB, NSIA, URA, NEPRA and NTDC',
+        abbr:    'National',
+        version: 'Per country; fiscal years labelled',
+        updated: '2024–2026',
+        freq:    'Annual',
+        coverage:'Bangladesh, Nepal, Bhutan, Sri Lanka, Afghanistan, Maldives; Pakistan beside Ember',
+        quality: 'Good. Each figure cited in docs/data-review/LOT3_SOUTHASIA.md.',
+        url:     'https://github.com/ESMAP-World-Bank-Group/regional-power-explorer/blob/main/docs/data-review/LOT3_SOUTHASIA.md',
+      },
+      {
         layer:   'Hourly load; fuel detail for the AI assistant',
         source:  'ENTSO-E Transparency Platform',
         abbr:    'ENTSO-E',
