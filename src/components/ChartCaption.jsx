@@ -23,7 +23,9 @@ export function getSourceMeta(src) {
   // totals miss generators (docs/TRADE_AUDIT.md, public/data/methodology.md).
   if (s.includes('entso-e'))                    return { short: 'ENTSO-E',     rel: 'low',     url: 'https://transparency.entsoe.eu',
     note: /capacity|generation/.test(s) ? 'Small and embedded plants may be missing' : 'Some cross-border flows are under-counted' };
-  if (s.includes('eapp'))                         return { short: 'EAPP',        rel: 'high',   note: 'Official annual interconnection statistics', url: 'https://eappool.org' };
+  // The pool's bulletins and member returns; national sources that use them for partners
+  // ("KNBS; EAPP bulletins by partner") keep their own name.
+  if (/^eapp\b/.test(s))                          return { short: 'EAPP',        rel: 'high',   note: 'Eastern Africa Power Pool', url: 'https://eappool.org' };
   if (s.includes('epias'))                        return { short: 'EPİAŞ',       rel: 'high',   note: 'Official Turkish market operator data', url: 'https://seffaflik.epias.com.tr' };
   if (s.includes('teias'))                        return { short: 'TEİAŞ',       rel: 'high',   note: 'Official Turkish TSO data', url: 'https://www.teias.gov.tr/turkiye-elektrik-uretim-iletim-istatistikleri' };
   if (s.includes('grid-india'))                   return { short: 'Grid-India',  rel: 'high',   note: '', url: 'https://grid-india.in' };

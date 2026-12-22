@@ -34,10 +34,22 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   Statistics Division (2015-2024, 2023 left empty). No office in the region splits its
   thermal plants' output by fuel: shown as "Thermal" (coal, gas and oil together), not
   estimated. Ember's coal and gas split for Kazakhstan was its own.
-- **Fiscal years:** a series published by fiscal year (Pakistan, Bangladesh: July to June;
-  Nepal: mid-July to mid-July; India: April to March) is converted to calendar years only when
+- **Eastern Africa and Madagascar (reviewed December 2026):** national figures for all
+  fourteen. Egypt (EEHC) and Ethiopia (ministry and EEP) by fiscal year (Ember had filed
+  their fiscal years as calendar years). Libya (GECOL, 2015-2018 and 2022-2024), Sudan (central bank,
+  2015-2021), Djibouti (EDD), Kenya (KNBS), Tanzania (Economic Survey), Uganda (ERA), Rwanda
+  (RURA), Burundi (REGIDESO), DR Congo (SNEL and Busanga), Madagascar (JIRAMA). For South Sudan
+  and Somalia, which publish nothing, the UN Statistics Division (estimates left out).
+  Own-use plants (rooftop solar, mines) are not counted. Shares of the shared Ruzizi II and
+  Rusumo plants are imports. Ember's solar for Kenya, Tanzania and Djibouti (its own
+  estimates) and for DR Congo (a unit error in the regulator's report) is not kept.
+- **Fiscal years:** a series published by fiscal year (Pakistan, Bangladesh, Egypt: July to
+  June; Nepal: mid-July to mid-July; Ethiopia: 8 July to 7 July; India: April to March) is converted to calendar years only when
   monthly figures cover all of it. Otherwise it is shown by fiscal year, labelled ("2024-25"),
   and never added to other countries' calendar years: region charts leave it out and say so.
+- **Region charts:** the sum of the members' calendar-year figures. Years run from the first
+  to the last year at least half of the members above 1% of the region report. A year one of
+  them did not report is drawn pale and the member named, so a gap does not read as a fall.
 - **Europe (reviewed December 2026):** generation and demand come from Eurostat (the
   national statistics each country reports) for the 33 countries it covers. Ember copies
   Eurostat for past years, but its latest year is an estimate: up to 6.5% off Eurostat's
@@ -142,9 +154,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   by fiscal year, Bangladesh PGCB, Nepal NEA by fiscal year, Bhutan NSB, Afghanistan NSIA;
   in Central Asia the national balances' totals, by partner from KEGOC, the regional
   dispatch centre CDC Energiya and Afghanistan's import records where they fit within the
-  totals), UN Comtrade customs
-  declarations, EAPP Secretariat (net annual flows). Other countries carry a status note
-  (e.g. no interconnection).
+  totals; in Eastern Africa the national totals, by partner from the utilities and
+  regulators or from EAPP's quarterly bulletins where they fit), UN Comtrade customs
+  declarations. Other countries carry a status note (e.g. no interconnection).
 - **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
   the two sides of a border can differ. Net imports equal the national energy balance.
   Germany: physical flows to 2022, scheduled exchanges from 2023 (Destatis method change).
@@ -153,7 +165,8 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
     the direction of the net balance is more reliable than the size.
   - Comtrade: whole years of declarations are often missing and read as zero; partner
     declarations disagree.
-  - EAPP: one net value per border; borders with countries outside the pool are missing.
+  - EAPP bulletins: gross flows by line from member utilities; 2023 is not published in
+    full, and borders with countries outside the pool are not covered.
 - **Reference for net imports:** national statistics (via Ember) where a figure must be
   exact.
 
@@ -169,9 +182,11 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   (average household bill, Medium non-domestic band), Armenia from the regulator PSRC and
   Azerbaijan from the Tariff Council, the South Asian regulators (NEPRA, Bangladesh's
   Power Division, PUCSL, ERC, ERA, URA) and the Central Asian tariff acts (Almaty's supplier,
-  Kyrgyz Cabinet, Tajik and Uzbek governments, Turkmenistan's 2017 decree): households with
-  VAT, industry without, central bank rate (docs/data-review/LOT3_SOUTHASIA.md,
-  LOT4_CENTRALASIA.md). The other entries are approximate
+  Kyrgyz Cabinet, Tajik and Uzbek governments, Turkmenistan's 2017 decree) and the Eastern
+  African regulators and utilities (EgyptERA, EPRA, EWURA, ERA, RURA, EEU, EDD, SNEL,
+  JIRAMA and others): households with VAT where the rule is stated, industry without,
+  central bank rate (docs/data-review/LOT3_SOUTHASIA.md, LOT4_CENTRALASIA.md,
+  LOT5_EAPP.md). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 

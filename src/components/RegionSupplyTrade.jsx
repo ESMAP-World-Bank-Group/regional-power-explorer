@@ -79,34 +79,35 @@ const reported = (s, key) => {
 };
 
 function aggregateSupply(supplies, key) {
-  // Only members that actually have this section, over a COMMON year window
-  // [max(first years), min(last years)] so the same countries contribute to every
-  // year: no artificial jump when a large country's series starts or ends. Members
-  // under 1% of the region's generation or capacity (the Maldives, Afghanistan in
-  // South Asia) do not narrow the window: they count for the years they have, and
-  // the caption lists the years they lack.
-  // Fiscal-year series (Bangladesh, July to June) are not added to calendar years.
+  // Members that have this section, calendar years only: fiscal-year series
+  // (Bangladesh, July to June) are not added to calendar years.
+  // Members at or above 1% of the region's generation or capacity set the window: from
+  // the first to the last year at least half of them report. Every year inside is shown.
+  // A year one of them did not report (Libya's 2019-2021, Turkmenistan's 2023) is drawn
+  // pale with the member named, so the gap does not read as a fall in the region's total.
+  // Smaller members (the Maldives, Afghanistan in South Asia) count for the years they
+  // have; the caption lists the years they lack.
   const fiscal  = supplies.filter(s => s?.[key]?.years?.length && s[key].basis === 'fiscal').map(s => s.iso);
   const members = supplies.filter(s => s?.[key]?.years?.length && s[key].basis !== 'fiscal');
   if (!members.length) return null;
   let unit = key === 'capacity' ? 'MW' : 'GWh';
   members.forEach(s => { if (s[key].unit) unit = s[key].unit; });
-  const latest = s => { const g = s[key]; const i = g.years.length - 1;
-    return Object.values(g.fuels || {}).reduce((a, arr) => a + num(arr[i]), 0); };
+  const have = new Map(members.map(s => [s.iso, reported(s, key)]));
+  // Weight = the member's last reported year (a series can end with an empty year).
+  const latest = s => { const g = s[key], rep = have.get(s.iso), i = g.years.indexOf(rep[rep.length - 1]);
+    return i < 0 ? 0 : Object.values(g.fuels || {}).reduce((a, arr) => a + num(arr[i]), 0); };
   const grand = members.reduce((a, s) => a + latest(s), 0);
   const core  = members.filter(s => latest(s) >= 0.01 * grand);
   const span  = core.length ? core : members;
-  const start = Math.max(...span.map(s => s[key].years[0]));
-  const end   = Math.min(...span.map(s => s[key].years[s[key].years.length - 1]));
-  if (start > end) return { years: [], fuels: {}, demand: null, unit, nMembers: members.length, window: null, fiscal, partial: [] };
+  const all   = [...new Set(span.flatMap(s => have.get(s.iso)))].sort((a, b) => a - b);
+  const ok    = all.filter(y => span.filter(s => have.get(s.iso).includes(y)).length * 2 >= span.length);
+  if (!ok.length) return { years: [], fuels: {}, demand: null, unit, nMembers: members.length, window: null, fiscal, partial: [], incomplete: [] };
+  const start = ok[0], end = ok[ok.length - 1];
 
-  // A year a larger member did not report (Turkmenistan's 2023, kept in its series with
-  // every fuel empty) is left out rather than drawn as a fall in the region's total; the
-  // caption names it.
-  const years = [], dropped = [];
+  const years = [], incomplete = [];   // incomplete[yi]: larger members not reported that year
   for (let y = start; y <= end; y++) {
-    const gap = span.filter(s => !reported(s, key).includes(y)).map(s => s.iso);
-    if (gap.length) dropped.push(`${y} (${gap.join(', ')})`); else years.push(y);
+    years.push(y);
+    incomplete.push(span.filter(s => !have.get(s.iso).includes(y)).map(s => s.iso));
   }
   const fuels = {};
   const demand = years.map(() => 0);
@@ -114,10 +115,10 @@ function aggregateSupply(supplies, key) {
   let hasDemand = false;
   for (const s of members) {
     const g = s[key];
-    const have = reported(s, key);
+    const rep = have.get(s.iso);
     years.forEach((Y, yi) => {
       const idx = g.years.indexOf(Y);
-      if (idx < 0 || !have.includes(Y)) return;
+      if (idx < 0 || !rep.includes(Y)) return;
       for (const [f, arr] of Object.entries(g.fuels || {})) {
         if (!fuels[f]) fuels[f] = years.map(() => 0);
         fuels[f][yi] += num(arr[idx]);
@@ -135,8 +136,8 @@ function aggregateSupply(supplies, key) {
   // Distinct upstream sources across contributing members — a region chart can
   // mix OWID/Ember with national statistics, and the caption must say so.
   const sources = [...new Set(members.map(s => s[key].source).filter(Boolean))];
-  const partial = partialMembers(members, years, s => reported(s, key));
-  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources, fiscal, partial, dropped,
+  const partial = partialMembers(members, years, s => have.get(s.iso));
+  return { years, fuels: Object.fromEntries(entries), demand: hasDemand ? demand : null, unit, nMembers: members.length, window: [start, end], sources, fiscal, partial, incomplete,
     noDemand: Object.entries(noDemand).map(([iso, ys]) => `${iso} ${runs(ys)}`) };
 }
 
@@ -311,9 +312,23 @@ function FuelChart({ section, hidden, hoveredYi, onHover, t }) {
   const barX = i => pL + i * slotW + (slotW - barW) / 2;
   const yrStep = years.length > 15 ? 5 : years.length > 8 ? 2 : 1;
   const hlFill = t.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
-  const dPts = demand
-    ? demand.map((v, i) => v != null ? `${(barX(i) + barW / 2).toFixed(1)},${toY(num(v)).toFixed(1)}` : null).filter(Boolean).join(' ')
-    : '';
+  // A year a larger member did not report: bars and demand drawn pale.
+  const pale = yi => (section.incomplete?.[yi]?.length || 0) > 0;
+  const barOpacity = yi => pale(yi) ? (hoveredYi === yi ? 0.5 : 0.3) : (hoveredYi === yi ? 1 : 0.88);
+  // Demand: one line per run of consecutive years, broken where demand is unknown,
+  // pale on segments that touch a partial year; a year with no neighbour is a dot.
+  const pt = i => [barX(i) + barW / 2, toY(num(demand[i]))];
+  const segs = [];
+  const lone = [];
+  if (demand) demand.forEach((v, i) => {
+    if (v == null) return;
+    const prev = i > 0 && demand[i - 1] != null, next = i + 1 < demand.length && demand[i + 1] != null;
+    if (!prev && !next) lone.push(i);
+    if (!next) return;
+    const p = pale(i) || pale(i + 1), last = segs[segs.length - 1];
+    if (last && last.end === i && last.pale === p) { last.pts.push(pt(i + 1)); last.end = i + 1; }
+    else segs.push({ pts: [pt(i), pt(i + 1)], end: i + 1, pale: p });
+  });
 
   return (
     <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', overflow: 'visible' }}>
@@ -337,15 +352,22 @@ function FuelChart({ section, hidden, hoveredYi, onHover, t }) {
               if (v <= 0) return null;
               const h = (v / axisMax) * iH, y = toY(base + v);
               base += v;
-              return <rect key={f} x={x} y={y} width={barW} height={Math.max(h, 0.3)} fill={matchFuelColor(f)} opacity={hoveredYi === yi ? 1 : 0.88} />;
+              return <rect key={f} x={x} y={y} width={barW} height={Math.max(h, 0.3)} fill={matchFuelColor(f)} opacity={barOpacity(yi)} />;
             })}
             {Y % yrStep === 0 && <text x={x + barW / 2} y={pT + iH + 9} textAnchor="middle" fill={hoveredYi === yi ? t.lbl : t.lblMuted} fontSize={5.8}>{Y}</text>}
-            <rect x={pL + yi * slotW} y={pT} width={slotW} height={iH} fill="transparent"
-              onMouseMove={e => onHover(yi, e)} onMouseEnter={e => onHover(yi, e)} />
           </g>
         );
       })}
-      {dPts && <polyline points={dPts} fill="none" stroke={t.lbl} strokeWidth={1.2} strokeDasharray="3,2" opacity={0.7} />}
+      {segs.map(s => (
+        <polyline key={s.end} points={s.pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ')}
+          fill="none" stroke={t.lbl} strokeWidth={1.2} strokeDasharray="3,2" opacity={s.pale ? 0.3 : 0.7} />
+      ))}
+      {lone.map(i => <circle key={`d${i}`} cx={pt(i)[0]} cy={pt(i)[1]} r={1.4} fill={t.lbl} opacity={pale(i) ? 0.3 : 0.7} />)}
+      {/* Hover targets last, above the demand line. */}
+      {years.map((Y, yi) => (
+        <rect key={`h${Y}`} x={pL + yi * slotW} y={pT} width={slotW} height={iH} fill="transparent"
+          onMouseMove={e => onHover(yi, e)} onMouseEnter={e => onHover(yi, e)} />
+      ))}
     </svg>
   );
 }
@@ -448,6 +470,7 @@ export default function RegionSupplyTrade({ region, theme }) {
 
   const members = region.countries.map(c => ({ iso: c.iso, name: c.name }));
   const supplySec = aggregateSupply(supplies, view);
+  const anyPartial = !!supplySec?.incomplete?.some(a => a.length);
   const net = aggregateNetTrade(tradeByIso, members);
   const withSupply = new Set(supplies.filter(s => s?.[view]?.years?.length && s[view].basis !== 'fiscal').map(s => s.iso));
   const noSupply = members.map(m => m.iso).filter(iso => !withSupply.has(iso));
@@ -460,9 +483,11 @@ export default function RegionSupplyTrade({ region, theme }) {
     const sec = aggregateSupply(supplies, key);
     if (!sec) return;
     const fuels = Object.keys(sec.fuels);
-    const header = ['year', ...fuels.map(f => f.replace(/,/g, ' ')), ...(sec.demand ? ['demand'] : [])].join(',');
+    const gaps = sec.incomplete?.some(a => a.length);   // partial years: the members left out
+    const header = ['year', ...fuels.map(f => f.replace(/,/g, ' ')), ...(sec.demand ? ['demand'] : []), ...(gaps ? ['not_reported'] : [])].join(',');
     const rows = sec.years.map((y, i) =>
-      [y, ...fuels.map(f => num(sec.fuels[f][i]).toFixed(1)), ...(sec.demand ? [sec.demand[i] == null ? '' : num(sec.demand[i]).toFixed(1)] : [])].join(','));
+      [y, ...fuels.map(f => num(sec.fuels[f][i]).toFixed(1)), ...(sec.demand ? [sec.demand[i] == null ? '' : num(sec.demand[i]).toFixed(1)] : []),
+        ...(gaps ? [sec.incomplete[i].join(' ')] : [])].join(','));
     downloadBlob([header, ...rows].join('\n'), `region_${slug}_${key}_${sec.unit.toLowerCase()}.csv`);
   };
   const exportNetTrade = () => {
@@ -498,11 +523,13 @@ export default function RegionSupplyTrade({ region, theme }) {
     if (!rows.length) return null;
     const total = rows.reduce((s, r) => s + r.v, 0);
     const dem = supplySec.demand?.[yi];
+    const gap = supplySec.incomplete?.[yi] || [];
     return (
       <>
         <div style={{ fontWeight: 700, fontSize: '0.6rem', color: t.lbl, marginBottom: 3 }}>
           {supplySec.years[yi]}<span style={{ fontWeight: 400, color: t.lblMuted, marginLeft: 5 }}>{fmt(total)} {supplySec.unit}</span>
         </div>
+        {gap.length > 0 && <div style={{ fontSize: '0.5rem', color: t.lblMuted, marginBottom: 3, lineHeight: 1.3 }}>Not reported: {gap.join(', ')}</div>}
         {rows.map(r => tipRow(t, matchFuelColor(r.f), r.f, r.v))}
         {dem != null && tipRow(t, t.lbl, 'Demand', dem)}
       </>
@@ -545,12 +572,18 @@ export default function RegionSupplyTrade({ region, theme }) {
                   onNone={() => setHiddenFuels(new Set(Object.keys(supplySec.fuels)))}>
                   {Object.keys(supplySec.fuels).map(f => legendBtn(f, matchFuelColor(f), f, hiddenFuels.has(f), toggleFuel, t))}
                   {supplySec.demand && legendBtn('__demand__', null, 'Demand', false, null, t, true)}
+                  {anyPartial && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '2px 2px', marginTop: 2 }}>
+                      <span style={{ width: 7, height: 7, borderRadius: 1, flexShrink: 0, background: t.lblMuted, opacity: 0.35 }} />
+                      <span style={{ fontSize: '0.5rem', color: t.lblMuted, lineHeight: 1.2, whiteSpace: 'nowrap' }}>Partial year</span>
+                    </div>
+                  )}
                 </SideLegend>
               }
             />
             <ChartCaption sources={supplySec.sources} missing={[...noSupply, ...(supplySec.partial || [])]} t={t}
               extra={[supplySec.fiscal?.length && `Fiscal years only, not combined: ${supplySec.fiscal.join(', ')}.`,
-                supplySec.dropped?.length && `Years left out, not reported: ${supplySec.dropped.join('; ')}.`,
+                anyPartial && 'Pale bars: a larger member did not report that year.',
                 supplySec.noDemand?.length && `Demand left out where a member's trade is not published: ${supplySec.noDemand.join('; ')}.`]
                 .filter(Boolean).join(' ') || undefined} />
           </>

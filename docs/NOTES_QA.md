@@ -25,8 +25,8 @@ Reasons a figure differs, and what to do:
 
 | Measure | Compared | Within 15% | Differ by more |
 |---|---|---|---|
-| Generation (GWh) | 97 | 95 | 2 |
-| Installed capacity (MW) | 160 | 155 | 5 |
+| Generation (GWh) | 97 | 94 | 3 |
+| Installed capacity (MW) | 158 | 149 | 9 |
 | Electricity access (%) | 100 | 100 | 0 |
 
 ### Figures that differ by more than 15%
@@ -34,9 +34,14 @@ Reasons a figure differs, and what to do:
 | Country | Note says | Note label | Measure | Year | Explorer data | Data source | Difference |
 |---|---|---|---|---|---|---|---|
 | MNE | 2.5 TWh | Generation (2025) | Generation (GWh) | 2024 | 3,552 | Eurostat, gross electricity production by fuel | -30% |
+| SDN | 14.8 TWh | Generation (2024) | Generation (GWh) | 2021 | 17,563 | CBOS, annual reports | -16% |
 | LUX | 1.54 TWh | Generation (2025) | Generation (GWh) | 2025 | 1,821 | Eurostat, gross electricity production by fuel | -15% |
+| SOM | 110 MW | Installed capacity, Ember (2024) | Installed capacity (MW) | 2023 | 360 | UNSD, Energy Statistics Database | -69% |
 | MDV | 680 MW | Installed capacity (2024) | Installed capacity (MW) | 2022 | 406 | URA, Energy Supply and Demand Study 2018-2022 | +67% |
+| COD | 3.7 GW | Installed capacity (2024) | Installed capacity (MW) | 2024 | 2,629 | SNEL | +41% |
 | NIC | 1.65 GW | Installed capacity, INE (2024) | Installed capacity (MW) | 2023 | 1,210 | Ember — Yearly Electricity Data | +36% |
+| LBY | 14.3 GW | Installed capacity (2024) | Installed capacity (MW) | 2018 | 10,511 | AUE, statistical bulletins | +36% |
 | SLV | 3.1 GW | Installed capacity, SIGET (2024) | Installed capacity (MW) | 2023 | 2,400 | Ember — Yearly Electricity Data | +29% |
+| RWA | 390 MW | Installed capacity (2024) | Installed capacity (MW) | 2023 | 321 | REG, annual reports | +21% |
 | BGD | 29.7 GW | Installed capacity (2025) | Installed capacity (MW) | 2024 | 24,718 | BPDB, annual reports | +20% |
 | NPL | 3.5 GW | Installed capacity (2024) | Installed capacity (MW) | 2025 | 4,120 | NEA, annual reports | -15% |

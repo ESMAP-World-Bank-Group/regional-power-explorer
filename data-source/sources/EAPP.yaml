@@ -1,0 +1,97 @@
+region: Eastern Africa Power Pool and Madagascar (data review lot 5)
+countries: EGY LBY SDN SSD ETH DJI KEN TZA SOM UGA RWA BDI COD MDG
+updated: 2026-12
+reviewed: 2026-12-21 (docs/data-review/LOT5_EAPP.md)
+accessed: 2026-12-20 for every source below
+details: docs/data-review/sources/<ISO3>.md and EAPP.md (pages, tables, links)
+notes: >
+  Egypt and Ethiopia publish by fiscal year only: shown by fiscal year, left out of region
+  totals. Flows between members come from EAPP's quarterly bulletins and split national
+  totals by partner where they fit (0.5%). Shares of the shared Ruzizi II and Rusumo plants
+  are imports. Own-use plants (rooftop solar, mines) are not counted.
+
+sources:
+
+  - id: eapp_bulletins
+    name: EAPP, The EAPP Practitioner's Quarterly Bulletin, issues 2 to 18 (energy per line and direction); eappool.org trade page and country profiles
+    url: https://eappool.org
+    raw_file: data-source/raw/EAPP/eapp_flows.csv
+    used_by: eapp_national.py -> trade/KEN.json, LBY.json, SDN.json (partners); supply/SDN.json#capacity; europe_peaks.py -> supply/SDN.json#peak
+
+  - id: eehc
+    name: Egyptian Electricity Holding Company, annual reports 2014/15 to 2024/25 (generation, capacity, trade by partner, peak); EgyptERA tariff; Central Bank of Egypt daily rates
+    url: http://www.moee.gov.eg/english_new/report.aspx
+    raw_file: data-source/raw/EGY/egy_generation_eehc.csv, egy_capacity_eehc.csv, egy_balance_eehc.csv, egy_trade_eehc.csv, egy_peak_fiscal.csv, egy_tariffs_2025.csv, egy_fx.csv, egy_fx_daily_2025.csv
+    used_by: eapp_national.py -> supply/EGY.json, trade/EGY.json, tariffs.json (EGY)
+
+  - id: gecol_libya
+    name: GECOL tables in the Bureau of Statistics and Census yearbooks 2023 and 2024; Arab Union of Electricity statistical bulletins 2015-2018; Cabinet Decision 92 of 2023; IMF exchange rate
+    url: https://auptde.org
+    raw_file: data-source/raw/LBY/lby_generation.csv, lby_capacity_aue.csv, lby_trade_totals.csv, lby_peak.csv, lby_tariffs_2025.csv, lby_fx.csv
+    used_by: eapp_national.py -> supply/LBY.json, trade/LBY.json, tariffs.json (LBY); europe_peaks.py -> supply/LBY.json#peak
+
+  - id: cbos_sudan
+    name: Central Bank of Sudan, annual reports 2015-2021 (Ministry of Water Resources and Electricity tables); EAPP country profile for capacity and peak
+    url: https://cbos.gov.sd
+    raw_file: data-source/raw/SDN/sdn_generation_cbos.csv, sdn_trade_cbos.csv, sdn_capacity_eapp.csv, sdn_peak.csv
+    used_by: eapp_national.py -> supply/SDN.json, trade/SDN.json; europe_peaks.py -> supply/SDN.json#peak
+
+  - id: unsd_ssd_som
+    name: UN Statistics Division, Energy Statistics Database (values not marked as estimates); JEDCO tariffs (press); Somalia Ministry of Energy and Water Resources tariffs
+    url: https://data.un.org
+    raw_file: data-source/raw/SSD/ssd_generation_unsd.csv, ssd_tariffs_2025.csv; data-source/raw/SOM/som_generation_unsd.csv, som_capacity_unsd.csv, som_tariffs_2025.csv
+    used_by: eapp_national.py -> supply/SSD.json, supply/SOM.json, tariffs.json (SSD, SOM)
+
+  - id: ethiopia
+    name: Ministry of Water and Energy, Energy Sector Brief 2026; EEP, Facts in Brief 2025/26; National Bank of Ethiopia annual reports and daily rates; EEU tariff notices
+    url: https://www.eep.com.et
+    raw_file: data-source/raw/ETH/eth_generation.csv, eth_capacity.csv, eth_trade.csv, eth_peak_fiscal.csv, eth_tariffs_2025.csv, eth_fx.csv, eth_fx_daily_2025.csv
+    used_by: eapp_national.py -> supply/ETH.json, trade/ETH.json, tariffs.json (ETH)
+
+  - id: djibouti
+    name: EDD figures in INSTAD statistical yearbooks and Banque Centrale de Djibouti annual reports; EDD tariff grid of July 2020
+    url: https://www.instad.dj
+    raw_file: data-source/raw/DJI/dji_supply_edd.csv, dji_tariffs_2025.csv, dji_fx.csv
+    used_by: eapp_national.py -> supply/DJI.json, trade/DJI.json, tariffs.json (DJI)
+
+  - id: knbs_kenya
+    name: KNBS Economic Surveys 2020-2026 (generation, balance, capacity on 31 December); EPRA statistics reports (peak, tariffs, pass-through charges)
+    url: https://www.knbs.or.ke
+    raw_file: data-source/raw/KEN/ken_generation_knbs.csv, ken_balance_knbs.csv, ken_capacity_knbs.csv, ken_peak.csv, ken_tariffs_2025.csv, ken_fx.csv
+    used_by: eapp_national.py -> supply/KEN.json, trade/KEN.json, tariffs.json (KEN); europe_peaks.py -> supply/KEN.json#peak
+
+  - id: tanzania
+    name: Ministry of Finance, Economic Surveys 2017-2025; NBS Statistical Abstract (2015-2016); Ministry of Energy budget speeches (peak); EWURA approved TANESCO tariffs
+    url: https://www.mof.go.tz
+    raw_file: data-source/raw/TZA/tza_generation_es.csv, tza_capacity_es.csv, tza_balance_es.csv, tza_trade.csv, tza_peak.csv, tza_tariffs_2025.csv, tza_fx.csv
+    used_by: eapp_national.py -> supply/TZA.json, trade/TZA.json, tariffs.json (TZA); europe_peaks.py -> supply/TZA.json#peak
+
+  - id: era_uganda
+    name: Electricity Regulatory Authority, electricity sector reports and quarterly tariff schedules; UBOS (exchange rate)
+    url: https://www.era.go.ug
+    raw_file: data-source/raw/UGA/uga_generation_era.csv, uga_capacity_era.csv, uga_balance_era.csv, uga_trade_era.csv, uga_peak.csv, uga_tariffs_2025.csv, uga_fx.csv
+    used_by: eapp_national.py -> supply/UGA.json, trade/UGA.json, tariffs.json (UGA); europe_peaks.py -> supply/UGA.json#peak
+
+  - id: rura_rwanda
+    name: RURA electricity statistics reports (plant by plant, exchanges by line, peak); NISR yearbooks (2021, 2024); REG annual reports (capacity); RURA tariff decisions; National Bank of Rwanda
+    url: https://www.rura.rw
+    raw_file: data-source/raw/RWA/rwa_generation_rura.csv, rwa_balance.csv, rwa_trade_rura.csv, rwa_capacity_reg.csv, rwa_peak.csv, rwa_tariffs_2025.csv, rwa_fx.csv
+    used_by: eapp_national.py -> supply/RWA.json, trade/RWA.json, tariffs.json (RWA); europe_peaks.py -> supply/RWA.json#peak
+
+  - id: regideso_burundi
+    name: REGIDESO figures in AREEN annual reports and INSBU's monthly bulletin; Ordonnance ministérielle 760/1333 of 2017; Banque de la République du Burundi
+    url: https://areen.bi
+    raw_file: data-source/raw/BDI/bdi_generation_regideso.csv, bdi_balance.csv, bdi_trade_regideso.csv, bdi_capacity_areen.csv, bdi_peak.csv, bdi_tariffs_2025.csv, bdi_fx.csv, bdi_insbu_bulletin_t4_2025_p23.csv
+    used_by: eapp_national.py -> supply/BDI.json, trade/BDI.json, tariffs.json (BDI); europe_peaks.py -> supply/BDI.json#peak
+
+  - id: snel_congo
+    name: SNEL production, imports and exports (ARE 2021 report annex, SNEL "Indicateurs 2025"); Busanga deliveries; SINELAC; SNEL tariff grid of 2009
+    url: https://www.snel.cd
+    raw_file: data-source/raw/COD/cod_generation_snel.csv, cod_capacity_snel.csv, cod_balance_snel.csv, cod_trade.csv, cod_tariffs_2025.csv
+    used_by: eapp_national.py -> supply/COD.json, trade/COD.json, tariffs.json (COD)
+
+  - id: jirama_madagascar
+    name: JIRAMA figures through ORE (2015-2017) and INSTAT's Tableau de bord économique (2018-2025); JIRAMA tariff grid of June 2021; IMF exchange rate
+    url: https://www.instat.mg
+    raw_file: data-source/raw/MDG/mdg_generation_jirama.csv, mdg_tariffs_2025.csv, mdg_fx.csv
+    used_by: eapp_national.py -> supply/MDG.json, trade/MDG.json (status), tariffs.json (MDG)

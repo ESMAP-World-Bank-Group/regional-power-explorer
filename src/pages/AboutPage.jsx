@@ -83,6 +83,17 @@ const SOURCES = [
         url:     'https://github.com/ESMAP-World-Bank-Group/regional-power-explorer/blob/main/docs/data-review/LOT4_CENTRALASIA.md',
       },
       {
+        layer:   'Generation, demand, trade and peak demand (Eastern Africa)',
+        source:  'EEHC, GECOL, KNBS and EPRA, ERA, RURA, REGIDESO, SNEL, JIRAMA and others; EAPP bulletins',
+        abbr:    'National',
+        version: 'Per country; Egypt and Ethiopia by fiscal year',
+        updated: '2021–2026',
+        freq:    'Annual',
+        coverage:'13 EAPP members and Madagascar',
+        quality: 'Good; Sudan to 2021, South Sudan and Somalia from UNSD. Each figure cited in docs/data-review/LOT5_EAPP.md.',
+        url:     'https://github.com/ESMAP-World-Bank-Group/regional-power-explorer/blob/main/docs/data-review/LOT5_EAPP.md',
+      },
+      {
         layer:   'Hourly load; fuel detail for the AI assistant',
         source:  'ENTSO-E Transparency Platform',
         abbr:    'ENTSO-E',
@@ -538,7 +549,7 @@ export default function AboutPage() {
             <ol style={{ paddingLeft: 18, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>
                 <strong style={{ color: t.lbl }}>National supply file</strong>: Ember, Eurostat for most of Europe, or national
-                statistics for a few regions (TEİAŞ, ArmStat, SSC Azerbaijan, DESNZ, South and Central Asia). The Load tab shows
+                statistics for a few regions (TEİAŞ, ArmStat, SSC Azerbaijan, DESNZ, South and Central Asia, Eastern Africa). The Load tab shows
                 an <em>Official</em> or <em>Estimated</em> badge.
               </li>
               <li style={{ fontSize: '0.72rem', color: t.muted, lineHeight: 1.65 }}>

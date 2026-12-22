@@ -1,7 +1,7 @@
 """
-Annual peak load for European, Black Sea and South Asian countries, as published by each
-grid operator or regulator (data review lots 1 to 3, docs/data-review/LOT1_EUROPE.md,
-LOT2_BLACKSEA.md, LOT3_SOUTHASIA.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
+Annual peak load for European, Black Sea, South Asian, Central Asian and Eastern African
+countries, as published by each grid operator or regulator (data review lots 1 to 5,
+docs/data-review/LOT1_EUROPE.md to LOT5_EAPP.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
 (read by src/utils/supplyPeak.js), which reconcile_supply.py leaves alone.
 
 Input: data-source/raw/<ISO3>/<iso3>_peak.csv (year, mw, when_local, source), one series
@@ -77,6 +77,14 @@ META = {   # ISO3: (source, note)
     'BTN': ('BPC, annual reports', 'Domestic system, heavy industry included.'),
     # lot 4 (Central Asia); no annual peak published for the other four
     'KAZ': ('KEGOC; Ministry of Energy for 2019', 'Maximum consumption of the unified power system; 2021-2022 with crypto mining curtailed.'),
+    # lot 5 (EAPP); Ethiopia's and Egypt's fiscal-year peaks are written by eapp_national.py
+    'KEN': ('EPRA, statistics reports', 'Interconnected system; 2023-2025 the higher of two half-year peaks.'),
+    'RWA': ('RURA, statistics reports', 'Highest of the quarterly system peaks; day not published.'),
+    'BDI': ('REGIDESO, annual report 2016', 'Evening peak of the interconnected grid; no later year published.'),
+    'LBY': ('GECOL, via AUE to 2018 and the statistics bureau', 'Maximum load served on the public network; Med-TSO put summer 2023 peak demand at up to 10,100 MW. 2019-2021 not published.'),
+    'TZA': ('Ministry of Energy (TANESCO data); Economic Survey', 'Main grid; 2025 as of December.'),
+    'UGA': ('ERA, electricity sector reports', 'Maximum system demand, exports included.'),
+    'SDN': ('EAPP, Sudan country profile', 'Annual peak reported by Sudan to EAPP for 2022; later returns are estimates or blank.'),
 }
 
 

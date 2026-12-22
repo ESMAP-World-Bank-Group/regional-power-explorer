@@ -57,7 +57,7 @@ function tradeCaveats(iso, source) {
     out.push('ENTSO-E flows: some borders are under-counted, up to 4x (audit in progress). Treat volumes as indicative; the direction of the net balance is more reliable than its size.');
   }
   if (s.includes('comtrade')) out.push('Customs declarations (UN Comtrade): years with no declaration read as zero, and the two sides of a border often disagree.');
-  if (s.includes('eapp')) out.push('EAPP: one net annual value per border; borders with countries outside the pool are not included.');
+  if (s.includes('eapp')) out.push('EAPP bulletins: gross flows by line, used to split national totals by partner where they fit; 2023 not published; borders outside the pool not covered.');
   if (s.includes('eurostat') && !s.includes('none reported')) out.push("Eurostat: each country's own figures (physical or scheduled flows, by its convention), so the two sides of a border can differ. Net imports match the national energy balance.");
   return out;
 }
