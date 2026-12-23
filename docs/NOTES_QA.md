@@ -25,7 +25,7 @@ Reasons a figure differs, and what to do:
 
 | Measure | Compared | Within 15% | Differ by more |
 |---|---|---|---|
-| Generation (GWh) | 97 | 94 | 3 |
+| Generation (GWh) | 97 | 93 | 4 |
 | Installed capacity (MW) | 158 | 149 | 9 |
 | Electricity access (%) | 100 | 100 | 0 |
 
@@ -33,6 +33,7 @@ Reasons a figure differs, and what to do:
 
 | Country | Note says | Note label | Measure | Year | Explorer data | Data source | Difference |
 |---|---|---|---|---|---|---|---|
+| NAM | 1.6 TWh | Generation (2024) | Generation (GWh) | 2024 | 2,436 | ECB, monthly energy profiles | -34% |
 | MNE | 2.5 TWh | Generation (2025) | Generation (GWh) | 2024 | 3,552 | Eurostat, gross electricity production by fuel | -30% |
 | SDN | 14.8 TWh | Generation (2024) | Generation (GWh) | 2021 | 17,563 | CBOS, annual reports | -16% |
 | LUX | 1.54 TWh | Generation (2025) | Generation (GWh) | 2025 | 1,821 | Eurostat, gross electricity production by fuel | -15% |

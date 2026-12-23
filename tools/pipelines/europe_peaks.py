@@ -1,7 +1,7 @@
 """
-Annual peak load for European, Black Sea, South Asian, Central Asian and Eastern African
-countries, as published by each grid operator or regulator (data review lots 1 to 5,
-docs/data-review/LOT1_EUROPE.md to LOT5_EAPP.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
+Annual peak load for European, Black Sea, South Asian, Central Asian, Eastern African and
+Southern African countries, as published by each grid operator or regulator (data review lots 1
+to 6, docs/data-review/LOT1_EUROPE.md to LOT6_SAPP.md). Writes the top-level `peak` block of public/data/supply/<ISO3>.json
 (read by src/utils/supplyPeak.js), which reconcile_supply.py leaves alone.
 
 Input: data-source/raw/<ISO3>/<iso3>_peak.csv (year, mw, when_local, source), one series
@@ -85,6 +85,11 @@ META = {   # ISO3: (source, note)
     'TZA': ('Ministry of Energy (TANESCO data); Economic Survey', 'Main grid; 2025 as of December.'),
     'UGA': ('ERA, electricity sector reports', 'Maximum system demand, exports included.'),
     'SDN': ('EAPP, Sudan country profile', 'Annual peak reported by Sudan to EAPP for 2022; later returns are estimates or blank.'),
+    # lot 6 (SAPP); the fiscal-year peaks of Lesotho, Eswatini, Botswana and Namibia are written by
+    # sapp_national.py
+    'ZAF': ('NTCSA (system operator), weekly system status reports', 'RSA contracted demand: renewables and interrupted load included, rooftop solar and load shed not. Hour not published.'),
+    'MOZ': ('EDM, business plans', 'Integrated peak of the EDM systems; the Mozal smelter, supplied by Eskom, is not included. Date not published.'),
+    'ZMB': ('ZESCO, integrated reports; ERB, energy sector reports', 'System maximum demand, held down by load shedding in most years. 2016 and 2023 not published.'),
 }
 
 

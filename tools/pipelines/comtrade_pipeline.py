@@ -142,11 +142,12 @@ QTY_TO_GWH: dict[int, float] = {
     133: 1.0,     # GWh → GWh
 }
 
-# Central Asia's and Eastern Africa's trade comes from national sources since data review
-# lots 4 and 5 (centralasia_national.py, eapp_national.py): customs records miss most of these
-# flows. Their M49 codes stay above, for partner names.
+# Central Asia's, Eastern Africa's and Southern Africa's trade comes from national sources since
+# data review lots 4 to 6 (centralasia_national.py, eapp_national.py, sapp_national.py): customs
+# records miss most of these flows. Their M49 codes stay above, for partner names.
 NATIONAL = {'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM',
-            'EGY', 'LBY', 'SDN', 'SSD', 'ETH', 'DJI', 'KEN', 'TZA', 'SOM', 'UGA', 'RWA', 'BDI', 'COD', 'MDG'}
+            'EGY', 'LBY', 'SDN', 'SSD', 'ETH', 'DJI', 'KEN', 'TZA', 'SOM', 'UGA', 'RWA', 'BDI', 'COD', 'MDG',
+            'ZAF', 'ZWE', 'ZMB', 'BWA', 'MOZ', 'MWI', 'NAM', 'LSO', 'SWZ', 'AGO'}
 DEFAULT_COUNTRIES = [k for k in M49 if k not in NATIONAL]
 
 

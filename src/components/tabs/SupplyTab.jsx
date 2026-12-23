@@ -110,11 +110,12 @@ function niceTicks(maxVal) {
   return ticks;
 }
 
+// 1,500 reads "1.5k", not "2k"; whole numbers without a decimal; negatives too.
 const fmt = v =>
   v == null ? '—'
-  : v >= 1e6  ? `${(v / 1e6).toFixed(1)}M`
-  : v >= 1000 ? `${(v / 1000).toFixed(0)}k`
-  : v.toFixed(1);
+  : Math.abs(v) >= 1e6  ? `${+(v / 1e6).toFixed(1)}M`
+  : Math.abs(v) >= 1000 ? `${+(v / 1000).toFixed(1)}k`
+  : Number.isInteger(v) ? String(v) : v.toFixed(1);
 
 // What a generation block's note says about the figures, without the pipelines' standard
 // sentences (unit conversion, the demand definition, empty fuels): "Grid only", "Both
@@ -285,7 +286,7 @@ function TradeChart({ data, hiddenPartners, hoveredYi, onColHover, t, colorMap }
         <g key={`e${tick}`}>
           <line x1={pL} x2={pL + iW} y1={toY(-tick)} y2={toY(-tick)}
             stroke={t.panelBorder} strokeWidth={0.4} strokeDasharray="2,3" />
-          <text x={pL - 3} y={toY(-tick) + 3} textAnchor="end" fill={t.lblMuted} fontSize={6}>−{fmt(tick)}</text>
+          <text x={pL - 3} y={toY(-tick) + 3} textAnchor="end" fill={t.lblMuted} fontSize={6}>{tick ? '−' : ''}{fmt(tick)}</text>
         </g>
       ))}
 

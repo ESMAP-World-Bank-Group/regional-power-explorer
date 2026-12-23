@@ -53,8 +53,8 @@ Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
 | 2. Black Sea | Romania, Bulgaria, Georgia, Armenia, Azerbaijan | **Done**, deployed 19 December 2026, see [LOT2_BLACKSEA.md](LOT2_BLACKSEA.md) |
 | 3. South Asia | Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Afghanistan, Maldives | **Done** 20 December 2026, see [LOT3_SOUTHASIA.md](LOT3_SOUTHASIA.md) |
 | 4. Central Asia | Kazakhstan, Kyrgyz Republic, Tajikistan, Turkmenistan, Uzbekistan | **Done** 20 December 2026, see [LOT4_CENTRALASIA.md](LOT4_CENTRALASIA.md) |
-| 5. EAPP | 13 countries and Madagascar | **Done** 21 December 2026, see [LOT5_EAPP.md](LOT5_EAPP.md) |
-| 6. SAPP | 10 countries | To do |
+| 5. EAPP | 13 countries and Madagascar | **Done**, deployed 22 December 2026, see [LOT5_EAPP.md](LOT5_EAPP.md) |
+| 6. SAPP | 10 countries | **Done**, deployed 23 December 2026, see [LOT6_SAPP.md](LOT6_SAPP.md) |
 | 7. WAPP and CAPP | 21 countries | To do |
 | 8. Pan-Arab | 15 countries and Mauritania | To do |
 | 9. ASEAN | 10 countries | To do |
@@ -84,5 +84,9 @@ Atlas, Global Wind Atlas, NASA POWER) and planning-model zones are out of scope.
   Egypt and Ethiopia, the pool's bulletins for flows between members, shared plants,
   national sources, peaks, tariffs, the second check. Source inventories:
   `sources/<ISO3>.md` and `sources/EAPP.md`.
+- `LOT6_SAPP.md`: lot 6 (10 Southern African countries): Ember's fiscal years and drought
+  carry-overs, customs records replaced, contract partners and wheeling, national sources,
+  peaks, tariffs, the second check. Source inventories: `sources/<ISO3>.md` and
+  `sources/SAPP.md`.
 - `sources/HOURLY_LOAD.md`: hourly load 2025 for 38 countries (ENTSO-E, NESO, EIA, EPİAŞ,
   Grid-India): method, cleaning, checks, countries left out. Done 17 December 2026.

@@ -1,0 +1,80 @@
+region: Southern African Power Pool (data review lot 6)
+countries: ZAF ZWE ZMB BWA MOZ MWI NAM LSO SWZ AGO
+updated: 2026-12
+reviewed: 2026-12-22 (docs/data-review/LOT6_SAPP.md)
+accessed: 2026-12-22 for every source below
+details: docs/data-review/sources/<ISO3>.md and SAPP.md (pages, tables, links)
+notes: >
+  Tanzania and DR Congo, also SAPP members, are in EAPP.yaml (lot 5). Eswatini publishes by
+  fiscal year only: shown by fiscal year, left out of region totals. Trade partners are
+  contract counterparties (power is often wheeled through a third country); flows not
+  published by partner stay under "Other or not specified". Ember is kept for South Africa
+  (its total is Stats SA's) and Angola (no official series after 2017), with notes.
+
+sources:
+
+  - id: zaf_statssa_eskom_ntcsa
+    name: Stats SA P4141 monthly time series (release 202610); Eskom integrated reports 2016-2025 and performance report 2026 (international sales by partner, imports); NTCSA weekly system status reports (annual peaks); City of Tshwane tariff gazettes; Eskom schedules of standard prices; SARB daily rand per dollar
+    url: https://www.statssa.gov.za/?page_id=1847
+    raw_file: data-source/raw/ZAF/zaf_grid_demand_statssa.csv, zaf_peak.csv, zaf_trade_eskom.csv, zaf_tariffs_2025.csv, zaf_fx.csv
+    used_by: sapp_national.py -> supply/ZAF.json#grid_demand, trade/ZAF.json, tariffs.json (ZAF); europe_peaks.py -> supply/ZAF.json#peak
+
+  - id: moz_mireme_ine_edm
+    name: MIREME, Relatório Estatístico de Energia (editions 3 to 5; balance, capacity); INE, Anuário Estatístico 2024 (trade by partner); EDM, Planos de Actividades e Orçamento 2022, 2023, 2025 (integrated peak); EDM tariffs of March 2019; Banco de Moçambique annual averages
+    url: https://www.mireme.gov.mz
+    raw_file: data-source/raw/MOZ/moz_generation_mireme.csv, moz_balance_mireme.csv, moz_capacity_mireme.csv, moz_trade_ine.csv, moz_peak.csv, moz_tariffs_2025.csv, moz_fx.csv
+    used_by: sapp_national.py -> supply/MOZ.json, trade/MOZ.json, tariffs.json (MOZ); europe_peaks.py -> supply/MOZ.json#peak
+
+  - id: zmb_erb
+    name: ERB, Energy Sector Reports 2015-2025 (generation sent out by plant, capacity, ZESCO and CEC trade, peaks); ZESCO integrated reports 2017-2020 (peaks); ERB tariff decisions of October 2024 and October 2025
+    url: https://www.erb.org.zm
+    raw_file: data-source/raw/ZMB/zmb_generation_erb.csv, zmb_capacity_erb.csv, zmb_trade_erb.csv, zmb_peak.csv, zmb_tariffs_2025.csv, zmb_fx.csv
+    used_by: sapp_national.py -> supply/ZMB.json, trade/ZMB.json, tariffs.json (ZMB); europe_peaks.py -> supply/ZMB.json#peak
+
+  - id: zwe_zera
+    name: ZERA annual reports 2019-2025 (energy delivered by plant, imports and exports by counterparty); ZETDC tariff schedule as at 1 December 2023; SI 248 of 2023 (VAT)
+    url: https://www.zera.co.zw
+    raw_file: data-source/raw/ZWE/zwe_generation_zera.csv, zwe_balance_zera.csv, zwe_trade_zera.csv, zwe_tariffs_2025.csv, zwe_fx.csv
+    used_by: sapp_national.py -> supply/ZWE.json, trade/ZWE.json, trade/ZMB.json (partners), tariffs.json (ZWE)
+
+  - id: bwa_statsbots_bpc
+    name: Statistics Botswana, Electricity Generation and Distribution quarterly briefs (BPC data); BPC annual and integrated reports (capacity, peak); BPC tariff sheet 2025; Bank of Botswana monthly averages
+    url: https://www.statsbots.org.bw
+    raw_file: data-source/raw/BWA/bwa_generation_statsbots.csv, bwa_balance_statsbots.csv, bwa_trade_statsbots.csv, bwa_capacity_bpc.csv, bwa_peak_fiscal.csv, bwa_tariffs_2025.csv, bwa_fx.csv
+    used_by: sapp_national.py -> supply/BWA.json, trade/BWA.json, tariffs.json (BWA)
+
+  - id: nam_ecb_nsa_nampower
+    name: ECB, Namibia Monthly Energy Profiles (generation by fuel, imports by supplier); NSA monthly electricity reports (totals); NamPower annual reports and ECB statistical bulletins (peaks); City of Windhoek and NamPower schedules approved by ECB; Bank of Namibia Quarterly Bulletin
+    url: https://www.ecb.org.na
+    raw_file: data-source/raw/NAM/nam_generation_ecb.csv, nam_balance_nsa.csv, nam_trade.csv, nam_peak_fiscal.csv, nam_tariffs_2025.csv, nam_fx.csv
+    used_by: sapp_national.py -> supply/NAM.json, trade/NAM.json, tariffs.json (NAM)
+
+  - id: mwi_digest_escom
+    name: Ministry of Energy, Energy Statistics Digest 2020 (grid generation 2012-2020); Annual Economic Reports 2024 and 2025 (EGENCO plants, for reference); ESCOM tariff schedules of February 2025 and January 2026; Reserve Bank of Malawi
+    url: https://energy.gov.mw
+    raw_file: data-source/raw/MWI/mwi_generation_digest.csv, mwi_generation_egenco.csv, mwi_tariffs_2025.csv, mwi_fx.csv
+    used_by: sapp_national.py -> supply/MWI.json, tariffs.json (MWI)
+
+  - id: lso_lhda_bos_lewa
+    name: LHDA monthly 'Muela table; Bureau of Statistics Energy Reports 2016-2024 (imports, exports, solar purchases); LEWA annual reports (maximum demand) and approved LEC charges 2024/25 and 2025/26
+    url: https://www.lewa.org.ls
+    raw_file: data-source/raw/LSO/lso_generation_lhda.csv, lso_balance.csv, lso_trade.csv, lso_peak_fiscal.csv, lso_tariffs_2025.csv, lso_fx.csv
+    used_by: sapp_national.py -> supply/LSO.json, trade/LSO.json, tariffs.json (LSO)
+
+  - id: swz_esera_eec
+    name: ESERA annual reports and Tariff Order 2025 (national generation, imports); EEC annual reports (imports by supplier, system maximum demand); EEC tariff schedules 2024/25 and 2025/26; Central Bank of Eswatini Quarterly Review
+    url: https://www.esera.org.sz
+    raw_file: data-source/raw/SWZ/swz_generation_esera.csv, swz_balance_esera.csv, swz_trade.csv, swz_peak_fiscal.csv, swz_tariffs_2025.csv, swz_fx.csv
+    used_by: sapp_national.py -> supply/SWZ.json, trade/SWZ.json, tariffs.json (SWZ)
+
+  - id: ago_prodel_irsea
+    name: PRODEL, Plano Estratégico 2018-2022 and INE Angola social statistics yearbook (official generation 2015-2017, for reference); Decreto Executivo 122/19; IRSEA Despacho 3133/25; BNA daily reference rates
+    url: https://irsea.gov.ao
+    raw_file: data-source/raw/AGO/ago_generation_official.csv, ago_tariffs_2025.csv, ago_fx.csv
+    used_by: sapp_national.py -> supply/AGO.json (note), trade/AGO.json (status), tariffs.json (AGO)
+
+  - id: sapp_rera
+    name: SAPP annual reports 2015-2022 (member statistics), monthly and quarterly reports 2024-2026; RERA tariff publications 2009-2014. Cross-checks only.
+    url: https://www.sapp.co.zw
+    raw_file: data-source/raw/SAPP/sapp_capacity.csv, sapp_peaks.csv, sapp_flows.csv, sapp_tariffs.csv
+    used_by: none (cross-checks in docs/data-review/sources/SAPP.md)

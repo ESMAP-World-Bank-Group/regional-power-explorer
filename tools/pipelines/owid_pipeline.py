@@ -271,10 +271,12 @@ def _build_supply(df: pd.DataFrame, iso3: str, country_name: str) -> dict | None
     return {'country': country_name, 'generation': generation}
 
 
-# Countries whose supply comes from national statistics (data review lots 4 and 5): not
-# rebuilt from OWID by default, since this pipeline rewrites the whole supply file.
+# Countries whose supply comes from national statistics, or keeps Ember with national
+# additions (data review lots 4 to 6): not rebuilt from OWID by default, since this pipeline
+# rewrites the whole supply file.
 NATIONAL = {'KAZ', 'UZB', 'KGZ', 'TJK', 'TKM',
-            'EGY', 'LBY', 'SDN', 'SSD', 'ETH', 'DJI', 'KEN', 'TZA', 'SOM', 'UGA', 'RWA', 'BDI', 'COD', 'MDG'}
+            'EGY', 'LBY', 'SDN', 'SSD', 'ETH', 'DJI', 'KEN', 'TZA', 'SOM', 'UGA', 'RWA', 'BDI', 'COD', 'MDG',
+            'ZAF', 'ZWE', 'ZMB', 'BWA', 'MOZ', 'MWI', 'NAM', 'LSO', 'SWZ', 'AGO'}
 
 
 def run(

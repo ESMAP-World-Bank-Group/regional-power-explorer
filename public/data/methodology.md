@@ -43,8 +43,16 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   Own-use plants (rooftop solar, mines) are not counted. Shares of the shared Ruzizi II and
   Rusumo plants are imports. Ember's solar for Kenya, Tanzania and Djibouti (its own
   estimates) and for DR Congo (a unit error in the regulator's report) is not kept.
+- **Southern Africa (reviewed December 2026):** national figures for Zambia (ERB, energy sent
+  out), Zimbabwe (ZERA, 2018-2025), Mozambique (MIREME, 2018-2024), Botswana (Statistics
+  Botswana, split by fuel for 2025 only), Namibia (the regulator ECB, 2020-2025), Lesotho (LHDA
+  and the Bureau of Statistics), Malawi (Ministry of Energy, 2015-2020) and Eswatini (ESERA, by
+  fiscal year). Ember had filed Botswana's and Namibia's utility years as calendar years and
+  carried pre-drought hydro into 2023-2024. South Africa keeps Ember (its total is Stats SA's;
+  Ember adds its own estimate of rooftop solar), with Stats SA's grid demand and NTCSA's peak
+  beside it. Angola keeps Ember: official figures stop in 2017 and disagree.
 - **Fiscal years:** a series published by fiscal year (Pakistan, Bangladesh, Egypt: July to
-  June; Nepal: mid-July to mid-July; Ethiopia: 8 July to 7 July; India: April to March) is converted to calendar years only when
+  June; Nepal: mid-July to mid-July; Ethiopia: 8 July to 7 July; India and Eswatini: April to March) is converted to calendar years only when
   monthly figures cover all of it. Otherwise it is shown by fiscal year, labelled ("2024-25"),
   and never added to other countries' calendar years: region charts leave it out and say so.
 - **Region charts:** the sum of the members' calendar-year figures. Years run from the first
@@ -155,7 +163,9 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   in Central Asia the national balances' totals, by partner from KEGOC, the regional
   dispatch centre CDC Energiya and Afghanistan's import records where they fit within the
   totals; in Eastern Africa the national totals, by partner from the utilities and
-  regulators or from EAPP's quarterly bulletins where they fit), UN Comtrade customs
+  regulators or from EAPP's quarterly bulletins where they fit; in Southern Africa the
+  national totals by contract partner, power often crossing a third country, with
+  neighbours' records where they fit, and South Africa by Eskom's fiscal year), UN Comtrade customs
   declarations. Other countries carry a status note (e.g. no interconnection).
 - **Europe:** each country's own figures, by its convention (physical or scheduled flows), so
   the two sides of a border can differ. Net imports equal the national energy balance.
@@ -184,9 +194,10 @@ All figures are national (or regional) unless a section says otherwise. Sub-nati
   Power Division, PUCSL, ERC, ERA, URA) and the Central Asian tariff acts (Almaty's supplier,
   Kyrgyz Cabinet, Tajik and Uzbek governments, Turkmenistan's 2017 decree) and the Eastern
   African regulators and utilities (EgyptERA, EPRA, EWURA, ERA, RURA, EEU, EDD, SNEL,
-  JIRAMA and others): households with VAT where the rule is stated, industry without,
-  central bank rate (docs/data-review/LOT3_SOUTHASIA.md, LOT4_CENTRALASIA.md,
-  LOT5_EAPP.md). The other entries are approximate
+  JIRAMA and others) and the Southern African ones (City of Tshwane, ZETDC, ERB, BPC, EDM,
+  ESCOM, City of Windhoek, LEWA, EEC, IRSEA): households with VAT where the rule is stated,
+  industry without, none where industry pays time-of-use rates only, central bank rate
+  (docs/data-review/LOT3_SOUTHASIA.md, LOT4_CENTRALASIA.md, LOT5_EAPP.md, LOT6_SAPP.md). The other entries are approximate
   (World Bank, GlobalPetrolPrices, IRENA, mostly 2022-2024) and are being replaced country
   by country; treat them as indicative.
 
